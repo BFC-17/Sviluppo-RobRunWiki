@@ -1,0 +1,60 @@
+{
+  "breaching": {
+    "decoder-uncommon": 1,
+    "decoder-epic": 3,
+    "decoder-legendary": 5
+  },
+  "desk": {
+    "hourly": 54000,
+    "bonuses": {
+      "banknote-counter-uncommon": 15,
+      "banknote-counter-epic": 20,
+      "banknote-counter-legendary": 30
+    }
+  },
+  "defense": {
+    "electronic-fuse-uncommon": 1,
+    "electronic-fuse-epic": 3,
+    "electronic-fuse-legendary": 5
+  },
+  "alerts": {
+    "alarm-system-uncommon": "tutti i giocatori nella zona",
+    "alarm-system-epic": "il proprietario",
+    "alarm-system-legendary": "il proprietario e tutto il suo clan"
+  },
+  "reactor": {
+    "industrial-engine-uncommon": "leggermente",
+    "industrial-thermometer-epic": "sensibilmente",
+    "chemical-converter-legendary": "notevolmente"
+  },
+  "parallel": {
+    "laboratory-scales-uncommon": 1
+  },
+  "unavailableReduction": 25,
+  "crypto": {
+    "station": "crypto-workbench-1-uncommon",
+    "slots": {
+      "cards": 6,
+      "speed": 1,
+      "cooling": 1
+    },
+    "speed": {
+      "id": "crypto-workbench-speedup-upgrade-uncommon",
+      "speedupModifier": 0.1
+    },
+    "cooling": {
+      "id": "crypto-workbench-cooling-upgrade-uncommon",
+      "resourceDecreaseModifier": 0.9
+    },
+    "cards": {
+      "video-card-1-uncommon": {
+        "resourcePoints": 100,
+        "power": 10
+      },
+      "broken-video-card-uncommon": {
+        "resourcePoints": 0,
+        "power": 0
+      }
+    }
+  }
+}

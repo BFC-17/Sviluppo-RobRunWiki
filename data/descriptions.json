@@ -1,0 +1,2559 @@
+{
+  "build": "27283535",
+  "reviewed": "2026-12-13",
+  "source": "Client Steam ROB RUN · InventoryItemViewDescriptions, CargoViewDescriptions e tabelle en-US",
+  "rights": "Testi originali © Kefir. Uso locale. Verificare i diritti prima della pubblicazione.",
+  "notoriety": {
+    "action-camera-uncommon-2": 2,
+    "action-camera-epic-2": 3,
+    "action-camera-legendary-2": 4
+  },
+  "notorietySource": "https://pro-robrun.ru/en/guides/notoriety/",
+  "records": {
+    "kl-545-mk1-uncommon": "kl545_m1_description",
+    "kl-545-mk2-uncommon": "kl545_m1_description",
+    "kl-545-mk3-uncommon": "kl545_m1_description",
+    "star-h-mk1-epic": "starh_m1_description",
+    "star-h-mk2-epic": "starh_m1_description",
+    "star-h-mk3-epic": "starh_m1_description",
+    "rc-5-56-mk1-epic": "rc556_m1_description",
+    "rc-5-56-mk2-epic": "rc556_m1_description",
+    "rc-5-56-mk3-epic": "rc556_m1_description",
+    "drm-14-mk1-legendary": "drm14_m1_description",
+    "drm-14-mk2-legendary": "drm14_m1_description",
+    "drm-14-mk3-legendary": "drm14_m1_description",
+    "sr-reaper-mk1-legendary": "srreaper_m1_description",
+    "sr-reaper-mk2-legendary": "srreaper_m1_description",
+    "sr-reaper-mk3-legendary": "srreaper_m1_description",
+    "lm-249-mk2-exotic": "m249_m2_description",
+    "mc-10-mk1-uncommon": "mc10_m1_description",
+    "mc-10-mk2-uncommon": "mc10_m1_description",
+    "mc-10-mk3-uncommon": "mc10_m1_description",
+    "cb45-mk1-uncommon": "cb45_m1_description",
+    "cb45-mk2-uncommon": "cb45_m1_description",
+    "cb45-mk3-uncommon": "cb45_m1_description",
+    "jp-7-mk1-epic": "jp7_m1_description",
+    "jp-7-mk2-epic": "jp7_m1_description",
+    "jp-7-mk3-epic": "jp7_m1_description",
+    "pdw90-mk1-epic": "pdw90_m1_description",
+    "pdw90-mk2-epic": "pdw90_m1_description",
+    "pdw90-mk3-epic": "pdw90_m1_description",
+    "ap-scalar-mk1-legendary": "apscalar_m1_description",
+    "ap-scalar-mk2-legendary": "apscalar_m1_description",
+    "ap-scalar-mk3-legendary": "apscalar_m1_description",
+    "harris-500-mk1-uncommon": "harris500_m1_description",
+    "harris-500-mk2-uncommon": "harris500_m1_description",
+    "harris-500-mk3-uncommon": "harris500_m1_description",
+    "ordr-12-mk1-epic": "ordr12_m1_description",
+    "ordr-12-mk2-epic": "ordr12_m1_description",
+    "ordr-12-mk3-epic": "ordr12_m1_description",
+    "tag-12k-mk1-legendary": "tag12k_m1_description",
+    "tag-12k-mk2-legendary": "tag12k_m1_description",
+    "tag-12k-mk3-legendary": "tag12k_m1_description",
+    "dp-9-mk1-uncommon": "dp9_m1_description",
+    "dp-9-mk2-uncommon": "dp9_m1_description",
+    "lbr-44-mk1-epic": "lbr44_m1_description",
+    "lbr-44-mk2-epic": "lbr44_m1_description",
+    "vulture-50-mk1-legendary": "vulture_m1_description",
+    "vulture-50-mk2-legendary": "vulture_m1_description",
+    "pistol-ammo-common": "pistol_ammo_1_description",
+    "smg-ammo-common": "mp_ammo_1_description",
+    "shotgun-ammo-common": "shotgun_ammo_1_description",
+    "assault-rifle-ammo-common": "rifle_ammo_1_description",
+    "flash-grenade-epic": "flash_grenade_1_description",
+    "smoke-grenade-epic": "smoke_grenade_1_description",
+    "frag-grenade-legendary": "frag_grenade_1_description",
+    "gas-grenade-legendary": "gas_grenade_1_description",
+    "light-body-armor-common": "vest1_m1_description",
+    "medium-body-armor-uncommon": "vest2_m1_description",
+    "assault-body-armor-epic": "vest3_m1_description",
+    "heavy-body-armor-legendary": "vest4_m1_description",
+    "bastion-body-armor-exotic": "vest5_m1_description",
+    "steel-plate-uncommon": "armor_plate_1_description",
+    "steel-plate-legendary": "armor_plate_1_description",
+    "sports-bag-uncommon": "bag_sport_description",
+    "sports-bag-epic": "bag_sport_description",
+    "sports-bag-legendary": "bag_sport_description",
+    "versatile-pouch-common": "belt_0_description",
+    "versatile-pouch-uncommon": "belt_0_description",
+    "versatile-pouch-epic": "belt_0_description",
+    "versatile-pouch-legendary": "belt_0_description",
+    "afak-uncommon": "afak_1_description",
+    "painkillers-uncommon": "painkiller_1_description",
+    "painkillers-epic": "painkiller_1_description",
+    "injector-epic": "injector_1_description",
+    "injector-legendary": "injector_1_description",
+    "puzzle-common": "cube_description",
+    "puzzle-common-2": "cube_description",
+    "puzzle-common-3": "cube_description",
+    "puzzle-common-4": "cube_description",
+    "puzzle-common-5": "cube_description",
+    "lottery-ticket-uncommon": "lottery_ticket_description",
+    "lost-wallet-uncommon": "wallet_description",
+    "fragile-figurine-uncommon": "figurine_description",
+    "parcel-uncommon": "package_description",
+    "lockpick-uncommon": "lockpick_1_description",
+    "master-key-epic": "storage_lockpick_1_description",
+    "bolt-cutter-uncommon": "bolt_cutter_1_description",
+    "bolt-cutter-legendary": "bolt_cutter_1_description",
+    "decoder-uncommon": "decoder_1_description",
+    "decoder-epic": "decoder_1_description",
+    "decoder-legendary": "decoder_3_description",
+    "safe-key-uncommon": "safe_key_1_description",
+    "safe-key-uncommon-2": "safe_key_2_description",
+    "safe-key-uncommon-3": "safe_key_3_description",
+    "safe-key-uncommon-4": "safe_key_4_description",
+    "safe-key-uncommon-5": "safe_key_5_description",
+    "safe-key-uncommon-6": "safe_key_6_description",
+    "safe-key-uncommon-7": "safe_key_7_description",
+    "safe-key-uncommon-8": "safe_key_8_description",
+    "safe-key-uncommon-9": "safe_key_9_description",
+    "safe-key-uncommon-10": "safe_key_10_description",
+    "safe-key-uncommon-11": "safe_key_11_description",
+    "safe-key-uncommon-12": "safe_key_12_description",
+    "safe-key-uncommon-13": "safe_key_13_description",
+    "safe-key-uncommon-14": "safe_key_14_description",
+    "code-tablet-epic": "tablet_1_full_description",
+    "room-key-epic": "room_key_2_description",
+    "room-key-epic-2": "room_key_1_description",
+    "room-key-epic-3": "room_key_4_description",
+    "room-key-epic-4": "room_key_7_description",
+    "room-key-epic-5": "room_key_10_description",
+    "room-key-epic-6": "room_key_12_description",
+    "room-key-epic-7": "room_key_8_description",
+    "room-key-epic-8": "room_key_9_description",
+    "room-key-epic-9": "room_key_3_description",
+    "room-key-epic-10": "room_key_5_description",
+    "room-key-epic-11": "room_key_11_description",
+    "room-key-legendary": "room_key_13_description",
+    "keycard-legendary": "vip_key_6_description",
+    "keycard-legendary-2": "vip_key_2_description",
+    "keycard-legendary-3": "vip_key_3_description",
+    "keycard-legendary-4": "vip_key_1_description",
+    "room-key-legendary-2": "room_key_6_description",
+    "deposit-box-keys-legendary": "deposit_box_1_full_description",
+    "id-card-exotic": "vip_key_4_description",
+    "id-card-exotic-2": "vip_key_5_description",
+    "sergeant-s-badge-uncommon": "cop_badge_preset_description_0",
+    "lieutenant-s-badge-epic": "cop_badge_preset_description_1",
+    "captain-s-badge-legendary": "cop_badge_preset_description_2",
+    "police-radio-epic": "police_radio_1_description",
+    "lottery-ticket-common": "lottery_ticket_open_description",
+    "trash-common": "garbage_1_description",
+    "broken-camera-common": "garbage_2_description",
+    "alcohol-common": "alcohol_box_1_description",
+    "cheap-antiques-common": "antique_set_1_description",
+    "car-parts-common": "car_spare_parts_1_description",
+    "electronics-common": "electronics_box_1_description",
+    "carabiner-set-common": "equip_carbine_1_description",
+    "medications-common": "pharma_pack_1_description",
+    "weapon-parts-common": "weaponparts_box_1_description",
+    "painting-common": "picture_fake_1_description",
+    "broken-laptop-common": "garbage_3_description",
+    "brick-common": "drugs_bricket_1_description",
+    "broken-toaster-common": "garbage_4_description",
+    "costume-jewelry-common": "jewelry_pouch_1_description",
+    "goodhouse-toaster-common": "toaster_1_description",
+    "eos-900-camera-uncommon": "camera_1_description",
+    "g-flow-smartphone-uncommon": "phone_1_description",
+    "hanging-dice-uncommon": "car_trinket_1_description",
+    "poker-powerplay-deck-uncommon": "poker_cards_1_description",
+    "vial-with-vaccine-uncommon": "vial_3_description",
+    "air-freshener-uncommon": "car_trinket_2_description",
+    "lucky-shot-cigarettes-uncommon": "cigar_1_description",
+    "d-max-smartphone-uncommon": "phone_2_description",
+    "context-condoms-uncommon": "condoms_2_description",
+    "lerrou-lighter-uncommon": "lighter_2_description",
+    "trio-perfume-uncommon": "perfume_3_description",
+    "ophthalmoscope-uncommon": "pharma_tools_6_description",
+    "damon-strickland-card-uncommon": "baseball_card_2_description",
+    "ise-s770-camera-uncommon": "camera_2_description",
+    "flers-perfume-uncommon": "perfume_2_description",
+    "maxwell-rivers-card-uncommon": "baseball_card_3_description",
+    "loose-leaves-uncommon": "drugs_2_description",
+    "keke-cigarettes-uncommon": "cigar_3_description",
+    "burex-condoms-uncommon": "condoms_1_description",
+    "airheads-headphones-uncommon": "headphones_1_description",
+    "snap-snap-lighter-uncommon": "lighter_1_description",
+    "ace-s-dominion-deck-uncommon": "poker_cards_3_description",
+    "vial-with-rare-medicine-uncommon": "vial_4_description",
+    "dw-04-uncommon": "car_parts_parts_4_description",
+    "thermometer-uncommon": "pharma_tools_1_description",
+    "vial-with-supplements-uncommon": "vial_1_description",
+    "vial-with-illegal-drug-uncommon": "vial_7_description",
+    "alon-gia-ring-uncommon": "ring_1_description",
+    "x-station-console-uncommon": "console_2_description",
+    "guddi-earrings-uncommon": "earrings_1_description",
+    "consteran-watch-uncommon": "watch_2_description",
+    "affordable-dashcam-uncommon": "car_device_1_description",
+    "spark-plugs-uncommon": "car_parts_parts_6_description",
+    "sugar-uncommon": "drugs_4_description",
+    "wooden-figure-uncommon": "antique_3_description",
+    "happy-forester-bottle-uncommon": "alcohol_2_description",
+    "black-pirate-bottle-uncommon": "alcohol_1_description",
+    "chipardi-necklace-uncommon": "necklace_5_description",
+    "vitamin-e-uncommon": "drugs_3_description",
+    "fine-wine-bottle-uncommon": "alcohol_7_description",
+    "omega-bottle-uncommon": "alcohol_9_description",
+    "copper-pitcher-uncommon": "antique_6_description",
+    "diamond-breeze-bottle-uncommon": "alcohol_3_description",
+    "car-headlight-uncommon": "car_parts_parts_2_description",
+    "basic-gunpowder-kit-uncommon": "gunpowder_1_description",
+    "guddi-necklace-uncommon": "necklace_2_description",
+    "severka-bottle-uncommon": "alcohol_8_description",
+    "amina-ring-uncommon": "ring_2_description",
+    "wooden-totem-uncommon": "antique_5_description",
+    "ms-mic-headphones-uncommon": "headphones_2_description",
+    "camping-stove-uncommon": "burner_1_description",
+    "helgrim-comic-book-uncommon": "comics_1_description",
+    "pegiuet-watch-uncommon": "watch_1_description",
+    "painting-uncommon": "picture_tube_1_description",
+    "pardin-watch-uncommon": "watch_3_description",
+    "gun-grease-uncommon": "gun_grease_1_description",
+    "collectitoy-1-figure-uncommon": "toy_1_description",
+    "collectitoy-2-figure-uncommon": "toy_2_description",
+    "gun-cleaning-kit-uncommon": "weapon_cleaning_1_description",
+    "air-p-laptop-uncommon": "laptop_1_description",
+    "utab-laptop-uncommon": "laptop_2_description",
+    "sugi-earrings-uncommon": "earrings_3_description",
+    "maffi-earrings-uncommon": "earrings_4_description",
+    "sugi-ring-uncommon": "ring_4_description",
+    "steel-carabiner-uncommon": "equip_carbine_2_description",
+    "aurora-mode-magazine-uncommon": "journal_2_description",
+    "modern-compass-uncommon": "weapon_trinket_5_description",
+    "alon-gia-necklace-uncommon": "necklace_1_description",
+    "gyroscope-uncommon": "weapon_trinket_4_description",
+    "laser-rangefinder-uncommon": "equipment_1_description",
+    "versia-magazine-uncommon": "journal_1_description",
+    "cheap-car-stereo-uncommon": "car_device_4_description",
+    "tadashi-comic-book-uncommon": "comics_2_description",
+    "key-ten-do-console-uncommon": "console_1_description",
+    "binoculars-uncommon": "equipment_2_description",
+    "tactical-sensor-uncommon": "weapon_trinket_6_description",
+    "imperial-collectible-knife-uncommon": "blade_1_description",
+    "aeron-collectible-knife-uncommon": "blade_2_description",
+    "hd-x900-graphics-card-uncommon": "graphics_card_1_description",
+    "tactical-multitool-uncommon": "equipment_9_description",
+    "field-ration-uncommon": "equipment_4_description",
+    "crystalline-powder-uncommon": "lab_crystal_1_description",
+    "harvest-bag-uncommon": "bush_drugs_1_description",
+    "action-camera-uncommon": "action_camera_1_full_description",
+    "cargo-sheet-uncommon": "cargo_manifest_1_full_description",
+    "crystalline-powder-epic": "lab_crystal_2_description",
+    "racer-keychain-epic": "car_trinket_4_description",
+    "infinity-perfume-epic": "perfume_1_description",
+    "circum-360-camera-epic": "camera_3_description",
+    "car-perfume-epic": "car_trinket_3_description",
+    "premium-multitool-epic": "equipment_10_description",
+    "painting-epic": "picture_tube_1_description",
+    "mystic-card-chronicles-deck-epic": "poker_cards_2_description",
+    "flip-ring-smartphone-epic": "phone_4_description",
+    "zipit-condoms-epic": "condoms_3_description",
+    "professional-gun-cleaning-kit-epic": "weapon_cleaning_2_description",
+    "redolive-lighter-epic": "lighter_3_description",
+    "trent-carver-card-epic": "baseball_card_4_description",
+    "medicinal-ampule-epic": "vial_6_description",
+    "bad-habit-deck-epic": "poker_cards_4_description",
+    "chewing-gum-epic": "drugs_5_description",
+    "clipper-lighter-epic": "lighter_4_description",
+    "vial-with-liquid-epic": "vial_2_description",
+    "lacrocas-perfume-epic": "perfume_4_description",
+    "thermal-imager-epic": "equipment_3_description",
+    "bradley-sanderson-card-epic": "baseball_card_5_description",
+    "p-verse-smartphone-epic": "phone_3_description",
+    "dashcam-epic": "car_device_2_description",
+    "tactical-binoculars-epic": "equipment_8_description",
+    "lux-condoms-epic": "condoms_4_description",
+    "ballistic-chronograph-epic": "weapon_trinket_2_description",
+    "professional-gun-grease-epic": "gun_grease_2_description",
+    "standard-gunpowder-kit-epic": "gunpowder_2_description",
+    "superdryer-hairdryer-epic": "hairdryer_1_description",
+    "glucometer-epic": "pharma_tools_3_description",
+    "ballistics-computer-epic": "weapon_trinket_9_description",
+    "lottery-ticket-epic": "lottery_ticket_open_description",
+    "evidence-epic": "police_evidence_1_description",
+    "powerful-flashlight-epic": "equipment_5_description",
+    "powder-epic": "drugs_1_description",
+    "car-stereo-epic": "car_device_5_description",
+    "collectitoy-4-figure-epic": "toy_4_description",
+    "deity-statue-epic": "antique_1_description",
+    "reinforced-carabiner-epic": "equip_carbine_3_description",
+    "krystal-light-bottle-epic": "alcohol_4_description",
+    "maffi-necklace-epic": "necklace_3_description",
+    "golden-cat-statue-epic": "antique_2_description",
+    "jack-epic": "car_parts_parts_3_description",
+    "old-pocket-bottle-epic": "alcohol_10_description",
+    "velvet-riot-magazine-epic": "journal_4_description",
+    "guddi-ring-epic": "ring_3_description",
+    "car-compressor-epic": "car_parts_parts_7_description",
+    "collectitoy-3-figure-epic": "toy_3_description",
+    "streamline-collectible-knife-epic": "blade_3_description",
+    "maffi-ring-epic": "ring_5_description",
+    "digital-soul-comic-book-epic": "comics_3_description",
+    "eclipse-bottle-epic": "alcohol_6_description",
+    "blood-pressure-monitor-epic": "pharma_tools_4_description",
+    "refier-necklace-epic": "necklace_4_description",
+    "field-stove-epic": "burner_2_description",
+    "penarai-watch-epic": "watch_6_description",
+    "cyber-collectible-knife-epic": "blade_4_description",
+    "chronograph-epic": "weapon_trinket_8_description",
+    "rosefield-bottle-epic": "alcohol_11_description",
+    "steering-wheel-epic": "car_parts_parts_5_description",
+    "old-huba-cigars-epic": "cigar_2_description",
+    "nurdan-watch-epic": "watch_4_description",
+    "fluffy-handcuffs-epic": "fluffy_cuffs_1_description",
+    "mekassi-earrings-epic": "earrings_6_description",
+    "monolith-magazine-epic": "journal_3_description",
+    "ztx-console-epic": "console_3_description",
+    "harvest-bag-epic": "bush_drugs_1_description",
+    "chipardi-earrings-epic": "earrings_5_description",
+    "omega-headphones-epic": "headphones_4_description",
+    "hubrid-laptop-epic": "laptop_3_description",
+    "kairo-comic-book-epic": "comics_4_description",
+    "sus-vilo-laptop-epic": "laptop_6_description",
+    "ds-max-headphones-epic": "headphones_3_description",
+    "rg-7700-graphics-card-epic": "graphics_card_2_description",
+    "mini-drill-epic": "mini_drill_1_description",
+    "g-cube-console-epic": "console_4_description",
+    "cargo-sheet-epic": "cargo_manifest_1_full_description",
+    "action-camera-epic": "action_camera_2_full_description",
+    "crystalline-powder-legendary": "lab_crystal_3_description",
+    "harvest-bag-legendary": "bush_drugs_1_description",
+    "royal-motors-emblem-legendary": "car_parts_parts_1_description",
+    "emerald-in-case-legendary": "gemstone_4_description",
+    "amethyst-in-case-legendary": "gemstone_5_description",
+    "ruby-in-case-legendary": "gemstone_3_description",
+    "glass-cutter-legendary": "glass_cutter_1_description",
+    "refined-gunpowder-kit-legendary": "gunpowder_3_description",
+    "pit-bull-bobblehead-legendary": "car_trinket_5_description",
+    "duchee-perfume-legendary": "perfume_5_description",
+    "topaz-in-case-legendary": "gemstone_2_description",
+    "skydragon-lighter-legendary": "lighter_5_description",
+    "premium-dashcam-legendary": "car_device_3_description",
+    "tuver-phone-legendary": "phone_5_description",
+    "painting-legendary": "picture_tube_1_description",
+    "eason-mckinley-card-legendary": "baseball_card_1_description",
+    "joker-s-choice-deck-legendary": "poker_cards_5_description",
+    "playgirl-condoms-legendary": "condoms_5_description",
+    "tactical-carabiner-legendary": "equip_carbine_4_description",
+    "candy-legendary": "drugs_6_description",
+    "krystal-authority-bottle-legendary": "alcohol_12_description",
+    "drone-controller-legendary": "weapon_trinket_3_description",
+    "cosmetic-ampule-legendary": "vial_5_description",
+    "premium-car-stereo-legendary": "car_device_6_description",
+    "velvet-dynasty-bottle-legendary": "alcohol_14_description",
+    "synthetic-gun-grease-legendary": "gun_grease_3_description",
+    "modern-tactical-binoculars-legendary": "equipment_7_description",
+    "amber-shift-bottle-legendary": "alcohol_13_description",
+    "stone-maiden-statue-legendary": "antique_4_description",
+    "golden-jaguar-bottle-legendary": "alcohol_5_description",
+    "nightfall-collectible-knife-legendary": "blade_5_description",
+    "x-station-vr-console-legendary": "console_5_description",
+    "pd-station-laptop-legendary": "laptop_4_description",
+    "premium-car-compressor-legendary": "car_parts_parts_8_description",
+    "penarai-necklace-legendary": "necklace_6_description",
+    "mask-comic-book-legendary": "comics_5_description",
+    "collectible-multitool-legendary": "equipment_11_description",
+    "dental-loupes-legendary": "pharma_tools_5_description",
+    "opaline-magazine-legendary": "journal_5_description",
+    "drill-legendary": "drill_1_description",
+    "polex-watch-legendary": "watch_5_description",
+    "high-precision-stove-legendary": "burner_3_description",
+    "amina-earrings-legendary": "earrings_2_description",
+    "collectitoy-x-ta-legendary": "toy_5_description",
+    "beat-head-headphones-legendary": "headphones_5_description",
+    "tactical-gun-cleaning-kit-legendary": "weapon_cleaning_3_description",
+    "pride-ring-legendary": "ring_6_description",
+    "platinum-disc-legendary": "vinyl_1_desription",
+    "exotic-tool-legendary": "dildo_1_description",
+    "gold-bar-legendary": "gold_bar_1_description",
+    "k9-body-armor-legendary": "equipment_6_description",
+    "lottery-ticket-legendary": "lottery_ticket_open_description",
+    "grenade-launcher-shell-legendary": "grenade_launcher_shell_1_description",
+    "action-camera-legendary": "action_camera_1_full_description",
+    "usb-hacking-tool-legendary": "usb_1_full_description",
+    "cargo-sheet-legendary": "cargo_manifest_1_full_description",
+    "eviction-right-exotic": "evict_plot_1_description",
+    "jammer-exotic": "auto_flipper_1_description",
+    "plush-car-charm-exotic": "car_trinket_6_description",
+    "microscope-exotic": "pharma_tools_2_description",
+    "shade-collectible-knife-exotic": "blade_6_description",
+    "king-s-reserve-bottle-exotic": "alcohol_15_description",
+    "diamond-in-case-exotic": "gemstone_1_description",
+    "msr-pro-laptop-exotic": "laptop_5_description",
+    "portable-ew-system-exotic": "equipment_12_description",
+    "harley-wanger-card-exotic": "baseball_card_6_description",
+    "golden-disc-exotic": "vinyl_2_description",
+    "wish-ring-exotic": "ring_7_description",
+    "lottery-ticket-exotic": "lottery_ticket_open_description",
+    "big-egg-53-exotic": "egg_faberge_1_description",
+    "yacht-key-exotic": "yacht_key_1_description",
+    "action-camera-uncommon-2": "action_camera_1_cumulative_description",
+    "cargo-sheet-uncommon-2": "cargo_manifest_1_cumulative_description",
+    "code-tablet-epic-2": "tablet_1_cumulative_description",
+    "action-camera-epic-2": "action_camera_2_cumulative_description",
+    "cargo-sheet-epic-2": "cargo_manifest_1_cumulative_description",
+    "action-camera-legendary-2": "action_camera_1_cumulative_description",
+    "usb-hacking-tool-legendary-2": "usb_1_cumulative_description",
+    "cargo-sheet-legendary-2": "cargo_manifest_1_cumulative_description",
+    "deposit-box-keys-legendary-2": "deposit_box_1_cumulative_description",
+    "cash-uncommon": "cash_1_description",
+    "longhorn-van-uncommon": "longhorn_van_description",
+    "fukurou-tensa-uncommon": "fukurou_tensa_description",
+    "longhorn-titan-epic": "longhorn_titan_description",
+    "royal-e-epic": "royal_e_description",
+    "royal-j-legendary": "royal_j_description",
+    "longhorn-wild-legendary": "longhorn_wild_description",
+    "buletti-soltempra-exotic": "buletti_soltempra_description",
+    "romanov-r8-exotic": "romanov_r8_description",
+    "trunk-bags-uncommon": "car_inventory_1_description",
+    "brake-rotor-uncommon": "car_suspension_1_description",
+    "ecu-uncommon": "car_ecu_1_description",
+    "racing-rotor-epic": "car_suspension_2_description",
+    "steering-rack-epic": "car_steering_rack_1_description",
+    "large-trunk-bags-epic": "car_inventory_2_description",
+    "intercooler-epic": "car_engine_cooling_1_description",
+    "improved-ecu-epic": "car_ecu_2_description",
+    "turbo-kit-epic": "car_turbocharger_1_description",
+    "cargo-rack-epic": "car_cargo_1_description",
+    "improved-turbo-kit-legendary": "car_turbocharger_2_description",
+    "improved-intercooler-legendary": "car_engine_cooling_2_description",
+    "spacious-trunk-bags-legendary": "car_inventory_3_description",
+    "reinforced-steering-rack-legendary": "car_steering_rack_2_description",
+    "police-radio-legendary": "car_police_radio_1_description",
+    "high-performance-ecu-legendary": "car_ecu_3_description",
+    "reinforced-cargo-rack-legendary": "car_cargo_2_description",
+    "land-plot-title-uncommon": "plot_sale_1_description",
+    "settlement-title-uncommon": "settlement_sale_1_description",
+    "land-plot-title-epic": "plot_sale_2_description",
+    "settlement-title-epic": "settlement_sale_2_description",
+    "land-plot-title-legendary": "plot_sale_3_description",
+    "settlement-title-legendary": "settlement_sale_3_description",
+    "trailer-uncommon": "home_1_description",
+    "small-house-epic": "home_2_description",
+    "mansion-legendary": "home_3_description",
+    "car-lift-uncommon": "watchtower_1_description",
+    "car-garage-uncommon": "car_garage_1_description",
+    "large-car-garage-epic": "car_garage_2_description",
+    "workshop-epic": "workshop_building_1_description",
+    "grow-room-epic": "narco_farm_1_description",
+    "warehouse-epic": "storage_building_1_description",
+    "chemical-laboratory-epic": "meth_lab_1_description",
+    "helipad-legendary": "helicopter_garage_1_description",
+    "farm-fence-common": "wall_1_description",
+    "mesh-fence-uncommon": "wall_2_description",
+    "metal-fence-epic": "wall_3_description",
+    "concrete-fence-legendary": "wall_4_description",
+    "electronic-fuse-uncommon": "defense_module_1_description",
+    "electronic-fuse-epic": "defense_module_2_description",
+    "electronic-fuse-legendary": "defense_module_1_description",
+    "alarm-system-uncommon": "location_alarm_1_description",
+    "alarm-system-epic": "personal_alarm_1_description",
+    "alarm-system-legendary": "clan_alarm_1_description",
+    "small-rack-common": "shelving_1_description",
+    "small-nightstand-common": "storage_4_description",
+    "cargo-workbench-uncommon": "cargo_open_workbench_1_description",
+    "lab-table-uncommon": "cargo_open_workbench_lab_table_1_description",
+    "collection-table-uncommon": "collection_table_description",
+    "first-aid-cabinet-uncommon": "first_aid_cabinet_1_description",
+    "industrial-freezer-uncommon": "cargo_charge_workbench_lab_freezer_1_description",
+    "contraband-workbench-uncommon": "cargo_exchange_workbench_1_description",
+    "medium-rack-uncommon": "shelving_2_description",
+    "medium-nightstand-uncommon": "storage_5_description",
+    "small-security-cabinet-uncommon": "shelving_4_description",
+    "small-safe-uncommon": "storage_1_description",
+    "grow-table-uncommon": "cargo_charge_workbench_garden_bed_description",
+    "chemical-reactor-uncommon": "item_cargo_production_workbench_1_description",
+    "large-nightstand-epic": "storage_6_description",
+    "large-rack-epic": "shelving_3_description",
+    "medium-safe-epic": "storage_2_description",
+    "medium-security-cabinet-epic": "shelving_5_description",
+    "industrial-freezer-epic": "cargo_charge_workbench_lab_freezer_2_description",
+    "chemical-reactor-epic": "item_cargo_production_workbench_2_description",
+    "large-safe-legendary": "storage_3_description",
+    "large-security-cabinet-legendary": "shelving_6_description",
+    "industrial-freezer-legendary": "cargo_charge_workbench_lab_freezer_3_description",
+    "chemical-reactor-legendary": "item_cargo_production_workbench_3_description",
+    "fan-uncommon": "fan_1_description",
+    "water-pump-epic": "water_pump_2_description",
+    "improved-evaporator-epic": "lab_speed_1_description",
+    "quality-refrigerant-legendary": "lab_speed_2_description",
+    "uv-lamp-legendary": "uv_lamp_3_description",
+    "label-printer-uncommon": "cargo_exchange_workbench_speedup_upgrade_1_description",
+    "tool-box-epic": "cargo_exchange_workbench_additional_slot_description",
+    "label-printer-legendary": "cargo_exchange_workbench_speedup_upgrade_1_description",
+    "tool-box-legendary": "cargo_exchange_workbench_additional_slot_description",
+    "laboratory-scales-uncommon": "lab_slot_1_description",
+    "locksmith-tools-uncommon": "cargo_open_workbench_toolbox_1_description",
+    "cargo-saw-epic": "cargo_open_workbench_circular_saw_1_description",
+    "plasma-cargo-cutter-legendary": "cargo_open_workbench_plasma_cutter_1_description",
+    "bench-vise-legendary": "cargo_open_workbench_slot_1_description",
+    "industrial-engine-uncommon": "item_cargo_production_workbench_upgrade_engine_1_description",
+    "industrial-thermometer-epic": "item_cargo_production_workbench_upgrade_thermometer_1_description",
+    "chemical-converter-legendary": "item_cargo_production_workbench_upgrade_converter_1_description",
+    "additional-collection-uncommon": "collection_upgrade_1_description",
+    "special-collection-epic": "collection_upgrade_2_description",
+    "unique-collection-legendary": "collection_upgrade_3_description",
+    "banknote-counter-uncommon": "money_workbench_speedup_1_description",
+    "banknote-counter-epic": "money_workbench_speedup_1_description",
+    "banknote-counter-legendary": "money_workbench_speedup_1_description",
+    "chips-common": "poker_chips_1_description",
+    "chips-uncommon": "poker_chips_1_description",
+    "chips-epic": "poker_chips_1_description",
+    "chips-legendary": "poker_chips_1_description",
+    "chips-exotic": "poker_chips_1_description",
+    "cargo-contraband-cargo-uncommon": "cargo_alcohol_grade_1_description",
+    "cargo-spare-parts-crate-uncommon": "cargo_carparts_description",
+    "cargo-electronics-crate-uncommon": "cargo_electronics_description",
+    "cargo-equipment-crate-uncommon": "cargo_equip_description",
+    "cargo-jewelry-box-uncommon": "cargo_jewelry_description",
+    "cargo-medications-crate-uncommon": "cargo_medicine_description",
+    "cargo-alcohol-crate-uncommon": "cargo_minimarket_description",
+    "cargo-closed-money-bag-uncommon": "cargo_cashbag_description",
+    "cargo-white-suitcase-uncommon": "cargo_suitcase_description",
+    "cargo-blue-suitcase-uncommon": "cargo_suitcase_description",
+    "cargo-red-suitcase-uncommon": "cargo_suitcase_description",
+    "cargo-premium-cargo-epic": "cargo_alcohol_grade_2_description",
+    "cargo-spare-parts-crate-epic": "cargo_carparts_description",
+    "cargo-electronics-crate-epic": "cargo_electronics_description",
+    "cargo-equipment-crate-epic": "cargo_equip_description",
+    "cargo-jewelry-box-epic": "cargo_jewelry_description",
+    "cargo-medications-crate-epic": "cargo_medicine_description",
+    "cargo-alcohol-crate-epic": "cargo_minimarket_description",
+    "cargo-rarity-cargo-legendary": "cargo_alcohol_grade_3_description",
+    "cargo-bank-money-bag-legendary": "cargo_cashbag_description",
+    "cargo-portable-safe-legendary": "cargo_safe_description",
+    "cargo-expensive-safe-exotic": "cargo_safe_legendary_description",
+    "cargo-golden-statue-legendary": "cargo_statue_description",
+    "cargo-weapon-parts-box-uncommon": "cargo_weapon_box_1_description",
+    "cargo-weapon-parts-box-epic": "cargo_weapon_box_1_description",
+    "cargo-weapon-parts-box-legendary": "cargo_weapon_box_1_description",
+    "cargo-valuable-cargo-legendary": "valuable_cargo_1_description",
+    "cargo-powder-bag-uncommon": "cargo_drugbag_description",
+    "cargo-pure-powder-bag-epic": "cargo_drugbag_1_description",
+    "cargo-perfect-powder-bag-legendary": "cargo_drugbag_2_description",
+    "cargo-crystalline-concentrate-uncommon": "cargo_soft_crystal_1_description",
+    "cargo-growing-bush-uncommon": "cargo_bush_growing_1_description",
+    "cargo-reagent-canisters-uncommon": "reagent_cargo_description",
+    "cargo-mature-bush-uncommon": "cargo_bush_mature_1_description",
+    "cargo-hard-crystals-uncommon": "cargo_hard_crystal_1_description",
+    "cargo-crystalline-concentrate-epic": "cargo_soft_crystal_2_description",
+    "cargo-growing-bush-epic": "cargo_bush_growing_1_description",
+    "cargo-quality-reagents-epic": "cargo_reagents_2_description",
+    "cargo-mature-bush-epic": "cargo_bush_mature_1_description",
+    "cargo-hard-crystals-epic": "cargo_hard_crystal_2_description",
+    "cargo-crystalline-concentrate-legendary": "cargo_soft_crystal_3_description",
+    "cargo-growing-bush-legendary": "cargo_bush_growing_1_description",
+    "cargo-mature-bush-legendary": "cargo_bush_mature_1_description",
+    "cargo-hard-crystals-legendary": "cargo_hard_crystal_3_description",
+    "cargo-collection-crate-uncommon": "collection_reward_cargo_description",
+    "cargo-rare-collection-crate-epic": "collection_reward_cargo_3_description",
+    "cargo-unique-collection-crate-legendary": "collection_reward_cargo_4_description",
+    "vehicle-longhorn-guard": "police_car_description",
+    "vehicle-longhorn-wild-guard": "police_car_wild_description",
+    "vehicle-longhorn-outrider": "police_car_outrider_description",
+    "vehicle-fukurou-spark": "car_fukurou_spark_description",
+    "vehicle-fukurou-tensa": "fukurou_tensa_description",
+    "vehicle-longhorn-titan": "longhorn_titan_description",
+    "vehicle-longhorn-wild": "longhorn_wild_description",
+    "vehicle-longhorn-van": "longhorn_van_description",
+    "vehicle-royal-e": "royal_e_description",
+    "vehicle-royal-j": "royal_j_description",
+    "vehicle-buletti-soltempra": "buletti_soltempra_description",
+    "vehicle-romanov-r8": "romanov_r8_description"
+  },
+  "entries": {
+    "kl545_m1_description": {
+      "en": "A reliable assault rifle.",
+      "it": "Un fucile d’assalto affidabile."
+    },
+    "starh_m1_description": {
+      "en": "A powerful assault rifle.",
+      "it": "Un potente fucile d’assalto."
+    },
+    "rc556_m1_description": {
+      "en": "A classic assault rifle.",
+      "it": "Un classico fucile d’assalto."
+    },
+    "drm14_m1_description": {
+      "en": "A long-range rifle.",
+      "it": "Un fucile a lunga gittata."
+    },
+    "srreaper_m1_description": {
+      "en": "An exotic military-grade rifle.",
+      "it": "Un fucile esotico di livello militare."
+    },
+    "m249_m2_description": {
+      "en": "A light assault machine gun with high firepower.",
+      "it": "Una mitragliatrice leggera d’assalto dalla grande potenza di fuoco."
+    },
+    "mc10_m1_description": {
+      "en": "A close-range submachine gun.",
+      "it": "Una pistola mitragliatrice per le brevi distanze."
+    },
+    "cb45_m1_description": {
+      "en": "A versatile and reliable submachine gun.",
+      "it": "Una pistola mitragliatrice versatile e affidabile."
+    },
+    "jp7_m1_description": {
+      "en": "A legendary submachine gun.",
+      "it": "Una pistola mitragliatrice leggendaria."
+    },
+    "pdw90_m1_description": {
+      "en": "An accurate rapid-fire submachine gun.",
+      "it": "Una pistola mitragliatrice precisa a fuoco rapido."
+    },
+    "apscalar_m1_description": {
+      "en": "A modern improved, submachine gun.",
+      "it": "Una pistola mitragliatrice moderna e perfezionata."
+    },
+    "harris500_m1_description": {
+      "en": "A reliable, classic shotgun.",
+      "it": "Un classico e affidabile fucile a canna liscia."
+    },
+    "ordr12_m1_description": {
+      "en": "A rapid-fire shotgun.",
+      "it": "Un fucile a canna liscia a fuoco rapido."
+    },
+    "tag12k_m1_description": {
+      "en": "A magazine-fed automatic shotgun.",
+      "it": "Un fucile automatico a canna liscia con caricatore."
+    },
+    "dp9_m1_description": {
+      "en": "A versatile semi-automatic pistol.",
+      "it": "Una pistola semiautomatica versatile."
+    },
+    "lbr44_m1_description": {
+      "en": "A powerful six-shot revolver.",
+      "it": "Un potente revolver a sei colpi."
+    },
+    "vulture_m1_description": {
+      "en": "An iconic semi-automatic pistol.",
+      "it": "Una pistola semiautomatica iconica."
+    },
+    "pistol_ammo_1_description": {
+      "en": "Small-caliber ammo.",
+      "it": "Munizioni di piccolo calibro."
+    },
+    "mp_ammo_1_description": {
+      "en": "High-velocity ammo.",
+      "it": "Munizioni ad alta velocità."
+    },
+    "shotgun_ammo_1_description": {
+      "en": "Shotgun shells.",
+      "it": "Cartucce per fucili a canna liscia."
+    },
+    "rifle_ammo_1_description": {
+      "en": "Medium-caliber ammo.",
+      "it": "Munizioni di medio calibro."
+    },
+    "flash_grenade_1_description": {
+      "en": "A grenade that temporarily blinds enemies.",
+      "it": "Una granata che acceca temporaneamente i nemici."
+    },
+    "smoke_grenade_1_description": {
+      "en": "A grenade that creates a smoke screen upon detonation.",
+      "it": "Una granata che crea una cortina di fumo quando esplode."
+    },
+    "frag_grenade_1_description": {
+      "en": "A grenade that deals significant damage within its blast radius.",
+      "it": "Una granata che infligge danni ingenti nel suo raggio d’esplosione."
+    },
+    "gas_grenade_1_description": {
+      "en": "A grenade that creates a cloud of poisonous gas.",
+      "it": "Una granata che crea una nube di gas velenoso."
+    },
+    "vest1_m1_description": {
+      "en": "Standard lightweight body armor.",
+      "it": "Giubbotto antiproiettile leggero standard."
+    },
+    "vest2_m1_description": {
+      "en": "Standard medium body armor.",
+      "it": "Giubbotto antiproiettile medio standard."
+    },
+    "vest3_m1_description": {
+      "en": "Standard assault body armor.",
+      "it": "Giubbotto antiproiettile d’assalto standard."
+    },
+    "vest4_m1_description": {
+      "en": "Standard heavy body armor.",
+      "it": "Giubbotto antiproiettile pesante standard."
+    },
+    "vest5_m1_description": {
+      "en": "Advanced assault body armor for extended combat operations.",
+      "it": "Giubbotto antiproiettile d’assalto avanzato per operazioni di combattimento prolungate."
+    },
+    "armor_plate_1_description": {
+      "en": "Restores the integrity of body armor.",
+      "it": "Ripristina l’integrità del giubbotto antiproiettile."
+    },
+    "bag_sport_description": {
+      "en": "It can fit a lot of useful items.",
+      "it": "Può contenere molti oggetti utili."
+    },
+    "belt_0_description": {
+      "en": "For quick access to items.",
+      "it": "Per accedere rapidamente agli oggetti."
+    },
+    "afak_1_description": {
+      "en": "A personal tactical first aid kit.",
+      "it": "Un kit tattico di primo soccorso personale."
+    },
+    "painkiller_1_description": {
+      "en": "A strong medication with an immediate effect.",
+      "it": "Un farmaco potente a effetto immediato."
+    },
+    "injector_1_description": {
+      "en": "A combination drug for quick health recovery.",
+      "it": "Un farmaco combinato per recuperare rapidamente la salute."
+    },
+    "cube_description": {
+      "en": "A classic puzzle. I can try solving it, but it's unlikely.",
+      "it": "Un rompicapo classico. Posso provare a risolverlo, ma la vedo dura."
+    },
+    "lottery_ticket_description": {
+      "en": "A cheap lottery ticket. Could turn out to be worthless, or could become your ticket to a new life.",
+      "it": "Un biglietto della lotteria da pochi soldi. Potrebbe non valere niente oppure cambiarti la vita."
+    },
+    "wallet_description": {
+      "en": "Just an ordinary wallet. I should look inside, maybe there's something valuable there.",
+      "it": "Un semplice portafoglio. Dovrei guardarci dentro, magari c’è qualcosa di valore."
+    },
+    "figurine_description": {
+      "en": "A cheap trinket. Looks like there's something inside. It's worth breaking it open to take a look.",
+      "it": "Un gingillo da poco. Sembra che ci sia qualcosa dentro. Vale la pena romperlo per dare un’occhiata."
+    },
+    "package_description": {
+      "en": "A tightly sealed delivery package. It's worth opening it to see if there's anything valuable inside.",
+      "it": "Un pacco ben sigillato. Vale la pena aprirlo per vedere se contiene qualcosa di valore."
+    },
+    "lockpick_1_description": {
+      "en": "Allows you to unlock doors and containers without setting off the alarm, as well as unlock someone else's trunk.",
+      "it": "Permette di aprire porte e contenitori senza far scattare l’allarme, oltre al bagagliaio di altri giocatori."
+    },
+    "storage_lockpick_1_description": {
+      "en": "A key to access other players' protected storages.",
+      "it": "Una chiave per accedere ai depositi protetti degli altri giocatori."
+    },
+    "bolt_cutter_1_description": {
+      "en": "Can be used to cut the power line in a settlement.",
+      "it": "Si può usare per interrompere la linea elettrica di un insediamento."
+    },
+    "decoder_1_description": {
+      "en": "A disposable device for breaking into other people's structures. Reduces the structure's defense level by the amount of breaching. Can be bartered.",
+      "it": "Un dispositivo monouso per forzare le strutture altrui. Riduce il livello di difesa della struttura di un valore pari alla sua capacità di effrazione. Si può barattare."
+    },
+    "decoder_3_description": {
+      "en": "A disposable device for breaking into other people's structures. Reduces the structure's defense level by the amount of breaching.",
+      "it": "Un dispositivo monouso per forzare le strutture altrui. Riduce il livello di difesa della struttura di un valore pari alla sua capacità di effrazione."
+    },
+    "safe_key_1_description": {
+      "en": "Opens the safe in the Seasons Hotel in Sunny Beach.",
+      "it": "Apre la cassaforte del Seasons Hotel a Sunny Beach."
+    },
+    "safe_key_2_description": {
+      "en": "Opens the safe in the Reef Hotel in Sunny Beach.",
+      "it": "Apre la cassaforte del Reef Hotel a Sunny Beach."
+    },
+    "safe_key_3_description": {
+      "en": "Opens the safe in the Strip Club.",
+      "it": "Apre la cassaforte dello Strip Club."
+    },
+    "safe_key_4_description": {
+      "en": "Opens the safe in the Convenience Store in Northern Downtown.",
+      "it": "Apre la cassaforte del Convenience Store nella zona nord di Downtown."
+    },
+    "safe_key_5_description": {
+      "en": "Opens the safe in the Pharmacy in Sunny Beach.",
+      "it": "Apre la cassaforte della Pharmacy a Sunny Beach."
+    },
+    "safe_key_6_description": {
+      "en": "Opens the safe in the Café on the pier in Sunny Beach.",
+      "it": "Apre la cassaforte del bar sul molo di Sunny Beach."
+    },
+    "safe_key_7_description": {
+      "en": "Opens the safe in the Mansion in Loraine Hills.",
+      "it": "Apre la cassaforte della villa a Loraine Hills."
+    },
+    "safe_key_8_description": {
+      "en": "Opens the safe in the Convenience Store in Central Downtown.",
+      "it": "Apre la cassaforte del Convenience Store nella zona centrale di Downtown."
+    },
+    "safe_key_9_description": {
+      "en": "Opens the safe in the Convenience Store in Sunny Beach.",
+      "it": "Apre la cassaforte del Convenience Store a Sunny Beach."
+    },
+    "safe_key_10_description": {
+      "en": "Opens the safe in the Pharmacy in Downtown.",
+      "it": "Apre la cassaforte della Pharmacy a Downtown."
+    },
+    "safe_key_11_description": {
+      "en": "Opens the safe in the Café in Downtown.",
+      "it": "Apre la cassaforte del bar a Downtown."
+    },
+    "safe_key_12_description": {
+      "en": "Opens the safe in the Gas Station in Downtown.",
+      "it": "Apre la cassaforte della Gas Station a Downtown."
+    },
+    "safe_key_13_description": {
+      "en": "Opens the safe in the Electronics Store in Sunny Beach.",
+      "it": "Apre la cassaforte dell’Electronics Store a Sunny Beach."
+    },
+    "safe_key_14_description": {
+      "en": "Opens the safe in one of the Cottages in Loraine Hills.",
+      "it": "Apre la cassaforte di uno dei cottage di Loraine Hills."
+    },
+    "tablet_1_full_description": {
+      "en": "Can be sold for a good price or bartered for a glass cutter to steal the exhibit from the Art Gallery.",
+      "it": "Si può vendere a buon prezzo o barattare per un tagliavetro con cui rubare l’opera esposta all’Art Gallery."
+    },
+    "room_key_2_description": {
+      "en": "Opens the locked room in the Equipment Store in Sunny Beach.",
+      "it": "Apre la stanza chiusa a chiave dell’Equipment Store a Sunny Beach."
+    },
+    "room_key_1_description": {
+      "en": "Opens the locked room in the Gun Shop in Sunny Beach.",
+      "it": "Apre la stanza chiusa a chiave del Gun Shop a Sunny Beach."
+    },
+    "room_key_4_description": {
+      "en": "Opens the locked room in the Equipment Store in Downtown.",
+      "it": "Apre la stanza chiusa a chiave dell’Equipment Store a Downtown."
+    },
+    "room_key_7_description": {
+      "en": "Opens the locked room in one of the Cottages in Loraine Hills.",
+      "it": "Apre la stanza chiusa a chiave di uno dei cottage di Loraine Hills."
+    },
+    "room_key_10_description": {
+      "en": "Opens the locked room in the Convenience Store in Downtown.",
+      "it": "Apre la stanza chiusa a chiave del Convenience Store a Downtown."
+    },
+    "room_key_12_description": {
+      "en": "Opens the locked room in one of the Hotels in Sunny Beach.",
+      "it": "Apre la stanza chiusa a chiave di uno degli hotel di Sunny Beach."
+    },
+    "room_key_8_description": {
+      "en": "Opens the locked room in the Pharmacy in Downtown.",
+      "it": "Apre la stanza chiusa a chiave della Pharmacy a Downtown."
+    },
+    "room_key_9_description": {
+      "en": "Opens the locked room in the Pharmacy in Sunny Beach.",
+      "it": "Apre la stanza chiusa a chiave della Pharmacy a Sunny Beach."
+    },
+    "room_key_3_description": {
+      "en": "Opens the locked room in the Gun Shop in Downtown.",
+      "it": "Apre la stanza chiusa a chiave del Gun Shop a Downtown."
+    },
+    "room_key_5_description": {
+      "en": "Opens the left hidden room in the Gas Station in Downtown.",
+      "it": "Apre la stanza nascosta a sinistra nella Gas Station di Downtown."
+    },
+    "room_key_11_description": {
+      "en": "Opens the locked room in the Convenience Store in Sunny Beach.",
+      "it": "Apre la stanza chiusa a chiave del Convenience Store a Sunny Beach."
+    },
+    "room_key_13_description": {
+      "en": "Opens the VIP room in the Strip Club.",
+      "it": "Apre la sala VIP dello Strip Club."
+    },
+    "vip_key_6_description": {
+      "en": "Opens the vault in the Gallery.",
+      "it": "Apre il caveau della galleria."
+    },
+    "vip_key_2_description": {
+      "en": "Opens the locked room in the Police Station.",
+      "it": "Apre la stanza chiusa a chiave della Police Station."
+    },
+    "vip_key_3_description": {
+      "en": "Opens the locked room in one of the Cottages in Loraine Hills.",
+      "it": "Apre la stanza chiusa a chiave di uno dei cottage di Loraine Hills."
+    },
+    "vip_key_1_description": {
+      "en": "Opens the secret warehouse in the Grand Hotel in Sunny Beach.",
+      "it": "Apre il magazzino segreto del Grand Hotel a Sunny Beach."
+    },
+    "room_key_6_description": {
+      "en": "Opens the right hidden room in the Gas Station in Downtown.",
+      "it": "Apre la stanza nascosta a destra nella Gas Station di Downtown."
+    },
+    "deposit_box_1_full_description": {
+      "en": "Can be bartered for an ID card that opens the bank's gold vault.",
+      "it": "Si può barattare per una tessera identificativa che apre il caveau dell’oro della banca."
+    },
+    "vip_key_4_description": {
+      "en": "Opens the armory in the Police Station.",
+      "it": "Apre l’armeria della Police Station."
+    },
+    "vip_key_5_description": {
+      "en": "Opens the gold vault in the Bank.",
+      "it": "Apre il caveau dell’oro della banca."
+    },
+    "cop_badge_preset_description_0": {
+      "en": "Allows you to select the Sergeant's equipment one time while on Police duty. Can be bartered.",
+      "it": "Permette di scegliere una volta l’equipaggiamento da sergente durante il servizio in polizia. Si può barattare."
+    },
+    "cop_badge_preset_description_1": {
+      "en": "Allows you to select the Lieutenant's equipment one time while on Police duty.",
+      "it": "Permette di scegliere una volta l’equipaggiamento da tenente durante il servizio in polizia."
+    },
+    "cop_badge_preset_description_2": {
+      "en": "Allows you to select the Captain's equipment one time while on Police duty.",
+      "it": "Permette di scegliere una volta l’equipaggiamento da capitano durante il servizio in polizia."
+    },
+    "police_radio_1_description": {
+      "en": "Shows the location of the nearest patrols on the map and the Looty Bay encounter feed.",
+      "it": "Mostra la posizione delle pattuglie più vicine sulla mappa e il registro degli scontri a Looty Bay."
+    },
+    "lottery_ticket_open_description": {
+      "en": "It's not every day that luck just falls into your lap. Don't jinx it.",
+      "it": "La fortuna non ti piove in grembo tutti i giorni. Non tirartela."
+    },
+    "garbage_1_description": {
+      "en": "Just some junk. Takes up space in my pocket but isn't worth any money.",
+      "it": "Cianfrusaglie. Mi occupano spazio in tasca e non valgono un soldo."
+    },
+    "garbage_2_description": {
+      "en": "A camera that's no longer usable, nothing of value.",
+      "it": "Una fotocamera ormai inutilizzabile. Niente di valore."
+    },
+    "alcohol_box_1_description": {
+      "en": "Cheap booze from a regular grocery store.",
+      "it": "Alcol da quattro soldi, preso in un normalissimo supermercato."
+    },
+    "antique_set_1_description": {
+      "en": "Someone tried to fix this junk with instant glue. Collectors will just laugh at me if I show up with something like this.",
+      "it": "Qualcuno ha provato a riparare questo rottame con la colla istantanea. Se mi presento con un affare simile, i collezionisti mi ridono in faccia."
+    },
+    "car_spare_parts_1_description": {
+      "en": "A pile of oily metal. Weighs a ton but is worth very little.",
+      "it": "Un ammasso di metallo unto. Pesa una tonnellata e vale pochissimo."
+    },
+    "electronics_box_1_description": {
+      "en": "Just a bundle of wires and circuitry. I could scrap it for copper when I'm in a real pinch.",
+      "it": "Solo un groviglio di fili e circuiti. Se proprio sono alle strette, posso recuperarne il rame."
+    },
+    "equip_carbine_1_description": {
+      "en": "Made of cheap aluminum. I wouldn't go climbing with these for sure. Might make an okay keychain, though.",
+      "it": "Sono di alluminio scadente. Di sicuro non li userei per arrampicarmi. Come portachiavi, però, potrebbero andare."
+    },
+    "pharma_pack_1_description": {
+      "en": "Just some ordinary medications.",
+      "it": "Normalissime medicine."
+    },
+    "weaponparts_box_1_description": {
+      "en": "Pins and springs. Small parts that are always getting lost.",
+      "it": "Perni e molle. Pezzettini che si perdono sempre."
+    },
+    "picture_fake_1_description": {
+      "en": "A canvas print. Looks like art, but worth about as much as wallpaper.",
+      "it": "Una stampa su tela. Sembra un’opera d’arte, ma vale quanto la carta da parati."
+    },
+    "garbage_3_description": {
+      "en": "The screen is cracked. If the hard drive is dead too, then it's just a paperweight.",
+      "it": "Lo schermo è crepato. Se è andato anche il disco rigido, resta solo un fermacarte."
+    },
+    "drugs_bricket_1_description": {
+      "en": "Looks like a construction block, but you won't be able to build a house with it. It will, however, blow the roof of your mind off.",
+      "it": "Sembra un mattone, ma non ci costruirai una casa. In compenso ti farà saltare il tetto della scatola cranica."
+    },
+    "garbage_4_description": {
+      "en": "Something's rattling inside. It doesn't toast bread and is basically worthless. Scrap metal.",
+      "it": "Qualcosa sferraglia all’interno. Non tosta il pane e non vale praticamente niente. Ferro vecchio."
+    },
+    "jewelry_pouch_1_description": {
+      "en": "Shiny glass bits. Seem like the real deal at first glance, but turn out to be a cheap imitation if you look closer.",
+      "it": "Pezzetti di vetro luccicanti. A prima vista sembrano autentici, ma da vicino si vede che sono imitazioni da poco."
+    },
+    "toaster_1_description": {
+      "en": "Made of cheap plastic. The toast pops out prematurely. Dirt cheap.",
+      "it": "Plastica scadente. Il toast salta fuori troppo presto. Costa due soldi."
+    },
+    "camera_1_description": {
+      "en": "Takes worse pictures than an old phone. It's only good as a beer coaster.",
+      "it": "Fa foto peggiori di un vecchio telefono. È buono solo come sottobicchiere per la birra."
+    },
+    "phone_1_description": {
+      "en": "A trendy brick phone for so-called creatives. The camera's good, but the battery's a piece of junk.",
+      "it": "Un mattone alla moda per sedicenti creativi. La fotocamera è buona, la batteria fa pena."
+    },
+    "car_trinket_1_description": {
+      "en": "A common car accessory. It doesn't cost much, but it does have character.",
+      "it": "Un comune accessorio per auto. Costa poco, ma ha carattere."
+    },
+    "poker_cards_1_description": {
+      "en": "Slick cards. Perfect for dealing yourself an ace from your sleeve.",
+      "it": "Carte scorrevoli. Perfette per servirsi un asso dalla manica."
+    },
+    "vial_3_description": {
+      "en": "Liquid immunity. People will kill for this vial if an epidemic breaks out.",
+      "it": "Immunità liquida. Se scoppia un’epidemia, la gente ucciderà per questa fiala."
+    },
+    "car_trinket_2_description": {
+      "en": "It smells better than most cars I've been in.",
+      "it": "Ha un profumo migliore di quasi tutte le auto su cui sono salito."
+    },
+    "cigar_1_description": {
+      "en": "Rough on the throat like sandpaper. The choice for those who can't afford decent tobacco.",
+      "it": "Gratta la gola come carta vetrata. La scelta di chi non può permettersi del tabacco decente."
+    },
+    "phone_2_description": {
+      "en": "Every other person has a phone like this. A stolen one would be dirt cheap.",
+      "it": "Una persona su due ha un telefono così. Rubato, varrebbe due soldi."
+    },
+    "condoms_2_description": {
+      "en": "All stuff and no fluff. Protection for a matter of minutes.",
+      "it": "Tutta sostanza e niente fronzoli. Protezione per una manciata di minuti."
+    },
+    "lighter_2_description": {
+      "en": "The case is nice, but the fence would know it's a cheapo.",
+      "it": "La custodia è bella, ma il ricettatore capirebbe subito che è roba da poco."
+    },
+    "perfume_3_description": {
+      "en": "A classic fragrance. This is what the bankers I usually rob smell like.",
+      "it": "Una fragranza classica. È l’odore dei banchieri che rapino di solito."
+    },
+    "pharma_tools_6_description": {
+      "en": "Some kind of medical device. It probably isn't cheap if it looks so professional.",
+      "it": "Una specie di dispositivo medico. Con quell’aria così professionale, probabilmente costa parecchio."
+    },
+    "baseball_card_2_description": {
+      "en": "The rookie of the season. Worth mere pennies for now, but who knows?",
+      "it": "La matricola della stagione. Per ora vale pochi spiccioli, ma chissà."
+    },
+    "camera_2_description": {
+      "en": "A regular point-and-shoot. Made of cheap plastic, but it'll do for blackmailing.",
+      "it": "Una normale compatta. Plastica da poco, ma per un ricatto può bastare."
+    },
+    "perfume_2_description": {
+      "en": "Has a very strong scent. The trail is so long-lasting you could track down the owner from a mile away.",
+      "it": "Ha un profumo fortissimo. Lascia una scia così persistente che potresti rintracciare il proprietario a un miglio di distanza."
+    },
+    "baseball_card_3_description": {
+      "en": "A perfectly average player. Nothing special, but the fans will buy it anyway.",
+      "it": "Un giocatore assolutamente nella media. Niente di speciale, ma i tifosi la compreranno lo stesso."
+    },
+    "drugs_2_description": {
+      "en": "Brewed at a temperature of 420 degrees Fahrenheit.",
+      "it": "Preparato a una temperatura di 420 gradi Fahrenheit."
+    },
+    "cigar_3_description": {
+      "en": "It's not exactly a cheap habit. It's a good thing you can sell them for good money.",
+      "it": "Un vizio tutt’altro che economico. Per fortuna si vendono a buon prezzo."
+    },
+    "condoms_1_description": {
+      "en": "Cheap condoms. Use at your own risk.",
+      "it": "Preservativi economici. Usali a tuo rischio e pericolo."
+    },
+    "headphones_1_description": {
+      "en": "Earbuds from a popular brand. The sound isn't great, but the logo is visible from a distance.",
+      "it": "Auricolari di una marca famosa. L’audio lascia a desiderare, ma il logo si vede da lontano."
+    },
+    "lighter_1_description": {
+      "en": "Just a lighter. There's one like this in every pocket.",
+      "it": "Un semplice accendino. Ce n’è uno così in ogni tasca."
+    },
+    "poker_cards_3_description": {
+      "en": "Worn cards. They were played with in every basement in the city. Probably marked.",
+      "it": "Carte consumate. Ci hanno giocato in tutti gli scantinati della città. Probabilmente sono segnate."
+    },
+    "vial_4_description": {
+      "en": "A murky goop. Could be medicine, could be poison. Not going to test it on myself.",
+      "it": "Una poltiglia torbida. Potrebbe essere una medicina o un veleno. Non ho intenzione di provarla su di me."
+    },
+    "car_parts_parts_4_description": {
+      "en": "Gets rid of hinge squeak. I should sell it to someone who repairs doors after I break them.",
+      "it": "Elimina il cigolio dei cardini. Dovrei venderlo a chi ripara le porte dopo che le sfondo."
+    },
+    "pharma_tools_1_description": {
+      "en": "They used to put mercury in these.",
+      "it": "Una volta ci mettevano il mercurio."
+    },
+    "vial_1_description": {
+      "en": "Watered-down syrup. Looks like colored tap water.",
+      "it": "Sciroppo annacquato. Sembra acqua del rubinetto colorata."
+    },
+    "vial_7_description": {
+      "en": "Banned in half of all countries. A rare but dangerous find.",
+      "it": "Vietato in metà dei Paesi del mondo. Un ritrovamento raro ma pericoloso."
+    },
+    "ring_1_description": {
+      "en": "A simple silver ring with a green stone. Subtle yet easily turned into cash.",
+      "it": "Un semplice anello d’argento con una pietra verde. Discreto e facile da convertire in contanti."
+    },
+    "console_2_description": {
+      "en": "Has a stylish white case. It glows too brightly in the dark, though, which is bad news for a thief.",
+      "it": "Ha un’elegante custodia bianca. Al buio, però, brilla fin troppo. Pessima notizia per un ladro."
+    },
+    "earrings_1_description": {
+      "en": "Vintage gold. They look like something your grandmother would leave you as an inheritance. Weigh quite a bit too.",
+      "it": "Oro d’epoca. Sembrano un’eredità della nonna. E pesano pure parecchio."
+    },
+    "watch_2_description": {
+      "en": "A steel brick for your wrist. If the watch breaks, you can use it as a blunt weapon.",
+      "it": "Un mattone d’acciaio da polso. Se l’orologio si rompe, resta un corpo contundente."
+    },
+    "car_device_1_description": {
+      "en": "A simple dashcam. It's not the best, but it's definitely worth the money.",
+      "it": "Una semplice dashcam. Non sarà la migliore, ma vale di sicuro quello che costa."
+    },
+    "car_parts_parts_6_description": {
+      "en": "They might seem small, but you won't get very far without them. It certainly can't hurt to have a spare one.",
+      "it": "Sembrano piccoli, ma senza di loro non vai lontano. Averne uno di scorta non guasta mai."
+    },
+    "drugs_4_description": {
+      "en": "Makes criminal life a little sweeter.",
+      "it": "Rende un po’ più dolce la vita criminale."
+    },
+    "antique_3_description": {
+      "en": "Looks like art, burns like firewood. I won't get much money for it.",
+      "it": "Sembra arte, brucia come legna da ardere. Non ci ricaverò molto."
+    },
+    "alcohol_2_description": {
+      "en": "When you only have loose change in your pockets, but you need to switch your mind off, and fast.",
+      "it": "Per quando hai solo spiccioli in tasca e hai bisogno di spegnere il cervello alla svelta."
+    },
+    "alcohol_1_description": {
+      "en": "Booze for those who have nothing to lose.",
+      "it": "Alcol per chi non ha nulla da perdere."
+    },
+    "necklace_5_description": {
+      "en": "A blue noose. It has so many sapphires it will weigh down your neck.",
+      "it": "Un cappio blu. Ci sono così tanti zaffiri che ti piegheranno il collo."
+    },
+    "drugs_3_description": {
+      "en": "A popular confidence booster.",
+      "it": "Un aiuto molto popolare per sentirsi più sicuri di sé."
+    },
+    "alcohol_7_description": {
+      "en": "The wine is cheap, but the label feigns luxury.",
+      "it": "Il vino è da poco, ma l’etichetta si dà arie di lusso."
+    },
+    "alcohol_9_description": {
+      "en": "Cheap rotgut. I take it only if there's space left in my bag.",
+      "it": "Robaccia da due soldi. La prendo solo se mi avanza spazio in borsa."
+    },
+    "antique_6_description": {
+      "en": "A fake antique. It's buried underground for a week to be foisted on experts.",
+      "it": "Un falso pezzo d’antiquariato. Lo seppelliscono per una settimana per rifilarlo agli esperti."
+    },
+    "alcohol_3_description": {
+      "en": "The bottle looks more expensive than its contents.",
+      "it": "La bottiglia sembra più costosa del contenuto."
+    },
+    "car_parts_parts_2_description": {
+      "en": "Blindingly bright. Better sell it.",
+      "it": "Brilla da accecare. Meglio venderlo."
+    },
+    "gunpowder_1_description": {
+      "en": "Gets damp if you look at it wrong and fouls the barrel. Cheap gunpowder for those who couldn't care less if their gun misfires or not.",
+      "it": "Basta guardarla storta perché prenda umidità e sporchi la canna. Polvere da sparo da due soldi per chi se ne infischia se l’arma fa cilecca."
+    },
+    "necklace_2_description": {
+      "en": "Has a Greek ornament on it. Heavy. Looks like a museum piece. Hope it's not costume jewelry.",
+      "it": "Ha un motivo ornamentale greco. Pesa. Sembra un pezzo da museo. Spero che non sia bigiotteria."
+    },
+    "alcohol_8_description": {
+      "en": "Harsh rotgut for the poor. The fence will only give loose change for it.",
+      "it": "Acquaccia per squattrinati che brucia la gola. Il ricettatore mi darà solo qualche spicciolo."
+    },
+    "ring_2_description": {
+      "en": "A boring ring. It's the kind you usually take off during a divorce proceeding or a robbery.",
+      "it": "Un anello banale. Di quelli che di solito ti sfili durante una causa di divorzio o una rapina."
+    },
+    "antique_5_description": {
+      "en": "A cheap copy for tourists. The only scary thing about it is its poor quality.",
+      "it": "Una copia da poco per turisti. L’unica cosa spaventosa è la qualità."
+    },
+    "headphones_2_description": {
+      "en": "A microphone, LED, a cheap plastic body. Some people like it.",
+      "it": "Un microfono, un LED, un involucro di plastica scadente. A qualcuno piace."
+    },
+    "burner_1_description": {
+      "en": "It hisses and smokes half of the time. A heavy piece of junk that will bring me some loose change at best.",
+      "it": "Passa metà del tempo a sibilare e fare fumo. Un rottame pesante che, se va bene, mi frutterà qualche spicciolo."
+    },
+    "comics_1_description": {
+      "en": "Pictures of wussies in tights. Kind of lame, but the first edition costs serious money.",
+      "it": "Disegni di smidollati in calzamaglia. Un po’ ridicolo, ma la prima edizione vale un sacco di soldi."
+    },
+    "watch_1_description": {
+      "en": "Simple strap, reliable mechanism. Swiss precision for those who value their time.",
+      "it": "Cinturino semplice, meccanismo affidabile. Precisione svizzera per chi dà valore al proprio tempo."
+    },
+    "picture_tube_1_description": {
+      "en": "I know nothing about art, but the signature in the corner makes these daubs worth something.",
+      "it": "Non capisco niente d’arte, ma la firma nell’angolo dà un certo valore a questi scarabocchi."
+    },
+    "watch_3_description": {
+      "en": "Made of some curious alloy. Lightweight, feels kind of strange. Lovers of the exotic will appreciate it.",
+      "it": "È di una lega curiosa. Pesa poco e fa uno strano effetto al tatto. Gli amanti dell’esotico apprezzeranno."
+    },
+    "gun_grease_1_description": {
+      "en": "Keep the barrel well-oiled, or it'll jam at the worst possible moment. That's the law of the streets.",
+      "it": "Una canna trascurata si inceppa proprio nel momento peggiore. È la legge della strada."
+    },
+    "toy_1_description": {
+      "en": "It stood on the shelf and watched me rob the apartment. Now it's going to gawk at the fence.",
+      "it": "Stava sullo scaffale a guardarmi mentre svaligiavo l’appartamento. Ora fisserà il ricettatore."
+    },
+    "toy_2_description": {
+      "en": "The red series. Differs from the basic version only in plastic color and the inflated price.",
+      "it": "La serie rossa. Rispetto alla versione base cambiano solo il colore della plastica e il prezzo gonfiato."
+    },
+    "weapon_cleaning_1_description": {
+      "en": "A cleaning rod and some gun grease. Cleaning the barrel is tedious, but life is more important than being lazy.",
+      "it": "Una bacchetta e del grasso per armi. Pulire la canna è una seccatura, ma la vita vale più della pigrizia."
+    },
+    "laptop_1_description": {
+      "en": "Thin and lightweight. The most popular laptop in coffee shops. Will be easy to sell.",
+      "it": "Sottile e leggero. Il portatile più diffuso nei bar. Sarà facile da vendere."
+    },
+    "laptop_2_description": {
+      "en": "A tablet that desperately wants to be a laptop. A fragile toy for office clerks.",
+      "it": "Un tablet che vorrebbe disperatamente essere un portatile. Un fragile giocattolo per impiegati."
+    },
+    "earrings_3_description": {
+      "en": "Sharp angles and geometry. Fashionable, and most importantly, the gold is of good quality.",
+      "it": "Spigoli vivi e forme geometriche. È di moda e, soprattutto, l’oro è di buona qualità."
+    },
+    "earrings_4_description": {
+      "en": "Exquisite craftsmanship. The design makes them expensive to buy at the store, but I will have to sell them by scrap weight. What a shame.",
+      "it": "Lavorazione squisita. Il design li rende costosi in negozio, ma a me toccherà venderli a peso come oro usato. Che peccato."
+    },
+    "ring_4_description": {
+      "en": "A chain for your finger. Looks strange, but it's golden and weighs quite a bit.",
+      "it": "Una catena per il dito. Ha un aspetto strano, ma è d’oro e pesa parecchio."
+    },
+    "equip_carbine_2_description": {
+      "en": "Heavy and worn. Not worth much, but always in demand.",
+      "it": "Pesante e consumato. Vale poco, ma è sempre richiesto."
+    },
+    "journal_2_description": {
+      "en": "Everything is glittery and shiny. A magazine for magpies with credit cards.",
+      "it": "È tutto uno sbrilluccichio. Una rivista per gazze ladre con la carta di credito."
+    },
+    "weapon_trinket_5_description": {
+      "en": "With something like this, you definitely won't get lost. And I'm sure there'll be a buyer for it.",
+      "it": "Con una cosa così di sicuro non ti perdi. E sono certo che troverò un acquirente."
+    },
+    "necklace_1_description": {
+      "en": "A silver thread with pearls on it. Fragile. The pearls scratch easily, so handle with care.",
+      "it": "Un filo d’argento con delle perle. Fragile. Le perle si graffiano facilmente, meglio maneggiarle con cura."
+    },
+    "weapon_trinket_4_description": {
+      "en": "I have no idea what it's for. But it looks too expensive to be useless.",
+      "it": "Non ho idea di cosa serva. Ma sembra troppo costoso per essere inutile."
+    },
+    "equipment_1_description": {
+      "en": "Measures distance with a laser. I won't even bother figuring out how to use it and just sell it.",
+      "it": "Misura la distanza con un laser. Non mi prenderò nemmeno la briga di capire come si usa. Lo vendo e basta."
+    },
+    "journal_1_description": {
+      "en": "A glossy fashion magazine. I could flip through to find out what the rich are wearing.",
+      "it": "Una rivista di moda patinata. Potrei sfogliarla per scoprire cosa indossano i ricchi."
+    },
+    "car_device_4_description": {
+      "en": "Just a regular car stereo. I'm sure there's someone out there who could use one.",
+      "it": "Una normale autoradio. Sono sicuro che a qualcuno là fuori farebbe comodo."
+    },
+    "comics_2_description": {
+      "en": "A ninja comic book. Geeks' favorite pulp fiction.",
+      "it": "Un fumetto sui ninja. La lettura da quattro soldi preferita dagli appassionati."
+    },
+    "console_1_description": {
+      "en": "A portable time killer. Great for staying awake during a long stakeout.",
+      "it": "Un passatempo tascabile. Ottimo per restare svegli durante un lungo appostamento."
+    },
+    "equipment_2_description": {
+      "en": "Optics for seeing far away. But I rely on my own eyesight and intuition.",
+      "it": "Uno strumento ottico per vedere lontano. Io però mi fido dei miei occhi e del mio intuito."
+    },
+    "weapon_trinket_6_description": {
+      "en": "Looks like military equipment. Things like that are rarely cheap.",
+      "it": "Sembra equipaggiamento militare. Roba del genere raramente costa poco."
+    },
+    "blade_1_description": {
+      "en": "D2 steel. Cuts perfectly. So beautiful I don't even want to use it.",
+      "it": "Acciaio D2. Taglia alla perfezione. È talmente bello che non mi va nemmeno di usarlo."
+    },
+    "blade_2_description": {
+      "en": "Titanium and swag. Too clean for my work, better to sell it.",
+      "it": "Titanio e stile da vendere. Troppo pulito per il mio lavoro, meglio venderlo."
+    },
+    "graphics_card_1_description": {
+      "en": "Buzzes like a helicopter and costs an arm and a leg. Crypto miners will jump at it like rabid dogs.",
+      "it": "Ronza come un elicottero e costa un occhio della testa. I minatori di criptovalute ci si avventeranno come cani rabbiosi."
+    },
+    "equipment_9_description": {
+      "en": "Reliable steel. I've got enough tools already, but some extra cash wouldn't hurt. Sell it.",
+      "it": "Acciaio affidabile. Di attrezzi ne ho già abbastanza, ma qualche soldo in più fa sempre comodo. Da vendere."
+    },
+    "equipment_4_description": {
+      "en": "Food wrapped in plastic. Tastes like cardboard but doesn't spoil for years.",
+      "it": "Cibo avvolto nella plastica. Sa di cartone, ma si conserva per anni."
+    },
+    "lab_crystal_1_description": {
+      "en": "Small shards of a dense crystalline material obtained by mechanical crushing.",
+      "it": "Piccole schegge di un materiale cristallino denso ottenute per frantumazione meccanica."
+    },
+    "bush_drugs_1_description": {
+      "en": "A dense harvest with a characteristic smell. It's very tempting to keep it for myself, but selling this product in bulk is far more profitable.",
+      "it": "Un raccolto fitto dall’odore caratteristico. La tentazione di tenermelo è forte, ma vendere questo prodotto all’ingrosso rende molto di più."
+    },
+    "action_camera_1_full_description": {
+      "en": "High-quality POV footage of crimes. Very valuable.",
+      "it": "Riprese di crimini in prima persona e in alta qualità. Molto preziose."
+    },
+    "cargo_manifest_1_full_description": {
+      "en": "A cargo sheet with valuable logistical information on illegal cargo transportation.",
+      "it": "Un documento di trasporto con preziose informazioni logistiche sul traffico di carichi illegali."
+    },
+    "lab_crystal_2_description": {
+      "en": "Small shards of a dense crystalline material obtained by mechanical crushing.",
+      "it": "Piccole schegge di un materiale cristallino denso ottenute per frantumazione meccanica."
+    },
+    "car_trinket_4_description": {
+      "en": "Just a trinket, but car enthusiasts have their own opinions on things like this.",
+      "it": "Solo un gingillo, ma gli appassionati d’auto la pensano diversamente su queste cose."
+    },
+    "perfume_1_description": {
+      "en": "The smell of money and parties. Awfully long-lasting. I'll suffocate if it breaks in my bag.",
+      "it": "Profuma di soldi e di feste. È terribilmente persistente. Se si rompe nella borsa, soffoco."
+    },
+    "camera_3_description": {
+      "en": "Sees everything. Perfect for filming your arrest in 4K.",
+      "it": "Vede tutto. Perfetta per filmare il tuo arresto in 4K."
+    },
+    "car_trinket_3_description": {
+      "en": "It's a small thing, but nice scents are always in demand.",
+      "it": "È una cosetta da poco, ma i buoni profumi sono sempre richiesti."
+    },
+    "equipment_10_description": {
+      "en": "Perfect build. Too expensive for dirty work, but can be sold at an excellent price.",
+      "it": "Fattura impeccabile. Troppo costoso per i lavori sporchi, ma si può vendere a un ottimo prezzo."
+    },
+    "poker_cards_2_description": {
+      "en": "The card back serves as a distraction. While someone is busy examining the patterns, you're picking their pockets.",
+      "it": "Il dorso delle carte serve da diversivo. Mentre qualcuno esamina i disegni, tu gli svuoti le tasche."
+    },
+    "phone_4_description": {
+      "en": "Bends in half. Gimmicky technology for the sake of flexing. The screen will crack if you look at it wrong.",
+      "it": "Si piega a metà. Tecnologia appariscente solo per darsi delle arie. Basta guardarlo storto e lo schermo si crepa."
+    },
+    "condoms_3_description": {
+      "en": "In and out. For those who are always in a rush.",
+      "it": "Dentro e fuori. Per chi va sempre di fretta."
+    },
+    "weapon_cleaning_2_description": {
+      "en": "A whole suitcase full of tools. For those who love their gun more than their mother.",
+      "it": "Un’intera valigetta piena di attrezzi. Per chi ama la propria arma più di sua madre."
+    },
+    "lighter_3_description": {
+      "en": "Red and flashy. Losing it is easy, but finding a new owner for it is a piece of cake too.",
+      "it": "Rosso e vistoso. Facile da perdere, ma trovargli un nuovo padrone è altrettanto facile."
+    },
+    "baseball_card_4_description": {
+      "en": "I remember the scandal involving this guy. A dirty reputation always raises the price.",
+      "it": "Ricordo lo scandalo che ha coinvolto questo tizio. Una pessima reputazione fa sempre salire il prezzo."
+    },
+    "vial_6_description": {
+      "en": "There are a lot of zeros on the price tag. That means someone really needs it.",
+      "it": "Ci sono un sacco di zeri sul cartellino. Vuol dire che a qualcuno serve davvero."
+    },
+    "poker_cards_4_description": {
+      "en": "A loser's deck. Better keep your hand on your holster if you see it on the table.",
+      "it": "Un mazzo da perdenti. Se lo vedi sul tavolo, meglio stare in guardia."
+    },
+    "drugs_5_description": {
+      "en": "Sharpens your mind.",
+      "it": "Rende la mente più acuta."
+    },
+    "lighter_4_description": {
+      "en": "A classic with an imprint. I could use it as currency if I wanted to.",
+      "it": "Un classico con un marchio impresso. Volendo, potrei usarlo come moneta."
+    },
+    "vial_2_description": {
+      "en": "A medicine for the wealthy. It will save your life if you have money.",
+      "it": "Una medicina per ricchi. Ti salva la vita, se hai i soldi."
+    },
+    "perfume_4_description": {
+      "en": "Flowery water for people with delicate sensibilities. It's expensive, and the bottle is heavy.",
+      "it": "Acqua floreale per anime sensibili. Costa cara e il flacone è pesante."
+    },
+    "equipment_3_description": {
+      "en": "Allows you to see heat through walls. Worth the money, but too complex for me to handle.",
+      "it": "Permette di vedere il calore attraverso i muri. Vale quello che costa, ma per me è troppo complicato."
+    },
+    "baseball_card_5_description": {
+      "en": "You can buy a used car for the same price as this piece of cardboard.",
+      "it": "Con quello che costa questo pezzo di cartone puoi comprarti un’auto usata."
+    },
+    "phone_3_description": {
+      "en": "A real workhorse. The battery holds a charge for so long, it'll probably wait for me to get out of jail.",
+      "it": "Un vero mulo da lavoro. La batteria dura così tanto che probabilmente sarà ancora carica quando uscirò di prigione."
+    },
+    "car_device_2_description": {
+      "en": "Looks pretty good. Could get a decent amount of money for one like this.",
+      "it": "Ha proprio un bell’aspetto. Per uno così potrei ricavare una bella somma."
+    },
+    "equipment_8_description": {
+      "en": "Solid lenses. My future isn't bright enough to warrant these, but mercenaries consistently pay good money for them.",
+      "it": "Ottime lenti. Il mio futuro non è abbastanza luminoso da giustificarle, ma i mercenari le pagano sempre bene."
+    },
+    "condoms_4_description": {
+      "en": "As thin as my wallet after an encounter with a police officer. Can barely feel them.",
+      "it": "Sottili come il mio portafoglio dopo un incontro con un poliziotto. Quasi non si sentono."
+    },
+    "weapon_trinket_2_description": {
+      "en": "A toy for professional gunsmiths. I have no use for measuring bullet velocity, but the fence will pay generously for it.",
+      "it": "Un giocattolo per armaioli professionisti. Misurare la velocità dei proiettili non mi serve, ma il ricettatore lo pagherà bene."
+    },
+    "gun_grease_2_description": {
+      "en": "My gun can do without it, and a sealed can is easily turned into cash.",
+      "it": "La mia arma può farne a meno e una lattina sigillata si trasforma facilmente in contanti."
+    },
+    "gunpowder_2_description": {
+      "en": "Makes for a smooth shot with no surprises. Gunsmiths always pay well for it.",
+      "it": "Per un colpo senza intoppi né sorprese. Gli armaioli lo pagano sempre bene."
+    },
+    "hairdryer_1_description": {
+      "en": "It takes talent to sell hot air for such a pile of cash.",
+      "it": "Ci vuole talento per vendere aria fritta a una cifra simile."
+    },
+    "pharma_tools_3_description": {
+      "en": "Prick your finger and check your blood sugar. Simple as.",
+      "it": "Una puntura al dito e controlli la glicemia. Tutto qui."
+    },
+    "weapon_trinket_9_description": {
+      "en": "Too difficult for me to handle. But all these microchips must make it worth the price.",
+      "it": "Troppo complicato per me. Ma con tutti quei microchip varrà di sicuro quello che costa."
+    },
+    "police_evidence_1_description": {
+      "en": "Can be bartered for an ID card that opens the Police Station's armory.",
+      "it": "Si può barattare per una tessera identificativa che apre l’armeria della Police Station."
+    },
+    "equipment_5_description": {
+      "en": "Has a heavy metal body. Too bad the batteries are dead.",
+      "it": "Ha un pesante corpo in metallo. Peccato che le batterie siano scariche."
+    },
+    "drugs_1_description": {
+      "en": "Strong, expensive stuff. Apparently, not for baking.",
+      "it": "Roba forte e costosa. A quanto pare non serve per fare dolci."
+    },
+    "car_device_5_description": {
+      "en": "A pretty good car stereo. A popular model like this is always in demand.",
+      "it": "Un’autoradio niente male. Un modello così popolare è sempre richiesto."
+    },
+    "toy_4_description": {
+      "en": "A kid in a cap. Limited edition. Geeks would kill for this plastic toy.",
+      "it": "Un ragazzino con il berretto. Edizione limitata. Gli appassionati farebbero follie per questo giocattolo di plastica."
+    },
+    "antique_1_description": {
+      "en": "Looks quite friendly. I hope it'll bring me luck in the form of cash.",
+      "it": "Sembra proprio simpatico. Spero mi porti fortuna sotto forma di contanti."
+    },
+    "equip_carbine_3_description": {
+      "en": "Secure hold, great price. Sells faster than the gate snaps shut.",
+      "it": "Tenuta sicura, ottimo prezzo. Si vende più in fretta di quanto scatti la chiusura."
+    },
+    "alcohol_4_description": {
+      "en": "Tastes like water, but the price is high.",
+      "it": "Sa di acqua, ma il prezzo è alto."
+    },
+    "necklace_3_description": {
+      "en": "A niche item, but it will quickly find its buyer.",
+      "it": "Un articolo di nicchia che troverà presto il suo acquirente."
+    },
+    "antique_2_description": {
+      "en": "Heavy, tasteless, and made entirely of gold. My favorite cat breed.",
+      "it": "Pesante, di pessimo gusto e tutto d’oro. La mia razza di gatto preferita."
+    },
+    "car_parts_parts_3_description": {
+      "en": "A heavy piece of metal. Can lift a car, but I prefer to use car lifts.",
+      "it": "Un pesante pezzo di metallo. Può sollevare un’auto, ma io preferisco i ponti sollevatori."
+    },
+    "alcohol_10_description": {
+      "en": "Burns your throat, but the fence will like it.",
+      "it": "Brucia la gola, ma al ricettatore piacerà."
+    },
+    "journal_4_description": {
+      "en": "A billionaire's widow on the cover. Or a murderer. In our world, that's often the same thing.",
+      "it": "In copertina c’è la vedova di un miliardario. O un’assassina. Nel nostro mondo spesso sono la stessa persona."
+    },
+    "ring_3_description": {
+      "en": "A massive ring. Could knock someone's teeth out with it. The stone looks expensive.",
+      "it": "Un anello massiccio. Potrebbe far saltare i denti a qualcuno. La pietra sembra costosa."
+    },
+    "car_parts_parts_7_description": {
+      "en": "A well-built air compressor. A useful thing all around. Won't be hard to find a buyer for it.",
+      "it": "Un compressore d’aria ben costruito. Utile un po’ per tutto. Non sarà difficile trovargli un acquirente."
+    },
+    "toy_3_description": {
+      "en": "A black-and-white, \"noir\" version of a toy figure. Looks depressing, costs a lot.",
+      "it": "Una statuetta in versione noir, in bianco e nero. Ha un’aria deprimente e costa un sacco."
+    },
+    "blade_3_description": {
+      "en": "Nothing but the essentials. Easy to hide in a boot. A valuable item for sale.",
+      "it": "Solo l’essenziale. Facile da nascondere in uno stivale. Un oggetto che vale la pena vendere."
+    },
+    "ring_5_description": {
+      "en": "An animalistic grin made of gold. For those who want to appear dangerous.",
+      "it": "Un ghigno bestiale tutto d’oro. Per chi vuole sembrare pericoloso."
+    },
+    "comics_3_description": {
+      "en": "A story about robots with souls. Now that I think about it, I've met ATMs more humane than some people.",
+      "it": "Una storia di robot con un’anima. Ora che ci penso, ho incontrato bancomat più umani di certe persone."
+    },
+    "alcohol_6_description": {
+      "en": "Smells like oak and big money.",
+      "it": "Profuma di quercia e di soldi a palate."
+    },
+    "pharma_tools_4_description": {
+      "en": "Painfully squeezes the arm. Reminds me of how I got cuffed by the cops last month.",
+      "it": "Stringe il braccio da far male. Mi ricorda quando gli sbirri mi hanno ammanettato il mese scorso."
+    },
+    "necklace_4_description": {
+      "en": "The stones are actually very small, but if you don't look too closely, it will pass for a treasure.",
+      "it": "Le pietre sono davvero minuscole, ma se non guardi troppo da vicino può passare per un tesoro."
+    },
+    "burner_2_description": {
+      "en": "Steady flame. I've warmed up my food already, and this thing is easy to turn into quick cash.",
+      "it": "Fiamma stabile. Ho già scaldato il pranzo e con questo affare si fanno soldi facili."
+    },
+    "watch_6_description": {
+      "en": "Rose gold. Looks flashy. Weighs a lot, though. Fences love this sort of thing.",
+      "it": "Oro rosa. Molto appariscente. Pesa parecchio, però. I ricettatori adorano questa roba."
+    },
+    "blade_4_description": {
+      "en": "Has a carbon blade. Looks like a prop from a sci-fi movie.",
+      "it": "Ha una lama in carbonio. Sembra un oggetto di scena di un film di fantascienza."
+    },
+    "weapon_trinket_8_description": {
+      "en": "Beautiful watches never go out of style. Especially ones like this.",
+      "it": "I begli orologi non passano mai di moda. Soprattutto quelli come questo."
+    },
+    "alcohol_11_description": {
+      "en": "Looks expensive, smells pleasant. Fences buy it just for the pretty label.",
+      "it": "Ha un aspetto costoso e un buon profumo. I ricettatori lo comprano anche solo per la bella etichetta."
+    },
+    "car_parts_parts_5_description": {
+      "en": "Hopefully, the airbag is intact. The thing wasn't easy to remove, but the demand for those is insane.",
+      "it": "Spero che l’airbag sia intatto. Non è stato facile smontarlo, ma c’è una richiesta pazzesca."
+    },
+    "cigar_2_description": {
+      "en": "Greasy, smelly, expensive. They reek of power and corruption.",
+      "it": "Unti, puzzolenti, costosi. Puzzano di potere e corruzione."
+    },
+    "watch_4_description": {
+      "en": "An expensive skeleton watch. All the gears are visible. It's mesmerizing to watch them spin.",
+      "it": "Un costoso orologio scheletrato. Si vedono tutti gli ingranaggi. Guardarli girare è ipnotico."
+    },
+    "fluffy_cuffs_1_description": {
+      "en": "A bedroom toy. The fur is soft, the metal is sturdy. Don't ask me where I got these.",
+      "it": "Un giocattolo da camera da letto. La pelliccia è morbida e il metallo è robusto. Non chiedermi dove le ho trovate."
+    },
+    "earrings_6_description": {
+      "en": "Two white sparks at the tips. Not crown jewels, but worth a pretty penny.",
+      "it": "Due scintille bianche alle estremità. Non saranno i gioielli della Corona, ma valgono un bel gruzzolo."
+    },
+    "journal_3_description": {
+      "en": "They say black clothes are stylish. For me, black clothes are a work uniform.",
+      "it": "Dicono che vestirsi di nero sia elegante. Per me il nero è la divisa da lavoro."
+    },
+    "console_3_description": {
+      "en": "New generation. It's a scarce item, which is why gamers would sell their souls to the devil for it.",
+      "it": "Di ultima generazione. È così difficile da trovare che i giocatori venderebbero l’anima al diavolo per averla."
+    },
+    "earrings_5_description": {
+      "en": "Look like hairpins, but they're, in fact, platinum. The white stones are cold to the touch.",
+      "it": "Sembrano forcine, ma in realtà sono di platino. Le pietre bianche sono fredde al tatto."
+    },
+    "headphones_4_description": {
+      "en": "They fit so comfortably, I don't even want to take them off and sell them... but I have to.",
+      "it": "Sono così comodi che non vorrei nemmeno toglierli per venderli… ma devo."
+    },
+    "laptop_3_description": {
+      "en": "Can't tell whether it's a tablet or a laptop. A weird hybrid, but the screen looks nice.",
+      "it": "Non capisco se sia un tablet o un portatile. Un ibrido strano, ma lo schermo è bello."
+    },
+    "comics_4_description": {
+      "en": "A social drama in the form of a comic book. Depressing, but collectors pay good money for that.",
+      "it": "Un dramma sociale a fumetti. Deprimente, ma i collezionisti pagano bene per queste cose."
+    },
+    "laptop_6_description": {
+      "en": "Has a stylish case. Looks powerful and fast. Hope the data can be erased quickly too.",
+      "it": "Ha una scocca elegante. Sembra potente e veloce. Spero che anche i dati si cancellino in fretta."
+    },
+    "headphones_3_description": {
+      "en": "A huge headset. Cancels the noise of the police siren. Looks expensive.",
+      "it": "Cuffie enormi. Cancellano il rumore delle sirene della polizia. Sembrano costose."
+    },
+    "graphics_card_2_description": {
+      "en": "Looks like a starship part. A gamer's dream, stolen by me.",
+      "it": "Sembra un pezzo di astronave. Il sogno di ogni giocatore, rubato dal sottoscritto."
+    },
+    "mini_drill_1_description": {
+      "en": "Compact and precise. Quickly cracks safe locks.",
+      "it": "Compatto e preciso. Forza rapidamente le serrature delle casseforti."
+    },
+    "console_4_description": {
+      "en": "Limited edition. A gold mine for scalpers.",
+      "it": "Edizione limitata. Una miniera d’oro per i bagarini."
+    },
+    "action_camera_2_full_description": {
+      "en": "Can be sold for a good price or bartered.",
+      "it": "Si può vendere a buon prezzo o barattare."
+    },
+    "lab_crystal_3_description": {
+      "en": "Small shards of a dense crystalline material obtained by mechanical crushing.",
+      "it": "Piccole schegge di un materiale cristallino denso ottenute per frantumazione meccanica."
+    },
+    "car_parts_parts_1_description": {
+      "en": "I often see cars of this brand in the city, but none have this emblem.",
+      "it": "Vedo spesso auto di questa marca in città, ma nessuna ha questo stemma."
+    },
+    "gemstone_4_description": {
+      "en": "Green like dollars. My favorite color.",
+      "it": "Verde come i dollari. Il mio colore preferito."
+    },
+    "gemstone_5_description": {
+      "en": "A purple stone. I could use it, but I'd rather sell it.",
+      "it": "Una pietra viola. Potrebbe tornarmi utile, ma preferisco venderla."
+    },
+    "gemstone_3_description": {
+      "en": "A blood-red stone. Looks sinister, but the price is nice.",
+      "it": "Una pietra rosso sangue. Ha un’aria sinistra, ma il prezzo è invitante."
+    },
+    "glass_cutter_1_description": {
+      "en": "Makes a clean cut on glass of any strength. Enables you to steal the exhibit in the Art Gallery.",
+      "it": "Taglia di netto anche il vetro più resistente. Permette di rubare l’opera esposta all’Art Gallery."
+    },
+    "gunpowder_3_description": {
+      "en": "A chemical wonder in its purest form. Better sell it for a huge score before it gets me into trouble.",
+      "it": "Una meraviglia della chimica allo stato puro. Meglio venderla e fare il colpaccio prima che mi metta nei guai."
+    },
+    "car_trinket_5_description": {
+      "en": "A funny-looking figurine. I'm sure I can find someone who'd want to put it on their dash.",
+      "it": "Una statuetta dall’aria buffa. Sono sicuro di trovare qualcuno che la voglia sul cruscotto."
+    },
+    "perfume_5_description": {
+      "en": "An elegant bottle. Contains alcohol and aromatic compounds on the inside and an aura of luxury on the outside.",
+      "it": "Un flacone elegante. Dentro, alcol e sostanze aromatiche. Fuori, un’aura di lusso."
+    },
+    "gemstone_2_description": {
+      "en": "Icy blue. Not as expensive as a diamond, but costs enough to last a lifetime.",
+      "it": "Blu ghiaccio. Costa meno di un diamante, ma vale abbastanza da viverci una vita."
+    },
+    "lighter_5_description": {
+      "en": "A fire-breathing dragon. Tacky, but rich kids love stuff like this.",
+      "it": "Un drago sputafuoco. Pacchiano, ma i figli di papà adorano queste cose."
+    },
+    "car_device_3_description": {
+      "en": "Pricey. People don't buy these if they're trying to save money",
+      "it": "Costa caro. Chi vuole risparmiare non compra roba del genere."
+    },
+    "phone_5_description": {
+      "en": "A fusion of high-quality metal and ambition. A phone for those who only receive calls and don't make them themselves.",
+      "it": "Un concentrato di metallo pregiato e ambizione. Un telefono per chi le chiamate le riceve soltanto."
+    },
+    "baseball_card_1_description": {
+      "en": "The Holy Grail. Don't breathe on it and don't bend the corners. This is my retirement plan right here.",
+      "it": "Il Santo Graal. Non respirarci sopra e non piegare gli angoli. Ecco qui il mio piano pensionistico."
+    },
+    "poker_cards_5_description": {
+      "en": "A collector's dream. If sealed, it's worth more than the pot in a high rollers' game.",
+      "it": "Il sogno di un collezionista. Se è ancora sigillato vale più del piatto di una partita tra grandi scommettitori."
+    },
+    "condoms_5_description": {
+      "en": "The best you can buy. Or steal.",
+      "it": "Il meglio che si possa comprare. O rubare."
+    },
+    "equip_carbine_4_description": {
+      "en": "Military standard. Can withstand a tank's weight. Gear fences would pay insane money for this.",
+      "it": "Di standard militare. Regge il peso di un carro armato. I ricettatori specializzati lo pagherebbero una follia."
+    },
+    "drugs_6_description": {
+      "en": "Candy for those who really want to go breaking bad.",
+      "it": "Caramelle per chi vuole davvero darsi al crimine."
+    },
+    "alcohol_12_description": {
+      "en": "A top-shelf bar classic. Sells fast and brings easy money.",
+      "it": "Un classico da bar di prima scelta. Si vende in fretta e frutta soldi facili."
+    },
+    "weapon_trinket_3_description": {
+      "en": "An encrypted remote control for an elite drone. Useless without the drone itself, but someone will pay a fortune for it.",
+      "it": "Un telecomando cifrato per un drone di fascia alta. Inutile senza il drone, ma qualcuno lo pagherà una fortuna."
+    },
+    "vial_5_description": {
+      "en": "Face goop. Costs a fortune, but it's basically just water and grease.",
+      "it": "Un intruglio per il viso. Costa una fortuna, ma in fondo è solo acqua e grasso."
+    },
+    "car_device_6_description": {
+      "en": "A high-quality car stereo. People are willing to pay for good sound.",
+      "it": "Un’autoradio di alta qualità. La gente è disposta a pagare per un buon suono."
+    },
+    "alcohol_14_description": {
+      "en": "Century-old aging and an elegant bottle. Liquid gold for rich collectors.",
+      "it": "Un secolo di invecchiamento e una bottiglia elegante. Oro liquido per i collezionisti facoltosi."
+    },
+    "gun_grease_3_description": {
+      "en": "Top-grade composition. It'd be a crying shame to waste on my own gun. Better sell it to some artisan for a hefty sum.",
+      "it": "Una miscela di prima qualità. Sarebbe un vero peccato sprecarla per la mia arma. Meglio venderla a qualche artigiano per una bella cifra."
+    },
+    "equipment_7_description": {
+      "en": "Elite tactical optics. Useless in combat, but fences will gladly transform this into cash.",
+      "it": "Ottica tattica di pregio. Inutile in combattimento, ma i ricettatori la convertiranno volentieri in contanti."
+    },
+    "alcohol_13_description": {
+      "en": "Elite booze. It's stored for years until someone shows up with a bag.",
+      "it": "Alcol di lusso. Lo conservano per anni, finché non arriva qualcuno con una borsa."
+    },
+    "antique_4_description": {
+      "en": "The face is ugly, but it's got some nice embellishments. Antique collectors would kill for this.",
+      "it": "La faccia è brutta, ma ha delle belle decorazioni. Gli antiquari farebbero follie per averlo."
+    },
+    "alcohol_5_description": {
+      "en": "Opening it would be a waste. The bottle will fetch a higher price from collectors if it remains unopened.",
+      "it": "Aprirla sarebbe uno spreco. I collezionisti pagheranno di più per una bottiglia ancora sigillata."
+    },
+    "blade_5_description": {
+      "en": "It's not just a weapon, but a piece of art. I'll hit the jackpot if I don't ruin the packaging.",
+      "it": "Un’arma che è anche un’opera d’arte. Se non rovino la confezione, faccio il colpaccio."
+    },
+    "console_5_description": {
+      "en": "A virtual reality headset. People put it on but forget to lock their doors. Which is convenient.",
+      "it": "Un visore per la realtà virtuale. La gente lo indossa e si dimentica di chiudere la porta a chiave. Comodo."
+    },
+    "laptop_4_description": {
+      "en": "Heavy, armored, encrypted. Can be sold, but not hacked.",
+      "it": "Pesante, blindato e cifrato. Si può vendere, ma non violare."
+    },
+    "car_parts_parts_8_description": {
+      "en": "An expensive model. People usually buy one of those just once, and it lasts a long time.",
+      "it": "Un modello costoso. Di solito se ne compra uno solo e dura a lungo."
+    },
+    "necklace_6_description": {
+      "en": "The diamonds are dazzling. I could buy half the city with a necklace like this.",
+      "it": "I diamanti sono abbaglianti. Con una collana del genere potrei comprarmi mezza città."
+    },
+    "comics_5_description": {
+      "en": "A rare issue. Still sealed. If I open it to read, the price will drop by half.",
+      "it": "Un numero raro, ancora sigillato. Se lo apro per leggerlo, il prezzo si dimezza."
+    },
+    "equipment_11_description": {
+      "en": "A custom piece. If I break one part, I'll lose a fortune. Needs to be sold to a connoisseur, and fast.",
+      "it": "Un pezzo su misura. Se rompo anche solo un componente, perdo una fortuna. Devo venderlo a un intenditore, e alla svelta."
+    },
+    "pharma_tools_5_description": {
+      "en": "Optics for dentists. Or for watching store security.",
+      "it": "Ottica per dentisti. O per tenere d’occhio la sicurezza dei negozi."
+    },
+    "journal_5_description": {
+      "en": "Collectors buy this rare issue just to leave it on the table and make their guests turn green. Easy money.",
+      "it": "I collezionisti comprano questo numero raro solo per lasciarlo sul tavolo e far morire d’invidia gli ospiti. Soldi facili."
+    },
+    "drill_1_description": {
+      "en": "A tool for breaking into Bank Vaults. Takes a lot of time to do its job and is very noisy.",
+      "it": "Uno strumento per forzare i caveau delle banche. Ci mette parecchio a fare il suo lavoro ed è molto rumoroso."
+    },
+    "watch_5_description": {
+      "en": "You can't just buy a watch like this, they are passed down through generations... or stolen from someone too careless.",
+      "it": "Un orologio così non si compra. Si tramanda di generazione in generazione… oppure si ruba a qualcuno troppo distratto."
+    },
+    "burner_3_description": {
+      "en": "Fine flame adjustment. Clog the delicate nozzle and you'll lose a ton of money. Better sell it to the experts right away.",
+      "it": "Regolazione precisa della fiamma. Se si intasa il delicato ugello, perdi un sacco di soldi. Meglio venderlo subito agli esperti."
+    },
+    "earrings_2_description": {
+      "en": "These stones are worth more than my life. Let's hope I'll make it to the fence alive.",
+      "it": "Queste pietre valgono più della mia vita. Speriamo di arrivare vivo dal ricettatore."
+    },
+    "toy_5_description": {
+      "en": "Made in collaboration with a fashion designer. He just slapped his name on it, and the price skyrocketed.",
+      "it": "Realizzato in collaborazione con uno stilista. Ci ha solo messo il nome e il prezzo è schizzato alle stelle."
+    },
+    "headphones_5_description": {
+      "en": "A premium class device. The leather is softer than our officer’s temper.",
+      "it": "Un dispositivo di lusso. La pelle è più morbida del caratterino del nostro agente."
+    },
+    "weapon_cleaning_3_description": {
+      "en": "Professional chemicals and brushes. If I break the seal, it will lose its value. Better sell it as is.",
+      "it": "Prodotti chimici e spazzole professionali. Se rompo il sigillo perderà valore. Meglio venderlo così com’è."
+    },
+    "ring_6_description": {
+      "en": "The stone shimmers with a pink hue like expensive champagne. It costs so much that I'm afraid to hold it in my hands.",
+      "it": "La pietra ha riflessi rosa come uno champagne costoso. Vale così tanto che ho paura di tenerla in mano."
+    },
+    "vinyl_1_desription": {
+      "en": "Someone worked like a dog their whole life for this disc, and all I needed to do to get it was some lighthearted B&E. Life's unfair, isn't it?",
+      "it": "Qualcuno ha sgobbato tutta la vita per questo disco, mentre a me è bastata una spensierata incursione in casa altrui. La vita è ingiusta, vero?"
+    },
+    "dildo_1_description": {
+      "en": "A weird-looking thing. Seems dangerous. Maybe it's for torture, or maybe for something else.",
+      "it": "Un affare dall’aspetto strano. Sembra pericoloso. Forse serve per le torture, o forse per qualcos’altro."
+    },
+    "gold_bar_1_description": {
+      "en": "The measurement standard for weight and greed. Heavy, yellow, beautiful. Can be bartered.",
+      "it": "L’unità di misura del peso e dell’avidità. Pesante, giallo, bellissimo. Si può barattare."
+    },
+    "equipment_6_description": {
+      "en": "Armor for man's best friend. Even dogs need protection in Looty Bay.",
+      "it": "Una corazza per il migliore amico dell’uomo. A Looty Bay anche i cani hanno bisogno di protezione."
+    },
+    "grenade_launcher_shell_1_description": {
+      "en": "A highly destructive grenade launcher shell.",
+      "it": "Una granata per lanciagranate dall’elevato potere distruttivo."
+    },
+    "usb_1_full_description": {
+      "en": "Can be sold for a good price or bartered for a drill that cracks open the bank.",
+      "it": "Si può vendere a buon prezzo o barattare per un trapano con cui forzare l’ingresso della banca."
+    },
+    "evict_plot_1_description": {
+      "en": "Evicts the player from the plot and dispossesses them of their assets on it. You can keep a portion of the assets for yourself after eviction.\n\nThe title is applied to the Plot Plan. To evict a player, you must hack all security systems at the their base.",
+      "it": "Sfratta il giocatore dal lotto e lo priva dei beni che possiede al suo interno. Dopo lo sfratto puoi tenere per te una parte dei beni.\n\nL’atto si applica al Plot Plan. Per sfrattare un giocatore devi violare tutti i sistemi di sicurezza della sua base."
+    },
+    "auto_flipper_1_description": {
+      "en": "A compact, calibrated lockpicking tool. Allows stealing the exhibit at the Grand Hotel. Works silently and quickly.",
+      "it": "Uno strumento da scasso compatto e calibrato. Permette di rubare l’oggetto esposto al Grand Hotel. È rapido e silenzioso."
+    },
+    "car_trinket_6_description": {
+      "en": "Some people like decorating their car interior with plushies like this. Who am I to judge?",
+      "it": "A qualcuno piace decorare l’interno dell’auto con peluche come questo. Chi sono io per giudicare?"
+    },
+    "pharma_tools_2_description": {
+      "en": "Helps to tell borax from a top-grade product.",
+      "it": "Aiuta a distinguere il borace da un prodotto di prima qualità."
+    },
+    "blade_6_description": {
+      "en": "You can tell right away that it's handmade. A knife like this is valued for more than just its sharpness.",
+      "it": "Si vede subito che è fatto a mano. Il valore di un coltello del genere va ben oltre il filo della lama."
+    },
+    "alcohol_15_description": {
+      "en": "A rarity from a private collection. The fence would open his safe for a bottle like this without asking any questions.",
+      "it": "Una rarità da collezione privata. Per una bottiglia così il ricettatore aprirebbe la cassaforte senza fare domande."
+    },
+    "gemstone_1_description": {
+      "en": "When I look at it, I don't see the refraction of light, but my comfortable life on a tropical island.",
+      "it": "Quando lo guardo vedo già la mia vita agiata su un’isola tropicale, altro che rifrazione della luce."
+    },
+    "laptop_5_description": {
+      "en": "Glows like a Christmas tree. Powerful, heavy, expensive.",
+      "it": "Si illumina come un albero di Natale. Potente, pesante, costoso."
+    },
+    "equipment_12_description": {
+      "en": "I don't want to know what this thing is capable of. The main thing is that it costs an arm and a leg.",
+      "it": "Non voglio sapere cosa sia in grado di fare questo affare. Quello che conta è che costa un occhio della testa."
+    },
+    "baseball_card_6_description": {
+      "en": "Just junk to me, but a fortune to a collector.",
+      "it": "Per me è solo ciarpame, per un collezionista è una fortuna."
+    },
+    "vinyl_2_description": {
+      "en": "Someone's ego, framed under glass. No point in hanging it on the wall. Better find a collector with cash to spare and sell it to them.",
+      "it": "L’ego di qualcuno, incorniciato sotto vetro. Inutile appenderlo al muro. Meglio venderlo a un collezionista con soldi da spendere."
+    },
+    "ring_7_description": {
+      "en": "You don't see a ring like this every day. It's hard to even imagine how much people will pay for it.",
+      "it": "Un anello così non si vede tutti i giorni. È difficile persino immaginare quanto saranno disposti a pagarlo."
+    },
+    "egg_faberge_1_description": {
+      "en": "A legendary and one-of-a-kind jeweled masterpiece!",
+      "it": "Un leggendario capolavoro di gioielleria, unico nel suo genere!"
+    },
+    "yacht_key_1_description": {
+      "en": "Access to a floating palace. I can't steal a yacht, but those who can will pay a fortune for this key.",
+      "it": "La chiave di un palazzo galleggiante. Io non so rubare uno yacht, ma chi sa farlo la pagherà una fortuna."
+    },
+    "action_camera_1_cumulative_description": {
+      "en": "Filled by performing certain criminal activities at Notoriety Level {0}. When full, can be sold for a good price.",
+      "it": "Si riempie compiendo determinate attività criminali al livello {0} di Notoriety. Una volta piena, si può vendere a buon prezzo."
+    },
+    "cargo_manifest_1_cumulative_description": {
+      "en": "Filled by every cargo delivery to the Smuggler. When full, can be sold for a good price.",
+      "it": "Si compila a ogni consegna di Cargo allo Smuggler. Una volta completo, si può vendere a buon prezzo."
+    },
+    "tablet_1_cumulative_description": {
+      "en": "Filled by cracking safes in Looty Bay. When full, can be bartered or sold for a good price.",
+      "it": "Si riempie forzando le casseforti a Looty Bay. Una volta pieno, si può barattare o vendere a buon prezzo."
+    },
+    "action_camera_2_cumulative_description": {
+      "en": "Filled by performing certain criminal activities at Notoriety Level {0}. When full, can be bartered or sold for a good price.",
+      "it": "Si riempie compiendo determinate attività criminali al livello {0} di Notoriety. Una volta piena, si può barattare o vendere a buon prezzo."
+    },
+    "usb_1_cumulative_description": {
+      "en": "Filled by hacking computers in locked rooms. When full, can be bartered or sold for a good price.",
+      "it": "Si riempie violando i computer nelle stanze chiuse a chiave. Una volta pieno, si può barattare o vendere a buon prezzo."
+    },
+    "deposit_box_1_cumulative_description": {
+      "en": "Filled by cracking deposit boxes. When full, can be bartered for the bank's gold vault's ID Card or sold for a good price.",
+      "it": "Il mazzo si completa forzando le cassette di sicurezza. Una volta completo, si può barattare per la tessera del caveau dell’oro della banca o vendere a buon prezzo."
+    },
+    "cash_1_description": {
+      "en": "Spend dirty cash on the Black Market or on developing Shipments.\nAdditionally, you can load it onto the Laundering Desk to transfer it to your bank account.",
+      "it": "Spendi i soldi sporchi al Black Market o per sviluppare gli Shipments.\nPuoi anche caricarli sul Laundering Desk per trasferirli sul tuo conto in banca."
+    },
+    "longhorn_van_description": {
+      "en": "A spacious van for transporting your catch.",
+      "it": "Un furgone spazioso per trasportare il bottino."
+    },
+    "fukurou_tensa_description": {
+      "en": "An affordable car for everyday use.",
+      "it": "Un’auto economica per tutti i giorni."
+    },
+    "longhorn_titan_description": {
+      "en": "A powerful and spacious SUV.",
+      "it": "Un SUV potente e spazioso."
+    },
+    "royal_e_description": {
+      "en": "A comfortable sedan with an extra-large trunk.",
+      "it": "Una berlina confortevole con un bagagliaio extra large."
+    },
+    "royal_j_description": {
+      "en": "A versatile crossover for comfortable travel in and outside the city.",
+      "it": "Un crossover versatile per viaggiare comodamente in città e fuori."
+    },
+    "longhorn_wild_description": {
+      "en": "A powerful car with fast acceleration.",
+      "it": "Un’auto potente dall’accelerazione fulminea."
+    },
+    "buletti_soltempra_description": {
+      "en": "Maximum speed. Maximum prestige.",
+      "it": "Massima velocità. Massimo prestigio."
+    },
+    "romanov_r8_description": {
+      "en": "A versatile helicopter for private and business flights. Requires a helipad.",
+      "it": "Un elicottero versatile per voli privati e d’affari. Richiede un eliporto."
+    },
+    "car_inventory_1_description": {
+      "en": "Increases trunk capacity. The installed modification will not drop upon death.",
+      "it": "Aumenta la capacità del bagagliaio. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_suspension_1_description": {
+      "en": "Improves stability and tire traction. The installed modification will not drop upon death.",
+      "it": "Migliora la stabilità e l’aderenza degli pneumatici. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_ecu_1_description": {
+      "en": "Provides better performance. The installed modification will not drop upon death.",
+      "it": "Migliora le prestazioni. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_suspension_2_description": {
+      "en": "Significantly improves stability and tire traction. The installed modification will not drop upon death.",
+      "it": "Migliora notevolmente la stabilità e l’aderenza degli pneumatici. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_steering_rack_1_description": {
+      "en": "Improves handling and control. The installed modification will not drop upon death.",
+      "it": "Migliora la maneggevolezza e il controllo. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_inventory_2_description": {
+      "en": "Significantly increases trunk capacity. The installed modification will not drop upon death.",
+      "it": "Aumenta notevolmente la capacità del bagagliaio. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_engine_cooling_1_description": {
+      "en": "Ensures better engine performance under high load. The installed modification will not drop upon death.",
+      "it": "Migliora le prestazioni del motore sotto carico elevato. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_ecu_2_description": {
+      "en": "Significantly boosts engine performance. The installed modification will not drop upon death.",
+      "it": "Migliora notevolmente le prestazioni del motore. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_turbocharger_1_description": {
+      "en": "Boosts engine power. The installed modification will not drop upon death.",
+      "it": "Aumenta la potenza del motore. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_cargo_1_description": {
+      "en": "Increases cargo capacity. The installed modification will not drop upon death.",
+      "it": "Aumenta la capacità di trasporto dei Cargo. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_turbocharger_2_description": {
+      "en": "Significantly boosts engine power. The installed modification will not drop upon death.",
+      "it": "Aumenta notevolmente la potenza del motore. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_engine_cooling_2_description": {
+      "en": "Significantly improves engine performance under high load. The installed modification will not drop upon death.",
+      "it": "Migliora notevolmente le prestazioni del motore sotto carico elevato. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_inventory_3_description": {
+      "en": "Increases trunk capacity to the maximum. The installed modification will not drop upon death.",
+      "it": "Porta al massimo la capacità del bagagliaio. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_steering_rack_2_description": {
+      "en": "Significantly improves handling and control. The installed modification will not drop upon death.",
+      "it": "Migliora notevolmente la maneggevolezza e il controllo. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_police_radio_1_description": {
+      "en": "Helps track nearby patrol cars and the Looty Bay encounter feed. The installed modification will not drop upon death.",
+      "it": "Aiuta a seguire le pattuglie nelle vicinanze e il registro degli scontri a Looty Bay. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_ecu_3_description": {
+      "en": "Boosts engine performance to the maximum. The installed modification will not drop upon death.",
+      "it": "Porta al massimo le prestazioni del motore. Il potenziamento installato non viene perso alla morte."
+    },
+    "car_cargo_2_description": {
+      "en": "Significantly increases cargo capacity. The installed modification will not drop upon death.",
+      "it": "Aumenta notevolmente la capacità di trasporto dei Cargo. Il potenziamento installato non viene perso alla morte."
+    },
+    "plot_sale_1_description": {
+      "en": "Allows you to rent a land plot in a settlement of a level 1 district and grants access to new items.\n\nYou can only rent a plot in a settlement that has an owner.",
+      "it": "Permette di affittare un lotto in un insediamento di un distretto di livello 1 e dà accesso a nuovi oggetti.\n\nPuoi affittare un lotto solo in un insediamento che abbia un proprietario."
+    },
+    "settlement_sale_1_description": {
+      "en": "Allows you to purchase a settlement in a level 1 district.\n\nThe owner of a settlement can obtain a land plot there free of charge, rent out plots to other players, and collect taxes on their financial transactions.",
+      "it": "Permette di acquistare un insediamento in un distretto di livello 1.\n\nIl proprietario dell’insediamento può ottenere gratuitamente un lotto al suo interno, affittare lotti ad altri giocatori e riscuotere tasse sulle loro transazioni finanziarie."
+    },
+    "plot_sale_2_description": {
+      "en": "Allows you to rent a land plot in a settlement of a level 2 district and grants access to new items.\n\nYou can only rent a plot in a settlement that has an owner.",
+      "it": "Permette di affittare un lotto in un insediamento di un distretto di livello 2 e dà accesso a nuovi oggetti.\n\nPuoi affittare un lotto solo in un insediamento che abbia un proprietario."
+    },
+    "settlement_sale_2_description": {
+      "en": "Allows you to purchase a settlement in a level 2 district.\n\nThe owner of a settlement can obtain a land plot there free of charge, rent out plots to other players, and collect taxes on their financial transactions.",
+      "it": "Permette di acquistare un insediamento in un distretto di livello 2.\n\nIl proprietario dell’insediamento può ottenere gratuitamente un lotto al suo interno, affittare lotti ad altri giocatori e riscuotere tasse sulle loro transazioni finanziarie."
+    },
+    "plot_sale_3_description": {
+      "en": "Allows you to rent a land plot in a settlement of a level 3 district and grants access to new items.\n\nYou can only rent a plot in a settlement that has an owner.",
+      "it": "Permette di affittare un lotto in un insediamento di un distretto di livello 3 e dà accesso a nuovi oggetti.\n\nPuoi affittare un lotto solo in un insediamento che abbia un proprietario."
+    },
+    "settlement_sale_3_description": {
+      "en": "Allows you to purchase a settlement in a level 3 district.\n\nThe owner of a settlement can obtain a land plot there free of charge, rent out plots to other players, and collect taxes on their financial transactions.",
+      "it": "Permette di acquistare un insediamento in un distretto di livello 3.\n\nIl proprietario dell’insediamento può ottenere gratuitamente un lotto al suo interno, affittare lotti ad altri giocatori e riscuotere tasse sulle loro transazioni finanziarie."
+    },
+    "home_1_description": {
+      "en": "A basic trailer for temporary accommodation.",
+      "it": "Una semplice roulotte per alloggi temporanei."
+    },
+    "home_2_description": {
+      "en": "A regular modest house with basic protection.",
+      "it": "Una normale casetta modesta con protezione di base."
+    },
+    "home_3_description": {
+      "en": "A spacious luxury mansion with a high level of security.",
+      "it": "Una spaziosa villa di lusso con un elevato livello di sicurezza."
+    },
+    "watchtower_1_description": {
+      "en": "An external car lift. Makes it easy to upgrade the underbody of a vehicle.",
+      "it": "Un ponte sollevatore esterno. Facilita i potenziamenti del sottoscocca di un veicolo."
+    },
+    "car_garage_1_description": {
+      "en": "A small garage with a parking place. Additional storage items can be placed here.",
+      "it": "Un piccolo garage con un posto auto. Può ospitare altri contenitori."
+    },
+    "car_garage_2_description": {
+      "en": "A large garage with two parking spaces. Additional storage items can be placed here.",
+      "it": "Un grande garage con due posti auto. Può ospitare altri contenitori."
+    },
+    "workshop_building_1_description": {
+      "en": "An outbuilding for accommodating a large number of additional workbenches.",
+      "it": "Una struttura secondaria che può ospitare molti banchi da lavoro aggiuntivi."
+    },
+    "narco_farm_1_description": {
+      "en": "A small farm hidden from prying eyes.",
+      "it": "Una piccola fattoria al riparo da occhi indiscreti."
+    },
+    "storage_building_1_description": {
+      "en": "An outbuilding for accommodating a large number of additional storage items.",
+      "it": "Una struttura secondaria che può ospitare molti contenitori aggiuntivi."
+    },
+    "meth_lab_1_description": {
+      "en": "A garage reequipped for synthesizing chemical substances. Suitable for processing reagent canisters.",
+      "it": "Un garage riadattato per la sintesi di sostanze chimiche. Adatto alla lavorazione dei fusti di reagenti."
+    },
+    "helicopter_garage_1_description": {
+      "en": "A helicopter landing platform.",
+      "it": "Una piattaforma di atterraggio per elicotteri."
+    },
+    "wall_1_description": {
+      "en": "A low fence to mark the boundaries of the territory.",
+      "it": "Una recinzione bassa per delimitare il territorio."
+    },
+    "wall_2_description": {
+      "en": "A cheap fence made of construction mesh.",
+      "it": "Una recinzione economica in rete da cantiere."
+    },
+    "wall_3_description": {
+      "en": "A regular fence made of metal sheets.",
+      "it": "Una normale recinzione in lamiera."
+    },
+    "wall_4_description": {
+      "en": "A sturdy fence made of concrete and stone.",
+      "it": "Una solida recinzione in cemento e pietra."
+    },
+    "defense_module_1_description": {
+      "en": "Increases the structure's defense level when installed in a Security System slot.",
+      "it": "Aumenta il livello di difesa della struttura quando viene installato in uno slot del sistema di sicurezza."
+    },
+    "defense_module_2_description": {
+      "en": "Increases the structure's defense level when installed in a Security System slot. Can be bartered.",
+      "it": "Aumenta il livello di difesa della struttura quando viene installato in uno slot del sistema di sicurezza. Si può barattare."
+    },
+    "location_alarm_1_description": {
+      "en": "Can be placed in the structure's Security System slot and notifies all players in the location when breaching begins.",
+      "it": "Si installa nello slot del sistema di sicurezza della struttura e avvisa tutti i giocatori presenti nella zona quando inizia un’effrazione."
+    },
+    "personal_alarm_1_description": {
+      "en": "Can be placed in the structure's Security System slot and notifies the owner when breaching begins.",
+      "it": "Si installa nello slot del sistema di sicurezza della struttura e avvisa il proprietario quando inizia un’effrazione."
+    },
+    "clan_alarm_1_description": {
+      "en": "Can be placed in the structure's Security System slot and notifies the owner and their entire clan when breaching begins.",
+      "it": "Si installa nello slot del sistema di sicurezza della struttura e avvisa il proprietario e tutto il suo clan quando inizia un’effrazione."
+    },
+    "shelving_1_description": {
+      "en": "A small shelving unit for cargo storage.",
+      "it": "Una piccola scaffalatura per conservare i Cargo."
+    },
+    "storage_4_description": {
+      "en": "A small cabinet for storing items.",
+      "it": "Un piccolo armadio per riporre gli oggetti."
+    },
+    "cargo_open_workbench_1_description": {
+      "en": "A workbench with tools for opening cargo.",
+      "it": "Un banco da lavoro con attrezzi per aprire i Cargo."
+    },
+    "cargo_open_workbench_lab_table_1_description": {
+      "en": "An equipped workbench for processing and crushing finished crystals into small pieces.",
+      "it": "Un banco attrezzato per lavorare i cristalli finiti e frantumarli in piccoli pezzi."
+    },
+    "collection_table_description": {
+      "en": "When you pack a collection, you receive cargo that can be sold to the Smuggler.",
+      "it": "Quando confezioni una Collection, ricevi un Cargo che puoi vendere allo Smuggler."
+    },
+    "first_aid_cabinet_1_description": {
+      "en": "A wall-mounted first aid cabinet that allows you to heal and respawn next to it.",
+      "it": "Un armadietto di primo soccorso a parete che ti permette di curarti e di rinascere accanto a esso."
+    },
+    "cargo_charge_workbench_lab_freezer_1_description": {
+      "en": "A specialized deep freezer for converting liquid into a solid crystalline structure.",
+      "it": "Un congelatore specializzato che trasforma il liquido in una struttura cristallina solida."
+    },
+    "cargo_exchange_workbench_1_description": {
+      "en": "Allows you to repack contraband cargo from Looty Bay, Lenny’s Motel, or the Distribution Center into more expensive cargo for sale.",
+      "it": "Permette di riconfezionare i Cargo di contrabbando provenienti da Looty Bay, dal Lenny’s Motel o dal Distribution Center in carichi di maggior valore da vendere."
+    },
+    "shelving_2_description": {
+      "en": "A medium shelving unit for cargo storage.",
+      "it": "Una scaffalatura media per conservare i Cargo."
+    },
+    "storage_5_description": {
+      "en": "A medium cabinet for storing items.",
+      "it": "Un armadio medio per riporre gli oggetti."
+    },
+    "shelving_4_description": {
+      "en": "A small rack for storing cargo. A Master Key is required to unlock it.",
+      "it": "Un piccolo scaffale per conservare i Cargo. Per aprirlo serve una Master Key."
+    },
+    "storage_1_description": {
+      "en": "A small safe for storing items. A Master Key is required to unlock it.",
+      "it": "Una piccola cassaforte per riporre gli oggetti. Per aprirla serve una Master Key."
+    },
+    "cargo_charge_workbench_garden_bed_description": {
+      "en": "A reinforced cultivation table for growing large plants.",
+      "it": "Un tavolo da coltivazione rinforzato per far crescere piante di grandi dimensioni."
+    },
+    "item_cargo_production_workbench_1_description": {
+      "en": "An industrial reactor for synthesizing reagents into a concentrated liquid for subsequent crystallization.",
+      "it": "Un reattore industriale che trasforma i reagenti in un liquido concentrato destinato alla successiva cristallizzazione."
+    },
+    "storage_6_description": {
+      "en": "A large cabinet for storing items.",
+      "it": "Un grande armadio per riporre gli oggetti."
+    },
+    "shelving_3_description": {
+      "en": "A large shelving unit for cargo storage.",
+      "it": "Una grande scaffalatura per conservare i Cargo."
+    },
+    "storage_2_description": {
+      "en": "A medium safe for storing items. A Master Key is required to unlock it.",
+      "it": "Una cassaforte media per riporre gli oggetti. Per aprirla serve una Master Key."
+    },
+    "shelving_5_description": {
+      "en": "A medium rack for storing cargo. A Master Key is required to unlock it.",
+      "it": "Uno scaffale medio per conservare i Cargo. Per aprirlo serve una Master Key."
+    },
+    "cargo_charge_workbench_lab_freezer_2_description": {
+      "en": "A specialized deep freezer for converting liquid into a solid crystalline structure.",
+      "it": "Un congelatore specializzato che trasforma il liquido in una struttura cristallina solida."
+    },
+    "item_cargo_production_workbench_2_description": {
+      "en": "An industrial reactor for synthesizing reagents into a concentrated liquid for subsequent crystallization. Allows you to produce even more, even faster.",
+      "it": "Un reattore industriale che trasforma i reagenti in un liquido concentrato destinato alla successiva cristallizzazione. Permette di produrre ancora di più e più velocemente."
+    },
+    "storage_3_description": {
+      "en": "A large safe for storing items. A Master Key is required to unlock it.",
+      "it": "Una grande cassaforte per riporre gli oggetti. Per aprirla serve una Master Key."
+    },
+    "shelving_6_description": {
+      "en": "A large rack for storing cargo. A Master Key is required to unlock it.",
+      "it": "Un grande scaffale per conservare i Cargo. Per aprirlo serve una Master Key."
+    },
+    "cargo_charge_workbench_lab_freezer_3_description": {
+      "en": "A specialized deep freezer for converting liquid into a solid crystalline structure.",
+      "it": "Un congelatore specializzato che trasforma il liquido in una struttura cristallina solida."
+    },
+    "item_cargo_production_workbench_3_description": {
+      "en": "An industrial reactor for synthesizing reagents into a concentrated liquid for subsequent crystallization. Provides maximum production speed and volume.",
+      "it": "Un reattore industriale che trasforma i reagenti in un liquido concentrato destinato alla successiva cristallizzazione. Offre velocità e volume di produzione massimi."
+    },
+    "fan_1_description": {
+      "en": "A device for air circulation in a room. Can be placed on a Grow Table.",
+      "it": "Un dispositivo che fa circolare l’aria nella stanza. Si può installare su un Grow Table."
+    },
+    "water_pump_2_description": {
+      "en": "A device for water supply and circulation. Can be placed on a Grow Table.",
+      "it": "Un dispositivo per l’alimentazione e la circolazione dell’acqua. Si può installare su un Grow Table."
+    },
+    "lab_speed_1_description": {
+      "en": "Accelerates substance processing and optimizes cooling, increasing overall system performance. Installed in an Industrial Freezer.",
+      "it": "Accelera la lavorazione delle sostanze e ottimizza il raffreddamento, migliorando le prestazioni complessive del sistema. Si installa in un Industrial Freezer."
+    },
+    "lab_speed_2_description": {
+      "en": "A substance with high thermal conductivity. Accelerates cooling and helps maintain ultra-low temperatures. Installed in an Industrial Freezer.",
+      "it": "Una sostanza ad alta conducibilità termica. Accelera il raffreddamento e aiuta a mantenere temperature estremamente basse. Si installa in un Industrial Freezer."
+    },
+    "uv_lamp_3_description": {
+      "en": "A light source that accelerates plant growth. Can be placed on a Grow Table.",
+      "it": "Una fonte luminosa che accelera la crescita delle piante. Si può installare su un Grow Table."
+    },
+    "cargo_exchange_workbench_speedup_upgrade_1_description": {
+      "en": "Can be placed on a Contraband Workbench.",
+      "it": "Si può installare su una Contraband Workbench."
+    },
+    "cargo_exchange_workbench_additional_slot_description": {
+      "en": "A box of tools to expand Contraband Workbench slots.",
+      "it": "Una cassetta degli attrezzi per aumentare gli slot della Contraband Workbench."
+    },
+    "lab_slot_1_description": {
+      "en": "Ensures precise dosage of raw materials and prepares crystals for further crushing and packaging. Installed on a Lab Bench.",
+      "it": "Garantisce un dosaggio preciso delle materie prime e prepara i cristalli per la successiva frantumazione e il confezionamento. Si installa su un Lab Bench."
+    },
+    "cargo_open_workbench_toolbox_1_description": {
+      "en": "A set that includes everything you need to open cargo. Will speed up your work a little. This set can be used to improve a Cargo Workbench.",
+      "it": "Un set con tutto il necessario per aprire i Cargo. Velocizza leggermente il lavoro. Si può usare per potenziare una Cargo Workbench."
+    },
+    "cargo_open_workbench_circular_saw_1_description": {
+      "en": "A circular saw for faster cargo opening. This tool can be used to upgrade a Cargo Workbench.",
+      "it": "Una sega circolare per aprire più velocemente i Cargo. Si può usare per potenziare una Cargo Workbench."
+    },
+    "cargo_open_workbench_plasma_cutter_1_description": {
+      "en": "An efficient tool for opening cargo. This tool can be used to upgrade a Cargo Workbench.",
+      "it": "Un attrezzo efficiente per aprire i Cargo. Si può usare per potenziare una Cargo Workbench."
+    },
+    "cargo_open_workbench_slot_1_description": {
+      "en": "A stationary mechanical vise to expand Cargo Workbench slots.",
+      "it": "Una morsa meccanica fissa per aumentare gli slot della Cargo Workbench."
+    },
+    "item_cargo_production_workbench_upgrade_engine_1_description": {
+      "en": "An industrial engine for a Chemical Reactor. Slightly increases the chance of getting higher quality crystals.",
+      "it": "Un motore industriale per il Chemical Reactor. Aumenta leggermente la probabilità di ottenere cristalli di qualità superiore."
+    },
+    "item_cargo_production_workbench_upgrade_thermometer_1_description": {
+      "en": "A high-precision sensor for the Chemical Reactor. Significantly increases the chance of getting higher quality crystals.",
+      "it": "Un sensore ad alta precisione per il Chemical Reactor. Aumenta sensibilmente la probabilità di ottenere cristalli di qualità superiore."
+    },
+    "item_cargo_production_workbench_upgrade_converter_1_description": {
+      "en": "A chemical converter for the Chemical Reactor. Greatly increases the chance of getting higher quality crystals.",
+      "it": "Un convertitore chimico per il Chemical Reactor. Aumenta notevolmente la probabilità di ottenere cristalli di qualità superiore."
+    },
+    "collection_upgrade_1_description": {
+      "en": "A document with a list of additional items for the Collection Table.",
+      "it": "Un documento con l’elenco degli oggetti aggiuntivi per il Collection Table."
+    },
+    "collection_upgrade_2_description": {
+      "en": "A document with a list of special items for the Collection Table.",
+      "it": "Un documento con l’elenco degli oggetti speciali per il Collection Table."
+    },
+    "collection_upgrade_3_description": {
+      "en": "A folder with a list of unique items for the Collection Table.",
+      "it": "Una cartella con l’elenco degli oggetti unici per il Collection Table."
+    },
+    "money_workbench_speedup_1_description": {
+      "en": "A banknote counting machine. Can be placed on the Laundering Desk.",
+      "it": "Una macchina conta banconote. Si può installare sul Laundering Desk."
+    },
+    "poker_chips_1_description": {
+      "en": "Can be cashed out at Lenny's Motel.",
+      "it": "Si possono convertire in contanti al Lenny’s Motel."
+    },
+    "cargo_alcohol_grade_1_description": {
+      "en": "Damaged packaging with suspicious contents. Can be repacked at a Contraband Workbench.",
+      "it": "Un pacco danneggiato dal contenuto sospetto. Si può riconfezionare su una Contraband Workbench."
+    },
+    "cargo_carparts_description": {
+      "en": "These crates contain a lot of spare parts. Can be opened at a Cargo Workbench.",
+      "it": "Queste casse contengono molti pezzi di ricambio. Si possono aprire su una Cargo Workbench."
+    },
+    "cargo_electronics_description": {
+      "en": "These crates contain a lot of electronics. Can be opened at a Cargo Workbench.",
+      "it": "Queste casse contengono molti dispositivi elettronici. Si possono aprire su una Cargo Workbench."
+    },
+    "cargo_equip_description": {
+      "en": "These crates contain a lot of equipment. Can be opened at a Cargo Workbench.",
+      "it": "Queste casse contengono molto equipaggiamento. Si possono aprire su una Cargo Workbench."
+    },
+    "cargo_jewelry_description": {
+      "en": "These crates contain a lot of jewelry. Can be opened at a Cargo Workbench.",
+      "it": "Queste casse contengono molti gioielli. Si possono aprire su una Cargo Workbench."
+    },
+    "cargo_medicine_description": {
+      "en": "These crates contain a lot of medications. Can be opened at a Cargo Workbench.",
+      "it": "Queste casse contengono molti medicinali. Si possono aprire su una Cargo Workbench."
+    },
+    "cargo_minimarket_description": {
+      "en": "These crates contain a lot of alcohol. Can be opened at a Cargo Workbench.",
+      "it": "Queste casse contengono molti alcolici. Si possono aprire su una Cargo Workbench."
+    },
+    "cargo_cashbag_description": {
+      "en": "There's a hefty sum inside, but the bag must be opened using a special workbench to avoid triggering the dye pack.",
+      "it": "Dentro c’è una bella somma, ma la borsa va aperta su un banco apposito per evitare che scatti il dispositivo macchia-banconote."
+    },
+    "cargo_suitcase_description": {
+      "en": "A suitcase with personal belongings. Can be opened at a Cargo Workbench.",
+      "it": "Una valigia con effetti personali. Si può aprire su una Cargo Workbench."
+    },
+    "cargo_alcohol_grade_2_description": {
+      "en": "Cheap booze in nice packaging. Can be sold in Looty Bay for more than it's actually worth just because it looks presentable.",
+      "it": "Alcol da poco in una bella confezione. A Looty Bay si può vendere a più di quanto valga davvero, solo perché si presenta bene."
+    },
+    "cargo_alcohol_grade_3_description": {
+      "en": "Cheap booze in luxurious packaging. Can be sold in Looty Bay for more than it's actually worth just because it looks presentable.",
+      "it": "Alcol da poco in una confezione di lusso. A Looty Bay si può vendere a più di quanto valga davvero, solo perché si presenta bene."
+    },
+    "cargo_safe_description": {
+      "en": "Such safes are usually used to store jewelry and other valuables. Can be opened at a Cargo Workbench.",
+      "it": "In queste casseforti si custodiscono di solito gioielli e altri oggetti di valore. Si possono aprire su una Cargo Workbench."
+    },
+    "cargo_safe_legendary_description": {
+      "en": "These safes are usually used to store the most expensive jewelry. Can be opened at a Cargo Workbench.",
+      "it": "In queste casseforti si custodiscono di solito i gioielli più costosi. Si possono aprire su una Cargo Workbench."
+    },
+    "cargo_statue_description": {
+      "en": "A rare gold statue of an animal. Valuable collector's item. Worth selling.",
+      "it": "Una rara statua d’oro raffigurante un animale. Un prezioso oggetto da collezione. Vale la pena venderla."
+    },
+    "cargo_weapon_box_1_description": {
+      "en": "Contraband weapons. Can be opened at a Cargo Workbench.",
+      "it": "Armi di contrabbando. Il carico si può aprire su una Cargo Workbench."
+    },
+    "valuable_cargo_1_description": {
+      "en": "Can be opened at a Cargo Workbench.",
+      "it": "Si può aprire su una Cargo Workbench."
+    },
+    "cargo_drugbag_description": {
+      "en": "A bag stuffed with packages of Powder. Someone in Looty Bay will pay good money for it.",
+      "it": "Una borsa piena di pacchetti di Powder. Qualcuno a Looty Bay la pagherà bene."
+    },
+    "cargo_drugbag_1_description": {
+      "en": "A bag stuffed with packages of pure Powder. More valuable than basic Powder.",
+      "it": "Una borsa piena di pacchetti di Pure Powder. Vale più del Powder di base."
+    },
+    "cargo_drugbag_2_description": {
+      "en": "A bag stuffed with packages of perfect Powder. Impeccably produced, top-quality stuff. Paid for accordingly, at the highest price.",
+      "it": "Una borsa piena di pacchetti di Perfect Powder. Un prodotto impeccabile e di altissima qualità, pagato di conseguenza al prezzo più alto."
+    },
+    "cargo_soft_crystal_1_description": {
+      "en": "A highly purified concentrated solution. Requires freezing in an Industrial Freezer to stabilize its structure.",
+      "it": "Una soluzione concentrata altamente purificata. Per stabilizzarne la struttura è necessario congelarla in un Industrial Freezer."
+    },
+    "cargo_bush_growing_1_description": {
+      "en": "An exotic plant that requires time and care to develop its valuable qualities. Grown in a Grow Room.",
+      "it": "Una pianta esotica che richiede tempo e cure per sviluppare le sue preziose qualità. Si coltiva in una Grow Room."
+    },
+    "reagent_cargo_description": {
+      "en": "Used for making crystals at a Chemical Lab.",
+      "it": "Serve a produrre cristalli in un Chemical Lab."
+    },
+    "cargo_bush_mature_1_description": {
+      "en": "A fully matured plant ready for harvesting. Has a recognizable aroma to it.",
+      "it": "Una pianta completamente matura e pronta per il raccolto. Ha un aroma inconfondibile."
+    },
+    "cargo_hard_crystal_1_description": {
+      "en": "Valuable as is, but can also be packaged at a Lab Bench for retail sale.",
+      "it": "Ha già valore così com’è, ma si può anche confezionare su un Lab Bench per la vendita al dettaglio."
+    },
+    "cargo_soft_crystal_2_description": {
+      "en": "A highly purified concentrated solution. Requires freezing in an Industrial Freezer to stabilize its structure.",
+      "it": "Una soluzione concentrata altamente purificata. Per stabilizzarne la struttura è necessario congelarla in un Industrial Freezer."
+    },
+    "cargo_reagents_2_description": {
+      "en": "Used for making higher quality crystals at a Chemical Lab.",
+      "it": "Serve a produrre cristalli di qualità superiore in un Chemical Lab."
+    },
+    "cargo_hard_crystal_2_description": {
+      "en": "Valuable as is, but can also be packaged at a Lab Bench for retail sale.",
+      "it": "Ha già valore così com’è, ma si può anche confezionare su un Lab Bench per la vendita al dettaglio."
+    },
+    "cargo_soft_crystal_3_description": {
+      "en": "A highly purified concentrated solution. Requires freezing in an Industrial Freezer to stabilize its structure.",
+      "it": "Una soluzione concentrata altamente purificata. Per stabilizzarne la struttura è necessario congelarla in un Industrial Freezer."
+    },
+    "cargo_hard_crystal_3_description": {
+      "en": "Valuable as is, but can also be packaged at a Lab Bench for retail sale.",
+      "it": "Ha già valore così com’è, ma si può anche confezionare su un Lab Bench per la vendita al dettaglio."
+    },
+    "collection_reward_cargo_description": {
+      "en": "A collection of common items. A complete collection is worth more than individual items. Can be sold for a decent price.",
+      "it": "Una collezione di oggetti comuni. La collezione completa vale più dei singoli oggetti. Si può vendere a un prezzo discreto."
+    },
+    "collection_reward_cargo_3_description": {
+      "en": "A collection of rare items is more valuable than a collection of common items. A complete collection is worth more than individual items. Can be sold for a high price.",
+      "it": "Una collezione di oggetti rari vale più di una di oggetti comuni. La collezione completa vale più dei singoli oggetti. Si può vendere a un prezzo elevato."
+    },
+    "collection_reward_cargo_4_description": {
+      "en": "A collection of the most valuable, unique items. A complete collection is worth more than individual items. Can be sold for a very high price.",
+      "it": "Una collezione degli oggetti più preziosi e unici. La collezione completa vale più dei singoli oggetti. Si può vendere a un prezzo molto elevato."
+    },
+    "police_car_description": {
+      "en": "A law enforcement officer in a crime-ridden city.",
+      "it": "Un agente delle forze dell’ordine in una città infestata dal crimine."
+    },
+    "police_car_wild_description": {
+      "en": "A wild muscle car built for high-speed chases. Combines the power of a V8 with the fury of the law.",
+      "it": "Una muscle car indomabile, nata per gli inseguimenti ad alta velocità. Unisce la potenza di un V8 alla furia della legge."
+    },
+    "police_car_outrider_description": {
+      "en": "A rugged SUV built for any terrain. Can forge a path where there are no roads.",
+      "it": "Un SUV robusto, costruito per ogni terreno. Si fa strada anche dove le strade non ci sono."
+    },
+    "car_fukurou_spark_description": {
+      "en": "It's faster than walking, though.",
+      "it": "È comunque più veloce che andare a piedi."
+    }
+  },
+  "characteristics": {
+    "belt_slot_count": {
+      "en": "Pocket Count",
+      "it": "Numero di tasche"
+    },
+    "stat_slot_count": {
+      "en": "Inventory Slots",
+      "it": "Slot inventario"
+    },
+    "stat_healing_amount": {
+      "en": "Healing Amount",
+      "it": "Cura"
+    },
+    "stat_effect_regenerate_amount": {
+      "en": "Recovery",
+      "it": "Rigenerazione"
+    },
+    "stat_effect_duration": {
+      "en": "Duration",
+      "it": "Durata"
+    },
+    "defense_block_decoder_offense_stat_name": {
+      "en": "Breaching",
+      "it": "Effrazione"
+    },
+    "defense_block_module_defense_stat_name": {
+      "en": "Defense",
+      "it": "Difesa"
+    },
+    "armor_resistance": {
+      "en": "Resistance",
+      "it": "Resistenza"
+    },
+    "stat_armor_restore_name": {
+      "en": "Armor Recovery",
+      "it": "Ripristino armatura"
+    },
+    "stat_damage": {
+      "en": "Body/Head Damage",
+      "it": "Danno corpo/testa"
+    },
+    "stat_shot_speed": {
+      "en": "Fire Rate",
+      "it": "Cadenza di fuoco"
+    },
+    "stat_magazine": {
+      "en": "Magazine Size",
+      "it": "Capacità caricatore"
+    },
+    "bush_growth_rate": {
+      "en": "Bush growth speed",
+      "it": "Velocità di crescita delle piante"
+    },
+    "freezer_freezing_rate": {
+      "en": "Freezer freezing speed",
+      "it": "Velocità di congelamento"
+    },
+    "laundering_speed_tooltip": {
+      "en": "Laundering speed",
+      "it": "Velocità di riciclaggio"
+    },
+    "cargo_open_workbench_upgrade_additional_slot_stat_name": {
+      "en": "Cargo Slot",
+      "it": "Slot Cargo"
+    },
+    "cargo_open_workbench_upgrade_speed_up_stat_name": {
+      "en": "Cargo opening speed boost",
+      "it": "Bonus velocità di apertura Cargo"
+    },
+    "cargo_exchange_workbench_upgrade_speedup_name": {
+      "en": "Repacking speed",
+      "it": "Velocità di riconfezionamento"
+    },
+    "cargo_exchange_workbench_upgrade_additional_name": {
+      "en": "Cargo Slot",
+      "it": "Slot Cargo"
+    },
+    "car_upgrade_max_speed": {
+      "en": "Max Speed",
+      "it": "Velocità massima"
+    },
+    "car_upgrade_controllability": {
+      "en": "Handling",
+      "it": "Maneggevolezza"
+    },
+    "car_upgrade_acceleration": {
+      "en": "Acceleration",
+      "it": "Accelerazione"
+    }
+  },
+  "supplementary": {
+    "trunk": {
+      "en": "Trunk slots",
+      "it": "Celle bagagliaio"
+    },
+    "cargo": {
+      "en": "Cargo slots",
+      "it": "Slot Cargo"
+    },
+    "grip": {
+      "en": "Cornering grip · front / rear",
+      "it": "Aderenza in curva · ant. / post."
+    },
+    "brakes": {
+      "en": "Locked-wheel grip · front / rear",
+      "it": "Aderenza a ruote bloccate · ant. / post."
+    },
+    "area": {
+      "en": "In-game radius",
+      "it": "Raggio di gioco"
+    },
+    "delay": {
+      "en": "In-game delay",
+      "it": "Attesa di gioco"
+    },
+    "capacity": {
+      "en": "Armor points",
+      "it": "Punti armatura"
+    },
+    "collection": {
+      "en": "Collection slot",
+      "it": "Slot Collection"
+    },
+    "lab": {
+      "en": "Lab Table slots",
+      "it": "Slot Lab Table"
+    },
+    "radio": {
+      "en": "Police Radio",
+      "it": "Radio della polizia"
+    },
+    "quality": {
+      "en": "Quality chance",
+      "it": "Probabilità di qualità superiore"
+    },
+    "alarm": {
+      "en": "Alarm recipients",
+      "it": "Destinatari dell’allarme"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "settlementsPerDistrict": 51,
+  "contrabandBonusByTier": [0.1, 0.2, 0.3],
+  "districts": [
+    {"name":"Rustvale","tier":1,"buildings":["Arms Factory"]},
+    {"name":"Fairfield","tier":1,"buildings":["Bunker","Gear Factory"]},
+    {"name":"Dustbowl","tier":1,"buildings":["Bunker","Gear Factory","Arms Factory"]},
+    {"name":"Redstone","tier":1,"buildings":["Arms Factory"]},
+    {"name":"Loneford","tier":1,"buildings":["Gear Factory","Bunker"]},
+    {"name":"Cascadas","tier":1,"buildings":["Gear Factory","Arms Factory"]},
+    {"name":"Fallrock","tier":2,"buildings":["Arms Factory","Gear Factory","Abandoned Checkpoint","Bunker"]},
+    {"name":"Rivertown","tier":2,"buildings":["Reservoir","Bunker","Laboratory"]},
+    {"name":"El Peso","tier":2,"buildings":["Arms Factory","Laboratory","Abandoned Checkpoint"]},
+    {"name":"Highlands","tier":3,"buildings":["Abandoned Checkpoint","Laboratory","Black Market","Arms Factory","Reservoir","Bunker"]}
+  ]
+}

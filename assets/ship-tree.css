@@ -1,0 +1,42 @@
+#shipments .branches [data-all-ships]{grid-column:1/-1;justify-content:center;padding-block:6px}
+.branches [data-all-ships] span{display:flex;align-items:center;gap:12px}
+#shipments .tree-space{margin:auto}
+.tree-viewport{display:flex;touch-action:pan-x pan-y}
+.tree-space{flex:none}
+.tree-stage>svg,.branch-wires svg{stroke:#739180;stroke-width:4;fill:none;position:absolute;inset:0;pointer-events:none}
+.tree-stage .branch-wires line{stroke:#abbd87;stroke-width:6}
+#shipments button.tree-hub,.tree-center{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);padding:0;border:none;background:transparent;overflow:visible}
+#shipments button.tree-hub{width:var(--art-width);height:var(--art-height)}
+.tree-hub img,.tree-center img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 8px #0007)}
+.tree-hub span,.tree-center b{position:absolute;z-index:2;left:50%;transform:translate(-50%,-50%);top:calc(50% + var(--title-offset));border:4px solid #97b768;border-radius:20px;white-space:nowrap;background:#1f301e;color:var(--lime);font-weight:bold;font-size:var(--caption-size);line-height:1.15;padding:12px 25px}
+.tree-center b{top:100%;color:#ffe0ac;border-color:#deb583;background:#2c231a}
+#shipments button.tree-hub:is(:hover,:focus-visible) span{color:#17210f;background:var(--lime)}
+.node-cell{cursor:pointer}
+.tree-stage.overview-tree .node-cell{height:188px;display:grid;align-content:center;justify-items:center}
+.tree-stage.overview-tree .ship-node{padding:0;display:grid;place-items:center;width:var(--item-size);margin:auto;height:var(--item-size);overflow:hidden;border-width:5px;border-radius:27px}
+.tree-stage.overview-tree .ship-node .node-id{display:block;width:100%;height:100%}
+.tree-stage.overview-tree .node-id .object-link{display:block;width:100%;height:100%;max-width:none}
+.tree-stage.overview-tree .object-link .pic{width:100%;height:100%;border-radius:18px;border-bottom-width:14px}
+.tree-stage.overview-tree .object-link img{width:95%;height:95%;max-width:100%;max-height:100%;object-fit:contain}
+.tree-stage.overview-tree .ship-node>:not(.node-id),.overview-tree .node-id button,.overview-tree .node-id .object-link>:not(.pic){display:none}
+.tree-stage.overview-tree .node-id .object-link{pointer-events:none}
+.tree-stage.overview-tree .ship-node.path,.tree-stage.overview-tree .ship-node.goal{box-shadow:0 0 0 10px var(--lime)}
+.tree-stage.overview-tree .ship-node.unlocked{border-color:var(--mint)}
+.tree-stage.overview-tree .ship-node.suspended{opacity:.42;border-style:dashed}
+.tree-stage.overview-tree svg{stroke-width:12px}
+.tree-stage.overview-tree svg .hot{stroke-width:14px}
+#shipments .tree-stage.overview-tree .node-cell:hover .ship-node{border-color:#f6ffbb}
+.branch-wires .entry-hot{stroke:var(--lime)}
+.tree-stage.overview-tree .node-id,.tree-stage.overview-tree .node-id .object-link{min-height:0;overflow:hidden}
+.tree-stage.overview-tree .node-id .object-link .pic{max-height:100%}
+.tree-stage .tree-hub{z-index:1}
+.tree-stage .tree-center{z-index:2}
+.tree-viewport:focus-visible{outline:2px solid var(--lime)}
+@media(max-width:600px){.tree-viewport:has(.mini-tree){height:310px}}
+#shipments .board:is(:fullscreen,.expanded-tree){position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;max-width:none;min-width:0;background:#101714;padding:12px}
+#shipments .board:is(:fullscreen,.expanded-tree) .tree-viewport{flex:1;height:auto;min-height:0}
+#shipments .board:is(:fullscreen,.expanded-tree) .path-strip{max-height:20vh;overflow:auto}
+#shipments .board:is(:fullscreen,.expanded-tree) .source{margin-bottom:0}
+.tree-switch{display:none}
+#shipments .board:is(:fullscreen,.expanded-tree) .tree-switch{display:block;width:auto;max-width:100%;font-size:13px}
+@media(max-height:520px){#shipments .board:is(:fullscreen,.expanded-tree) .source{display:none}}

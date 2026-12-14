@@ -1,0 +1,96 @@
+{
+  "acquired": "2026-12-13",
+  "reviewed": "2026-12-13",
+  "source": "https://robrun.kulink.app/wiki/cars/",
+  "status": "Community Reported",
+  "version": null,
+  "clientBuild": "27283535",
+  "speedSeries": [
+    "Stock",
+    "ECU 1",
+    "ECU 2",
+    "ECU 3"
+  ],
+  "speed": {
+    "vehicle-fukurou-tensa": [
+      23.25,
+      24.35,
+      24.95,
+      25.45
+    ],
+    "vehicle-longhorn-titan": [
+      24.5,
+      25.9,
+      26.55,
+      27.25
+    ],
+    "vehicle-longhorn-wild": [
+      29.4,
+      31.15,
+      32,
+      32.9
+    ],
+    "vehicle-longhorn-van": [
+      21,
+      22.3,
+      22.75,
+      23.5
+    ],
+    "vehicle-royal-e": [
+      25.4,
+      27,
+      27.9,
+      28.7
+    ],
+    "vehicle-royal-j": [
+      24.9,
+      26.5,
+      27.4,
+      28.2
+    ],
+    "vehicle-buletti-soltempra": [
+      32,
+      33.9,
+      34.9,
+      35.8
+    ]
+  },
+  "slotIds": {
+    "Radio": 1,
+    "ECU": 3,
+    "Turbo": 4,
+    "Intercooler": 5,
+    "Freni": 7,
+    "Sterzo": 8,
+    "Bagagliaio": 9,
+    "Portacarichi": 10
+  },
+  "drivingReview": {
+    "reviewed": "2026-12-13",
+    "sourceChecked": "2026-12-08",
+    "status": "Community Reported",
+    "dataVersion": null,
+    "bars": ["speed", "acceleration", "handling"],
+    "gears": ["drive m/s²", "upshift or maximum km/h"],
+    "tires": ["front", "rear"],
+    "blocked": ["fwBlockFrictionStiffness", "bwBlockFrictionStiffness"],
+    "handling": {"version":"4055","brakeFront":"%","handbrake":"m/s²","reverse":"m/s²","cooldown":"ms","start":"ms"},
+    "units": {"mass":"kg", "shift":"ms", "steering":"°", "wheelbase":"m", "front":"%"},
+    "radio": "police-radio-legendary",
+    "note": "La terna Stock corrisponde al record view della build Steam 27283535. Le altre finiture hanno indici grafici talvolta diversi. Non si trasformano in prestazioni."
+  },
+  "driving": {
+    "vehicle-fukurou-tensa": {"view":"fukurou_tensa_1","mass":1350,"front":100,"tires":[2.34,2.46],"steering":26,"wheelbase":2.92,"shift":100,"bars":[30,40,30],"gears":[[9.2,37],[5.8,63],[2.7,84]],"radio":true,"url":"https://robrun.city/vehicles/fukurou-tensa","tireKey":"fukurou_tensa_1","blocked":[2.34,2.5],"brakeFront":65,"handbrake":2.15,"reverse":8,"cooldown":200,"start":1000},
+    "vehicle-fukurou-spark": {"view":"fukurou_spark_6","mass":1000,"front":100,"tires":[2.22,2.33],"steering":26,"wheelbase":2.62,"shift":150,"bars":[25,30,10],"gears":[[9.2,27],[8.3,46],[5.3,62],[3.1,76]],"radio":false,"url":"https://robrun.city/vehicles/fukurou-spark","tireKey":"fukurou_spark_1","blocked":[2.22,2.25],"brakeFront":66,"handbrake":2.05,"reverse":7,"cooldown":250,"start":1050},
+    "vehicle-longhorn-van": {"view":"longhorn_van_1","mass":2450,"front":16,"tires":[1.84,1.93],"steering":28,"wheelbase":3.71,"shift":200,"bars":[30,20,30],"gears":[[11.1,26],[8,44],[4.9,60],[3,76]],"radio":true,"url":"https://robrun.city/vehicles/longhorn-van","tireKey":"longhorn_van_1","blocked":[1.84,1.71],"brakeFront":62,"handbrake":1.98,"reverse":7.5,"cooldown":300,"start":1150},
+    "vehicle-royal-e": {"view":"royal_e_1","mass":1900,"front":37,"tires":[2.35,2.48],"steering":26,"wheelbase":3.02,"shift":100,"bars":[62,70,50],"gears":[[13.1,32],[9.2,56],[6.2,76],[4,91]],"radio":true,"url":"https://robrun.city/vehicles/royal-e","tireKey":"royal_e_1","blocked":[2.35,2.15],"brakeFront":64,"handbrake":2.09,"reverse":9.5,"cooldown":150,"start":900},
+    "vehicle-royal-j": {"view":"royal_j_1","mass":2100,"front":40,"tires":[2.4,2.53],"steering":26,"wheelbase":3.02,"shift":110,"bars":[65,85,60],"gears":[[13.9,35],[8.6,64],[4.6,90]],"radio":true,"url":"https://robrun.city/vehicles/royal-j","tireKey":"royal_j_1","blocked":[2.4,2.35],"brakeFront":64,"handbrake":2.25,"reverse":9.5,"cooldown":170,"start":900},
+    "vehicle-longhorn-guard": {"view":"police_car_1","mass":1400,"front":40,"tires":[2.35,2.44],"steering":26,"wheelbase":3.04,"shift":100,"bars":[35,40,40],"gears":[[10.1,39],[6.8,63],[7.8,91],[5.7,101]],"radio":false,"url":"https://robrun.city/vehicles/longhorn-guard","tireKey":"police_car_1","blocked":[2.35,2.3],"brakeFront":68,"handbrake":2.42,"reverse":10.5,"cooldown":200,"start":1100},
+    "vehicle-longhorn-outrider": {"view":"police_longhorn_outrider_1","mass":2300,"front":52,"tires":[2.42,2.52],"steering":28,"wheelbase":2.9197,"shift":100,"bars":[50,60,50],"gears":[[11.7,35],[9.7,48],[8.4,68],[5.6,85],[3.5,103]],"radio":false,"url":"https://robrun.city/vehicles/longhorn-outrider","tireKey":"police_longhorn_outrider_1","blocked":[2.42,2.5704],"brakeFront":66,"handbrake":2.2,"reverse":10,"cooldown":220,"start":1000},
+    "vehicle-longhorn-wild-guard": {"view":"police_longhorn_wild_1","mass":1700,"front":0,"tires":[2.31,2.38],"steering":27,"wheelbase":3,"shift":50,"bars":[80,90,20],"gears":[[15.6,35],[7.1,71],[7,115]],"radio":false,"url":"https://robrun.city/vehicles/longhorn-wild-guard","tireKey":"longhorn_wild_1","blocked":[2.31,2.1],"brakeFront":62,"handbrake":1.87,"reverse":10.5,"cooldown":170,"start":850},
+    "vehicle-longhorn-titan": {"view":"longhorn_titan_1","mass":2200,"front":44,"tires":[2.14,2.23],"steering":28,"wheelbase":3.8,"shift":150,"bars":[55,45,60],"gears":[[13.9,26],[10.9,42],[8.1,58],[5.8,73],[4,88]],"radio":true,"url":"https://robrun.city/vehicles/longhorn-titan","tireKey":"longhorn_titan_1","blocked":[2.14,2.15],"brakeFront":64,"handbrake":2.3,"reverse":9,"cooldown":250,"start":1000},
+    "vehicle-longhorn-wild": {"view":"longhorn_wild_1","mass":1700,"front":0,"tires":[2.31,2.38],"steering":27,"wheelbase":3,"shift":120,"bars":[75,90,20],"gears":[[21.2,32],[9.5,68],[5,106]],"radio":true,"url":"https://robrun.city/vehicles/longhorn-wild","tireKey":"longhorn_wild_1","blocked":[2.31,2.1],"brakeFront":62,"handbrake":1.87,"reverse":10.5,"cooldown":170,"start":850},
+    "vehicle-buletti-soltempra": {"view":"buletti_soltempra_1","mass":1500,"front":40,"tires":[2.52,2.63],"steering":25,"wheelbase":2.78,"shift":50,"bars":[90,95,40],"gears":[[13.6,28],[10.2,73],[5.1,115]],"radio":true,"url":"https://robrun.city/vehicles/buletti-soltempra","tireKey":"buletti_soltempra_1","blocked":[2.52,2.49],"brakeFront":60,"handbrake":1.72,"reverse":10,"cooldown":90,"start":800}
+  },
+  "conditions": "Confronto locale. Dati di supporto in data/tuning.json. Nessuna autorizzazione alla redistribuzione presunta."
+}

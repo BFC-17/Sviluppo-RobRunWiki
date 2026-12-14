@@ -1,0 +1,76 @@
+# ROB RUN Wiki · Atlante di Looty Bay
+
+Wiki italiana e strumenti decisionali per il gioco Windows di Kefir, app Steam 4262460. Il catalogo economico usa la versione 0.7.0, build 4055 del 27 novembre 2026. La pagina Fonti e crediti distingue gli aggiornamenti di dicembre dallo snapshot dei prezzi.
+
+## Avvio
+
+Richiede Node.js 22 o successivo. Dalla directory del progetto eseguire il comando seguente.
+
+```powershell
+npm.cmd start
+```
+
+Aprire **http://127.0.0.1:4173/**. Su altri sistemi è disponibile `npm start`. Il server ascolta sull’indirizzo locale. La variabile PORT permette di scegliere un’altra porta. Usare lo stesso indirizzo e la stessa porta per ritrovare i dati personali del browser.
+
+## Durante una sessione
+
+Il logo riporta alla panoramica. Premere `/` per cercare. Timer e Preferiti si aprono dalle scorciatoie in alto o dal menu laterale.
+
+1. Scegliere la Notoriety nei filtri del catalogo, nel riquadro di vendita di una scheda o accanto ai calcolatori. Il livello viene salvato per tutta la wiki. Tutti i livelli affianca i cinque prezzi nel catalogo e apre i confronti contestuali.
+2. Cercare un oggetto con il tasto `/`. La scheda mostra le offerte note, la provenienza, gli utilizzi e le Collection collegate.
+3. Nella Collection Table spuntare «In scorta» oppure inserire la quantità esatta. La disponibilità è condivisa fra i set e resta salvata dopo la chiusura del browser. Aprire «Dove ottenerlo» per consultare i punti di bottino e le fonti.
+4. Nel Cargo Calculator scegliere carico e veicolo. I costi unitari e i minuti si salvano per ciascun Cargo. Le installazioni del garage aggiornano la capacità iniziale. Il capitale può includere lo sblocco cumulativo del veicolo oppure una spesa personale.
+5. Inserire i costi per ciclo in Coltivazione o Laboratorio. La Economy Dashboard permette di ordinare i risultati per investimento, guadagno orario e tempo di rientro.
+6. Avviare i timer di produzione o un timer manuale. Le scadenze assolute consentono di recuperare il tempo rimanente dopo il reload.
+7. Sulla [World Map](http://127.0.0.1:4173/#/mappa/world) selezionare un distretto. Scegliere il numero di un insediamento o filtrare quelli adiacenti a un edificio speciale usando la sua lettera.
+8. In [Shipments](http://127.0.0.1:4173/#/shipments) impostare il profilo e aggiungere i nodi a My Plan. Il pulsante Esporta conserva il piano anche fuori dal browser. Usare lo schermo intero per esplorare i rami e All Shipments per tornare alla vista d’insieme.
+9. Aprire [Confronta armi](http://127.0.0.1:4173/#/confronta-armi) o [Confronta armature](http://127.0.0.1:4173/#/confronta-armature) per selezionare le varianti di gioco. Le stime sono separate dai valori confermati.
+10. Aprire [Expensive Safe](http://127.0.0.1:4173/#/scheda/cargo-expensive-safe-exotic) e selezionare i moduli nella sezione Apertura. La tabella mostra il tempo del singolo carico e il configuratore stima la produzione continua.
+11. In [Compare Vehicles](http://127.0.0.1:4173/#/confronta-veicoli) scegliere da due a quattro configurazioni. È possibile trasferirle dalle schede di auto e potenziamenti, salvarle con un nome, esportarle o copiare il link. Aprire il dettaglio del cambio per confrontare le marce. Un costo parziale segnala un pezzo senza offerta documentata. Per aprire un collegamento locale occorre un’istanza della wiki allo stesso indirizzo.
+12. In [Mappa e luoghi](http://127.0.0.1:4173/#/mappa/world/district-9-23) provare il cambio di area, la ricerca di un oggetto o di una Collection, la misura e la condivisione della vista. Le distanze sono espresse nelle unità dell’area. In Settlement scegliere il gruppo dei lotti per confrontarlo con la propria sessione. La scelta viene conservata separatamente per insediamento.
+
+13. In [Collection](http://127.0.0.1:4173/#/collections) selezionare un’icona per aprire il relativo oggetto. Per il tracker e le ricompense aprire il nome del set.
+14. Al [Motel](http://127.0.0.1:4173/#/mappa/lair/hub-hubbar) espandere Barter per sfogliare tutti gli scambi. Nella scheda [Action Camera Epic completa](http://127.0.0.1:4173/#/scheda/action-camera-epic) sono visibili le due alternative. La scheda [Fan](http://127.0.0.1:4173/#/scheda/fan-uncommon) mostra l’effetto e gli altri moduli di crescita.
+15. Sulla World Map aprire un Settlement numerato e scegliere una delle mappe. In «Riconosci il layout» indicare i numeri dei lotti osservati, aprire un gruppo e salvarlo per la propria partita.
+
+La [guida del terzo aggiornamento](TERZO_GOAL.md) raccoglie formule, mappe, limiti dei dati e controlli sul client. La [guida della revisione](REVISIONE.md) descrive i controlli, le fonti e la manutenzione delle immagini. Consultare anche il [rapporto di copertura](IMAGE_COVERAGE.md).
+
+## Struttura
+
+| Percorso | Contenuto |
+|---|---|
+| data/ | Tabelle JSON aggiornabili, ID stabili, fonti, modificatori e ricette |
+| GOAL.md | Copia integrale dell’obiettivo originale, utilizzabile insieme al checkpoint anche fuori dal thread |
+| src/catalog.js | Caricamento, relazioni, categorie, dizionario italiano e tooltip |
+| src/economy.js | Motore puro di vendita, Collection, Cargo, ROI e cicli |
+| src/production-model.js | Modello dei cicli di coltivazione e produzione virtuale |
+| src/ui.js, src/visuals.js, assets/interface.css | Componenti degli oggetti, rarità e navigazione SVG |
+| assets/rob-run-wiki.svg, assets/theme.css | Marchio con firma by BFC & Doke e colori delle categorie |
+| src/shipments-model.js, src/shipments.js | Grafo, vista a elenco, filtri e piano |
+| src/compare-model.js, src/comparisons.js | Calcoli e grafici delle varianti virtuali di ROB RUN |
+| src/map-model.js, src/maps.js, assets/maps/ | Cartografia locale e ricerca per punto, oggetto o Collection |
+| src/vehicle-model.js, src/garage.js | Slot, calcoli, configuratori e Compare Vehicles |
+| src/workbench-model.js, src/workbench.js | Tempi e capacità del Cargo Workbench |
+| src/falloff.js | Grafici delle singole varianti del videogioco |
+| src/ | Viste e controlli del browser, ricerca e persistenza |
+| assets/ | Stile, illustrazione ufficiale Steam e icone originali |
+| scripts/ | Server locale, strumenti per il client Steam e per Chromium |
+| tests/ | Verifiche delle formule, integrità dei dati e navigazione reale |
+
+Il frontend usa moduli JavaScript nativi e JSON. La wiki funziona come sito statico senza installare pacchetti. Per una traduzione, conservare gli ID e i nomi originali, aggiungere un dizionario parallelo a quello italiano e localizzare le viste e Intl.NumberFormat.
+
+## Verifica
+
+```powershell
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run test:all
+npm.cmd run build
+```
+
+La wiki usa JavaScript nativo. Il lint locale usa il parser di Node, verifica il collegamento dei moduli tramite VM Modules e controlla i riferimenti e i fogli di stile. Node può segnalare l’API sperimentale usata da questa verifica. Il controllo dei tipi valida a esecuzione i dati JSON e le uscite dei modelli, senza compilatore TypeScript. La build crea una copia statica locale in una directory temporanea, verificando i file byte per byte. I diritti di redistribuzione delle immagini restano da controllare.
+
+La prova `npm.cmd run test:identity` è inclusa in `test:all` e controlla la barra, il logo e i prezzi a cinque risoluzioni. La prova funzionale usa un profilo temporaneo di Chrome e un server locale su porta dinamica. CHROME_PATH permette di indicare l’eseguibile. Nel sandbox Windows di sviluppo la prova è stata eseguita con RR_TEST_SINGLE_PROCESS=1 per il profilo temporaneo limitato a localhost.
+
+I progressi verificati, gli interventi aperti e il metodo di calcolo delle percentuali sono in [PROGRESS.md](PROGRESS.md). [ECONOMY.md](ECONOMY.md) contiene le convenzioni di calcolo. [SOURCES.md](SOURCES.md) e [MISSING_DATA.md](MISSING_DATA.md) documentano fonti e limiti. Per la manutenzione consultare [AGENTS.md](AGENTS.md) e [TODO.md](TODO.md).
+

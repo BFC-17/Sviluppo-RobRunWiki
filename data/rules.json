@@ -1,0 +1,151 @@
+{
+  "inventoryColumns": 6,
+  "version": "0.7.0",
+  "build": "4055",
+  "snapshot": "2026-11-27",
+  "nextLevelPoints": [200000,300000,500000,800000,null],
+  "collectionSetup": [20000,59000,150000,350000],
+  "reviewed": "2026-12-11",
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "modifiers": {
+    "cash": [1,1,1,1,1],
+    "fence": [
+      1,
+      1.1,
+      1.2,
+      1.35,
+      1.5
+    ],
+    "smuggler": [
+      1,
+      1.05,
+      1.1,
+      1.15,
+      1.25
+    ]
+  },
+  "slots": [
+    {
+      "name": "Basic",
+      "unlock": null
+    },
+    {
+      "name": "Additional",
+      "unlock": "additional-collection-uncommon"
+    },
+    {
+      "name": "Special",
+      "unlock": "special-collection-epic"
+    },
+    {
+      "name": "Unique",
+      "unlock": "unique-collection-legendary"
+    }
+  ],
+  "sources": {
+    "city": "https://robrunwikijp.com/en/city/",
+    "districts": "https://robrunwikijp.com/en/map/",
+    "settlementBenefits": "https://robrunwikijp.com/en/guides/settlement-benefits/",
+    "settlementNumbers": "https://www.robrun.space/guides/where-to-settle/",
+    "localMaps": "https://robrunwikijp.com/en/places/",
+    "progression": "https://robrunwikijp.com/en/mechanics/notoriety/",
+    "progressionCheck": "https://robrundb.com/guide/notoriety",
+    "steam": "https://store.steampowered.com/app/4262460/ROB_RUN/",
+    "game": "https://robrun.com/en",
+    "items": "https://robrunwikijp.com/en/items/",
+    "compareSource": "https://metaforge.app/rob-run/weapons/compare",
+    "compareLimits": "https://robrunwikijp.com/en/about/",
+    "weapons": "https://robrunwikijp.com/en/weapons/",
+    "gear": "https://robrunwikijp.com/en/gear/",
+    "cargo": "https://robrunwikijp.com/en/cargo/",
+    "vehicles": "https://robrunwikijp.com/en/vehicles/",
+    "vehicleGuide": "https://robrunwikijp.com/en/guides/cars/",
+    "upgrades": "https://robrunbase.com/vehicles",
+    "sets": "https://robrunwikijp.com/en/collections/",
+    "production": "https://robrunwikijp.com/en/production/",
+    "shops": "https://robrunwikijp.com/en/shops/",
+    "metaShipments": "https://metaforge.app/rob-run/shipments",
+    "shipments": "https://robrunwikijp.com/en/shipments/",
+    "places": "https://robrunwikijp.com/en/businesses/",
+    "map": "https://robrun-wiki.online/data/map-points.json",
+    "levels": "https://robrunwiki.com/en/guides/notoriety/",
+    "payout": "https://robrun.city/items/unique-collection-crate",
+    "loot": "https://robrunwiki.com/en/items/category/valuables/",
+    "collectionLoot": "https://robrundb.com/items/"
+  },
+  "production": {
+    "repacking": {
+      "station": "contraband-workbench-uncommon",
+      "input": "cargo-contraband-cargo-uncommon",
+      "output": "cargo-premium-cargo-epic",
+      "districtOutput": "cargo-rarity-cargo-legendary",
+      "minutes": 30,
+      "printers": {"label-printer-uncommon":0.15,"label-printer-legendary":0.25},
+      "toolboxes": {"tool-box-epic":1,"tool-box-legendary":2}
+    },
+    "freezeUpgrades": [
+      {"name":"Improved Evaporator","item":"improved-evaporator-epic","reduction":0.117,"price":100000},
+      {"name":"Quality Refrigerant","item":"quality-refrigerant-legendary","reduction":0.13,"price":250000}
+    ],
+    "labDistrictReduction": 0.2,
+    "powderSeconds": 10,
+    "growMinutes": 60,
+    "harvestSeconds": 5,
+    "growCapacity": 6,
+    "reservoir": {"chance": 0.5, "extraBags": [1, 2]},
+    "yieldRange": [
+      2,
+      4
+    ],
+    "growUpgrades": [
+      {
+        "name": "Fan",
+        "item": "fan-uncommon",
+        "reduction": 0.12,
+        "price": 25000
+      },
+      {
+        "name": "Water Pump",
+        "item": "water-pump-epic",
+        "reduction": 0.14,
+        "price": 70000
+      },
+      {
+        "name": "UV Lamp",
+        "item": "uv-lamp-legendary",
+        "reduction": 0.24,
+        "price": 250000
+      }
+    ],
+    "reactors": [
+      {
+        "rarity": "Uncommon",
+        "minutes": 60,
+        "outputs": 4,
+        "price": 40000,
+        "freezer": 20000
+      },
+      {
+        "rarity": "Epic",
+        "minutes": 53,
+        "outputs": 6,
+        "price": 300000,
+        "freezer": 90000
+      },
+      {
+        "rarity": "Legendary",
+        "minutes": 44.9,
+        "outputs": 8,
+        "price": 700000,
+        "freezer": 250000
+      }
+    ],
+    "freezeMinutes": 60
+  }
+}

@@ -1,0 +1,462 @@
+{
+ "jp-7-mk1-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.009
+  },
+  "url": "https://robrunwikijp.com/en/weapons/jp_7_m_1/"
+ },
+ "jp-7-mk2-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.009
+  },
+  "url": "https://robrunwikijp.com/en/weapons/jp_7_m_2/"
+ },
+ "jp-7-mk3-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.009
+  },
+  "url": "https://robrunwikijp.com/en/weapons/jp_7_m_3/"
+ },
+ "dp-9-mk1-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.25,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.006
+  },
+  "url": "https://robrunwikijp.com/en/weapons/dp_9_m_1/"
+ },
+ "dp-9-mk2-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.15,
+   "Estrazione (s)": 0.25,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.006
+  },
+  "url": "https://robrunwikijp.com/en/weapons/dp_9_m_2/"
+ },
+ "kl-545-mk1-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.3,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.003,
+   "Dispersione mirata max": 0.007
+  },
+  "url": "https://robrunwikijp.com/en/weapons/kl_545_m_1/"
+ },
+ "kl-545-mk2-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.003,
+   "Dispersione mirata max": 0.007
+  },
+  "url": "https://robrunwikijp.com/en/weapons/kl_545_m_2/"
+ },
+ "kl-545-mk3-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.003,
+   "Dispersione mirata max": 0.007
+  },
+  "url": "https://robrunwikijp.com/en/weapons/kl_545_m_3/"
+ },
+ "lm-249-mk2-exotic": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.0015,
+   "Dispersione mirata max": 0.0035
+  },
+  "url": "https://robrunwikijp.com/en/weapons/lmg_m_2/"
+ },
+ "cb45-mk1-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.003,
+   "Dispersione mirata max": 0.0075
+  },
+  "url": "https://robrunwikijp.com/en/weapons/cb_45_m_1/"
+ },
+ "cb45-mk2-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.003,
+   "Dispersione mirata max": 0.0075
+  },
+  "url": "https://robrunwikijp.com/en/weapons/cb_45_m_2/"
+ },
+ "cb45-mk3-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.003,
+   "Dispersione mirata max": 0.0075
+  },
+  "url": "https://robrunwikijp.com/en/weapons/cb_45_m_3/"
+ },
+ "harris-500-mk1-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.015,
+   "Dispersione mirata max": 0.04
+  },
+  "url": "https://robrunwikijp.com/en/weapons/harris_500_m_1/"
+ },
+ "harris-500-mk2-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.015,
+   "Dispersione mirata max": 0.04
+  },
+  "url": "https://robrunwikijp.com/en/weapons/harris_500_m_2/"
+ },
+ "harris-500-mk3-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.015,
+   "Dispersione mirata max": 0.04
+  },
+  "url": "https://robrunwikijp.com/en/weapons/harris_500_m_3/"
+ },
+ "rc-5-56-mk1-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.3,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.0025,
+   "Dispersione mirata max": 0.0065
+  },
+  "url": "https://robrunwikijp.com/en/weapons/rc_556_m_1/"
+ },
+ "rc-5-56-mk2-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.0025,
+   "Dispersione mirata max": 0.0065
+  },
+  "url": "https://robrunwikijp.com/en/weapons/rc_556_m_2/"
+ },
+ "rc-5-56-mk3-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.0025,
+   "Dispersione mirata max": 0.0065
+  },
+  "url": "https://robrunwikijp.com/en/weapons/rc_556_m_3/"
+ },
+ "star-h-mk1-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.3,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.0015,
+   "Dispersione mirata max": 0.0035
+  },
+  "url": "https://robrunwikijp.com/en/weapons/star_h_m_1/"
+ },
+ "star-h-mk2-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.0015,
+   "Dispersione mirata max": 0.0035
+  },
+  "url": "https://robrunwikijp.com/en/weapons/star_h_m_2/"
+ },
+ "star-h-mk3-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.0015,
+   "Dispersione mirata max": 0.0035
+  },
+  "url": "https://robrunwikijp.com/en/weapons/star_h_m_3/"
+ },
+ "sr-reaper-mk1-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.3,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.006
+  },
+  "url": "https://robrunwikijp.com/en/weapons/sr_reaper_m_1/"
+ },
+ "sr-reaper-mk2-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.006
+  },
+  "url": "https://robrunwikijp.com/en/weapons/sr_reaper_m_2/"
+ },
+ "sr-reaper-mk3-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.006
+  },
+  "url": "https://robrunwikijp.com/en/weapons/sr_reaper_m_3/"
+ },
+ "pdw90-mk1-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.009
+  },
+  "url": "https://robrunwikijp.com/en/weapons/pdw_90_m_1/"
+ },
+ "pdw90-mk2-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.009
+  },
+  "url": "https://robrunwikijp.com/en/weapons/pdw_90_m_2/"
+ },
+ "pdw90-mk3-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.009
+  },
+  "url": "https://robrunwikijp.com/en/weapons/pdw_90_m_3/"
+ },
+ "ap-scalar-mk1-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.007
+  },
+  "url": "https://robrunwikijp.com/en/weapons/ap_scalar_m_1/"
+ },
+ "ap-scalar-mk2-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.007
+  },
+  "url": "https://robrunwikijp.com/en/weapons/ap_scalar_m_2/"
+ },
+ "ap-scalar-mk3-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.007
+  },
+  "url": "https://robrunwikijp.com/en/weapons/ap_scalar_m_3/"
+ },
+ "ordr-12-mk1-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.015,
+   "Dispersione mirata max": 0.04
+  },
+  "url": "https://robrunwikijp.com/en/weapons/ordr_12_m_1/"
+ },
+ "ordr-12-mk2-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.015,
+   "Dispersione mirata max": 0.04
+  },
+  "url": "https://robrunwikijp.com/en/weapons/ordr_12_m_2/"
+ },
+ "ordr-12-mk3-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.015,
+   "Dispersione mirata max": 0.04
+  },
+  "url": "https://robrunwikijp.com/en/weapons/ordr_12_m_3/"
+ },
+ "lbr-44-mk1-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.006
+  },
+  "url": "https://robrunwikijp.com/en/weapons/lbr_44_m_1/"
+ },
+ "lbr-44-mk2-epic": {
+  "stats": {
+   "Tempo di mira (s)": 0.15,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.006
+  },
+  "url": "https://robrunwikijp.com/en/weapons/lbr_44_m_2/"
+ },
+ "tag-12k-mk1-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.5,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.015,
+   "Dispersione mirata max": 0.04
+  },
+  "url": "https://robrunwikijp.com/en/weapons/tag_12k_m_1/"
+ },
+ "tag-12k-mk2-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.015,
+   "Dispersione mirata max": 0.04
+  },
+  "url": "https://robrunwikijp.com/en/weapons/tag_12k_m_2/"
+ },
+ "tag-12k-mk3-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.015,
+   "Dispersione mirata max": 0.04
+  },
+  "url": "https://robrunwikijp.com/en/weapons/tag_12k_m_3/"
+ },
+ "drm-14-mk1-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.3,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.001,
+   "Dispersione mirata max": 0.0015
+  },
+  "url": "https://robrunwikijp.com/en/weapons/drm_14_m_1/"
+ },
+ "drm-14-mk2-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.001,
+   "Dispersione mirata max": 0.0015
+  },
+  "url": "https://robrunwikijp.com/en/weapons/drm_14_m_2/"
+ },
+ "drm-14-mk3-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.001,
+   "Dispersione mirata max": 0.0015
+  },
+  "url": "https://robrunwikijp.com/en/weapons/drm_14_m_3/"
+ },
+ "mc-10-mk1-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.009
+  },
+  "url": "https://robrunwikijp.com/en/weapons/mc_10_m_1/"
+ },
+ "mc-10-mk2-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.009
+  },
+  "url": "https://robrunwikijp.com/en/weapons/mc_10_m_2/"
+ },
+ "mc-10-mk3-uncommon": {
+  "stats": {
+   "Tempo di mira (s)": 0.25,
+   "Estrazione (s)": 0.35,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.009
+  },
+  "url": "https://robrunwikijp.com/en/weapons/mc_10_m_3/"
+ },
+ "vulture-50-mk1-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.2,
+   "Estrazione (s)": 0.25,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.006
+  },
+  "url": "https://robrunwikijp.com/en/weapons/vulture_50_m_1/"
+ },
+ "vulture-50-mk2-legendary": {
+  "stats": {
+   "Tempo di mira (s)": 0.15,
+   "Estrazione (s)": 0.25,
+   "Moltiplicatore testa": 1.5,
+   "Dispersione mirata min": 0.002,
+   "Dispersione mirata max": 0.006
+  },
+  "url": "https://robrunwikijp.com/en/weapons/vulture_50_m_2/"
+ }
+}

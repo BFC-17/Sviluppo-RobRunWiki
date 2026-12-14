@@ -1,0 +1,122 @@
+[
+  {
+    "gameKey": "drill_1",
+    "give": [
+      {
+        "item": "action-camera-epic",
+        "quantity": 1
+      },
+      {
+        "item": "usb-hacking-tool-legendary",
+        "quantity": 2
+      },
+      {
+        "item": "cash-uncommon",
+        "quantity": 50000
+      }
+    ],
+    "receive": {
+      "item": "drill-legendary",
+      "quantity": 1
+    }
+  },
+  {
+    "gameKey": "glass_cutter_1",
+    "give": [
+      {
+        "item": "code-tablet-epic",
+        "quantity": 3
+      }
+    ],
+    "receive": {
+      "item": "glass-cutter-legendary",
+      "quantity": 1
+    }
+  },
+  {
+    "gameKey": "vip_key_1",
+    "give": [
+      {
+        "item": "evidence-epic",
+        "quantity": 20
+      }
+    ],
+    "receive": {
+      "item": "id-card-exotic",
+      "quantity": 1
+    }
+  },
+  {
+    "gameKey": "vip_key_2",
+    "give": [
+      {
+        "item": "deposit-box-keys-legendary",
+        "quantity": 1
+      }
+    ],
+    "receive": {
+      "item": "id-card-exotic-2",
+      "quantity": 1
+    }
+  },
+  {
+    "gameKey": "decoder_1",
+    "give": [
+      {
+        "item": "decoder-uncommon",
+        "quantity": 3
+      },
+      {
+        "item": "cash-uncommon",
+        "quantity": 10000
+      }
+    ],
+    "receive": {
+      "item": "decoder-epic",
+      "quantity": 1
+    }
+  },
+  {
+    "gameKey": "decoder_2",
+    "give": [
+      {
+        "item": "action-camera-epic",
+        "quantity": 1
+      }
+    ],
+    "receive": {
+      "item": "decoder-epic",
+      "quantity": 1
+    }
+  },
+  {
+    "gameKey": "police_badge_1",
+    "give": [
+      {
+        "item": "sergeant-s-badge-uncommon",
+        "quantity": 15
+      }
+    ],
+    "receive": {
+      "item": "lieutenant-s-badge-epic",
+      "quantity": 1
+    }
+  },
+  {
+    "gameKey": "defense_module_2",
+    "give": [
+      {
+        "item": "electronic-fuse-epic",
+        "quantity": 1
+      },
+      {
+        "item": "cash-uncommon",
+        "quantity": 250000
+      }
+    ],
+    "receive": {
+      "item": "electronic-fuse-legendary",
+      "quantity": 1
+    }
+  }
+]

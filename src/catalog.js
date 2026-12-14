@@ -1,0 +1,130 @@
+import {barterIndex} from './barter-model.js';
+const tableNames=['items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
+function recordSources(r){
+  if(r.kind==='set')return ['sets','cargo','payout','levels'];
+  if(r.kind==='place')return ['places','city'];
+  if(r.kind==='vehicle')return ['vehicles','vehicleGuide','upgrades','levels'];
+  const keys=new Set(r.kind==='cargo'?['cargo','levels']:['items','levels']);
+  const section=group(r);
+  if(section==='weapons')keys.add('weapons');
+  if(['armor','equipment'].includes(section))keys.add('gear');
+  if(r.type==='Car upgrade')keys.add('vehicles');
+  if(section==='tables'||r.offers?.some(o=>o.vendorId==='motel-cargo'))keys.add('production');
+  if(r.offers?.some(o=>o.vendorId.startsWith('city-')))keys.add('shops');
+  if(r.shipmentId||r.unlock)keys.add('shipments');
+  if(r.loot)keys.add('loot');
+  return [...keys];
+}
+export async function database(){
+  const data=Object.fromEntries(await Promise.all(tableNames.map(async key=>{
+    const res=await fetch('data/'+key+'.json');if(!res.ok)throw Error(key);
+    return [key,await res.json()];
+  })));
+  const reports=data['collection-loot'];
+  const placesByName=new Map();
+  for(const place of data.locations){
+    place.collectionDrops=[];
+    placesByName.set(place.name,placesByName.has(place.name)?null:place);
+  }
+  for(const item of data.items){
+    item.variant=data['item-variants'][item.id];
+    const report=reports.items[item.id];
+    if(report){
+      const {spots,buildings}=reports.groups[report.group];
+      const entries=buildings.map(([name,count])=>{
+        const place=placesByName.get(name);
+        if(place)place.collectionDrops.push({id:item.id,count});
+        return {name,count,placeId:place?.id};
+      });
+      item.lootReport={spots,buildings:entries,reviewed:reports.reviewed,url:data.rules.sources.collectionLoot+report.slug};
+    }
+    const weapon=data['weapon-details'][item.id];
+    if(weapon){Object.assign(item.stats,weapon.stats);item.reference=weapon.url}
+  }
+  for(const car of data.vehicles)car.base??=data.tuning.find(t=>t.vehicle===car.id)?.base??null;
+  for(const car of data.vehicles){
+    const key=data.items.find(i=>['Car keys','Helicopter keys'].includes(i.type)&&i.id===car.id.slice(8)+'-'+i.rarity.toLowerCase());
+    if(key){car.rarity=key.rarity;car.keyItem=key.id;key.model=car.id}
+  }
+  const kinds={items:'item',cargo:'cargo',vehicles:'vehicle',collections:'set',locations:'place'};
+  for(const [table,kind] of Object.entries(kinds))for(const r of data[table])r.kind=kind;
+  data.all=Object.keys(kinds).flatMap(k=>data[k]);
+  data.byId=new Map(data.all.map(r=>[r.id,r]));
+  data.barterIndex=barterIndex(data.barter,data.byId);
+  for(const node of data.shipments){
+    const target=data.byId.get(node.id);
+    target.shipmentId=node.id;
+    if(node.full)data.byId.get(node.full).shipmentId=node.id;
+  }
+  const vendorsByName=new Map(data.vendors.map(v=>[v.name,v]));
+  const {version,build,snapshot,reviewed}=data.rules;
+  const versionId='game-'+build;
+  data.versions=new Map([[versionId,{id:versionId,version,build,snapshot}]]);
+  data.sources=new Map(Object.entries(data.rules.sources).map(([id,url])=>[id,{id,url}]));
+  const copy=data.descriptions;
+  for(const r of data.all){
+    const text=copy.entries[copy.records[r.id]];
+    if(text){
+      const level=copy.notoriety[r.id];
+      const render=value=>level==null?value:value.replaceAll('{0}',String(level));
+      r.gameDescription={en:render(text.en),it:render(text.it)};
+    }
+    for(const o of r.offers||[])o.vendorId=vendorsByName.get(o.vendor).id;
+    r.provenance={versionId,reviewed:r.reviewed||reviewed,status:r.status||'Community Reported',sources:recordSources(r)};
+  }
+  return data;
+}
+export const sections=[
+  ['Esplora',[['home','⌂','Panoramica'],['economia','↗','Economy Dashboard'],['mappa','⌖','Mappa e luoghi']]],
+  ['Database',[['items','▦','Oggetti'],['collections','▤','Collection'],['cargo','▣','Cargo'],['shipments','','Shipments'],['tables','⊞','Tavoli e postazioni'],['vehicles','◇','Veicoli'],['upgrades','⇧','Potenziamenti'],['weapons','⊕','Armi'],['armor','⬡','Armature'],['equipment','▥','Dotazioni'],['plants','♧','Coltivazione'],['production','◈','Laboratorio']]],
+  ['Strumenti',[['notoriety','◒','Notoriety'],['calcolatore','∑','Cargo Calculator'],['confronta','⇄','Comparatori'],['confronta-armi','','Confronta armi'],['confronta-armature','','Confronta armature'],['confronta-veicoli','','Compare Vehicles'],['timers','◷','Timer'],['preferiti','☆','Preferiti'],['fonti','≡','Fonti e crediti']]]
+];
+export const titles=Object.fromEntries(sections.flatMap(s=>s[1].map(([id,,name])=>[id,name])));
+export function group(r){
+  if(r.kind==='set')return 'collections';
+  if(r.kind==='cargo')return 'cargo';
+  if(r.kind==='vehicle')return 'vehicles';
+  if(r.kind==='place')return 'mappa';
+  if(['Assault rifle','SMG','Shotgun','Handgun','Ammo','Grenade'].includes(r.type))return 'weapons';
+  if(['Armor','Armor plate'].includes(r.type))return 'armor';
+  if(['Backpack','Belt','Medicine','Consumable','Lockpick','Bolt cutter','Decoder','Police radio','Police badge'].includes(r.type))return 'equipment';
+  if(r.type==='Car upgrade')return 'upgrades';
+  if(/workbench|^Furniture$|Lab upgrade|Grow room upgrade|table upgrade|desk upgrade|Crypto rig upgrade/.test(r.type)||['Workshop','Grow Room','Chemical Laboratory'].includes(r.name))return 'tables';
+  return 'items';
+}
+export const categoryDescriptions={
+  items:'Prezzi di vendita, ingombro e impieghi dei materiali di Looty Bay.',
+  collections:'Confronta la ricompensa dello Smuggler con il valore dei pezzi al Fence. Apri un set per registrare il tuo inventario.',
+  cargo:'Valore alla consegna, rarità e tempi di apertura dei carichi.',
+  tables:'Postazioni della base, moduli e prodotti ottenibili.',
+  vehicles:'Modelli, posti, capacità di trasporto e prestazioni.',
+  upgrades:'Componenti del garage, costi e requisiti di ricerca.',
+  weapons:'Statistiche di gioco per modello e variante Mk.',
+  armor:'Giubbotti e piastre protettive del catalogo.',
+  equipment:'Zaini, cinture, consumabili e strumenti da portare in città.'
+};
+export const hints={
+  'Sblocco cumulativo':'Spedizioni necessarie al veicolo, comprese quelle dei modelli precedenti.',
+  'Acquisto e sblocco':'Prezzo di listino più sblocco cumulativo. Sono esclusi gli edifici e i componenti.',
+  'Investimento veicolo':'Usa il costo del mezzo configurato o inserisci la tua spesa, comprese eventuali strutture.',
+  'Base Sell Price':'Prezzo di vendita di una singola unità al livello di base.',
+  'Sell Modifier':'Variazione percentuale del prezzo del venditore rispetto al livello base.',
+  'Extra sulla base':'Ricavo dell’intero lotto meno il ricavo dello stesso lotto alla Notoriety di base.',
+  'Δ precedente':'Variazione del ricavo dell’intero lotto rispetto al livello di Notoriety precedente.',
+  'Acquisition Cost':'Somma dei costi di acquisto delle unità selezionate.',
+  'Rientro (ore)':'Capitale investito diviso per il guadagno netto orario positivo.',
+  'Costo del lotto':'Costi di acquisizione o produzione e spese operative dichiarate per il lotto.',
+  'Profit per ora':'Net Profit del lotto rapportato a sessanta minuti di attività.',
+  'ROI investimento / ciclo':'Rendimento di un ciclo rapportato al capitale iniziale.',
+  'Base Value':'Valore di listino nello snapshot del gioco.',
+  'Sell Price':'Prezzo di vendita in valuta di gioco per una unità.',
+  'Net Profit':'Ricavo totale meno i costi dichiarati.',
+  'Profit':'Vantaggio della Collection rispetto alla vendita individuale dei pezzi.',
+  'ROI':'Profitto diviso per il costo, espresso in percentuale.',
+  'Collection Reward':'Ricavo dalla vendita della cassa allo Smuggler.',
+  'Notoriety':'Livello criminale che modifica i prezzi del venditore.',
+  'Profit %':'Vantaggio percentuale rispetto al valore dei pezzi richiesti.',
+  'N/A':'Dato assente, non verificato o rapporto con denominatore zero.'
+};
+export const typesIT={'Loot to sell':'Bottino','Car upgrade':'Potenziamento veicolo','Furniture':'Arredo','Building':'Edificio','Large Business':'Grande esercizio','Medium Business':'Medio esercizio','Small Business':'Piccolo esercizio','Armor':'Armatura','Armor plate':'Piastra','Backpack':'Zaino','Belt':'Cintura','Medicine':'Medicina','Chargeable item':'Oggetto accumulabile','Car keys':'Chiave veicolo','Cargo workbench upgrade':'Modulo Cargo','Exchange workbench upgrade':'Modulo di scambio','Collection table upgrade':'Modulo Collection','Grow room upgrade':'Modulo coltivazione','Lab upgrade':'Modulo laboratorio','Outbuilding':'Edificio secondario','Container key':'Chiave contenitore','Warehouse key':'Chiave magazzino','Title deed':'Atto di proprietà','Protected':'Protetto','Collection':'Collection','Value':'Valore','Reagents':'Reagenti virtuali','Contraband':'Contrabbando','Poison':'Merce virtuale','Sell':'Venditori','Shops':'Negozi','Heists':'Obiettivi','Other':'Altri luoghi','Land plots':'Terreni'};
+

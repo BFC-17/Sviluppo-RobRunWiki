@@ -1,0 +1,15 @@
+[
+  {"id":"city-guns","name":"City gun shop","places":["Gun Shop: East","Gun Shop: West"],"source":"shops"},
+  {"id":"black-market","name":"Black Market","places":[],"source":"shipments"},
+  {"id":"city-equipment","name":"City equipment store","places":["Equipment Store: East","Equipment Store: West"],"source":"shops"},
+  {"id":"city-pharmacy","name":"City pharmacy","places":["Pharmacy"],"source":"shops"},
+  {"id":"city-electronics","name":"City electronics store","places":["Electronics Store"],"source":"shops"},
+  {"id":"city-convenience","name":"City convenience store","places":["Convenience Store"],"source":"shops"},
+  {"id":"city-parts","name":"City car parts shop","places":[],"source":"shops"},
+  {"id":"city-jewelry","name":"City jewelry store","places":["Jewelry Store: East","Jewelry Store: West"],"source":"shops"},
+  {"id":"city-liquor","name":"City liquor seller","places":[],"source":"shops"},
+  {"id":"motel-cargo","name":"Smuggling cargo seller","places":["Smuggling cargo seller"],"source":"production"},
+  {"id":"district-cargo","name":"Cargo seller","places":["Cargo seller"],"source":"production"},
+  {"id":"fence","name":"Fence","places":["Fence"],"source":"city"},
+  {"id":"smuggler","name":"Smuggler's Van","places":["Smuggler's Van"],"source":"city"}
+]

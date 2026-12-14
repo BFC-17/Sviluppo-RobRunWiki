@@ -1,0 +1,66 @@
+# Economia di gioco
+
+Le tabelle espongono valuta virtuale. Il selettore conserva il livello 1–5 in LocalStorage. La fonte centrale dei moltiplicatori e delle soglie è data/rules.json.
+
+## Vendita individuale
+
+Il prezzo base di vendita è l’importo al Fence al livello 1. Il listino dell’oggetto serve da riferimento. Il costo di ricerca sblocca un’offerta e il costo di acquisto appartiene al venditore scelto. Per un oggetto recuperato dal giocatore la spesa effettiva è ignota fino alla scelta di un metodo di acquisizione. La scelta Loot gratuito assegna costo zero.
+
+- Sell Price unitario = Base Sell Price × moltiplicatore del venditore, arrotondato all’unità.
+- Ricavo Fence = Sell Price unitario × quantità. Il confronto con Black Pirate Bottle riproduce 306, 337, 367, 413 e 459 nei cinque livelli.
+- Ricavo Smuggler = arrotondamento del prodotto fra quantità, valore base e moltiplicatore. La regola per l’intero lotto è riferita alla configurazione documentata dell’8 dicembre.
+- Ricavo aggiuntivo = ricavo al livello selezionato meno ricavo di base. La colonna Δ precedente confronta due livelli contigui per la stessa quantità.
+- Net Profit = ricavo totale meno costi di acquisizione e operativi. ROI = 100 × Net Profit / costo. Il margine sul ricavo usa il ricavo come denominatore.
+
+L’assenza di un costo consente di calcolare il ricavo e lascia Net Profit a N/A. Un costo nullo noto consente di calcolare Net Profit. Un denominatore zero produce N/A. I contanti mantengono il valore nominale quando il valore è conosciuto. Lo snapshot presenta prezzi standard e omette bonus server, distretto e clan privi di conferma pertinente.
+
+## Collection
+
+Per ogni requisito calcolare il prezzo unitario al Fence per la quantità richiesta, poi sommare i valori. La cassa della Collection viene valutata allo Smuggler con la propria scala. Profit = Collection Reward − valore di vendita separata − spese extra esplicite. Profit % = 100 × Profit / valore di vendita separata. Il costo storico dei pezzi è irrilevante per questa decisione.
+
+Le scorte sono comuni a tutte le ricette. Per il completamento e il valore posseduto, ogni quantità è limitata al requisito del set. La ricerca inversa evidenzia requisiti condivisi. Il supporto alle alternative seleziona l’opzione col prezzo unitario minore per ciascuna posizione compatibile. Le 34 ricette importate specificano oggetti fissi. Le varianti alternative vengono provate con dati sintetici esclusivamente nei test.
+
+Per il costo di installazione della Collection Table la dashboard somma ricerca e acquisto dei documenti fino allo slot necessario. Alloggio, trasporto e costi già sostenuti possono essere rappresentati con un investimento personale.
+
+## Banco di apertura e configurazioni dei veicoli
+
+Il modello del [Cargo Workbench](src/workbench-model.js) calcola il tempo in secondi come durata iniziale × (1 − riduzione complessiva). Locksmith Tools e Cargo Saw riducono la durata del 20% ciascuno. La morsa aggiunge un secondo posto in parallelo. La portata continua oraria è 3600 × posti / secondi. Il costo dei moduli è un investimento separato dai costi per viaggio. [Guida della build 4055](https://robrunwikijp.com/en/production/).
+
+Il [motore dei veicoli](src/vehicle-model.js) somma il prezzo base e il costo dei pezzi selezionati. Un dato mancante rende il totale parziale. Le ricerche sono distinte dagli acquisti. La colonna del confronto che include la ricerca dell’auto usa il costo cumulativo del suo percorso. Le ricerche dei pezzi si pianificano in My Plan. La variazione percentuale di una statistica divide il delta per il valore assoluto della base, se diverso da zero. [Formule, confronti e limiti](TERZO_GOAL.md).
+
+## Cargo e produzione
+
+Per Contraband Cargo il calcolatore permette di scegliere il prezzo del motel o del venditore distrettuale. La scelta «Costo personale» conserva il costo salvato dal giocatore. La mappa riporta il bonus alla vendita di contrabbando per tier. Il calcolatore Cargo usa la vendita allo Smuggler’s Van della città. [Venditori e prezzi](https://robrunwikijp.com/en/production/) · [Distretti](https://robrunwikijp.com/en/map/).
+
+La scheda Contraband Workbench calcola il rendimento di un lotto pieno. Ogni input produce un Premium Cargo. La variante Rarity Cargo è uno scenario facoltativo perché l’effetto locale di Black Market richiede conferma. I due Label Printer riducono la durata base di 30 minuti del 15% e del 25%. Si può montare un solo Tool Box, che aggiunge uno o due slot al posto iniziale. Il capitale investito include banco e moduli selezionati. Il calcolo orario assume cicli consecutivi e la dashboard usa la stessa configurazione salvata. [Moduli del banco](https://robrunwikijp.com/en/production/) · [Stato dei bonus](https://robrunwikijp.com/en/guides/settlement-benefits/).
+
+Tutte le tabelle di lotto usano quantità, costi e durata dello scenario salvato. Per i viaggi il capitale iniziale comprende mezzo e componenti installati. Il calcolatore può includere lo sblocco cumulativo del veicolo. L’importo comprende già le spedizioni dei mezzi precedenti. I prezzi di acquisto di questi ultimi, le strutture e la ricerca dei componenti sono esclusi. Per tener conto delle spese effettive si può inserire il capitale personale. Il capitale influisce sul tempo di rientro. Le spese operative entrano nel Net Profit di ciascun lotto. [Guida ai costi dei veicoli](https://robrunwikijp.com/en/guides/cars/).
+
+Per un lotto di Q Cargo e capacità C, i viaggi sono ceil(Q/C). Ogni viaggio comporta la spesa operativa indicata, incluso l’ultimo viaggio parziale. Il profitto medio per viaggio divide il profitto del lotto per il numero di viaggi. Per un obiettivo si ripete un carico di min(Q,C) unità. Capacità nulla, tempi mancanti o guadagno insufficiente lasciano N/A nei risultati interessati.
+
+Per un ciclo, il ricavo usa quantità prodotta e venditore del prodotto. I costi dichiarati riguardano il ciclo intero. Guadagno orario = 60 × Net Profit / minuti del ciclo. Rientro in ore = investimento / guadagno orario positivo. Il ROI del capitale investito nella dashboard confronta un ciclo con l’investimento iniziale. Il ROI operativo confronta il profitto con le spese del ciclo.
+
+La coltivazione include 60 minuti base e 5 secondi per raccolta, in sequenza per i cespugli selezionati. I moduli verificati riducono la durata base. Nel laboratorio la stima segue un lotto da un canister, con reattore e freezer di capacità corrispondente. Qualità e resa di polvere sono ipotesi esplicite del giocatore. Tempi di attesa, attività in parallelo e oscillazioni del server possono cambiare il rendimento reale.
+
+Il bonus di Laboratory si applica ai residenti delle celle adiacenti. Vicino a Reservoir ogni raccolta ha il 50% di possibilità di aggiungere uno o due sacchi. Il calcolatore permette di simulare lo stesso esito su tutti i cespugli. La distribuzione tra uno e due sacchi è sconosciuta. [Bonus degli insediamenti](https://robrunwikijp.com/en/guides/settlement-benefits/).
+
+Le formule sono provate in tests/economy.test.mjs. Le soglie e le due scale derivano dai dati della build 4055. [Notoriety](https://robrunwikijp.com/en/mechanics/notoriety/) · [Compenso della cassa](https://robrun.city/items/unique-collection-crate) · [Produzione](https://robrunwikijp.com/en/production/).
+
+## Costi di ricerca e My Plan
+
+Il modello in src/shipments-model.js somma una sola volta il costo diretto di ogni ID nell'unione degli obiettivi e dei loro prerequisiti. L'ordine visita il prerequisito prima del figlio. Il residuo esclude gli ID già sbloccati. Gli sblocchi estranei al piano restano memorizzati e non entrano nella percentuale. L'avanzamento è il rapporto fra ricerche completate e ricerche richieste, con valore iniziale 0% a piano vuoto. I requisiti del piano sono i massimi di Settlement e Jail Time lungo tutti i percorsi selezionati.
+
+Esempio verificato in tests/shipments.test.mjs. Code Tablet Epic e Cargo Sheet Epic condividono Action Camera Uncommon. La ricerca costa in totale $ 80.000. Con il prerequisito già sbloccato restano $ 75.000. Il prezzo di acquisto dopo la ricerca e i moltiplicatori di rivendita non entrano in questi totali. Le sette varianti da riempire usano l'ID del relativo strumento. Anche la scheda del prodotto completato rimanda allo stesso nodo.
+
+## Garage e investimenti Cargo
+
+Il motore dei veicoli usa l’offerta di acquisto per i 16 componenti con venditore verificato. Il listino di $11.500 di [Brake Rotor](https://robrun.city/items/brake-rotor) resta un riferimento. In sua presenza il risultato evidenzia il subtotale delle offerte conosciute e lascia indisponibile il totale di acquisto. Il costo della ricerca rimane distinto. Nel Cargo Calculator la scelta esplicita «Stima con il listino» sostituisce le sole offerte assenti con il listino noto per simulare investimento e rientro. Il risultato è contrassegnato come stima anche nella dashboard. Cambiando veicolo o specificando un importo si disattiva la stima.
+
+Per la [Spark](https://robrunwiki.com/en/how-to/free-car/) l’investimento predefinito del calcolatore Cargo è zero in caso di noleggio gratuito senza auto di proprietà. Il prezzo di acquisto rimane N/A. Cambiando veicolo si ripristinano l’investimento e la capacità del nuovo mezzo. Un valore inserito manualmente vale per il veicolo in uso.
+
+## Pannelli per livello e Barter
+
+Il pannello facoltativo viene proposto negli elenchi di vendita pertinenti quando almeno due livelli danno un valore unitario diverso. Una tabella economica per livelli già presente impedisce la duplicazione. I ricavi e il profitto delle Collection continuano a usare tutte le quantità richieste anche quando il contatore visibile viene omesso per l’unità singola.
+
+I contanti consegnati al Motel sono importi nominali dello scambio, indipendenti dalla Notoriety. Non vengono conteggiati come profitto. Le due offerte per Decoder Epic sono alternative e non si sommano.
+

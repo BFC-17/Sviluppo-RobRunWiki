@@ -1,0 +1,66 @@
+{
+  "build": 4055,
+  "reviewed": "2026-12-12",
+  "station": "cargo-workbench-uncommon",
+  "baseSlots": 1,
+  "upgrades": [
+    {
+      "id": "locksmith-tools-uncommon",
+      "reduction": 20,
+      "slots": 0
+    },
+    {
+      "id": "cargo-saw-epic",
+      "reduction": 20,
+      "slots": 0
+    },
+    {
+      "id": "bench-vise-legendary",
+      "reduction": 0,
+      "slots": 1
+    }
+  ],
+  "unavailable": "plasma-cargo-cutter-legendary",
+  "cargo": [
+    "cargo-contraband-cargo-uncommon",
+    "cargo-spare-parts-crate-uncommon",
+    "cargo-electronics-crate-uncommon",
+    "cargo-equipment-crate-uncommon",
+    "cargo-jewelry-box-uncommon",
+    "cargo-medications-crate-uncommon",
+    "cargo-alcohol-crate-uncommon",
+    "cargo-closed-money-bag-uncommon",
+    "cargo-white-suitcase-uncommon",
+    "cargo-blue-suitcase-uncommon",
+    "cargo-red-suitcase-uncommon",
+    "cargo-premium-cargo-epic",
+    "cargo-spare-parts-crate-epic",
+    "cargo-electronics-crate-epic",
+    "cargo-equipment-crate-epic",
+    "cargo-jewelry-box-epic",
+    "cargo-medications-crate-epic",
+    "cargo-alcohol-crate-epic",
+    "cargo-rarity-cargo-legendary",
+    "cargo-bank-money-bag-legendary",
+    "cargo-portable-safe-legendary",
+    "cargo-expensive-safe-exotic",
+    "cargo-weapon-parts-box-uncommon",
+    "cargo-weapon-parts-box-epic",
+    "cargo-weapon-parts-box-legendary",
+    "cargo-valuable-cargo-legendary",
+    "cargo-powder-bag-uncommon",
+    "cargo-pure-powder-bag-epic",
+    "cargo-perfect-powder-bag-legendary",
+    "cargo-collection-crate-uncommon",
+    "cargo-rare-collection-crate-epic",
+    "cargo-unique-collection-crate-legendary"
+  ],
+  "sources": [
+    "https://metaforge.app/rob-run/cargo",
+    "https://robrunwikijp.com/en/production/",
+    "https://robrunwikijp.com/en/cargo/",
+    "https://unofficialrobrun.com/wiki/cargo",
+    "https://robrun.city/base",
+    "https://robrun.pro/en/guides/ref-cargo"
+  ]
+}

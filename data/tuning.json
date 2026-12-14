@@ -1,0 +1,989 @@
+[
+ {
+  "vehicle": "vehicle-fukurou-tensa",
+  "url": "https://robrunwikijp.com/en/vehicles/fukurou_tensa/",
+  "base": 80000,
+  "trunkSlots": 1,
+  "rackSlots": 1,
+  "parts": [
+   {
+    "item": "ecu-uncommon",
+    "family": "ECU",
+    "delta": [
+     4
+    ],
+    "price": 14000
+   },
+   {
+    "item": "improved-ecu-epic",
+    "family": "ECU",
+    "delta": [
+     6.1
+    ],
+    "price": 75000
+   },
+   {
+    "item": "high-performance-ecu-legendary",
+    "family": "ECU",
+    "delta": [
+     7.9
+    ],
+    "price": 330000
+   },
+   {
+    "item": "intercooler-epic",
+    "family": "Intercooler",
+    "delta": [
+     0.5
+    ],
+    "price": 72000
+   },
+   {
+    "item": "improved-intercooler-legendary",
+    "family": "Intercooler",
+    "delta": [
+     1
+    ],
+    "price": 270000
+   },
+   {
+    "item": "turbo-kit-epic",
+    "family": "Turbo",
+    "delta": [
+     0.5
+    ],
+    "price": 79500
+   },
+   {
+    "item": "improved-turbo-kit-legendary",
+    "family": "Turbo",
+    "delta": [
+     1
+    ],
+    "price": 238000
+   },
+   {
+    "item": "steering-rack-epic",
+    "family": "Sterzo",
+    "delta": [
+     0.0525,
+     0.15
+    ],
+    "price": 68000
+   },
+   {
+    "item": "reinforced-steering-rack-legendary",
+    "family": "Sterzo",
+    "delta": [
+     0.105,
+     0.3
+    ],
+    "price": 270000
+   },
+   {
+    "item": "brake-rotor-uncommon",
+    "family": "Freni",
+    "delta": [
+     0.0925,
+     0.084
+    ],
+    "price": 11500
+   },
+   {
+    "item": "racing-rotor-epic",
+    "family": "Freni",
+    "delta": [
+     0.185,
+     0.168
+    ],
+    "price": 61500
+   },
+   {
+    "item": "trunk-bags-uncommon",
+    "family": "Bagagliaio",
+    "delta": [
+     1
+    ],
+    "price": 1200
+   },
+   {
+    "item": "large-trunk-bags-epic",
+    "family": "Bagagliaio",
+    "delta": [
+     2
+    ],
+    "price": 70500
+   },
+   {
+    "item": "spacious-trunk-bags-legendary",
+    "family": "Bagagliaio",
+    "delta": [
+     3
+    ],
+    "price": 270000
+   },
+   {
+    "item": "cargo-rack-epic",
+    "family": "Portacarichi",
+    "delta": [
+     1
+    ],
+    "price": 86500
+   },
+   {
+    "item": "reinforced-cargo-rack-legendary",
+    "family": "Portacarichi",
+    "delta": [
+     2
+    ],
+    "price": 350000
+   }
+  ]
+ },
+ {
+  "vehicle": "vehicle-longhorn-titan",
+  "url": "https://robrunwikijp.com/en/vehicles/longhorn_titan/",
+  "base": 360000,
+  "trunkSlots": 2,
+  "rackSlots": 1,
+  "parts": [
+   {
+    "item": "ecu-uncommon",
+    "family": "ECU",
+    "delta": [
+     5
+    ],
+    "price": 14000
+   },
+   {
+    "item": "improved-ecu-epic",
+    "family": "ECU",
+    "delta": [
+     7.4
+    ],
+    "price": 75000
+   },
+   {
+    "item": "high-performance-ecu-legendary",
+    "family": "ECU",
+    "delta": [
+     9.9
+    ],
+    "price": 330000
+   },
+   {
+    "item": "intercooler-epic",
+    "family": "Intercooler",
+    "delta": [
+     0.53
+    ],
+    "price": 72000
+   },
+   {
+    "item": "improved-intercooler-legendary",
+    "family": "Intercooler",
+    "delta": [
+     1.07
+    ],
+    "price": 270000
+   },
+   {
+    "item": "turbo-kit-epic",
+    "family": "Turbo",
+    "delta": [
+     0.53
+    ],
+    "price": 79500
+   },
+   {
+    "item": "improved-turbo-kit-legendary",
+    "family": "Turbo",
+    "delta": [
+     1.07
+    ],
+    "price": 238000
+   },
+   {
+    "item": "steering-rack-epic",
+    "family": "Sterzo",
+    "delta": [
+     0.0525,
+     0.11
+    ],
+    "price": 68000
+   },
+   {
+    "item": "reinforced-steering-rack-legendary",
+    "family": "Sterzo",
+    "delta": [
+     0.105,
+     0.25
+    ],
+    "price": 270000
+   },
+   {
+    "item": "brake-rotor-uncommon",
+    "family": "Freni",
+    "delta": [
+     0.0925,
+     0.084
+    ],
+    "price": 11500
+   },
+   {
+    "item": "racing-rotor-epic",
+    "family": "Freni",
+    "delta": [
+     0.185,
+     0.168
+    ],
+    "price": 61500
+   },
+   {
+    "item": "trunk-bags-uncommon",
+    "family": "Bagagliaio",
+    "delta": [
+     1
+    ],
+    "price": 1200
+   },
+   {
+    "item": "large-trunk-bags-epic",
+    "family": "Bagagliaio",
+    "delta": [
+     2
+    ],
+    "price": 70500
+   },
+   {
+    "item": "spacious-trunk-bags-legendary",
+    "family": "Bagagliaio",
+    "delta": [
+     3
+    ],
+    "price": 270000
+   },
+   {
+    "item": "cargo-rack-epic",
+    "family": "Portacarichi",
+    "delta": [
+     1
+    ],
+    "price": 86500
+   },
+   {
+    "item": "reinforced-cargo-rack-legendary",
+    "family": "Portacarichi",
+    "delta": [
+     2
+    ],
+    "price": 350000
+   }
+  ]
+ },
+ {
+  "vehicle": "vehicle-longhorn-wild",
+  "url": "https://robrunwikijp.com/en/vehicles/longhorn_wild/",
+  "base": 1800000,
+  "trunkSlots": 1,
+  "rackSlots": 1,
+  "parts": [
+   {
+    "item": "ecu-uncommon",
+    "family": "ECU",
+    "delta": [
+     6.3
+    ],
+    "price": 14000
+   },
+   {
+    "item": "improved-ecu-epic",
+    "family": "ECU",
+    "delta": [
+     9.4
+    ],
+    "price": 75000
+   },
+   {
+    "item": "high-performance-ecu-legendary",
+    "family": "ECU",
+    "delta": [
+     12.6
+    ],
+    "price": 330000
+   },
+   {
+    "item": "intercooler-epic",
+    "family": "Intercooler",
+    "delta": [
+     0.6
+    ],
+    "price": 72000
+   },
+   {
+    "item": "improved-intercooler-legendary",
+    "family": "Intercooler",
+    "delta": [
+     1.2
+    ],
+    "price": 270000
+   },
+   {
+    "item": "turbo-kit-epic",
+    "family": "Turbo",
+    "delta": [
+     0.6
+    ],
+    "price": 79500
+   },
+   {
+    "item": "improved-turbo-kit-legendary",
+    "family": "Turbo",
+    "delta": [
+     1.2
+    ],
+    "price": 238000
+   },
+   {
+    "item": "steering-rack-epic",
+    "family": "Sterzo",
+    "delta": [
+     0.06375,
+     0.17
+    ],
+    "price": 68000
+   },
+   {
+    "item": "reinforced-steering-rack-legendary",
+    "family": "Sterzo",
+    "delta": [
+     0.1275,
+     0.3
+    ],
+    "price": 270000
+   },
+   {
+    "item": "brake-rotor-uncommon",
+    "family": "Freni",
+    "delta": [
+     0.12,
+     0.1025
+    ],
+    "price": 11500
+   },
+   {
+    "item": "racing-rotor-epic",
+    "family": "Freni",
+    "delta": [
+     0.24,
+     0.205
+    ],
+    "price": 61500
+   },
+   {
+    "item": "trunk-bags-uncommon",
+    "family": "Bagagliaio",
+    "delta": [
+     1
+    ],
+    "price": 1200
+   },
+   {
+    "item": "large-trunk-bags-epic",
+    "family": "Bagagliaio",
+    "delta": [
+     2
+    ],
+    "price": 70500
+   },
+   {
+    "item": "spacious-trunk-bags-legendary",
+    "family": "Bagagliaio",
+    "delta": [
+     3
+    ],
+    "price": 270000
+   },
+   {
+    "item": "cargo-rack-epic",
+    "family": "Portacarichi",
+    "delta": [
+     1
+    ],
+    "price": 86500
+   },
+   {
+    "item": "reinforced-cargo-rack-legendary",
+    "family": "Portacarichi",
+    "delta": [
+     2
+    ],
+    "price": 350000
+   }
+  ]
+ },
+ {
+  "vehicle": "vehicle-longhorn-van",
+  "url": "https://robrunwikijp.com/en/vehicles/longhorn_van/",
+  "base": 72000,
+  "trunkSlots": 2,
+  "rackSlots": 3,
+  "parts": [
+   {
+    "item": "ecu-uncommon",
+    "family": "ECU",
+    "delta": [
+     4.7
+    ],
+    "price": 14000
+   },
+   {
+    "item": "improved-ecu-epic",
+    "family": "ECU",
+    "delta": [
+     6.3
+    ],
+    "price": 75000
+   },
+   {
+    "item": "high-performance-ecu-legendary",
+    "family": "ECU",
+    "delta": [
+     9
+    ],
+    "price": 330000
+   },
+   {
+    "item": "intercooler-epic",
+    "family": "Intercooler",
+    "delta": [
+     0.37
+    ],
+    "price": 72000
+   },
+   {
+    "item": "improved-intercooler-legendary",
+    "family": "Intercooler",
+    "delta": [
+     0.73
+    ],
+    "price": 270000
+   },
+   {
+    "item": "turbo-kit-epic",
+    "family": "Turbo",
+    "delta": [
+     0.37
+    ],
+    "price": 79500
+   },
+   {
+    "item": "improved-turbo-kit-legendary",
+    "family": "Turbo",
+    "delta": [
+     0.73
+    ],
+    "price": 238000
+   },
+   {
+    "item": "steering-rack-epic",
+    "family": "Sterzo",
+    "delta": [
+     0.0525,
+     0.125
+    ],
+    "price": 68000
+   },
+   {
+    "item": "reinforced-steering-rack-legendary",
+    "family": "Sterzo",
+    "delta": [
+     0.105,
+     0.25
+    ],
+    "price": 270000
+   },
+   {
+    "item": "brake-rotor-uncommon",
+    "family": "Freni",
+    "delta": [
+     0.0925,
+     0.05125
+    ],
+    "price": 11500
+   },
+   {
+    "item": "racing-rotor-epic",
+    "family": "Freni",
+    "delta": [
+     0.185,
+     0.1025
+    ],
+    "price": 61500
+   },
+   {
+    "item": "trunk-bags-uncommon",
+    "family": "Bagagliaio",
+    "delta": [
+     1
+    ],
+    "price": 1200
+   },
+   {
+    "item": "large-trunk-bags-epic",
+    "family": "Bagagliaio",
+    "delta": [
+     2
+    ],
+    "price": 70500
+   },
+   {
+    "item": "spacious-trunk-bags-legendary",
+    "family": "Bagagliaio",
+    "delta": [
+     3
+    ],
+    "price": 270000
+   },
+   {
+    "item": "cargo-rack-epic",
+    "family": "Portacarichi",
+    "delta": [
+     1
+    ],
+    "price": 86500
+   },
+   {
+    "item": "reinforced-cargo-rack-legendary",
+    "family": "Portacarichi",
+    "delta": [
+     2
+    ],
+    "price": 350000
+   }
+  ]
+ },
+ {
+  "vehicle": "vehicle-royal-e",
+  "url": "https://robrunwikijp.com/en/vehicles/royal_e/",
+  "base": 400000,
+  "trunkSlots": 1,
+  "rackSlots": 1,
+  "parts": [
+   {
+    "item": "ecu-uncommon",
+    "family": "ECU",
+    "delta": [
+     5.8
+    ],
+    "price": 14000
+   },
+   {
+    "item": "improved-ecu-epic",
+    "family": "ECU",
+    "delta": [
+     9
+    ],
+    "price": 75000
+   },
+   {
+    "item": "high-performance-ecu-legendary",
+    "family": "ECU",
+    "delta": [
+     11.9
+    ],
+    "price": 330000
+   },
+   {
+    "item": "intercooler-epic",
+    "family": "Intercooler",
+    "delta": [
+     0.42
+    ],
+    "price": 72000
+   },
+   {
+    "item": "improved-intercooler-legendary",
+    "family": "Intercooler",
+    "delta": [
+     0.83
+    ],
+    "price": 270000
+   },
+   {
+    "item": "turbo-kit-epic",
+    "family": "Turbo",
+    "delta": [
+     0.42
+    ],
+    "price": 79500
+   },
+   {
+    "item": "improved-turbo-kit-legendary",
+    "family": "Turbo",
+    "delta": [
+     0.83
+    ],
+    "price": 238000
+   },
+   {
+    "item": "steering-rack-epic",
+    "family": "Sterzo",
+    "delta": [
+     0.055,
+     0.11
+    ],
+    "price": 68000
+   },
+   {
+    "item": "reinforced-steering-rack-legendary",
+    "family": "Sterzo",
+    "delta": [
+     0.11,
+     0.23
+    ],
+    "price": 270000
+   },
+   {
+    "item": "brake-rotor-uncommon",
+    "family": "Freni",
+    "delta": [
+     0.0925,
+     0.1
+    ],
+    "price": 11500
+   },
+   {
+    "item": "racing-rotor-epic",
+    "family": "Freni",
+    "delta": [
+     0.185,
+     0.2
+    ],
+    "price": 61500
+   },
+   {
+    "item": "trunk-bags-uncommon",
+    "family": "Bagagliaio",
+    "delta": [
+     1
+    ],
+    "price": 1200
+   },
+   {
+    "item": "large-trunk-bags-epic",
+    "family": "Bagagliaio",
+    "delta": [
+     2
+    ],
+    "price": 70500
+   },
+   {
+    "item": "spacious-trunk-bags-legendary",
+    "family": "Bagagliaio",
+    "delta": [
+     3
+    ],
+    "price": 270000
+   },
+   {
+    "item": "cargo-rack-epic",
+    "family": "Portacarichi",
+    "delta": [
+     1
+    ],
+    "price": 86500
+   },
+   {
+    "item": "reinforced-cargo-rack-legendary",
+    "family": "Portacarichi",
+    "delta": [
+     2
+    ],
+    "price": 350000
+   }
+  ]
+ },
+ {
+  "vehicle": "vehicle-royal-j",
+  "url": "https://robrunwikijp.com/en/vehicles/royal_j/",
+  "base": 1600000,
+  "trunkSlots": 3,
+  "rackSlots": 2,
+  "parts": [
+   {
+    "item": "ecu-uncommon",
+    "family": "ECU",
+    "delta": [
+     5.8
+    ],
+    "price": 14000
+   },
+   {
+    "item": "improved-ecu-epic",
+    "family": "ECU",
+    "delta": [
+     9
+    ],
+    "price": 75000
+   },
+   {
+    "item": "high-performance-ecu-legendary",
+    "family": "ECU",
+    "delta": [
+     11.9
+    ],
+    "price": 330000
+   },
+   {
+    "item": "intercooler-epic",
+    "family": "Intercooler",
+    "delta": [
+     0.57
+    ],
+    "price": 72000
+   },
+   {
+    "item": "improved-intercooler-legendary",
+    "family": "Intercooler",
+    "delta": [
+     1.13
+    ],
+    "price": 270000
+   },
+   {
+    "item": "turbo-kit-epic",
+    "family": "Turbo",
+    "delta": [
+     0.57
+    ],
+    "price": 79500
+   },
+   {
+    "item": "improved-turbo-kit-legendary",
+    "family": "Turbo",
+    "delta": [
+     1.13
+    ],
+    "price": 238000
+   },
+   {
+    "item": "steering-rack-epic",
+    "family": "Sterzo",
+    "delta": [
+     0.06125,
+     0.13
+    ],
+    "price": 68000
+   },
+   {
+    "item": "reinforced-steering-rack-legendary",
+    "family": "Sterzo",
+    "delta": [
+     0.1225,
+     0.26
+    ],
+    "price": 270000
+   },
+   {
+    "item": "brake-rotor-uncommon",
+    "family": "Freni",
+    "delta": [
+     0.1075,
+     0.09
+    ],
+    "price": 11500
+   },
+   {
+    "item": "racing-rotor-epic",
+    "family": "Freni",
+    "delta": [
+     0.215,
+     0.18
+    ],
+    "price": 61500
+   },
+   {
+    "item": "trunk-bags-uncommon",
+    "family": "Bagagliaio",
+    "delta": [
+     1
+    ],
+    "price": 1200
+   },
+   {
+    "item": "large-trunk-bags-epic",
+    "family": "Bagagliaio",
+    "delta": [
+     2
+    ],
+    "price": 70500
+   },
+   {
+    "item": "spacious-trunk-bags-legendary",
+    "family": "Bagagliaio",
+    "delta": [
+     3
+    ],
+    "price": 270000
+   },
+   {
+    "item": "cargo-rack-epic",
+    "family": "Portacarichi",
+    "delta": [
+     1
+    ],
+    "price": 86500
+   },
+   {
+    "item": "reinforced-cargo-rack-legendary",
+    "family": "Portacarichi",
+    "delta": [
+     2
+    ],
+    "price": 350000
+   }
+  ]
+ },
+ {
+  "vehicle": "vehicle-buletti-soltempra",
+  "url": "https://robrunwikijp.com/en/vehicles/buletti_soltempra/",
+  "base": 4000000,
+  "trunkSlots": 1,
+  "rackSlots": 0,
+  "parts": [
+   {
+    "item": "ecu-uncommon",
+    "family": "ECU",
+    "delta": [
+     6.8
+    ],
+    "price": 14000
+   },
+   {
+    "item": "improved-ecu-epic",
+    "family": "ECU",
+    "delta": [
+     10.4
+    ],
+    "price": 75000
+   },
+   {
+    "item": "high-performance-ecu-legendary",
+    "family": "ECU",
+    "delta": [
+     13.7
+    ],
+    "price": 330000
+   },
+   {
+    "item": "intercooler-epic",
+    "family": "Intercooler",
+    "delta": [
+     0.68
+    ],
+    "price": 72000
+   },
+   {
+    "item": "improved-intercooler-legendary",
+    "family": "Intercooler",
+    "delta": [
+     1.36
+    ],
+    "price": 270000
+   },
+   {
+    "item": "turbo-kit-epic",
+    "family": "Turbo",
+    "delta": [
+     0.68
+    ],
+    "price": 79500
+   },
+   {
+    "item": "improved-turbo-kit-legendary",
+    "family": "Turbo",
+    "delta": [
+     1.36
+    ],
+    "price": 238000
+   },
+   {
+    "item": "steering-rack-epic",
+    "family": "Sterzo",
+    "delta": [
+     0.05,
+     0.11
+    ],
+    "price": 68000
+   },
+   {
+    "item": "reinforced-steering-rack-legendary",
+    "family": "Sterzo",
+    "delta": [
+     0.1,
+     0.45
+    ],
+    "price": 270000
+   },
+   {
+    "item": "brake-rotor-uncommon",
+    "family": "Freni",
+    "delta": [
+     0.085,
+     0.08225
+    ],
+    "price": 11500
+   },
+   {
+    "item": "racing-rotor-epic",
+    "family": "Freni",
+    "delta": [
+     0.17,
+     0.1645
+    ],
+    "price": 61500
+   },
+   {
+    "item": "trunk-bags-uncommon",
+    "family": "Bagagliaio",
+    "delta": [
+     1
+    ],
+    "price": 1200
+   },
+   {
+    "item": "large-trunk-bags-epic",
+    "family": "Bagagliaio",
+    "delta": [
+     2
+    ],
+    "price": 70500
+   },
+   {
+    "item": "spacious-trunk-bags-legendary",
+    "family": "Bagagliaio",
+    "delta": [
+     3
+    ],
+    "price": 270000
+   },
+   {
+    "item": "cargo-rack-epic",
+    "family": "Portacarichi",
+    "delta": [
+     1
+    ],
+    "price": 86500
+   },
+   {
+    "item": "reinforced-cargo-rack-legendary",
+    "family": "Portacarichi",
+    "delta": [
+     2
+    ],
+    "price": 350000
+   }
+  ]
+ }
+]

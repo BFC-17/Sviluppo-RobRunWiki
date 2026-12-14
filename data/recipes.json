@@ -1,0 +1,228 @@
+[
+ {
+  "id": "farm-uncommon",
+  "station": "grow-table-uncommon",
+  "room": "grow-room-epic",
+  "inputs": [
+   "cargo-growing-bush-uncommon"
+  ],
+  "outputs": [
+   "cargo-mature-bush-uncommon",
+   "harvest-bag-uncommon"
+  ],
+  "mods": [
+   "fan-uncommon",
+   "water-pump-epic",
+   "uv-lamp-legendary"
+  ],
+  "capacity": 6,
+  "time": "60 min + 5 s di raccolta",
+  "yield": "2–4 Harvest Bag per cespuglio"
+ },
+ {
+  "id": "reactor-uncommon",
+  "station": "chemical-reactor-uncommon",
+  "room": "chemical-laboratory-epic",
+  "inputs": [
+   "cargo-reagent-canisters-uncommon"
+  ],
+  "outputs": [
+   "cargo-crystalline-concentrate-uncommon",
+   "cargo-crystalline-concentrate-epic",
+   "cargo-crystalline-concentrate-legendary"
+  ],
+  "mods": [
+   "industrial-engine-uncommon"
+  ],
+  "capacity": 1,
+  "time": "60 min",
+  "yield": "4 concentrati per canister, qualità variabile"
+ },
+ {
+  "id": "freezer-uncommon",
+  "station": "industrial-freezer-uncommon",
+  "room": "chemical-laboratory-epic",
+  "inputs": [
+   "cargo-crystalline-concentrate-uncommon",
+   "cargo-crystalline-concentrate-epic",
+   "cargo-crystalline-concentrate-legendary"
+  ],
+  "outputs": [
+   "cargo-hard-crystals-uncommon",
+   "cargo-hard-crystals-epic",
+   "cargo-hard-crystals-legendary"
+  ],
+  "mods": [
+   "quality-refrigerant-legendary",
+   "improved-evaporator-epic"
+  ],
+  "capacity": 4,
+  "time": "60 min",
+  "yield": "1 Cargo per concentrato"
+ },
+ {
+  "id": "farm-epic",
+  "station": "grow-table-uncommon",
+  "room": "grow-room-epic",
+  "inputs": [
+   "cargo-growing-bush-epic"
+  ],
+  "outputs": [
+   "cargo-mature-bush-epic",
+   "harvest-bag-epic"
+  ],
+  "mods": [
+   "fan-uncommon",
+   "water-pump-epic",
+   "uv-lamp-legendary"
+  ],
+  "capacity": 6,
+  "time": "60 min + 5 s di raccolta",
+  "yield": "2–4 Harvest Bag per cespuglio"
+ },
+ {
+  "id": "reactor-epic",
+  "station": "chemical-reactor-epic",
+  "room": "chemical-laboratory-epic",
+  "inputs": [
+   "cargo-reagent-canisters-uncommon"
+  ],
+  "outputs": [
+   "cargo-crystalline-concentrate-uncommon",
+   "cargo-crystalline-concentrate-epic",
+   "cargo-crystalline-concentrate-legendary"
+  ],
+  "mods": [
+   "industrial-engine-uncommon",
+   "industrial-thermometer-epic"
+  ],
+  "capacity": 1,
+  "time": "53 min",
+  "yield": "6 concentrati per canister, qualità variabile"
+ },
+ {
+  "id": "freezer-epic",
+  "station": "industrial-freezer-epic",
+  "room": "chemical-laboratory-epic",
+  "inputs": [
+   "cargo-crystalline-concentrate-uncommon",
+   "cargo-crystalline-concentrate-epic",
+   "cargo-crystalline-concentrate-legendary"
+  ],
+  "outputs": [
+   "cargo-hard-crystals-uncommon",
+   "cargo-hard-crystals-epic",
+   "cargo-hard-crystals-legendary"
+  ],
+  "mods": [
+   "quality-refrigerant-legendary",
+   "improved-evaporator-epic"
+  ],
+  "capacity": 6,
+  "time": "60 min",
+  "yield": "1 Cargo per concentrato"
+ },
+ {
+  "id": "farm-legendary",
+  "station": "grow-table-uncommon",
+  "room": "grow-room-epic",
+  "inputs": [
+   "cargo-growing-bush-legendary"
+  ],
+  "outputs": [
+   "cargo-mature-bush-legendary",
+   "harvest-bag-legendary"
+  ],
+  "mods": [
+   "fan-uncommon",
+   "water-pump-epic",
+   "uv-lamp-legendary"
+  ],
+  "capacity": 6,
+  "time": "60 min + 5 s di raccolta",
+  "yield": "2–4 Harvest Bag per cespuglio"
+ },
+ {
+  "id": "reactor-legendary",
+  "station": "chemical-reactor-legendary",
+  "room": "chemical-laboratory-epic",
+  "inputs": [
+   "cargo-reagent-canisters-uncommon"
+  ],
+  "outputs": [
+   "cargo-crystalline-concentrate-uncommon",
+   "cargo-crystalline-concentrate-epic",
+   "cargo-crystalline-concentrate-legendary"
+  ],
+  "mods": [
+   "industrial-engine-uncommon",
+   "industrial-thermometer-epic",
+   "chemical-converter-legendary"
+  ],
+  "capacity": 1,
+  "time": "44,9 min",
+  "yield": "8 concentrati per canister, qualità variabile"
+ },
+ {
+  "id": "freezer-legendary",
+  "station": "industrial-freezer-legendary",
+  "room": "chemical-laboratory-epic",
+  "inputs": [
+   "cargo-crystalline-concentrate-uncommon",
+   "cargo-crystalline-concentrate-epic",
+   "cargo-crystalline-concentrate-legendary"
+  ],
+  "outputs": [
+   "cargo-hard-crystals-uncommon",
+   "cargo-hard-crystals-epic",
+   "cargo-hard-crystals-legendary"
+  ],
+  "mods": [
+   "quality-refrigerant-legendary",
+   "improved-evaporator-epic"
+  ],
+  "capacity": 8,
+  "time": "60 min",
+  "yield": "1 Cargo per concentrato"
+ },
+ {
+  "id": "lab-table",
+  "station": "lab-table-uncommon",
+  "inputs": [
+   "cargo-hard-crystals-uncommon",
+   "cargo-hard-crystals-epic",
+   "cargo-hard-crystals-legendary"
+  ],
+  "outputs": [
+   "crystalline-powder-uncommon",
+   "crystalline-powder-epic",
+   "crystalline-powder-legendary"
+  ],
+  "mods": [
+   "laboratory-scales-uncommon"
+  ],
+  "capacity": 1,
+  "time": "10 s",
+  "yield": null
+ },
+ {
+  "id": "repack",
+  "station": "contraband-workbench-uncommon",
+  "inputs": [
+   "cargo-contraband-cargo-uncommon"
+  ],
+  "outputs": [
+   "cargo-premium-cargo-epic",
+   "cargo-rarity-cargo-legendary"
+  ],
+  "mods": [
+   "label-printer-uncommon",
+   "label-printer-legendary",
+   "tool-box-epic",
+   "tool-box-legendary"
+  ],
+  "capacity": 1,
+  "time": "30 min",
+  "yield": "1 Cargo, variante secondo il distretto"
+ }
+]

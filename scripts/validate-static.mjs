@@ -1,0 +1,55 @@
+// Verifica e preparazione locale dell'app statica senza transpilation.
+import {readFileSync,readdirSync,existsSync,mkdtempSync,cpSync} from 'node:fs';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {tmpdir} from 'node:os';
+import {join,resolve,relative} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const read=f=>readFileSync(join(root,f),'utf8');
+const files=dir=>readdirSync(join(root,dir),{recursive:true,withFileTypes:true}).filter(e=>e.isFile())
+ .map(e=>relative(root,join(e.parentPath,e.name)).replaceAll('\\','/'));
+const code=['src','tests','scripts'].flatMap(files).filter(f=>/\.m?js$/.test(f));
+const data=files('data').filter(f=>f.endsWith('.json'));
+const styles=files('assets').filter(f=>f.endsWith('.css'));
+const docs=readdirSync(root).filter(f=>f.endsWith('.md'));
+const index=read('index.html');
+const check=f=>assert.ok(existsSync(join(root,f)),f);
+for(const path of code){
+ execFileSync(process.execPath,['--check',join(root,path)]);
+ const source=read(path);
+ assert.doesNotMatch(source,/^(?:<{7}|>{7}|={7})/m,path);
+ if(path.startsWith('src/'))assert.doesNotMatch(source,/\bdebugger\s*;|\beval\s*\(/,path);
+}
+for(const f of data)JSON.parse(read(f));
+for(const f of docs)for(const match of read(f).matchAll(/\]\(([^):?#]+)\)/g))check(match[1]);
+for(const [,f] of index.matchAll(/(?:src|href)="([^"#]+)"/g))if(!f.startsWith('https://'))check(f);
+for(const f of styles){
+ assert.ok(index.includes('href="'+f+'"'),f);
+ const css=read(f).replace(/\/\*[\s\S]*?\*\//g,'');
+ assert.equal(css.split('{').length,css.split('}').length,f);
+ assert.doesNotMatch(css,/@import\s+|url\(\s*["']?https?:/i,f);
+}
+const modules=new Map();
+function source(url){
+ const local=fileURLToPath(url);
+ assert.ok(relative(root,local).replaceAll('\\','/').startsWith('src/'));
+ if(!modules.has(url.href))modules.set(url.href,new vm.SourceTextModule(readFileSync(local,'utf8'),{identifier:url.href}));
+ return modules.get(url.href);
+}
+const entry=source(pathToFileURL(resolve(root,'src/app.js')));
+await entry.link((path,from)=>source(new URL(path,from.identifier)));
+console.log(code.length,'script validi,',modules.size,'moduli collegati,',styles.length,'CSS,',data.length,'JSON,',docs.length,'documenti.');
+if(process.argv[2]==='build'){
+ const output=mkdtempSync(join(tmpdir(),'rob-run-local-'));
+ // La cattura dell'utente serve solo alle prove di geometria.
+ const reference=JSON.parse(read('data/shipment-layout.json')).capture.source;
+ const entries=['index.html',...docs,...files('src'),...files('assets').filter(f=>f!==reference),...data];
+ for(const f of entries){
+   cpSync(join(root,f),join(output,f),{errorOnExist:true,force:false});
+   assert.ok(readFileSync(join(output,f)).equals(readFileSync(join(root,f))),f);
+ }
+ console.log('Build locale verificata,',entries.length,'file in',output);
+}

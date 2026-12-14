@@ -1,0 +1,397 @@
+{
+  "build": "27283535",
+  "reviewed": "2026-12-13",
+  "keyUses": {
+    "safe-key-uncommon": {"pin":"poi-seasons-hotel","target":"Cassaforte"},
+    "safe-key-uncommon-2": {"pin":"poi-reef-hotel","target":"Cassaforte","lock":[-356.649,-20.169]},
+    "safe-key-uncommon-3": {"pin":"poi-strip-club","target":"Cassaforte","lock":[-453.089,-10.396]},
+    "safe-key-uncommon-4": {"pin":"poi-convenience-store-downtown-north","target":"Cassaforte","lock":[515.119,275.849]},
+    "safe-key-uncommon-5": {"pin":"poi-apotheke-sunny-beach","target":"Cassaforte","lock":[-267.361,53.292]},
+    "safe-key-uncommon-6": {"pin":"poi-ocean-breeze-cafe","target":"Cassaforte","lock":[-340.569,-243.589]},
+    "safe-key-uncommon-7": {"pin":"poi-aristocrats-mansion","target":"Cassaforte","lock":[-378.83,513.08]},
+    "safe-key-uncommon-8": {"pin":"poi-convenience-store-downtown-middle","target":"Cassaforte"},
+    "safe-key-uncommon-9": {"pin":"poi-convenience-store-sunny-beach","target":"Cassaforte","lock":[-396.218,79.66]},
+    "safe-key-uncommon-10": {"pin":"poi-apotheke-downtown","target":"Cassaforte"},
+    "safe-key-uncommon-11": {"pin":"poi-rusty-burgers-cafe","target":"Cassaforte","lock":[245.006,31.307]},
+    "safe-key-uncommon-12": {"pin":"poi-tankstelle-downtown","target":"Cassaforte","lock":[233.648,126.002]},
+    "safe-key-uncommon-13": {"pin":"poi-elektronik-sunny-beach","target":"Cassaforte","lock":[-257.185,49.065]},
+    "safe-key-uncommon-14": {"pin":"poi-cottage-no-4","target":"Cassaforte","lock":[-254.772,482.211]},
+    "code-tablet-epic": {"pin":"hub-hubbar","target":"Scambio alla Suspicious Door, vicino al bancone"},
+    "room-key-epic": {"pin":"poi-ausruestung-sunny-beach","target":"Stanza chiusa","lock":[-303.334,81.445]},
+    "room-key-epic-2": {"pin":"poi-waffen-sunny-beach","target":"Stanza chiusa","lock":[-324.314,28.299]},
+    "room-key-epic-3": {"pin":"poi-ausruestung-downtown","target":"Stanza chiusa","lock":[317.592,-114.526]},
+    "room-key-epic-4": {"pin":"poi-cottage-no-5","target":"Stanza chiusa","lock":[-304.459,475.817]},
+    "room-key-epic-5": {"pin":"poi-convenience-store-downtown-north","target":"Stanza chiusa","lock":[518.729,265.803]},
+    "room-key-epic-6": {"pin":"poi-reef-hotel","target":"Stanza chiusa","lock":[-361.337,-19.598]},
+    "room-key-epic-7": {"pin":"poi-apotheke-downtown","target":"Stanza chiusa","lock":[356.062,105.339]},
+    "room-key-epic-8": {"pin":"poi-apotheke-sunny-beach","target":"Stanza chiusa","lock":[-268.871,45.184]},
+    "room-key-epic-9": {"pin":"poi-waffen-downtown","target":"Stanza chiusa","lock":[427.106,-118.681]},
+    "room-key-epic-10": {"pin":"poi-tankstelle-downtown","target":"Stanza nascosta a sinistra","lock":[243.316,101.318]},
+    "room-key-epic-11": {"pin":"poi-convenience-store-sunny-beach","target":"Stanza chiusa","lock":[-404.368,86.556]},
+    "room-key-legendary": {"pin":"poi-strip-club","target":"Sala VIP","lock":[-479.665,-2.183]},
+    "keycard-legendary": {"pin":"poi-kunstgalerie","target":"Caveau","lock":[2.29,-129.471]},
+    "keycard-legendary-2": {"pin":"poi-polizeiwache","target":"Stanza chiusa"},
+    "keycard-legendary-3": {"pin":"poi-cottage-no-3","target":"Stanza nel seminterrato","lock":[-237.685,538.892]},
+    "keycard-legendary-4": {"pin":"poi-grand-hotel","target":"Magazzino segreto","lock":[-355.544,212.025]},
+    "room-key-legendary-2": {"pin":"poi-tankstelle-downtown","target":"Stanza nascosta a destra","lock":[243.306,107.008]},
+    "deposit-box-keys-legendary": {"pin":"hub-hubbar","target":"Scambio alla Suspicious Door, vicino al bancone"},
+    "id-card-exotic": {"pin":"poi-polizeiwache","target":"Armeria","lock":[-56.024,20.675]},
+    "id-card-exotic-2": {"pin":"poi-looty-bay-bank","target":"Caveau dell’oro"},
+    "deposit-box-keys-legendary-2": {"pin":"poi-looty-bay-bank","target":"Cassette di sicurezza"}
+  },
+  "maps": {
+    "world": {
+      "bounds": [
+        -47.22,
+        50.06,
+        100,
+        100
+      ],
+      "density": 81.92,
+      "detail": [
+        0.6595197767,
+        0.5378153995,
+        0.1251255721,
+        0.1251251623
+      ]
+    },
+    "city": {
+      "places": {
+        "poi-aristocrats-mansion": ["place-noble-s-mansion-5"],
+        "poi-apotheke-sunny-beach": ["place-pharmacy-27"],
+        "poi-apotheke-downtown": ["place-pharmacy-26"],
+        "poi-elektronik-sunny-beach": ["place-electronics-store-11"],
+        "poi-elektronik-downtown": ["place-electronics-store-22"],
+        "poi-convenience-store-downtown-middle": ["place-convenience-store-20"],
+        "poi-convenience-store-sunny-beach": ["place-convenience-store-19", "place-convenience-store-21"],
+        "poi-convenience-store-downtown-north": ["place-convenience-store-19", "place-convenience-store-21"]
+      },
+      "extra": [
+        ["poi-cottage-no-2", "Cottage No. 2", "Other", -304.8, 538.12],
+        ["poi-cottage-no-3", "Cottage No. 3", "Other", -254.3, 541.75]
+      ],
+      "scene": [
+        "city",
+        2,
+        0
+      ],
+      "bounds": [
+        -730,
+        940,
+        1440,
+        1440
+      ],
+      "density": 3,
+      "anchors": {
+        "poi-aristocrats-mansion": [-372.35, 504.56],
+        "poi-cottage-no-5": [-310.2, 480.16],
+        "poi-cottage-no-4": [-262.78, 469.02],
+        "poi-hehler-loraine-hills": [-105.267, 474.449],
+        "poi-grand-hotel": [-338.6, 213.8],
+        "poi-juwelier-sunny-beach": [-423.4, 107.2],
+        "poi-convenience-store-sunny-beach": [-390.33, 85.87],
+        "poi-schmuggler-sunny-beach": [-380.98, 57.99],
+        "poi-ausruestung-sunny-beach": [-303.94, 78.34],
+        "poi-apotheke-sunny-beach": [-271.42, 44.07],
+        "poi-elektronik-sunny-beach": [-253.98, 47.38],
+        "poi-waffen-sunny-beach": [-316.97, 30.6],
+        "poi-strip-club": [-471.132, -19.29],
+        "poi-reef-hotel": [-369.187, -18.767],
+        "poi-seasons-hotel": [-283.65, -21.64],
+        "poi-hehler-sunny-beach": [-289.566, -180.126],
+        "poi-ocean-breeze-cafe": [-325.46, -235.58],
+        "poi-exit-west": [-705.04, -58.59],
+        "poi-polizeiwache": [-64.8, 6.1],
+        "poi-krankenhaus": [31.226, 9.389],
+        "poi-kunstgalerie": [-12.81, -122.71],
+        "poi-looty-bay-bank": [340.203, 385.935],
+        "poi-convenience-store-downtown-north": [506.915, 273.415],
+        "poi-elektronik-downtown": [219.658, 245.083],
+        "poi-hehler-downtown-nord": [387.588, 239.389],
+        "poi-schmuggler-downtown": [435.847, 170.945],
+        "poi-tankstelle-downtown": [239.65, 118.6],
+        "poi-apotheke-downtown": [355.175, 107.975],
+        "poi-convenience-store-downtown-middle": [456.239, 116.925],
+        "poi-rusty-burgers-cafe": [246.505, 37.875],
+        "poi-juwelier-downtown": [368.685, 45.735],
+        "poi-hehler-downtown-sued": [328.598, -24.472],
+        "poi-ausruestung-downtown": [319.36, -117.15],
+        "poi-waffen-downtown": [434.45, -116.38],
+        "poi-exit-east": [673.96, -58.73]
+      }
+    },
+    "lair": {
+      "scene": [
+        "hub",
+        5,
+        3
+      ],
+      "bounds": [
+        -230,
+        225,
+        460,
+        460
+      ],
+      "density": 5,
+      "anchors": {
+        "hub-hubbar": [-3.81, 39.29],
+        "hub-services": [-2.797, 41.97],
+        "hub-atm-safe": [-6.641, 47.846],
+        "hub-cash-register": [-2.051, 41.371],
+        "hub-strip": [-12.123, 44.155],
+        "hub-cargo-seller": [-22.532, 41.44],
+        "hub-mailbox": [28.57, 7.94],
+        "hub-parking-1": [-19.508, 32.744],
+        "hub-parking-2": [-17.965, -0.966],
+        "hub-parking-3": [-4.53, -35.407],
+        "hub-exit-1": [-8.249, 48.871],
+        "hub-exit-2": [1.823, 35.425]
+      },
+      "extra": [
+        [
+          "hub-leave-e",
+          "Uscita est",
+          "Exits",
+          208.782,
+          -125.347
+        ],
+        [
+          "hub-leave-w",
+          "Uscita ovest",
+          "Exits",
+          -207.16,
+          -151.16
+        ]
+      ]
+    },
+    "sectorcenter": {
+      "scene": [
+        "sectorcenter",
+        2,
+        0
+      ],
+      "bounds": [
+        -650,
+        650,
+        1300,
+        1300
+      ],
+      "density": 2,
+      "anchors": {
+        "sectorcenter-settlementhangar": [58.662, -1.425],
+        "sc-buyer": [57.043, -16.076],
+        "sc-cargo-seller": [69.099, -9.764],
+        "sc-cash-loot": [60.192, -16.413],
+        "sc-cash-zone": [60.192, -16.413],
+        "sc-trash-1": [-8.246, 0.515],
+        "sc-trash-2": [107.723, -14.949],
+        "sc-parking-1": [487.54, 41.88],
+        "sc-parking-2": [-167.609, 457.935],
+        "sc-parking-3": [98.05, 17],
+        "sc-parking-4": [-357.78, -497.33],
+        "sc-exit-1": [-128.742, 635.599],
+        "sc-exit-2": [-639.477, 18.044],
+        "sc-exit-3": [-638.639, 517.966],
+        "sc-exit-4": [635.287, 31.828],
+        "sc-exit-5": [-360.61, -639.809],
+        "sc-exit-6": [125.397, -620.765],
+        "sc-exit-7": [297.035, 634.907],
+        "sc-exit-8": [597.546, -365.432]
+      },
+      "extra": [
+        [
+          "parking-hangar",
+          "Parking · Hangar",
+          "Transport",
+          41.053,
+          -10.855
+        ]
+      ]
+    },
+    "settlement": {
+      "plotSets": [
+        [5, 9, 15, 16, 21, 22, 23, 25, 26, 31],
+        [6, 7, 8, 12, 16, 21, 23, 24, 25, 28],
+        [1, 4, 7, 11, 12, 15, 21, 23, 28, 29],
+        [1, 3, 8, 11, 19, 22, 23, 25, 28, 31],
+        [2, 3, 7, 12, 16, 18, 22, 24, 26, 31],
+        [5, 11, 12, 13, 17, 18, 24, 26, 28, 30],
+        [6, 7, 11, 12, 18, 22, 23, 25, 27, 31],
+        [4, 7, 9, 15, 18, 21, 23, 24, 25, 31],
+        [1, 2, 4, 13, 14, 17, 19, 23, 27, 30],
+        [4, 5, 6, 15, 16, 25, 27, 28, 29, 30],
+        [1, 3, 13, 15, 19, 20, 25, 29, 30, 31],
+        [1, 4, 5, 6, 9, 16, 17, 25, 29, 30],
+        [6, 8, 15, 16, 17, 19, 21, 25, 26, 27],
+        [3, 6, 12, 13, 14, 18, 19, 25, 28, 30],
+        [4, 7, 8, 11, 15, 17, 23, 27, 29, 30]
+      ],
+      "scene": [
+        "settlementadditive",
+        2,
+        0
+      ],
+      "bounds": [
+        -650,
+        650,
+        1300,
+        1300
+      ],
+      "density": 2,
+      "anchors": {
+        "settlement-plot-1": [181, 245],
+        "settlement-plot-10": [-399, 383],
+        "settlement-plot-11": [-458, 259],
+        "settlement-plot-12": [-296, 295],
+        "settlement-plot-13": [-241, 245],
+        "settlement-plot-14": [-302, 119],
+        "settlement-plot-15": [-424, 172],
+        "settlement-plot-16": [-455, 98],
+        "settlement-plot-17": [-410, -36],
+        "settlement-plot-18": [-313, -173],
+        "settlement-plot-19": [-369, -236],
+        "settlement-plot-2": [268, 235],
+        "settlement-plot-20": [-414, -314],
+        "settlement-plot-21": [-263, -366],
+        "settlement-plot-22": [-200, -285],
+        "settlement-plot-23": [340, -78],
+        "settlement-plot-24": [326, -189],
+        "settlement-plot-25": [459, -118],
+        "settlement-plot-26": [459, -222],
+        "settlement-plot-27": [182, -314],
+        "settlement-plot-28": [245, -457],
+        "settlement-plot-29": [335, -428],
+        "settlement-plot-3": [147, 398],
+        "settlement-plot-30": [-96, -423],
+        "settlement-plot-31": [91, 264],
+        "settlement-plot-4": [236, 387],
+        "settlement-plot-5": [352, 358],
+        "settlement-plot-6": [402, 249],
+        "settlement-plot-7": [410, 142],
+        "settlement-plot-8": [-74, 354],
+        "settlement-plot-9": [-269, 412],
+        "settlement-tax-point": [15.475, -62.215],
+        "settlement-parking-1": [-357.78, -497.33],
+        "settlement-parking-2": [490.38, 42.3],
+        "settlement-parking-3": [-167.609, 457.935],
+        "settlement-exit-1": [635.287, 31.828],
+        "settlement-exit-2": [-128.742, 635.599],
+        "settlement-exit-3": [-360.61, -639.809],
+        "settlement-exit-4": [597.546, -365.432],
+        "settlement-exit-5": [297.035, 634.907],
+        "settlement-exit-6": [-638.639, 517.966],
+        "settlement-exit-7": [125.397, -620.765],
+        "settlement-exit-8": [-639.477, 18.044]
+      }
+    },
+    "settlement2": {
+      "plotSets": [
+        [9, 10, 12, 13, 14, 15, 16, 17, 19, 20]
+      ],
+      "scene": [
+        "settlement2",
+        5,
+        3
+      ],
+      "bounds": [
+        -650,
+        650,
+        1300,
+        1300
+      ],
+      "density": 2,
+      "anchors": {
+        "settlement2-plot-1": [181, 245],
+        "settlement2-plot-10": [-399, 383],
+        "settlement2-plot-11": [-458, 259],
+        "settlement2-plot-12": [-296, 295],
+        "settlement2-plot-13": [-241, 245],
+        "settlement2-plot-14": [-309, 117],
+        "settlement2-plot-15": [-318, -168],
+        "settlement2-plot-16": [-455, 98],
+        "settlement2-plot-17": [-410, -36],
+        "settlement2-plot-18": [-10, -446],
+        "settlement2-plot-19": [-376, -230],
+        "settlement2-plot-2": [268, 235],
+        "settlement2-plot-20": [-424, -307],
+        "settlement2-plot-21": [-263, -366],
+        "settlement2-plot-22": [-200, -285],
+        "settlement2-plot-23": [340, -78],
+        "settlement2-plot-24": [326, -189],
+        "settlement2-plot-25": [459, -118],
+        "settlement2-plot-26": [459, -222],
+        "settlement2-plot-27": [182, -314],
+        "settlement2-plot-28": [245, -457],
+        "settlement2-plot-29": [335, -428],
+        "settlement2-plot-3": [147, 398],
+        "settlement2-plot-30": [-96, -423],
+        "settlement2-plot-31": [91, 264],
+        "settlement2-plot-4": [236, 387],
+        "settlement2-plot-5": [352, 358],
+        "settlement2-plot-6": [402, 249],
+        "settlement2-plot-7": [410, 142],
+        "settlement2-plot-8": [-74, 354],
+        "settlement2-plot-9": [-282, 448],
+        "settlement2-tax-point": [-329.779, 204.314],
+        "settlement2-parking-1": [491.35, 42.43],
+        "settlement2-parking-2": [-167.609, 457.935],
+        "settlement2-parking-3": [-357.78, -497.33]
+      }
+    },
+    "prison": {
+      "scene": [
+        "prison",
+        2,
+        0
+      ],
+      "bounds": [
+        -115,
+        74,
+        230,
+        220
+      ],
+      "density": 10,
+      "extra": [
+        [
+          "prison-post",
+          "Mailbox",
+          "Services",
+          5.6,
+          20.257
+        ],
+        [
+          "prison-contact",
+          "Tattoo",
+          "Services",
+          9.64,
+          1.465
+        ],
+        [
+          "prison-call",
+          "Telefono",
+          "Services",
+          -5.904,
+          20.43
+        ],
+        [
+          "prison-bed",
+          "Letto",
+          "Other",
+          14.05,
+          11.758
+        ]
+      ]
+    }
+  },
+  "exits": [
+    [-128.742, 635.599],
+    [-639.477, 18.044],
+    [-638.639, 517.966],
+    [635.287, 31.828],
+    [-360.61, -639.809],
+    [125.397, -620.765],
+    [297.035, 634.907],
+    [597.546, -365.432]
+  ],
+  "rights": "ROB RUN · build Steam locale. Nessuna autorizzazione di redistribuzione presunta."
+}

@@ -1,0 +1,99 @@
+// Importazione locale in sola lettura della build 27283535. Non scarica né pubblica dati.
+import fs from 'node:fs';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+import {readBundle} from './unity-bundle.mjs';
+import {objects} from './atlas.mjs';
+const dir=process.argv[2];
+if(!dir)throw Error('Indicare la cartella StandaloneWindows64 di ROB RUN.');
+const get=f=>JSON.parse(fs.readFileSync(new URL('../data/'+f+'.json',import.meta.url)));
+const items=get('items'),cargo=get('cargo'),vehicles=get('vehicles'),all=[...items,...cargo,...vehicles];
+const keys={...get('icons'),...get('icon-references')};
+const shared=readBundle(join(dir,'localization-assets-shared_assets_all.bundle'));
+const eng=readBundle(join(dir,fs.readdirSync(dir).find(f=>f.startsWith('localization-string-tables-english'))));
+const token=(buf,at)=>buf.toString('hex',at,at+8);
+const words=new Map(),dict={};
+for(const {0:k,index:i} of shared.toString('latin1').matchAll(/[a-zA-Z0-9_]+/g)){
+ if(i>=12&&shared.readUInt32LE(i-4)===k.length)words.set(token(shared,i-12),k);
+}
+for(let i=0;i<eng.length-12;i+=4){
+ const k=words.get(token(eng,i)),size=eng.readUInt32LE(i+8);
+ if(k&&size>0&&size<800)dict[k]=eng.toString('utf8',i+12,i+12+size);
+}
+const sc=join(dir,'scriptableobjects_assets_all.bundle');
+const so=objects(readBundle(sc,Number(readBundle(sc,64).readBigUInt64BE(24))));
+const word=(d,p=0)=>d.toString('utf8',p+4,p+4+d.readUInt32LE(p));
+const inv=so.find(o=>o.type===114&&word(o.data,28)==='InventoryItemViewDescriptions').data;
+// Le chiavi delle icone identificano anche sprite condivisi. Le eccezioni risolvono
+// gli ID di inventario indipendentemente dallo sprite, verificando il nome del client.
+const shipments=get('shipments');
+const lookup={...Object.fromEntries(shipments.map(i=>[i.id,i.gameKey])),...keys,
+ 'happy-forester-bottle-uncommon':'alcohol_4','krystal-light-bottle-epic':'alcohol_2',
+ 'cheap-car-stereo-uncommon':'car_device_2','dashcam-epic':'car_device_3','car-stereo-epic':'car_device_4','premium-dashcam-legendary':'car_device_5',
+ 'gyroscope-uncommon':'weapon_trinket_1','modern-compass-uncommon':'weapon_trinket_4','tactical-sensor-uncommon':'weapon_trinket_5',
+ 'lm-249-mk2-exotic':'lmg_m2','lost-wallet-uncommon':'wallet_1','parcel-uncommon':'package_1',
+ 'lab-table-uncommon':'cargo_workbench_lab_table_1','quality-refrigerant-legendary':'cargo_charge_workbench_upgrade_refrigerant_1',
+ 'locksmith-tools-uncommon':'cargo_workbench_toolbox_1','cargo-saw-epic':'cargo_workbench_circular_saw_1',
+ 'plasma-cargo-cutter-legendary':'cargo_workbench_plasma_cutter_1','bench-vise-legendary':'cargo_workbench_slot_1',
+ 'bolt-cutter-uncommon':'bolt_cutter','bolt-cutter-legendary':'super_bolt_cutter','cargo-sheet-legendary-2':'cargo_manifest_3_cumulative',
+ 'chips-uncommon':'roulette_chip_5','chips-epic':'roulette_chip_25','chips-legendary':'roulette_chip_50','chips-exotic':'roulette_chip_100',
+ 'vehicle-fukurou-spark':'car_fukurou_spark','vehicle-buletti-soltempra':'buletti_soltempra'};
+const cv=so.find(o=>o.type===114&&word(o.data,28)==='CargoViewDescriptions').data;
+function offset(buf,id){
+ const bytes=Buffer.from(id);
+ let at=-1;
+ while((at=buf.indexOf(bytes,at+1))!==-1){
+   if(at>=4&&at%4===0&&buf.readUInt32LE(at-4)===bytes.length)return at+Math.ceil(bytes.length/4)*4;
+ }
+}
+const records={},entries={};let fail=[];
+for(const i of all){
+ const code=lookup[i.id]||i.name;
+ let label,desc;
+ if(i.id==='cargo-golden-statue-legendary'){
+   for(const variant of [1,2,3,4]){
+     const at=offset(cv,'cargo_statue_'+variant);
+     const config=so.find(o=>o.id===cv.readBigInt64LE(at+4)).data;
+     label=words.get(token(config,config.length-168));
+     desc=words.get(token(config,config.length-100));
+     assert.equal(desc,'cargo_statue_description');
+   }
+ }else if(cargo.includes(i)){
+   const at=offset(cv,code);
+   const config=at&&so.find(o=>o.id===cv.readBigInt64LE(at+4))?.data;
+   if(config){
+     label=words.get(token(config,config.length-168));
+     desc=words.get(token(config,config.length-100));
+   }
+ }else if(vehicles.includes(i)){
+   label=code==='car_fukurou_spark'?code:code+'_name';desc=code+'_description';
+ }else{
+   const at=offset(inv,code)+(code==='cash_1'?32:0); // Cash contiene due riferimenti grafici aggiuntivi.
+   if(at){
+     label=words.get(token(inv,at+60));
+     desc=words.get(token(inv,at+128));
+   }
+ }
+ const en=dict[desc]?.replace(/<[^>]+>/g,'').replaceAll('\\n','\n').trim();
+ if(dict[label]!==i.name&&i.status!=='Unverified')throw Error('Nome '+i.id+' '+dict[label]);
+ if(!en||!(/_description(?:_\d+)?$/.test(desc)||desc==='vinyl_1_desription')||!dict[label]||i.status==='Unverified'){
+    fail.push([i.id,code,dict[label],desc]);continue
+ }
+ entries[desc]=en;records[i.id]=desc;
+}
+
+const path=new URL('../data/descriptions.json',import.meta.url);
+const catalog=JSON.parse(fs.readFileSync(path));
+assert.deepEqual(fail.map(r=>r[0]),items.filter(i=>i.status==='Unverified').map(i=>i.id));
+assert.deepEqual(catalog.records,records);
+assert.deepEqual(Object.keys(catalog.entries).sort(),Object.keys(entries).sort());
+for(const [key,en] of Object.entries(entries)){
+ assert.equal(catalog.entries[key].en,en,key);
+ assert.ok(catalog.entries[key].it?.trim(),key);
+}
+console.log(Object.keys(entries).length,'testi inglesi confrontati con Steam,',Object.keys(records).length,'schede verificate,',fail.length,'record tecnici esclusi.');
+for(const [key,text] of Object.entries(catalog.characteristics)){
+ assert.equal(text.en,dict[key],key);
+ assert.ok(text.it?.trim(),key);
+}
+console.log(Object.keys(catalog.characteristics).length,'etichette delle caratteristiche verificate nella localizzazione en-US.');

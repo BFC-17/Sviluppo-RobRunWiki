@@ -1,0 +1,244 @@
+{
+  "reviewed": "2026-12-14",
+  "conditions": "Progetto personale locale. Titolarità degli asset di gioco a Kefir. Verificare licenze e permessi prima di una pubblicazione. Le pagine consultate non costituiscono licenza di riuso.",
+  "groups": [
+    {
+      "title": "Marchio e controlli locali",
+      "acquired": "2026-12-14",
+      "version": "Steam 27322087 per i riscontri del client",
+      "status": "Client locale e grafica della wiki",
+      "scope": "Il logo conserva il marchio ROB RUN della libreria Steam e aggiunge i tracciati WIKI e by BFC & Doke realizzati per il sito. Il confronto in sola lettura conferma 551 schede con testi del client, 22 etichette, sprite, coordinate degli insediamenti, assi e ordinate dei rami Shipments. Le date di acquisizione e le versioni dei prezzi restano distinte.",
+      "urls": ["https://store.steampowered.com/app/4262460/"]
+    },
+    {
+      "title": "Caratteristiche degli oggetti",
+      "acquired": "2026-12-13",
+      "version": "Steam 27283535 e catalogo 4055",
+      "status": "Client locale e riscontri della community",
+      "scope": "Etichette delle finestre aggiuntive in inglese dal client, traduzioni italiane della wiki. I valori usano la variante selezionata. Gli intervalli del garage sono calcolati sui modelli compatibili.",
+      "urls": [
+        "https://robrunwikijp.com/en/guides/decoder/",
+        "https://robrun.fun/en/raid/",
+        "https://robrunwiki.com/en/loadout/",
+        "https://rr-wiki.com/en/guides/bronya-sumki-poyasa-i-snaryazhenie",
+        "https://robrunguide.app/en-US/items/fan_1",
+        "https://robrunguide.app/en-US/items/injector_1",
+        "https://robrunhub.com.br/en/wiki/rob-run/itens/improved-evaporator"
+      ]
+    },
+    {
+      "title": "Descrizioni degli oggetti e traduzioni",
+      "acquired": "2026-12-13",
+      "version": "Steam 27283535",
+      "status": "Client locale e traduzione della wiki",
+      "scope": "Testi inglesi © Kefir. Tabelle di inventario, Cargo e localizzazione en-US. Traduzioni italiane della wiki. Livelli di Notoriety delle Action Camera dalla tabella della community. Uso locale.",
+      "urls": ["https://pro-robrun.ru/en/guides/notoriety/"]
+    },
+    {
+      "title": "Luoghi di utilizzo delle chiavi",
+      "acquired": "2026-12-13",
+      "version": "Steam 27283535",
+      "status": "Client locale",
+      "scope": "Destinazioni delle 33 chiavi e carte secondo le descrizioni del gioco e gli oggetti della scena city. Il segnaposto indica l’edificio se la posizione interna manca.",
+      "urls": ["https://robrun-game.com/guides/keys", "https://rr-wiki.com/en/guides/klyuchi-ot-zdaniy"]
+    },
+    {
+      "title": "Apertura dei Cargo",
+      "acquired": "2026-12-12",
+      "version": "4055",
+      "status": "Community Reported",
+      "scope": "data/workbench.json e data/cargo.json, 32 ID. Riduzioni additive del tempo. Plasma escluso dallo scenario ottenibile.",
+      "urls": [
+        "https://robrunwikijp.com/en/production/",
+        "https://robrunwikijp.com/en/cargo/",
+        "https://metaforge.app/rob-run/cargo",
+        "https://unofficialrobrun.com/wiki/cargo",
+        "https://robrun.city/base",
+        "https://robrun.pro/en/guides/ref-cargo"
+      ]
+    },
+    {
+      "title": "Cartografia e nodi Shipments",
+      "acquired": "2026-12-12",
+      "version": "Steam 27283535",
+      "status": "Client locale",
+      "scope": "Texture GlobalMap e GlobalMap_City, livelli MapMeshView, prefab KeyboardMouseVendorTree, VendorTreeNodeViewDescriptions e sprite Vendor. Griglia, ritratto, 8 immagini e assi di categoria e 29 raccordi iniziali verificati per ID. La cattura fornita il 14 dicembre 2026 consente di verificare le posizioni dei 172 riquadri. Stato e prerequisiti delle 171 ricerche attive seguono la build Steam 27322087. Il tutorial conferma gli interassi locali. La cattura di versione non indicata resta esclusa dalla build del sito.",
+      "urls": [
+        "https://store.steampowered.com/app/4262460/",
+        "https://metaforge.app/rob-run/shipments",
+        "https://metaforge.app/api-access"
+      ]
+    },
+    {
+      "title": "Luoghi e insediamenti",
+      "acquired": "2026-12-13",
+      "version": "Steam 27283535, confronto con 26509119",
+      "status": "Riscontro parziale",
+      "scope": "data/cartography.json conserva gli ancoraggi. Luoghi omonimi separati solo se verificabili. Variante stradale priva di assegnazione pubblica.",
+      "urls": [
+        "https://robrunwikijp.com/en/city/",
+        "https://robrunwikijp.com/en/city/pharmacy-east/",
+        "https://robrunwikijp.com/en/city/pharmacy-west/",
+        "https://robrunwiki.com/en/map/settlement/",
+        "https://robrunwiki.com/en/map/settlement-2/"
+      ]
+    },
+    {
+      "title": "Lotti nei Settlement",
+      "acquired": "2026-12-13",
+      "version": "4055 e verifica assegnazione server 27322087",
+      "status": "Community Reported",
+      "scope": "31 posizioni per mappa. Quindici gruppi nella prima variante e dieci lotti fissi nella seconda. La selezione manuale si riferisce alla vista locale e non conferma un’assegnazione del server. Il server seleziona la mappa per ogni insediamento. Un riscontro locale può memorizzare la variante della propria partita.",
+      "urls": [
+        "https://robrunwikijp.com/en/places/settlement-a/",
+        "https://robrunwikijp.com/en/places/settlement-b/",
+        "https://robrun.city/sources",
+        "https://robrun.city/base"
+      ]
+    },
+    {
+      "title": "Veicoli e potenziamenti",
+      "acquired": "2026-12-12",
+      "version": "4055 e verifica slot Steam 27283535",
+      "status": "Community Reported",
+      "scope": "Prezzi e incrementi distinti per veicolo in data/tuning.json con URL per modello. Esclusioni Cargo indicate dal proprietario. Le sette auto di proprietà elencano la radio Legendary. Brake Rotor ha listino senza offerta documentata. Incrementi di accelerazione sommati per richiesta del proprietario, risultato calcolato. Il cumulo in partita resta da confermare.",
+      "urls": [
+        "https://robrunwikijp.com/en/guides/car-tuning/",
+        "https://robrunwikijp.com/en/vehicles/fukurou_tensa/",
+        "https://metaforge.app/rob-run/rob-run-vehicle-upgrades-every-car-part-car-and-trunk-size",
+        "https://robrunwiki.com/en/mechanics/vehicle-mods/",
+        "https://robrun.city/items/police-radio",
+        "https://robrunwiki.com/en/how-to/free-car/",
+        "https://robrun.city/items/brake-rotor",
+        "https://robrunbase.com/vehicles",
+        "https://robrun.info/en/guides/vehicle-mods/"
+      ]
+    },
+    {
+      "title": "Dati di serie e compatibilità per modello",
+      "acquired": "2026-12-13",
+      "version": "Dati dell’8 dicembre 2026, build non dichiarata. Indici grafici verificati anche sul client Steam 27283535",
+      "status": "Community Reported",
+      "scope": "11 vetture e 41 marce. Verifiche per ID, modello, velocità, forza motrice, freni e indici di serie. La scheda di ciascuna auto acquistabile indica la radio da $300.000. Noleggio gratuito della Spark separato dall’acquisto. Le statistiche delle singole marce e dei pneumatici sono di serie.",
+      "vehicles": true,
+      "urls": [
+        "https://robrun.city/vehicles"
+      ]
+    },
+    {
+      "title": "Dettaglio ECU",
+      "acquired": "2026-12-13",
+      "version": null,
+      "status": "Community Reported",
+      "scope": "Velocità interne in data/vehicle-reference.json. Confronto di sette valori base e 21 differenze con la guida per modello.",
+      "urls": [
+        "https://robrun.kulink.app/wiki/cars/"
+      ]
+    },
+    {
+      "title": "Grafici delle varianti",
+      "acquired": "2026-12-12",
+      "version": "4055",
+      "status": "Community Reported",
+      "scope": "Soglie iniziali e finali per ID in data/comparison.json. Riferimento esatto per ogni variante in data/weapon-details.json. La tabella delle 46 varianti elenca tre intervalli per ID, senza espandere i valori intermedi. Gli estremi iniziali coincidono con le 46 schede.",
+      "urls": [
+        "https://robrunwikijp.com/en/weapons/",
+        "https://robrunwikijp.com/en/weapons/compare/",
+        "https://metaforge.app/rob-run/weapons/compare",
+        "https://robrunwikijp.com/en/data/tables/weaponDescriptions/",
+        "https://robrunstash.pages.dev/about/"
+      ]
+    },
+    {
+      "title": "Misure dei giocatori",
+      "acquired": "2026-12-12",
+      "version": null,
+      "status": "Unverified",
+      "scope": "Sei campioni discreti per variante, visibili su richiesta. Nessuna interpolazione. I risultati che li usano sono stime.",
+      "urls": [
+        "https://robrun.fun/en/duel/"
+      ]
+    },
+    {
+      "title": "Barter · Lenny’s Motel",
+      "acquired": "2026-12-13",
+      "version": "4055 e verifica incrociata di dicembre",
+      "status": "Community Reported",
+      "scope": "Otto scambi attivi. ID distinti per Police Station e Bank. Le versioni complete di camera, tablet, chiavi e USB sono diverse dagli strumenti da riempire. Due alternative per Decoder Epic. Eviction Right sospeso dal 17 novembre. Il tutorial statico Barter_3 mostra requisiti diversi per Drill. Sono state mantenute le quantità concordi dei cataloghi di scambio. Otto chiavi su nove offerte da default_trader. La nona, evict_plot_1, non compare tra le offerte.",
+      "urls": [
+        "https://robrunwikijp.com/en/barter/",
+        "https://pro-robrun.ru/en/barter/",
+        "https://robrunwiki.net/barter/",
+        "https://robrunwikijp.com/en/data/tables/barterRecipes/",
+        "https://robrunwikijp.com/en/data/tables/barterTraders/"
+      ]
+    },
+    {
+      "title": "Moduli di base e postazioni",
+      "acquired": "2026-12-13",
+      "version": "4055 e verifica incrociata di dicembre",
+      "status": "Community Reported",
+      "scope": "Bonus di durata, capacità, destinatari degli avvisi, difesa, contatori e reattori. Le probabilità del reattore sono qualitative.",
+      "urls": [
+        "https://robrunwikijp.com/en/production/",
+        "https://robrun.city/items/banknote-counter",
+        "https://robrun.city/items/laboratory-scales",
+        "https://robrun.city/items/industrial-engine",
+        "https://robrun.city/items/industrial-thermometer",
+        "https://robrun.city/items/chemical-converter",
+        "https://wikily.gg/rob-run/base-defense",
+        "https://robrun.kulink.app/wiki/raids/",
+        "https://robrunwikijp.com/en/data/tables/cargoChargeWorkbenchSpeedupUpgrades/",
+        "https://robrunwikijp.com/en/data/tables/cargoOpenWorkbenchSpeedupUpgradeDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/cargoExchangeWorkbenchSpeedupUpgrades/",
+        "https://robrunwikijp.com/en/data/tables/moneyWorkbenchSpeedupUpgradeDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/cargoProductionWorkbenchResultWeightsUpgradeDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/cargoProductionWorkbenchDescriptions/"
+      ]
+    },
+    {
+      "title": "Crypto Workbench · record tecnici",
+      "acquired": "2026-12-13",
+      "version": "4055 · 27 novembre 2026",
+      "status": "Community Reported",
+      "scope": "ID collegati alle definizioni speedup_1, cooling_1, card_1 e broken_card. I valori tecnici e gli slot non attestano una disponibilità in partita. Nomi e immagini generici esclusi.",
+      "urls": [
+        "https://robrunwikijp.com/en/data/tables/inventoryItemDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/cryptoWorkbenchDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/cryptoWorkbenchSpeedupUpgradeDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/cryptoWorkbenchEfficiencyUpgradeDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/videoCardDescriptions/",
+        "https://robrunwikijp.com/en/data/configs/cryptoWorkbenchConfig/"
+      ]
+    },
+    {
+      "title": "Valori dei componenti e dei pneumatici per asse",
+      "acquired": "2026-12-13",
+      "version": "4055 · 27 novembre 2026",
+      "status": "Community Reported",
+      "scope": "Corrispondenze per profilo, 77 combinazioni modello e componente. Valori completi dei 56 incrementi di aderenza, 22 basi a ruote bloccate e ripartizione frenante. I due moduli motore modificano entrambi driveForceAcceleration. Le tabelle non espongono il calcolo del server né due basi laterali distinte.",
+      "urls": [
+        "https://robrunwikijp.com/en/data/tables/carDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/carUpgradeDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/carTireFrictionDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/carHandlingDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/carTransmissionDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/vehicleEngineDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/carSlotDescriptions/",
+        "https://robrunwikijp.com/en/data/configs/carUpgradeConfig/",
+        "https://robrunwikijp.com/en/data/tables/vehicleTrunkInventorySettingsDescriptions/"
+      ]
+    },
+    {
+      "title": "Registro delle ricerche",
+      "version": "4055 · 27 novembre 2026",
+      "acquired": "2026-12-13",
+      "scope": "172 chiavi allineate in ordine di catalogo dopo la normalizzazione di Chemical Converter. Durante un raid il gioco blocca l’albero. My Plan è locale e rimane consultabile.",
+      "status": "Community Reported",
+      "urls": [
+        "https://robrunwikijp.com/en/data/tables/vendorTreeNodes/",
+        "https://robrunwikijp.com/en/data/configs/vendorTreeConfig/"
+      ]
+    }
+  ]
+}
