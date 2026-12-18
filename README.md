@@ -1,6 +1,6 @@
 # ROB RUN Wiki · Atlante di Looty Bay
 
-Wiki italiana e strumenti decisionali per il gioco Windows di Kefir, app Steam 4262460. Il catalogo economico usa la versione 0.7.0, build 4055 del 27 novembre 2026. La pagina Fonti e crediti distingue gli aggiornamenti di dicembre dallo snapshot dei prezzi.
+Wiki in italiano, inglese e russo con strumenti decisionali per il gioco Windows di Kefir, app Steam 4262460. Il catalogo economico usa la versione 0.7.0, build 4055 del 27 novembre 2026. Gli aggiornamenti successivi e le fonti per versione sono registrati in SOURCES.md.
 
 ## Avvio
 
@@ -12,18 +12,27 @@ npm.cmd start
 
 Aprire **http://127.0.0.1:4173/**. Su altri sistemi è disponibile `npm start`. Il server ascolta sull’indirizzo locale. La variabile PORT permette di scegliere un’altra porta. Usare lo stesso indirizzo e la stessa porta per ritrovare i dati personali del browser.
 
+## Funzioni BFC
+
+Scegliere ITA, ENG o RU dal menu accanto al timer. Al primo accesso la lingua è quella del browser se supportata, altrimenti inglese. La stella salva la scheda o la pagina in [Preferiti](http://127.0.0.1:4173/#/favorites). Il percorso precedente #/preferiti resta valido.
+
+- In [Coltivazione](http://127.0.0.1:4173/#/plants) inserire il numero di tavoli e premere Aggiungi. Gli slot mostrano anche il tempo previsto dopo la selezione. Gestisci configurazione permette di copiare le impostazioni. I timer già avviati mantengono le proprie durate.
+- In [Produzione](http://127.0.0.1:4173/#/production) scegliere prodotto, quantità, scorte e laboratori. Senza selezione partecipano tutti. La quantità vuota richiede un ciclo per postazione. Si può modificare la previsione senza alterare il piano in esecuzione. Le scorte sono dichiarate dal giocatore e vanno aggiornate dopo il consumo.
+- [Timer](http://127.0.0.1:4173/#/timers) gestisce durata manuale e cicli delle postazioni salvate. [Impostazioni](http://127.0.0.1:4173/#/settings) consente azzeramenti selettivi. Nuovo server conserva lingua, preferiti e grafica. Ripristina tutto rimuove le sole chiavi dell’app.
+- Lo stato risiede in localStorage, chiave rob-run-atlante.v2. La vecchia v1 viene eliminata soltanto dopo una migrazione riuscita. Una finestra con modifiche obsolete rilegge lo stato salvato. Il browser può bloccare la persistenza o esaurire lo spazio. In quel caso compare un avviso e le modifiche della sessione possono andare perse alla chiusura.
+
 ## Durante una sessione
 
 Il logo riporta alla panoramica. Premere `/` per cercare. Timer e Preferiti si aprono dalle scorciatoie in alto o dal menu laterale.
 
 1. Scegliere la Notoriety nei filtri del catalogo, nel riquadro di vendita di una scheda o accanto ai calcolatori. Il livello viene salvato per tutta la wiki. Tutti i livelli affianca i cinque prezzi nel catalogo e apre i confronti contestuali.
 2. Cercare un oggetto con il tasto `/`. La scheda mostra le offerte note, la provenienza, gli utilizzi e le Collection collegate.
-3. Nella Collection Table spuntare «In scorta» oppure inserire la quantità esatta. La disponibilità è condivisa fra i set e resta salvata dopo la chiusura del browser. Aprire «Dove ottenerlo» per consultare i punti di bottino e le fonti.
-4. Nel Cargo Calculator scegliere carico e veicolo. I costi unitari e i minuti si salvano per ciascun Cargo. Le installazioni del garage aggiornano la capacità iniziale. Il capitale può includere lo sblocco cumulativo del veicolo oppure una spesa personale.
-5. Inserire i costi per ciclo in Coltivazione o Laboratorio. La Economy Dashboard permette di ordinare i risultati per investimento, guadagno orario e tempo di rientro.
+3. Nella Collection Table spuntare «In scorta» oppure inserire la quantità esatta. La disponibilità è condivisa fra i set e resta salvata dopo la chiusura del browser. Aprire «Dove trovarlo» per consultare i punti di bottino e le fonti.
+4. Nel Calcolatore Cargo scegliere carico e veicolo. I costi unitari e i minuti si salvano per ciascun Cargo. Le installazioni del garage aggiornano la capacità iniziale. Il capitale può includere lo sblocco cumulativo del veicolo oppure una spesa personale.
+5. Inserire i costi per ciclo in Coltivazione o Laboratorio. La Panoramica economica permette di ordinare i risultati per investimento, guadagno orario e tempo di rientro.
 6. Avviare i timer di produzione o un timer manuale. Le scadenze assolute consentono di recuperare il tempo rimanente dopo il reload.
 7. Sulla [World Map](http://127.0.0.1:4173/#/mappa/world) selezionare un distretto. Scegliere il numero di un insediamento o filtrare quelli adiacenti a un edificio speciale usando la sua lettera.
-8. In [Shipments](http://127.0.0.1:4173/#/shipments) impostare il profilo e aggiungere i nodi a My Plan. Il pulsante Esporta conserva il piano anche fuori dal browser. Usare lo schermo intero per esplorare i rami e All Shipments per tornare alla vista d’insieme. Scegliere **Stato → Solo ricerche attive** per visualizzare la disposizione delle 171 ricerche abilitate.
+8. In [Spedizioni](http://127.0.0.1:4173/#/shipments) impostare il profilo e aggiungere i nodi a Il mio piano. Il pulsante Esporta conserva il piano anche fuori dal browser. Usare lo schermo intero per esplorare i rami e Tutte le spedizioni per tornare alla vista d’insieme. Scegliere **Stato → Solo ricerche attive** per visualizzare la disposizione delle 171 ricerche abilitate.
 9. Aprire [Confronta armi](http://127.0.0.1:4173/#/confronta-armi) o [Confronta armature](http://127.0.0.1:4173/#/confronta-armature) per selezionare le varianti di gioco. Scegliere **Danno pieno** o **Danno minimo** nella scheda della variante per andare alla relativa distanza. **Scala estesa** include le soglie oltre i 100 m. **Curve documentate** mostra i tre intervalli della variante. **Solo estremi** lascia vuoti gli intervalli interni e **Campioni ogni 25 m · stima** mostra misure facoltative come rombi. La scelta vale nelle schede e in entrambi i confronti.
 10. Aprire [Expensive Safe](http://127.0.0.1:4173/#/scheda/cargo-expensive-safe-exotic) e selezionare i moduli nella sezione Apertura. La tabella mostra il tempo del singolo carico e il configuratore stima la produzione continua.
 11. In [Compare Vehicles](http://127.0.0.1:4173/#/confronta-veicoli) scegliere da due a quattro configurazioni. È possibile trasferirle dalle schede di auto e potenziamenti, salvarle con un nome, esportarle o copiare il link. Con un componente numerico installato, **Variazioni dallo Stock** confronta gli incrementi rispetto alla base di ogni veicolo. Le barre separano i contributi dei componenti e la legenda rimanda alle rispettive schede. Aprire il dettaglio del cambio per confrontare le marce. Nelle [chiavi della Tensa](http://127.0.0.1:4173/#/scheda/fukurou-tensa-uncommon) scorrere i riquadri verso destra per consultare trazione, indici e capacità. La tabella distingue l’aderenza in curva per asse da quella a ruote bloccate. Quando la prima colonna coincide con il valore di serie della stessa auto, Δ A / Stock riassume entrambe le variazioni. Un costo parziale segnala un pezzo senza offerta documentata. Per aprire un collegamento locale occorre un’istanza della wiki allo stesso indirizzo.
@@ -41,6 +50,10 @@ La [guida del terzo aggiornamento](TERZO_GOAL.md) raccoglie formule, mappe, limi
 |---|---|
 | data/ | Tabelle JSON aggiornabili, ID stabili, fonti, modificatori e ricette |
 | GOAL.md | Copia integrale dell’obiettivo originale, utilizzabile insieme al checkpoint anche fuori dal thread |
+| src/locales, src/i18n.js | Dizionari YAML, formati locali e selezione della lingua |
+| src/storage.js, src/settings.js | Schema, migrazione, integrità e cancellazioni mirate |
+| src/stations.js, src/production.js, assets/studio.css | Postazioni e piani |
+| src/timer-model.js, src/timers.js | Istantanee e gestione delle scadenze |
 | src/catalog.js | Caricamento, relazioni, categorie, dizionario italiano e tooltip |
 | src/economy.js | Motore puro di vendita, Collection, Cargo, ROI e cicli |
 | src/production-model.js | Modello dei cicli di coltivazione e produzione virtuale |
@@ -57,7 +70,7 @@ La [guida del terzo aggiornamento](TERZO_GOAL.md) raccoglie formule, mappe, limi
 | scripts/ | Server locale, strumenti per il client Steam e per Chromium |
 | tests/ | Verifiche delle formule, integrità dei dati e navigazione reale |
 
-Il frontend usa moduli JavaScript nativi e JSON. La wiki funziona come sito statico senza installare pacchetti. Per una traduzione, conservare gli ID e i nomi originali, aggiungere un dizionario parallelo a quello italiano e localizzare le viste e Intl.NumberFormat.
+Il frontend usa moduli JavaScript nativi e JSON. La wiki funziona come sito statico senza installare pacchetti. Per una nuova frase aggiungere la stessa chiave in tutti e tre i file YAML. La libreria interna accetta mappe piatte di stringhe su una riga, valori tra virgolette doppie e parametri tra graffe. Per contenuti dinamici usare t, count e i formati Intl. Gli ID di gioco sono indipendenti dalla lingua. Il server deve servire anche i file .yaml.
 
 ## Verifica
 
@@ -66,11 +79,13 @@ npm.cmd run lint
 npm.cmd run typecheck
 npm.cmd run test:all
 npm.cmd run build
+npm.cmd run test:visual
+node scripts/audit-stats.mjs --check
 ```
 
 La wiki usa JavaScript nativo. Il lint locale usa il parser di Node, verifica il collegamento dei moduli tramite VM Modules e controlla i riferimenti e i fogli di stile. Node può segnalare l’API sperimentale usata da questa verifica. Il controllo dei tipi valida a esecuzione i dati JSON e le uscite dei modelli, senza compilatore TypeScript. La build crea una copia statica locale in una directory temporanea, verificando i file byte per byte. I diritti di redistribuzione delle immagini restano da controllare.
 
-La prova `npm.cmd run test:identity` è inclusa in `test:all` e controlla la barra, il logo e i prezzi a cinque risoluzioni. La prova funzionale usa un profilo temporaneo di Chrome e un server locale su porta dinamica. CHROME_PATH permette di indicare l’eseguibile. Nel sandbox Windows di sviluppo la prova è stata eseguita con RR_TEST_SINGLE_PROCESS=1 per il profilo temporaneo limitato a localhost.
+La prova `npm.cmd run test:visual` produce 180 catture nella sottocartella rob-run-bfc-qa del percorso temporaneo di sistema. La cartella qa-bfc del progetto conserva quindici esempi, l’impronta delle verifiche del client e il CSV dell’audit, esclusi dalla copia statica. La prova `npm.cmd run test:identity` è inclusa in `test:all` e controlla la barra, il logo e i prezzi a cinque risoluzioni. La prova funzionale usa un profilo temporaneo di Chrome e un server locale su porta dinamica. CHROME_PATH permette di indicare l’eseguibile. Nel sandbox Windows di sviluppo la prova è stata eseguita con RR_TEST_SINGLE_PROCESS=1 per il profilo temporaneo limitato a localhost.
 
 I progressi verificati, gli interventi aperti e il metodo di calcolo delle percentuali sono in [PROGRESS.md](PROGRESS.md). [ECONOMY.md](ECONOMY.md) contiene le convenzioni di calcolo. [SOURCES.md](SOURCES.md) e [MISSING_DATA.md](MISSING_DATA.md) documentano fonti e limiti. Per la manutenzione consultare [AGENTS.md](AGENTS.md) e [TODO.md](TODO.md).
 

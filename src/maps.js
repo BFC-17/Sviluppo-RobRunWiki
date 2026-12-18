@@ -1,3 +1,4 @@
+import {locale,t} from './i18n.js';
 import {tradeCards} from './exchanges.js';
 import {db,byId,state,save,notify,form,fmt,field,metrics,pct,table,cell,cash,link,section,source,heading,esc,kindName} from './ui.js';
 import {typesIT} from './catalog.js';
@@ -15,7 +16,7 @@ export function keyMap(item){
  const href=mapLink(area.id,p.id)+'/uso/'+encodeURIComponent(item.id);
  const mapImage='<img src="assets/maps/'+area.id+'.png" alt="" loading="lazy" decoding="async" draggable="false">';
  return `<section class="key-location" data-key-map="${item.id}">
-  <a class="key-preview" href="${href}" style="--u:${p.u*100}%;--v:${p.v*100}%;--scale:${area.id==='city'?6.5:4}" aria-label="Apri la mappa di ${esc(area.name)} su ${esc(p.name)}">
+  <a class="key-preview" href="${href}" style="--u:${p.u*100}%;--v:${p.v*100}%;--scale:${area.id==='city'?6.5:4}" aria-label="${esc(t('Apri la mappa di {area} su {point}',{area:area.name,point:p.name}))}">
    ${mapImage}<span class="key-spot"></span><span class="key-overview">${mapImage}</span>
    <span class="key-zoom">${icon('mappa')} ${esc(area.name)}</span>
   </a>
@@ -48,7 +49,7 @@ function savedLayout(id){
  const entry=observed(id);
  if(!entry)return '';
  const {map,plotSet,comment,day}=entry;
- return '<p class="observed-layout"><a class="btn" data-observed href="'+shareView({map,plotSet,origin:id})+'">Apri layout '+(map==='settlement'?'A · gruppo '+plotSet:'B · fisso')+' ↗</a><small>Osservazione personale · '+esc(day)+' '+esc(comment)+'</small></p>';
+ return '<p class="observed-layout"><a class="btn" data-observed href="'+shareView({map,plotSet,origin:id})+'">Apri layout '+(map==='settlement'?'A · gruppo '+plotSet:'B · fisso')+' ↗</a><small>Osservazione personale · '+esc(day)+' <span translate="no">'+esc(comment)+'</span></small></p>';
 }
 function plotTools(context){
  const id=context?.number?context.id:null;
@@ -91,7 +92,7 @@ function settlementView(district) {
     '<p>Edifici adiacenti · '+(selected.near.map(esc).join(', ') || 'Nessuno')+'</p>'+links.join(' ')+
     savedLayout(district.id+'-'+selected.number)+
     '<p><button data-locate="'+district.id+'-'+selected.number+'">Centra sulla World Map</button></p><p>Seleziona una lettera per filtrare gli insediamenti adiacenti a un edificio. Selezionala di nuovo per mostrare tutti i numeri.</p>'+
-    '<p class="source">Coordinate · Client Steam '+esc(db.settlements.steamBuild)+' · 12/12/2026. Gli effetti di Arms Factory, Black Market e Bunker richiedono conferma. <a href="'+db.rules.sources.settlementBenefits+'">Bonus di zona</a> · <a href="'+db.rules.sources.settlementNumbers+'">Numerazione</a></p></div></div>';
+    '<p class="source">Coordinate · Client Steam '+esc(db.settlements.steamBuild)+' · 12/12/2026. Gli effetti di Arms Factory, Black Market e Bunker richiedono conferma.</p></div></div>';
 }
 function pinDetail(map,p){
  const buildings=p.buildings;
@@ -157,7 +158,7 @@ export function mapView(path,changed){
  section('Luoghi visitabili')+table('locations',['Luogo','Tipo','Punti loot','Contenitori','Oggetti segnalati'],db.locations.map(r=>[cell(r.name,link(r)),cell(kindName(r)),cell(r.nodes),cell(r.containers),cell(r.items.length)]))+source(['places','city','districts','localMaps']);
 }
 export function releaseMap(){dispose?.();dispose=null}
-export function mountMap(onEdit=()=>{}){
+export function mountMap(onEdit=()=>{},onArea=()=>{}){
  const el=document.querySelector('#atlas'),f=state.forms.map??={};
  let scene,area,stage,layer,cam,selected,points,frame,measure=false,line=[],dragged=false,resize;
  const pointers=new Map(),$=s=>el.querySelector(s);
@@ -223,7 +224,7 @@ export function mountMap(onEdit=()=>{}){
  const plotKey=()=>'map-plots-'+area.id+'-'+(f.origin||'all');
  function setup(){
    resize?.disconnect();pointers.clear();
-   area=findArea(f);f.map=area.id;
+   area=findArea(f);f.map=area.id;onArea(area.id);
    if(area.plotSets){
      const choice=f.plotSet??state.choices[plotKey()];
      f.plotSet=Number.isInteger(choice)&&area.plotSets[choice-1]?choice:0;
@@ -367,7 +368,7 @@ export function mountMap(onEdit=()=>{}){
      const key=observationKey(f.origin);
      if(a==='remember'){
        if(!area.plotSets[f.plotSet-1]){notify('Seleziona un gruppo di dieci lotti.');return}
-       state.choices[key]={map:area.id,plotSet:f.plotSet,comment:$('[data-layout-note]').value.trim().slice(0,90),day:new Date().toLocaleDateString('it-IT')};
+       state.choices[key]={map:area.id,plotSet:f.plotSet,comment:$('[data-layout-note]').value.trim().slice(0,90),day:new Date().toLocaleDateString(locale)};
      }else delete state.choices[key];
      save();
      $('.plot-tools').outerHTML=plotTools(world.points.find(p=>p.id===f.origin));
@@ -386,7 +387,7 @@ export function mountMap(onEdit=()=>{}){
    if(a==='undo'){line.pop();trace()}
    if(a==='share'){
      const url=location.href.split('#')[0]+shareView({...f,camera:cam});
-     try{await navigator.clipboard.writeText(url);notify('Link mappa copiato.')}catch{prompt('Copia il link della mappa',url)}
+     try{await navigator.clipboard.writeText(url);notify('Link mappa copiato.')}catch{prompt(t('Copia il link della mappa'),url)}
    }
    if(a==='full'){
      try{if(document.fullscreenElement)await document.exitFullscreen();else await el.requestFullscreen()}

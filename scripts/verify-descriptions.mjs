@@ -1,4 +1,4 @@
-// Importazione locale in sola lettura della build 27283535. Non scarica né pubblica dati.
+// Lettura delle tabelle locali. La build effettiva è verificata da audit-stats.mjs.
 import fs from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
@@ -97,3 +97,10 @@ for(const [key,text] of Object.entries(catalog.characteristics)){
  assert.ok(text.it?.trim(),key);
 }
 console.log(Object.keys(catalog.characteristics).length,'etichette delle caratteristiche verificate nella localizzazione en-US.');
+
+// La presenza di un'etichetta è un segnale per riesaminare il flag, non la
+// prova di un calcolo sul server. Escludere le impostazioni grafiche skin_weights.
+const weightKeys=[...words.values()].filter(k=>/^(?:stat|inventory|item|tooltip|characteristic)_.*(?:weight|encumbrance)/i.test(k));
+assert.deepEqual(weightKeys,[],'Ricontrollare itemWeight su questa build');
+assert.equal(dict.stat_slot_count,'Inventory Slots');
+console.log('Chiavi di inventario · slot presenti, nessuna etichetta specifica Weight o Encumbrance.');

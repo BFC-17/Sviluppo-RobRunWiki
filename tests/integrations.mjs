@@ -85,7 +85,7 @@ try{
    await waitFor('document.querySelector("[data-sort=set-1-stock]")');
    await check('!document.querySelector("[data-prices]")');
    const related=await evaluate(`(async()=>{
-    const check=${tileAudit}, {money}=await import('./src/ui.js'),{analyze}=await import('./src/collections.js');
+    const check=${tileAudit}, {t}=await import('./src/i18n.js'), {money}=await import('./src/ui.js'),{analyze}=await import('./src/collections.js');
     const ids=new Set(catalog.collections.flatMap(s=>[s.crate,...s.requirements.map(q=>q.item)]));
     let rows=0,tiles=0;
     for(const id of ids){
@@ -102,7 +102,7 @@ try{
         const name=row.querySelector('.collection-preview .object-link'),s=sets.find(x=>x.id===name.dataset.item);
         if(!s||name.hash!=='#/scheda/'+s.id||name.textContent!==s.name)throw Error('Set '+id);
         const req=s.requirements.find(q=>q.item===id),a=analyze(s);
-        if(row.cells[1].textContent!==String(req?.quantity??1)||row.cells[2].textContent!==money(a.profit)||row.cells[3].textContent!==a.action)throw Error('Valori '+id);
+        if(row.cells[1].textContent!==String(req?.quantity??1)||row.cells[2].textContent!==money(a.profit)||row.cells[3].textContent!==t(a.action))throw Error('Valori '+id);
         const tags=[...row.querySelectorAll('.item-tile')];
         if(tags.length!==s.requirements.length||tags.some(n=>(n.getAttribute('aria-current')==='page')!==(n.dataset.item===id)||
            n.getBoundingClientRect().right>row.cells[0].getBoundingClientRect().right+1))throw Error('Icone '+id);
@@ -155,8 +155,8 @@ try{
        }
        return [list.length,n];
      })()`);
-     assert.deepEqual(mobile,[125,540]);
-     console.log('360 · 125 schede con caratteristiche e 540 righe EN/IT verificati');
+     assert.deepEqual(mobile,[125,270]);
+     console.log('360 · 125 schede con caratteristiche e 270 righe monolingua verificati');
    }
    if(w===820)continue;
    const keyStats=await evaluate(`(async()=>{

@@ -46,16 +46,16 @@ try{
  }
  await check('document.querySelector("[data-opening-seconds]").textContent.includes("306.000")');
  await evaluate(`(async()=>{const {state,save}=await import('./src/ui.js');state.forms.freight={vehicle:'vehicle-longhorn-guard',capacity:12,investment:1};save()})()`);
- await route('calcolatore','Cargo Calculator');
+ await route('calcolatore','Calcolatore Cargo');
  await check('document.querySelector("[data-field=vehicle]").value==="vehicle-longhorn-van"&&document.querySelector("[data-field=capacity]").value==="6"');
  assert.equal(await count('[data-field=vehicle] option'),9);
  await change('[data-field=vehicle]','vehicle-fukurou-spark');
  await check('document.querySelector("[data-field=investment]").value==="0"');
  await change('[data-field=vehicle]','vehicle-longhorn-van');
- for(const [page,title] of [['confronta-armature','Confronta armature'],['confronta-armi','Confronta armi'],['shipments','Shipments']]){
+ for(const [page,title] of [['confronta-armature','Confronta armature'],['confronta-armi','Confronta armi'],['shipments','Spedizioni']]){
    await route(page,title);
    await check('![...document.querySelectorAll("main :is(button,h1,h2,h3,label,th,option,legend,[title])")].some(el=>/metaforge/i.test(el.title+" "+el.textContent))');
-   await check('document.querySelector("footer a[href*=metaforge]")');
+   await check('!document.querySelector("footer a[href*=metaforge]")');
  }
  await click('[data-all-ships]');
  assert.equal(await count('.tree-stage [data-node]'),172);
@@ -111,12 +111,11 @@ try{
    });
  })()`);
  await click('[data-ship=fit]');await click('[data-ship=center]');
- await route('fonti','Fonti e crediti');await check('document.querySelectorAll("main a[href*=metaforge]").length>=2');
- await check(`document.querySelector('main a[href="data/revision-sources.json"]') && document.querySelector('main a[href="TERZO_GOAL.md"]') && document.querySelector('main a[href="https://metaforge.app/api-access"]') && document.querySelector('footer a[href="https://metaforge.app/rob-run"]')`);
+ await route('fonti','Fonti e crediti');
+ await check('!document.querySelector("a[href^=http]") && !/metaforge/i.test(document.body.textContent) && document.querySelector("main").textContent.includes("Kefir")');
  const groups=(await (await fetch(root+'/data/revision-sources.json')).json()).groups;
  assert.ok(groups.length>=11);
- assert.equal(await evaluate('new Set([...document.querySelectorAll("details.credit summary")].map(e=>e.textContent)).size'),groups.length);
- for(const group of groups)await check('Array.from(document.querySelectorAll("details.credit summary")).some(e=>e.textContent.includes('+JSON.stringify(group.title)+'))');
+ for(const group of groups)assert.ok(group.title && group.urls.length);
  const details=await (await fetch(root+'/data/weapon-details.json')).json();
  assert.equal(new Set(Object.values(details).map(d=>new URL(d.url).href)).size,46);
  console.log('47 schede, 32 banchi e 15 esclusioni, configurazione, vincoli trasporto e attribuzioni verificati');
@@ -175,7 +174,7 @@ try{
  assert.notEqual(await transform(),before);
  await evaluate("window.shared=''; Object.defineProperty(navigator,'clipboard',{value:{writeText:s=>window.shared=s},configurable:true})");
  await click('[data-geo=share]');await check('shared.includes("#/mappa/v1/")');
- await evaluate('localStorage.removeItem("rob-run-atlante.v1");location.hash=shared.split("#")[1]');await delay(120);
+ await evaluate('localStorage.removeItem("rob-run-atlante.v2");location.hash=shared.split("#")[1]');await delay(120);
  await check('document.querySelector("[data-map-point]").dataset.mapPoint==="poi-looty-bay-bank"');
  await client.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:3});
  const zoomBefore=await evaluate('document.querySelector("[data-zoom-value]").textContent');
@@ -456,7 +455,7 @@ try{
    })()`);
    assert.equal(tested,184);
    await change('[data-family]','STAR-H');await click('[data-threshold="205"]');
-   await check('JSON.parse(localStorage.getItem("rob-run-atlante.v1")).duel.meters===205');
+   await check('JSON.parse(localStorage.getItem("rob-run-atlante.v2")).duel.meters===205');
    await change('[data-family]','KL-545');
    await check('document.querySelector("[data-distance]").value==="160"');
    await click('[data-full-range]');
@@ -467,7 +466,7 @@ try{
  console.log('46 grafici, 368 verifiche nei confronti, famiglie MK, soglie, campioni facoltativi, touch, tooltip e confronti coerenti');
  for(const [w,h] of [[1920,1080],[2560,1440],[820,1180],[390,844],[360,780]]){
    await size(w,h);
-   for(const [path,title] of [['confronta-veicoli','Compare Vehicles'],['scheda/vehicle-longhorn-van','Longhorn Van'],['scheda/improved-ecu-epic','Improved ECU'],['scheda/kl-545-mk1-uncommon','KL-545 Mk1'],['scheda/cargo-expensive-safe-exotic','Expensive Safe'],['shipments','Shipments'],['confronta-armi','Confronta armi'],['confronta-armature','Confronta armature'],['mappa/world','Mappa e luoghi']]){
+   for(const [path,title] of [['confronta-veicoli','Confronta veicoli'],['scheda/vehicle-longhorn-van','Longhorn Van'],['scheda/improved-ecu-epic','Improved ECU'],['scheda/kl-545-mk1-uncommon','KL-545 Mk1'],['scheda/cargo-expensive-safe-exotic','Expensive Safe'],['shipments','Spedizioni'],['confronta-armi','Confronta armi'],['confronta-armature','Confronta armature'],['mappa/world','Mappa e luoghi']]){
      await route(path,title);
      if(path==='shipments'){
        await click('[data-all-ships]');

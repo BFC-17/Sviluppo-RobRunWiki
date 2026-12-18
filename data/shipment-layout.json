@@ -11,7 +11,7 @@
     "source": "assets/shipments/shipment_tree.png",
     "sha256": "3c7780b2733bdd8b10321b4e6e37207b1b8d6e13b5bd92a74b65bfc7df88b5b9",
     "reviewed": "2026-12-14",
-    "scope": "Cattura fornita dal proprietario, versione non indicata. 172 posizioni grafiche. Disponibilità e dipendenze restano quelle del client locale.",
+    "scope": "Cattura fornita dal proprietario, versione non indicata. 172 posizioni grafiche. Il client locale conferma le presenze nel grafo. I prerequisiti provengono dalle fonti della community.",
     "reserved": {"id":"smoke-grenade-epic","below":"frag-grenade-legendary","rows":2}
   },
   "junctionReference": {

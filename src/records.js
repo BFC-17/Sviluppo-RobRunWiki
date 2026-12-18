@@ -1,3 +1,7 @@
+import {star} from './favorites.js';
+import {availability} from './availability.js';
+import {features,visibleStat} from './features.js';
+import {t,locale,count} from './i18n.js';
 import {keyMap} from './maps.js';
 import {moduleEffects} from './module-effects.js';
 import {barterSections,collectionPreview} from './exchanges.js';
@@ -7,7 +11,7 @@ import {garage,motor} from './garage.js';
 import {placeLink} from './map-model.js';
 import {workbench} from './workbench.js';
 import {carriesCargo,vehicleMetric,vehicleSummary,formatVehicleStat} from './vehicle-model.js';
-import {db,byId,engine,state,view,form,fmt,field,metrics,money,pct,tone,table,cell,cash,profit,link,section,source,heading,esc,option,label,kindName,image,salePanel,saleLink,breakdown,summary,href,lootReport,gradeClass} from './ui.js';
+import {db,byId,engine,state,view,form,fmt,field,metrics,money,pct,tone,table,cell,cash,profit,link,section,source,heading,esc,option,label,kindName,image,salePanel,saleLink,breakdown,summary,href,gradeClass} from './ui.js';
 import {group,titles,categoryDescriptions} from './catalog.js';
 import {rankSets,tracker,analyze} from './collections.js';
 import {repackingPanel} from './repacking.js';
@@ -21,14 +25,14 @@ export function catalog(key,list){
    const values=[name,cell(kindName(r)),cell(r.rarity,'<span class="'+esc(r.rarity)+'">'+esc(r.rarity||'N/A')+'</span>')];
    if(state.all){for(const l of db.rules.levels)values.push(cash(engine.sale(r.base,r.kind==='cargo'?'smuggler':r.type==='Cash'?'cash':'fence',l).final))}
    else values.push(cash(summary(r).final));
-   values.push(cell(r.size??null),cell(r.id,saleLink(r)));return values;
+   if(key!=='cargo')values.push(cell(r.size??null));values.push(cell(r.id,saleLink(r)));return values;
  });
  return heading(titles[key]||'Preferiti',categoryDescriptions[key]||'Le schede salvate su questo dispositivo.')+
  (['weapons','armor'].includes(key)?'<p><a class="btn" href="#/confronta-'+(key==='weapons'?'armi':'armature')+'">Apri il comparatore avanzato →</a></p>':'')+
- (key==='weapons'?'<p class="copy">Le varianti Mk incorporano le modifiche alla configurazione. Il colpo in mischia di base infligge 15 punti di danno nel gioco, 18 alla testa. <a href="https://robrunwikijp.com/en/mechanics/combat/">Dati di combattimento</a> · <a href="https://robrunwiki.net/weapons/">Varianti Mk</a></p>':'')+
+ (key==='weapons'?'<p class="copy">Le varianti Mk incorporano le modifiche alla configurazione. Il colpo in mischia di base infligge 15 punti di danno nel gioco, 18 alla testa.</p>':'')+
  '<div class="filters" data-sale-catalog><label>Nome<input type="search" data-filter="q" value="'+esc(f.q)+'"></label><label>Tipo<select data-filter="type">'+opts(list.map(r=>r.type),f.type)+'</select></label><label>Rarità<select data-filter="rarity">'+opts(list.map(r=>r.rarity),f.rarity)+'</select></label>'+
  '<label>Attendibilità<select data-filter="status">'+opts(['Community Reported','Unverified','Verified','Outdated'],f.status)+'</select></label><label>Uso in Collection<select data-filter="set">'+option('','Tutti',f.set)+option('yes','Richiesti',f.set)+'</select></label></div>'+
- '<p class="source">'+find.length+' voci · Notoriety '+state.level+'</p>'+table(key,['Nome','Tipo','Rarità',...(state.all?db.rules.levels.map(l=>'Sell Price · '+l):['Sell Price']),'Ingombro','Per livello'],rows)+breakdown()+source(['items',key==='vehicles'?'vehicles':key==='cargo'?'cargo':key==='weapons'?'weapons':'loot']);
+ '<p class="source">'+count(find.length,'{n} voce','{n} voci','{n} elementi')+' · Notoriety '+state.level+'</p>'+(key==='cargo'?'<p class="cargo-note">Ogni elemento Cargo occupa 1 slot Cargo.</p>':'')+table(key,['Nome','Tipo','Rarità',...(state.all?db.rules.levels.map(l=>'Sell Price · '+l):['Sell Price']),...(key==='cargo'?[]:['Ingombro']),'Per livello'],rows)+breakdown()+source(['items',key==='vehicles'?'vehicles':key==='cargo'?'cargo':key==='weapons'?'weapons':'loot']);
 }
 function vehicleProfile(car){
  const {purchase}=vehicleCosts(car);
@@ -37,7 +41,7 @@ function vehicleProfile(car){
  const prerequisite=car.prerequisite?'<p>Sblocca prima '+link(byId.get(car.prerequisite))+'. È sufficiente averne completato la ricerca.</p>':'';
  return section('Vantaggi e limiti')+'<div class="panel copy" data-vehicle-profile><p><strong>Vantaggio</strong> '+esc(car.advantage)+'</p>'+
    '<p><strong>Limite</strong> '+esc(car.limitation)+'</p>'+prerequisite+
-   '<a href="'+esc(car.modelUrl)+'" target="_blank" rel="noreferrer">Dati di '+esc(car.name)+'</a></div>'+
+   '</div>'+
    metrics([...price,['Slot Cargo di serie',fmt(car.capacity)],['Slot Cargo massimi',fmt(car.maxCapacity)]])+
    (car.price==null?'':'<p class="source">Lo sblocco cumulativo include i modelli precedenti. Strutture e ricerca dei componenti sono escluse.</p>');
 }
@@ -65,12 +69,11 @@ function placeProfile(r){
  const loot=r.items.map(id=>'<span class="pill">'+link(byId.get(id))+'</span>').join('');
  const rows=r.collectionDrops.map(({id,count})=>{
    const item=byId.get(id);
-   return [cell(item.name,link(item)),cell(item.rarity),cell(count),
-     cell(item.name,'<a href="'+esc(item.lootReport.url)+'" target="_blank" rel="noreferrer">Fonte ↗</a>')];
+   return [cell(item.name,link(item)),cell(item.rarity),cell(count)];
  });
  const report=rows.length?section('Oggetti delle Collection')+
    '<p class="source">Community Reported · '+esc(db['collection-loot'].reviewed)+' · Uno stesso punto può contenere oggetti diversi. I conteggi per oggetto non si sommano.</p>'+
-   table('place-'+r.id,['Oggetto','Rarità','Punti possibili','Scheda esterna'],rows,{initial:[2,-1]}):'';
+   table('place-'+r.id,['Oggetto','Rarità','Punti possibili'],rows,{initial:[2,-1]}):'';
  return '<p class="intro">Edificio di Looty Bay. La scheda di gioco segnala '+r.items.length+' varianti di bottino.</p>'+
    metrics([['Punti loot',fmt(r.nodes)],['Contenitori',fmt(r.containers)]])+section('Bottino segnalato')+(loot||'N/A')+
    '<p class="source">Probabilità di ritrovamento per singola visita · N/A.</p><a class="btn" href="'+placeLink(db,r)+'">Apri mappa</a>'+report+source(r.provenance.sources,'',r);
@@ -83,7 +86,7 @@ function itemDescription(r,sets){
  const tip=esc(description(r,sets)),text=r.gameDescription;
  if(!text)return '<p class="intro">'+tip+'</p>'+(r.status==='Unverified'?'<p class="muted">Descrizione specifica di gioco non disponibile.</p>':'');
  const note=sets.length||r.kind!=='item'||r.stats?.Caricatore||r.type==='Car upgrade';
- const intro='<div class="game-copy intro" data-description="'+esc(r.id)+'">'+copyLine('en',text.en)+copyLine('it',text.it)+'</div>';
+ const intro='<div class="game-copy intro" data-description="'+esc(r.id)+'">'+copyLine(locale,t('description.'+db.descriptions.records[r.id],{0:db.descriptions.notoriety[r.id]}))+'</div>';
  const rows=characteristics(db,r,motor);
  const extra=r.id===db.workbench.unavailable?'Valore teorico · componente non ottenibile':
    r.type==='Car upgrade'&&rows.some(row=>row.en[1].includes(' – '))?'Intervallo calcolato sui veicoli compatibili':
@@ -93,45 +96,42 @@ function itemDescription(r,sets){
  const size=length>185?' long-copy':length<=90?' short-copy':'';
  const panels=rows.length?'<div class="item-windows'+size+'" role="group" aria-label="Descrizione e caratteristiche" tabindex="0">'+intro+
    '<section class="game-copy game-properties" aria-label="Caratteristiche" data-properties="'+esc(r.id)+'">'+
-   rows.map(row=>'<div data-property="'+esc(row.key)+'">'+copyLine('en',...row.en)+copyLine('it',...row.it)+'</div>').join('')+
+   rows.map(row=>'<div data-property="'+esc(row.key)+'">'+copyLine(locale,t((db.descriptions.characteristics[row.key]?'stat.':'more.')+row.key),locale==='ru'?t(row.ru[1]):row[locale][1])+'</div>').join('')+
    '</section></div>':intro;
  return panels+(extra?'<p class="item-note">'+esc(extra)+'</p>':'')+(note?'<p class="item-note">'+tip+'</p>':'');
 }
 export function detail(r){
- const f=state.favorites[r.id],title='<div class="item-title">'+image(r,'lg')+'<div><span class="eyebrow">'+esc(kindName(r))+'</span><h1 class="object-name '+gradeClass(r)+'">'+esc(r.name)+'</h1>'+(r.variant?'<div class="variant-detail">'+esc(r.variant)+'</div>':'')+(r.rarity?'<span class="tag '+r.rarity+'">'+r.rarity+'</span>':'')+'</div><button data-fav="'+r.id+'" aria-pressed="'+!!f+'">'+(f?'★ Salvato':'☆ Salva')+'</button></div>';
+ const title='<div class="item-title">'+image(r,'lg')+'<div><span class="eyebrow">'+esc(kindName(r))+'</span><h1 class="object-name '+gradeClass(r)+'">'+esc(r.name)+'</h1>'+(r.variant?'<div class="variant-detail">'+esc(r.variant)+'</div>':'')+(r.rarity?'<span class="tag '+r.rarity+'">'+r.rarity+'</span>':'')+'</div>'+star(r.id)+'</div>';
  if(r.kind==='set')return title+tracker(r);
  if(r.kind==='place')return title+placeProfile(r);
  const sets=db.collections.filter(s=>s.crate===r.id||s.requirements.some(q=>q.item===r.id||q.alternatives?.includes(r.id)));
  const locations=db.locations.filter(l=>l.items.includes(r.id));
  const unit=summary(r);
  let output=title+itemDescription(r,sets)+metrics([...(engine.variesByLevel(r)?[['Sell Price',money(unit.final)],['Notoriety','<span data-level-slot></span>'],['Venditore',r.kind==='cargo'?'Smuggler':'Fence']]:r.type==='Cash'?[['Valore nominale',money(r.list)]]:[['Sell Price',money(unit.final)]]),...(r.kind==='item'?[['Ingombro',esc(r.size||'N/A')],['Pila massima',fmt(r.stack)]]:[])]);
+ output+=availability(r,locations,sets);
  if(r.kind==='item'){
    output+=keyMap(r);
-   const prices=(r.offers||[]).map(o=>'<span class="pill">'+esc(o.vendor)+' · '+money(o.price)+'</span>').join('');
-   output+=section('Ottenimento e impiego')+'<div class="panel copy"><p><strong>Acquisto</strong> '+(prices||'N/A')+'</p>'+
-   '<p><strong>Loot</strong> '+(locations.map(link).join(' · ')||esc(r.loot||(r.lootReport?'':'N/A')))+'</p>'+lootReport(r)+
+   output+='<div class="panel copy">'+
    (r.shipmentId&&r.shipmentId===r.id?researchInfo(r):'')+
-   '<p><strong>Base Value</strong> '+money(r.list)+' · <strong>Peso</strong> N/A</p></div>';
+   '<p><strong>Base Value</strong> '+money(r.list)+(features.itemWeight&&r.weight!=null?' · <strong>Peso</strong> '+fmt(r.weight):'')+'</p></div>';
  }
  if(r.shipmentId){
    const node=db.shipments.find(n=>n.id===r.shipmentId);
-   output+='<p class="related-model"><a class="btn" href="#/shipments/'+node.id+'">Shipments · '+esc(node.category)+' ↗</a> '+(node.full&&node.full===r.id?'Ricerca della variante da riempire · '+link(byId.get(node.id)):'')+'</p>';
+   if(!node.available||node.full===r.id)output+='<p class="related-model"><a class="btn" href="#/shipments/'+node.id+'">Shipments · '+esc(node.category)+' ↗</a> '+(node.full&&node.full===r.id?'Ricerca della variante da riempire · '+link(byId.get(node.id)):'')+'</p>';
  }
  if(r.keyItem||r.model)output+='<p class="related-model">'+(r.keyItem?'Scheda inventario':'Scheda del veicolo')+' · '+link(byId.get(r.keyItem||r.model))+'</p>';
  if(r.stats){
    const car=r.kind==='vehicle',stats=car?vehicleSummary(db,r):r.stats;
-   output+=section('Statistiche')+metrics(Object.entries(stats).map(([k,v])=>[car?vehicleMetric(k):k,car&&typeof v==='number'?formatVehicleStat(v):esc(v??'N/A')]));
+   output+=section('Statistiche')+metrics(Object.entries(stats).filter(([k,v])=>v!=null&&visibleStat(k)).map(([k,v])=>[car?vehicleMetric(k):k,typeof v==='number'?formatVehicleStat(v):esc(v??'N/A')]));
  }
  if(r.stats?.Caricatore)output+=falloff(r);
- if(r.reference)output+='<a class="link" href="'+esc(r.reference)+'">Statistiche della variante · Build 4055</a>';
  if(r.kind==='item')output+=moduleEffects(r)+barterSections(r);
  const recipes=db.recipes.filter(p=>p.station===r.id||p.room===r.id||p.inputs.includes(r.id)||p.outputs.includes(r.id)||p.mods.includes(r.id));
  if(recipes.length)output+=section('Lavorazioni collegate')+table('recipes',['Postazione','Input','Prodotto','Capacità','Tempo base','Resa','Moduli'],recipes.map(p=>[cell(byId.get(p.station).name,link(byId.get(p.station))),cell(p.inputs.length,p.inputs.map(id=>link(byId.get(id))).join(' · ')),cell(p.outputs.length,p.outputs.map(id=>link(byId.get(id))).join(' · ')),cell(p.capacity),cell(p.time),cell(p.yield),cell(p.mods.length,p.mods.map(id=>link(byId.get(id))).join(' · '))]))+source(['production']);
  if(r.kind==='vehicle')output+=vehicleProfile(r)+garage(r);
  if(r.type==='Car upgrade')output+=garage(r);
  if(r.kind==='cargo'){
-   const offers=(r.offers||[]).map(o=>esc(o.vendor)+' · '+money(o.price)).join('<br>');
-   output+=workbench(r)+section('Movimentazione')+metrics([...(r.id.startsWith('cargo-hard-crystals-')?[['Lab Table',esc(r.openTime)]]:[]),['Ricompensa sequestro',money(r.seizure)],['Acquisto documentato',offers||'N/A']])+'<p>Serve uno slot Cargo per unità. Il contenuto casuale e il tempo medio del viaggio sono N/A. Veicoli con slot di serie:</p><p>'+db.vehicles.filter(carriesCargo).map(v=>'<span class="pill">'+link(v)+'</span>').join('')+'</p><button data-freight="'+r.id+'">Valuta il viaggio →</button>';
+   output+=workbench(r)+section('Movimentazione')+metrics([...(r.id.startsWith('cargo-hard-crystals-')?[['Lab Table',esc(r.openTime)]]:[]),['Ricompensa sequestro',money(r.seizure)],['N. Slot Cargo',fmt(r.cargoSlots)]])+'<p>Veicoli con slot di serie</p><p>'+db.vehicles.filter(carriesCargo).map(v=>'<span class="pill">'+link(v)+'</span>').join('')+'</p><button data-freight="'+r.id+'">Valuta il viaggio →</button>';
  }
  const activities=relatedActivities(r);
  if(activities)output+=section('Postazioni e attività')+activities;
@@ -145,7 +145,7 @@ export function detail(r){
  if(engine.variesByLevel(r))output+=section('Prezzi per Notoriety')+salePanel(r);
  if(['weapons','vehicles','armor'].includes(group(r)))output+='<div class="mode-links"><button data-compare="'+r.id+'">Confronta questo modello →</button>'+
    (r.stats?.Caricatore||r.type==='Armor'?'<button data-advanced="'+r.id+'">Confronto avanzato →</button>':'')+'</div>';
- return output+source([...new Set([...r.provenance.sources,...(locations.length?['places']:[]),...(recipes.length?['production']:[]),...(sets.length?['sets']:[])])],'',r)+(db.art[r.id]?'<p class="source">Icona locale · '+(['vehicle-buletti-soltempra','buletti-soltempra-exotic','cargo-golden-statue-legendary','cargo-sheet-legendary','cargo-sheet-legendary-2'].includes(r.id)?'File del proprietario':'Client Steam ROB RUN · <a href="data/image-sources.json">Registro delle icone</a>')+' · © Kefir.</p>':'');
+ return output+source([...new Set([...r.provenance.sources,...(locations.length?['places']:[]),...(recipes.length?['production']:[]),...(sets.length?['sets']:[])])],'',r)+(db.art[r.id]?'<p class="source">Icona locale · '+(['vehicle-buletti-soltempra','buletti-soltempra-exotic','cargo-golden-statue-legendary','cargo-sheet-legendary','cargo-sheet-legendary-2'].includes(r.id)?'File del proprietario':'Client Steam ROB RUN')+' · © Kefir.</p>':'');
 }
 function relatedActivities(r){
  if(r.name==='Collection Table'||r.type==='Collection table upgrade')return '<p>La Collection Table converte un set completo in un Cargo da consegnare allo Smuggler. Ricerca iniziale $ 5.000, acquisto $ 15.000. Gli slot aggiuntivi si sbloccano con i documenti di ricerca.</p><a class="btn" href="#/collections">Apri i 34 set</a>';

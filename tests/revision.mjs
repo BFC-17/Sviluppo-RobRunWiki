@@ -28,7 +28,7 @@ try{
  `});
  await client.send('Page.navigate',{url:root});await waitFor('document.querySelector(".hero")');
  const nav=await evaluate(`Array.from(document.querySelectorAll('#nav a'),a=>a.hash)`);
- assert.equal(nav.length,24);assert.equal(await count('#nav a svg'),24);
+ assert.equal(nav.length,25);assert.equal(await count('#nav a svg'),25);
  for(const id of [0,1,2]){
    await click('[data-nav="'+id+'"]');await check('document.querySelector("#nav-'+id+'").hidden');
    await click('[data-nav="'+id+'"]');
@@ -88,7 +88,7 @@ try{
  assert.deepEqual(audit.errors,[]);const palette=Object.values(audit.palette);
  assert.equal(palette.length,5);assert.equal(new Set(palette.map(p=>p[0])).size,5);assert.equal(new Set(palette.map(p=>p[2])).size,5);assert.ok(palette.every(p=>p[1]>=4.5));
  console.log('Varianti, gradienti e contrasto',Object.fromEntries(Object.entries(audit.palette).map(([k,v])=>[k,v[1].toFixed(2)])));
- for(const [path,title] of [['plants','Plants & Farming'],['production','Meth Production']]){
+ for(const [path,title] of [['plants','Coltivazione'],['production','Produzione in laboratorio']]){
    await route(path,title);const ids=await evaluate('Array.from(document.querySelector("[data-sort='+path+'-scenarios]").closest("table").querySelectorAll("[data-item]"),a=>a.dataset.item)');
    assert.equal(new Set(ids).size,3);
    await change('[data-field=grade]','Legendary');
@@ -108,7 +108,7 @@ try{
  await route('scheda/place-strip-club-10','Strip Club');
  await check('document.querySelector("[data-item=happy-forester-bottle-uncommon] .pic.sm img")');
  await route('mappa','Mappa e luoghi');await click('[data-pin="poi-apotheke-sunny-beach"]');await check('document.querySelector("[data-map-point] a[data-item] img")');
- await route('shipments','Shipments');
+ await route('shipments','Spedizioni');
  await click('[data-ship=tree]');
  await checkTitle('.tree-stage '+titleLink);
  await click('[data-ship=list]');
@@ -158,9 +158,25 @@ try{
  await input('[data-sf=plan]','goal');await input('[data-sf=status]','ready');assert.equal(await count('.board .ship-node'),2);
  await client.send('Page.reload',{ignoreCache:true});await waitFor('document.querySelector("[data-left]")?.dataset.left==="75000"');
  await check('document.querySelector("[data-profile=jail]").value==="410"');
+ await check('document.querySelector("[data-sf=plan]").value==="goal" && document.querySelector("[data-sf=status]").value==="ready"');
  await evaluate(`window.exported=null;const original=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.download)fetch(this.href).then(r=>r.text()).then(s=>window.exported=s);else original.call(this)}`);
  await click('[data-ship=export]');await waitFor('window.exported!==null');
- await click('[data-ship=reset]');assert.equal(await count('.plan-order li'),0);
+ const snapshot=await evaluate('exported');
+ // Un'importazione sospesa non deve ricreare il tracciato.
+ await evaluate(`(()=>{
+   const input=document.querySelector('[data-plan-file]');
+   Object.defineProperty(input,'files',{value:[{size:42,text:()=>new Promise(resolve=>window.finishRead=resolve)}]});
+   input.dispatchEvent(new Event('change',{bubbles:true}));
+ })()`);
+ await click('[data-ship=reset]');await evaluate('finishRead(exported)');await delay(60);
+ for(let pass=0;pass<2;pass++){
+   assert.equal(await count('.plan-order li,.path-strip,.board .hot,.board .path,.board .entry-hot,.board .planned,.board .goal,.board .prerequisite'),0);
+   assert.equal(await count('.board .ship-node'),172);
+   await check('!JSON.parse(localStorage.getItem("rob-run-atlante.v2")).shipmentPlan');
+   await check('document.querySelector("[data-left]").dataset.left==="0"');
+   if(!pass){await client.send('Page.reload');await waitFor('!!document.querySelector(".board .ship-node")')}
+ }
+ await evaluate('window.exported='+JSON.stringify(snapshot));
  await evaluate(`(()=>{const input=document.querySelector('[data-plan-file]'),t=new DataTransfer();t.items.add(new File([exported],'plan.json',{type:'application/json'}));input.files=t.files;input.dispatchEvent(new Event('change',{bubbles:true}))})()`);
  await waitFor('document.querySelector("[data-left]")?.dataset.left==="75000"');
  await click('.plan-order [data-node="code-tablet-epic-2"] [data-ship=goal]');
@@ -211,7 +227,7 @@ try{
    await route('scheda/'+id,title);await click('[data-advanced]');await waitFor('document.querySelector("main h1")?.textContent==='+JSON.stringify(heading));
    await check('document.querySelector("[data-choice-id='+id+']").ariaPressed==="true"');
  }
- const screens=[['','Atlante diLooty Bay'],['items','Oggetti'],['scheda/set-1','Basic 1'],['scheda/vehicle-buletti-soltempra','Buletti Soltempra'],['mappa','Mappa e luoghi'],['plants','Plants & Farming'],['production','Meth Production'],['confronta-armi','Confronta armi'],['confronta-armature','Confronta armature'],['shipments','Shipments']];
+ const screens=[['','Atlante diLooty Bay'],['items','Oggetti'],['scheda/set-1','Basic 1'],['scheda/vehicle-buletti-soltempra','Buletti Soltempra'],['mappa','Mappa e luoghi'],['plants','Coltivazione'],['production','Produzione in laboratorio'],['confronta-armi','Confronta armi'],['confronta-armature','Confronta armature'],['shipments','Spedizioni']];
  for(const [w,h] of [[1920,1080],[820,1180],[390,844],[360,780]]){
    await size(w,h);
    for(const [page,name] of screens){

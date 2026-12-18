@@ -1,19 +1,43 @@
+import {count,t as translate} from './i18n.js';
+import {settings,resetDomain} from './settings.js';
+import {mountProduction} from './production.js';
+import {mountStations} from './stations.js';
+import {favorites,attachStar,star as favoriteStar} from './favorites.js';
+import {initialize,selectLocale,locale,t,watchViews} from './i18n.js';
+import {languageMenu,bindLanguage} from './language-menu.js';
 import {mountFalloff} from './falloff.js';
 import {compareVehicles,mountGarage} from './garage.js';
 import {mapView,mountMap,releaseMap,mapSuggestions} from './maps.js';
 import {placeLink} from './map-model.js';
 import {comparison,mountComparison,compareFromRecord} from './comparisons.js';
-import {shipments,mountShipments} from './shipments.js';
+import {shipments,mountShipments,resetShipmentPlan} from './shipments.js';
 import {navigation,icon} from './visuals.js';
-import {db,byId,engine,state,view,save,notify,form,fmt,money,pct,tone,section,source,heading,esc,option,label,image,link,href,crumb,field,salePanel,objectLink} from './ui.js';
+import {db,byId,engine,state,store,view,save,notify,form,fmt,money,pct,tone,section,source,heading,esc,option,label,image,link,href,crumb,field,salePanel,objectLink} from './ui.js';
 import {group,titles,sections} from './catalog.js';
 import {rankSets,analyze} from './collections.js';
-import {activity,cargoTool,timerList,tick,startTimer} from './activities.js';
+import {timerList,tick,timerAction} from './timers.js';
+import {activity,cargoTool} from './activities.js';
 import {dashboard,notoriety,comparator} from './explore.js';
 import {detail,catalog} from './records.js';
 const $=s=>document.querySelector(s),main=$('#content');
+await initialize(state.language,db);
+watchViews();
+if($('#notice').textContent)$('#notice').textContent=t($('#notice').textContent);
+function translateShell(){
+ for(const el of document.querySelectorAll('[data-text]'))el.textContent=t(el.dataset.text);
+ for(const el of document.querySelectorAll('[data-label]'))el.setAttribute('aria-label',t(el.dataset.label));
+ $('#mode').title=t('Alterna il riepilogo personale e la vista di tutti i livelli');
+ $('.brand').setAttribute('aria-label','ROB RUN WIKI by BFC & Doke · '+t('Torna alla panoramica'));
+ sizeSearch();
+}
+bindLanguage(lang=>{
+ state.language=lang;selectLocale(lang);translateShell();update();suggestions();
+});
 let page,key,record,previous='';
-const route=()=>decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
+function route(){
+ try{return decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean)}
+ catch{return ['invalid']}
+}
 const pick=id=>byId.get(id);
 // Un solo selettore conserva il livello salvato anche cambiando vista.
 const prices=$('#sales-settings');
@@ -24,7 +48,7 @@ function mountPrices(){
    (page==='collections'&&main.querySelector(':scope > .filters'));
  const contextual=['economia','collections','notoriety','calcolatore','plants','production','confronta'].includes(page)
    || record?.kind==='set'||main.querySelector('[data-price-levels]');
- const anchor=main.querySelector(':scope > .intro')||main.querySelector(':scope > .item-title, :scope > h1');
+ const anchor=main.querySelector(':scope > .intro')||main.querySelector(':scope > .item-title, :scope > .page-title, :scope > h1');
  prices.hidden=!(catalog||summary||breakdown||contextual);
  const mode=$('#mode');
  mode.hidden=!(catalog||breakdown);
@@ -35,8 +59,8 @@ function mountPrices(){
  else if(breakdown)breakdown.before(prices);
 }
 function quickLinks(){
- const counts={timers:state.timers.length,preferiti:Object.values(state.favorites).filter(Boolean).length};
- $('.quick-links').innerHTML=Object.entries(counts).map(([id,count])=>
+ const counts={timers:state.timers.length,favorites:Object.values(state.favorites).filter(Boolean).length};
+ $('.quick-links').innerHTML=Object.entries(counts).map(([id,count])=>(id==='favorites'?languageMenu():'')+
    '<a href="#/'+id+'" data-category="'+id+'" '+(page===id?'aria-current="page"':'')+' aria-label="'+titles[id]+(count?' · '+count:'')+'" title="'+titles[id]+'">'+
    icon(id)+'<span>'+titles[id]+'</span>'+(count?'<b>'+count+'</b>':'')+'</a>').join('');
 }
@@ -54,30 +78,25 @@ function home(){
  const best=db.collections.map(r=>({r,a:analyze(r)})).sort((x,y)=>y.a.profit-x.a.profit).slice(0,4);
  return '<section class="hero"><div><span class="eyebrow">ROB RUN / DATABASE DI GIOCO</span><h1>Atlante di<br><span>Looty Bay</span></h1><p>Trova il valore del bottino e scegli cosa vendere, trasportare o conservare per la prossima Collection.</p><div class="actions"><a class="primary" href="#/items">Esplora gli oggetti ↗</a><a class="btn" href="#/economia">Economy Dashboard →</a></div></div></section>'+
  section('Accesso al database')+'<div class="cards">'+cards.map(([id,n,sub])=>'<a class="card" data-category="'+id+'" href="#/'+id+'">'+image(pick(n))+'<span><strong>'+esc(titles[id])+'</strong><small>'+esc(sub)+'</small></span></a>').join('')+'</div>'+
- '<div class="home-grid"><section>'+section('Collection più redditizie','#/collections','Classifica completa →')+'<div class="panel"><div data-sale-summary></div>'+best.map(({r,a},i)=>'<div class="rank"><span class="index">0'+(i+1)+'</span>'+link(r)+'<strong class="'+tone(a.profit)+'">'+money(a.profit)+'</strong></div>').join('')+'</div></section><section>'+section('Pianifica la sessione')+'<div class="panel">'+[['calcolatore','Calcola un viaggio','Capacità, spese e ricavo Cargo'],['mappa','Consulta la mappa','Negozi, carichi e punti di consegna'],['timers','Controlla i timer',state.timers.length+' scadenze salvate']].map(([id,t,s])=>'<a class="rank" href="#/'+id+'"><span>'+t+'<br><small>'+s+'</small></span><strong>↗</strong></a>').join('')+'</div></section></div>';
+ '<div class="home-grid"><section>'+section('Collection più redditizie','#/collections','Classifica completa →')+'<div class="panel"><div data-sale-summary></div>'+best.map(({r,a},i)=>'<div class="rank"><span class="index">0'+(i+1)+'</span>'+link(r)+'<strong class="'+tone(a.profit)+'">'+money(a.profit)+'</strong></div>').join('')+'</div></section><section>'+section('Pianifica la sessione')+'<div class="panel">'+[['calcolatore','Calcola un viaggio','Capacità, spese e ricavo Cargo'],['mappa','Consulta la mappa','Negozi, carichi e punti di consegna'],['timers','Controlla i timer',count(state.timers.length,'{n} scadenza salvata','{n} scadenze salvate','{n} timer salvati')]].map(([id,t,s])=>'<a class="rank" href="#/'+id+'"><span>'+t+'<br><small>'+s+'</small></span><strong>↗</strong></a>').join('')+'</div></section></div>';
 }
-function revisionReferences(){
- const {groups,reviewed,conditions}=db['revision-sources'];
- return section('Fonti del terzo aggiornamento')+'<p>Verifica del '+esc(reviewed)+'. '+esc(conditions)+'</p>'+
- groups.map(g=>'<details class="credit"><summary>'+esc(g.title)+' · '+esc(g.status)+'</summary><p>'+esc(g.scope)+'</p><p>Acquisizione '+esc(g.acquired)+' · Versione '+esc(g.version||'non indicata')+'</p>'+
- (g.vehicles?g.urls.concat(Object.values(db['vehicle-reference'].driving).map(v=>v.url)):g.urls).map(url=>'<a class="pill" href="'+esc(url)+'" target="_blank" rel="noreferrer">'+esc(new URL(url).hostname+' '+new URL(url).pathname)+'</a>').join(' ')+'</details>').join('')+
- '<p><a href="TERZO_GOAL.md">Dettagli e formule</a> · <a href="data/revision-sources.json">Registro JSON</a></p>';
+function sourcesPage(){
+ return heading('Fonti e crediti','Wiki indipendente di ROB RUN · Materiale di gioco © Kefir')+
+ '<section class="panel copy"><h2>Immagini e diritti</h2><p>Le immagini di gioco provengono dal client Steam di ROB RUN e dai file forniti dal proprietario. Marchi, immagini e contenuti di gioco appartengono ai rispettivi titolari.</p>'+
+ '<h2>Dati e metodo</h2><p>Catalogo economico · Build 4055 · 27/11/2026</p>'+
+ '<p>Prezzi e statistiche possono variare con gli aggiornamenti e il server. Le schede distinguono dati della community, stime e valori non verificati.</p>'+
+ '<p>Le durate e le rese personalizzate sono stime di pianificazione. I dati della sessione restano su questo dispositivo.</p></section>';
 }
-function sourcesPage(){return heading('Fonti e crediti','Il catalogo economico fotografa la build 4055 del 27 novembre 2026. Le icone locali provengono dalle build Steam 27283535 e 27322087 e dai file del proprietario.')+
- '<div class="copy">'+section('Attendibilità')+'<p><b>Verified</b> identifica un fatto confermato da una fonte primaria, come titolo, sviluppatore e app Steam. <b>Community Reported</b> identifica i dati del client pubblicati dalla community e i set documentati. <b>Unverified</b> segnala record o comportamenti da confermare. <b>Outdated</b> indica valori superati da un aggiornamento documentato.</p>'+
- revisionReferences()+section('Banchi e calcolatori')+'<p>Le stime usano il modello della community solo quando richiesto. Le ipotesi e le date di verifica sono riportate nei registri qui sotto. Per i tempi del banco sono stati confrontati '+db.workbench.sources.map(url=>'<a href="'+esc(url)+'">'+esc(new URL(url).hostname+new URL(url).pathname)+'</a>').join(' · ')+'.</p>'+section('Risorse')+'<p><a href="https://metaforge.app/rob-run/database">MetaForge · ROB RUN</a> per il confronto delle varianti e dei piani di sblocco. Le immagini sono locali, dal client Steam o fornite dal proprietario. <a href="IMAGE_COVERAGE.md">Copertura delle immagini</a>.</p>'+
- section('Cronologia')+'<p><b>13 dicembre 2026</b> · Configuratori, mappe del client, albero Shipments, otto scambi del Motel e schede degli effetti. I prezzi per livello compaiono solo dove variano. <a href="data/barter.json">Registro Barter</a>.</p><p><b>12 dicembre 2026 · Revisione</b> · Catalogo locale con 551 immagini associate a 558 voci, comparatori con dati di gioco, 172 ricerche in Shipments e salvataggio di My Plan. <a href="data/image-sources.json">Registro delle immagini</a>.</p><p><b>12 dicembre 2026</b> · Aggiunti 510 insediamenti, indicazioni di bottino per i 108 requisiti delle Collection, profili dei veicoli e confronti per Notoriety sui lotti salvati.</p>'+
- '<p><b>11 dicembre 2026</b> · Pubblicazione dello snapshot italiano, con tabelle di vendita e confronto fra ricompensa e costo opportunità.</p><p><b>10 dicembre 2026</b> · Il bonus iniziale del giocatore solo in Mixed è passato dal livello 4 al livello 5. Il livello 4 iniziale appartiene alle versioni precedenti.</p>'+
- section('Dati e metodo')+'<p>Statistiche e prezzi possono cambiare con patch e impostazioni del server. I dati manuali nei calcolatori valgono soltanto come stime personali. N/A indica un valore mancante o un rapporto indefinito.</p>'+
- Object.entries(db.rules.sources).map(([k,url])=>'<a class="pill" href="'+esc(url)+'">'+esc(new URL(url).hostname+' / '+k)+'</a>').join('')+
- '<p><a href="SOURCES.md">Registro delle fonti</a> · <a href="MISSING_DATA.md">Lacune documentate</a> · <a href="ECONOMY.md">Formule economiche</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="PROGRESS.md">Avanzamento del progetto</a></p></div>'}
 let releaseView;
 function render(){
  releaseView?.();releaseView=null;
- const path=route();page=path[0]||'home';key=page;record=page==='scheda'?byId.get(path[1]):null;
+ const path=route();
+ if(previous!==path.join('/')&&path[1]&&['mappa','confronta-veicoli'].includes(path[0]))store.refresh();
+ page=path[0]==='preferiti'?'favorites':path[0]||'home';key=page;record=page==='scheda'?byId.get(path[1]):null;
  const routeId=path.join('/'),changed=previous!==routeId;
  releaseMap();
  if(previous!==routeId){view.expanded=null;previous=routeId;document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#suggest').replaceChildren();$('#global').value='';scrollTo(0,0)}
+ document.body.classList.toggle('compact',state.compact);
  const active=record?group(record):page;
  $('#level').innerHTML=db.rules.levels.map(l=>option(l,'Lv. '+l,state.level)).join('');
  main.dataset.category=active;
@@ -101,10 +120,14 @@ function render(){
  else if(page==='plants'||page==='production')body=activity(page);
  else if(page==='timers')body=timerList();
  else if(page==='fonti')body=sourcesPage();
- else if(page==='preferiti'){const list=db.all.filter(r=>state.favorites[r.id]);body=heading('Preferiti',list.length+' schede salvate su questo dispositivo.')+'<div class="cards" data-sales-list>'+list.map(r=>'<div class="card">'+objectLink(r,'md')+'</div>').join('')+'</div>'}
- else if(titles[page])body=catalog(page,page==='items'?db.items:db.all.filter(r=>group(r)===page));
+ else if(page==='settings')body=settings();
+ else if(page==='favorites')body=favorites();
+ else if(Object.hasOwn(titles,page))body=catalog(page,page==='items'?db.items:db.all.filter(r=>group(r)===page));
  else body=heading('Pagina non trovata')+'<a href="#/">Torna alla panoramica</a>';
  main.innerHTML=crumb(record?[[active,titles[active]],record.name]:[titles[page]||'Scheda'])+body;
+ attachStar(page,record,path);
+ if(page==='plants'||page==='production')mountStations(page,render);
+ if(page==='production')mountProduction(render);
  mountFalloff(record);
  if(page==='mappa')mountMap(()=>{
    // Un link iniziale non deve sovrascrivere una nuova visuale al ricaricamento.
@@ -112,17 +135,27 @@ function render(){
      history.replaceState(null,'','#/mappa');
      previous='mappa';
    }
+ },map=>{
+   const star=main.querySelector('.page-title [data-fav]');
+   if(star&&star.dataset.fav!=='page:mappa/'+map)star.outerHTML=favoriteStar('page:mappa/'+map);
  });
  if(page==='shipments')releaseView=mountShipments();
  if(page==='confronta-veicoli'||record?.kind==='vehicle'||record?.type==='Car upgrade')mountGarage(record);
  else if(page.startsWith('confronta-'))releaseView=mountComparison(page==='confronta-armature');
  main.insertAdjacentHTML('beforeend',contextPrices());
  mountPrices();
- document.title=(record?.name||titles[page]||'Scheda')+' · ROB RUN Wiki';tick();
+ activeIds=runningTimers();
+ document.title=(record?.name||t(titles[page]||'Scheda'))+' · ROB RUN Wiki';tick();
 }
 function update(){save();render()}
 window.addEventListener('hashchange',render);
-window.addEventListener('storage',e=>{if(e.key==='rob-run-atlante.v1'&&e.newValue){try{Object.assign(state,JSON.parse(e.newValue));render()}catch{}}});
+window.addEventListener('storage',e=>{
+ const hadPlan=!!state.shipmentPlan;
+ if(store.sync(e)){
+   if(hadPlan&&!state.shipmentPlan)resetShipmentPlan(true);
+   selectLocale(state.language);translateShell();view.expanded=null;view.page={};render();
+ }
+});
 $('.brand').onclick=()=>scrollTo(0,0);
 $('#menu').innerHTML=icon('menu');
 $('.search>span').innerHTML=icon('search');
@@ -141,29 +174,31 @@ $('#menu').onclick=()=>{
 $('#level').onchange=e=>{state.level=Number(e.target.value);update();$('#level').focus({preventScroll:true})};
 $('#mode').onclick=()=>{state.all=!state.all;view.openPrices=state.all;update();$('#mode').focus({preventScroll:true})};
 const search=$('#global'),suggest=$('#suggest');
-const compactSearch=matchMedia('(max-width:740px)'),searchHint=search.placeholder;
-function sizeSearch(){search.placeholder=compactSearch.matches?'Cerca…':searchHint}
+const compactSearch=matchMedia('(max-width:1030px)');
+function sizeSearch(){search.placeholder=t(compactSearch.matches?'Cerca…':'Cerca oggetti, luoghi, Collection…')}
 compactSearch.addEventListener('change',sizeSearch);
-sizeSearch();
+translateShell();
 function suggestions(){const term=search.value.trim().toLowerCase();if(!term){suggest.replaceChildren();return}
  const a=db.all.filter(r=>label(r).toLowerCase().includes(term)).sort((a,b)=>Number(b.name.toLowerCase().startsWith(term))-Number(a.name.toLowerCase().startsWith(term))).slice(0,8);
- const views=Object.entries(titles).filter(([,n])=>n.toLowerCase().includes(term)).slice(0,3);
+ const views=Object.entries(titles).filter(([,n])=>t(n).toLowerCase().includes(term)).slice(0,3);
  suggest.innerHTML=a.map(r=>objectLink(r,'sm','<small>'+esc([r.rarity,titles[group(r)]].filter(Boolean).join(' · '))+'</small>')+(r.kind==='place'?'<a href="'+placeLink(db,r)+'">⌖ '+esc(r.name)+' sulla mappa</a>':'')).join('')+views.map(([k,n])=>'<a href="#/'+k+'">'+esc(n)+'</a>').join('')+mapSuggestions(term)||'<p class="panel">Nessun risultato.</p>';
 }
 search.addEventListener('input',suggestions);search.addEventListener('focus',suggestions);
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))suggest.replaceChildren()});
-document.addEventListener('keydown',e=>{if((e.key==='/'&&!e.target.matches('input,textarea,select'))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();search.focus()}if(e.key==='Escape'){if(document.body.classList.contains('open'))$('#menu').focus();suggest.replaceChildren();document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
+document.addEventListener('keydown',e=>{if((e.key==='/'&&!e.target.matches('input,textarea,select'))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();search.focus()}if(e.key==='Escape'){if(e.target.closest('.search'))e.target.blur();if(document.body.classList.contains('open'))$('#menu').focus();suggest.replaceChildren();document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
  if(e.target===search&&['Enter','ArrowDown'].includes(e.key)){const a=suggest.querySelector('a');if(a){e.preventDefault();if(e.key==='Enter')a.click();else a.focus()}}});
 main.addEventListener('change',e=>{
  const t=e.target,d=t.dataset;
  view.openPrices=!!t.closest('[data-prices]');
  if(!t.checkValidity()) {t.reportValidity();return}
- if(d.filter){(view.filters[key]??={})[d.filter]=t.value;view.page[key]=0;view.page['set-ranking']=0;render();return}
+ if(t.hasAttribute('data-density')){state.compact=t.checked;save();document.body.classList.toggle('compact',state.compact);return}
+ if(d.filter){(view.filters[key]??={})[d.filter]=t.value;view.page[key]=0;view.page['set-ranking']=0;update();return}
  if(d.bench){(state.forms.workbench??={})[d.bench]=t.checked?'on':'off';update();main.querySelector('[data-bench="'+d.bench+'"]')?.focus({preventScroll:true});return}
  if(d.owned){state.owned[d.owned]=t.value===''?0:Number(t.value)}
  else if(d.stock){state.owned[d.stock]=t.checked?Math.max(state.owned[d.stock]||0,Number(d.threshold)):Number(d.previous)}
  else if(d.choice){(state.choices[d.choice]??={})[d.index]=t.value}
  else if(d.scope){const cfg=state.forms[d.scope]??={};cfg[d.field]=t.type==='number'?(t.value===''?null:Number(t.value)):t.value;
+ if(d.scope==='timers'&&d.field==='minutes'){save();return}
  if(d.scope==='freight'&&d.field==='vehicle'){delete cfg.capacity;delete cfg.investment;delete cfg.missingPrice}
  if(d.scope==='freight'&&['purchaseScope','missingPrice'].includes(d.field))delete cfg.investment;
  if(d.scope==='freight'&&d.field==='investment')delete cfg.missingPrice;
@@ -173,14 +208,28 @@ main.addEventListener('change',e=>{
 });
 main.addEventListener('error',e=>{
  const img=e.target;if(img.tagName!=='IMG'||!img.closest('.pic'))return;
- const p=img.parentElement;p.classList.add('missing');p.textContent='Foto N/A';p.title='Immagine autentica non disponibile';
+ const p=img.parentElement;p.classList.add('missing');p.textContent='Foto N/A';p.title=t('Immagine autentica non disponibile');
 },true);
 main.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.sort){const i=+d.col,s=view.sort[d.sort];const shown=t.closest('th').getAttribute('aria-sort');view.sort[d.sort]=[i,s?.[0]===i?-s[1]:shown==='ascending'?-1:shown==='descending'?1:1];view.page[d.sort]=0;render();return}
+ if(d.reset){
+   if(resetDomain(d.reset)){
+     view.page={};view.expanded=null;view.openPrices=false;selectLocale(state.language);translateShell();render();
+     main.querySelector('[data-reset="'+d.reset+'"]')?.focus({preventScroll:true});
+   }
+   return;
+ }
+ if(d.sort){const i=+d.col,s=view.sort[d.sort];const shown=t.closest('th').getAttribute('aria-sort');view.sort[d.sort]=[i,s?.[0]===i?-s[1]:shown==='ascending'?-1:shown==='descending'?1:1];view.page[d.sort]=0;update();return}
  if(d.page){view.page[d.page]=+d.to;render();return}
  if(d.expand){view.expanded=view.expanded===d.expand?null:d.expand;render();if(view.expanded)main.querySelector('[data-scope="sale-'+d.expand+'"]')?.scrollIntoView({block:'center'});return}
- if(d.fav){state.favorites[d.fav]=!state.favorites[d.fav]}
+ if(d.fav){
+   if(state.favorites[d.fav])delete state.favorites[d.fav];else state.favorites[d.fav]=true;
+   update();main.querySelector('[data-fav="'+CSS.escape(d.fav)+'"]')?.focus({preventScroll:true});return;
+ }
+ else if(t.hasAttribute('data-clear-favorites')){
+   if(!confirm(translate('Eliminare tutti i preferiti salvati su questo dispositivo?')))return;
+   state.favorites={};delete state.filters.favorites;
+ }
  else if(d.district){
    const district=state.forms[d.district]??={};
    if(d.number)district.number=d.number;
@@ -190,9 +239,24 @@ main.addEventListener('click',e=>{
  else if(d.freight){(state.forms.freight??={}).cargo=d.freight;save();location.hash='/calcolatore';return}
  else if(d.advanced){compareFromRecord(d.advanced);return}
  else if(d.compare){state.forms.compare={type:group(byId.get(d.compare)),a:d.compare};save();location.hash='/confronta';return}
- else if(d.start){if(!startTimer(d.start)){notify('Inserisci una durata positiva.');return}notify('Timer avviato.')}
- else if(d.removeTimer){state.timers=state.timers.filter(t=>t.id!==d.removeTimer)}
+ else if(d.start||d.pause||d.removeTimer||t.hasAttribute('data-pick-all')){
+   if(timerAction(t)){render();if(d.pause)main.querySelector('[data-pause="'+d.pause+'"]')?.focus({preventScroll:true})}
+   return;
+ }
  else return;update();
 });
-render();setInterval(tick,1000);
+let activeIds=runningTimers();
+render();
+function runningTimers(){return state.timers.filter(t=>t.end>Date.now()).map(t=>t.id).join(',')}
+function refreshTimers(){
+ const active=runningTimers();
+ if(active!==activeIds&&['plants','production','timers'].includes(page)){
+   if(main.querySelector('input:focus,select:focus')){tick();return}
+   render();
+ }
+ activeIds=active;tick();
+}
+setInterval(refreshTimers,1000);
+window.addEventListener('pageshow',refreshTimers);
+document.addEventListener('visibilitychange',refreshTimers);
 

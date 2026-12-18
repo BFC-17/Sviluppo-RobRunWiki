@@ -16,16 +16,15 @@ async function batchValues(key){
    Array.from(row.cells,cell=>cell.textContent==='N/A'?null:Number(cell.textContent.replace(/[$%.\\s]/g,'').replace(',','.'))))`);
 }
 try{
- await client.send('Page.enable');await client.send('Page.addScriptToEvaluateOnNewDocument',{source:"window.wikiErrors=[];addEventListener('error',e=>{if(e.message)wikiErrors.push(e.message)});addEventListener('unhandledrejection',e=>wikiErrors.push(String(e.reason)))"});
+ await client.send('Page.enable');await client.send('Page.addScriptToEvaluateOnNewDocument',{source:"window.confirm=()=>true;window.wikiErrors=[];addEventListener('error',e=>{if(e.message)wikiErrors.push(e.message)});addEventListener('unhandledrejection',e=>wikiErrors.push(String(e.reason)))"});
  await client.send('Page.navigate',{url:root});await waitFor('document.querySelector(".hero")');
- const names={items:'Oggetti',cargo:'Cargo',collections:'Collection Table',tables:'Tavoli e postazioni',vehicles:'Veicoli',upgrades:'Potenziamenti',weapons:'Armi',armor:'Armature',equipment:'Dotazioni',preferiti:'Preferiti',mappa:'Mappa e luoghi',plants:'Plants & Farming',production:'Meth Production',economia:'Economy Dashboard',notoriety:'Notoriety',confronta:'Comparatori',timers:'Timer di produzione',fonti:'Fonti e crediti',calcolatore:'Cargo Calculator'};
+ const names={items:'Oggetti',cargo:'Cargo',collections:'Collection Table',tables:'Tavoli e postazioni',vehicles:'Veicoli',upgrades:'Potenziamenti',weapons:'Armi',armor:'Armature',equipment:'Dotazioni',preferiti:'Preferiti',mappa:'Mappa e luoghi',plants:'Coltivazione',production:'Produzione in laboratorio',economia:'Panoramica economica',notoriety:'Notoriety',confronta:'Comparatori',timers:'Timer di produzione',fonti:'Fonti e crediti',calcolatore:'Calcolatore Cargo'};
  for(const [key,title] of Object.entries(names))await route(key,title);
  await route('fonti','Fonti e crediti');
- const docs=await evaluate(`Promise.all(Array.from(document.querySelectorAll('main a[href$=".md"]'),async a=>{
-   const page=await fetch(a.href);
-   return page.ok&&(await page.text()).startsWith('# ')?a.getAttribute('href'):null;
- }))`);
- assert.deepEqual(docs.sort(),['CHANGELOG.md','ECONOMY.md','IMAGE_COVERAGE.md','MISSING_DATA.md','PROGRESS.md','SOURCES.md','TERZO_GOAL.md']);
+ assert.ok(await evaluate('!document.querySelector("main a[href^=http],footer a[href^=http]")'));
+ for(const path of ['CHANGELOG.md','ECONOMY.md','IMAGE_COVERAGE.md','MISSING_DATA.md','PROGRESS.md','SOURCES.md','TERZO_GOAL.md']){
+   assert.ok((await (await fetch(root+'/'+path)).text()).startsWith('# '));
+ }
  await route('scheda/place-strip-club-10','Strip Club');
  assert.equal(await evaluate(`document.querySelector('[data-sort=place-place-strip-club-10]').closest('table').querySelector('a[href="#/scheda/happy-forester-bottle-uncommon"]').closest('tr').cells[2].textContent`),'10');
  await route('scheda/set-1','Basic 1');
@@ -33,7 +32,7 @@ try{
  assert.ok(await evaluate(`document.querySelector('[data-loot="happy-forester-bottle-uncommon"][open] li a[href="#/scheda/place-strip-club-10"]')?.textContent==='Strip Club'`));
  assert.equal(await evaluate(`document.querySelectorAll('[data-loot="happy-forester-bottle-uncommon"] li').length`),15);
  await click('[data-loot="happy-forester-bottle-uncommon"] summary');
- assert.ok(await evaluate('document.querySelector("[data-sort=set-1-stock]").closest("table").tBodies[0].rows[0].cells[7].textContent.includes("City liquor seller")'));
+ assert.ok(await evaluate('document.querySelector("[data-sort=set-1-stock]").closest("table").tBodies[0].rows[0].cells[7].textContent.includes("Rivenditore di alcolici in città")'));
  await click('[data-stock="alcohol-common"]');assert.equal(await evaluate('document.querySelector("[data-owned=alcohol-common]").value'),'10');
  await click('[data-stock="alcohol-common"]');assert.equal(await evaluate('document.querySelector("[data-owned=alcohol-common]").value'),'0');
  await change('[data-owned="black-pirate-bottle-uncommon"]',1);await click('[data-fav]');await change('#level',5);
@@ -41,7 +40,7 @@ try{
  await route('scheda/black-pirate-bottle-uncommon','Black Pirate Bottle');
  await change('[data-field="qty"]',2);await change('[data-field="cost"]',300);
  assert.ok((await evaluate('document.querySelector("tr.selected").textContent')).includes('318'));
- await route('plants','Plants & Farming');await change('[data-field="cost"]',1000);await click('[data-start="plants"]');
+ await route('plants','Coltivazione');await change('[data-field="cost"]',1000);await click('[data-start="plants"]');
  await change('[data-field=extraBags]',2);
  const farmLevels=await batchValues('plants');
  assert.deepEqual(farmLevels.map(r=>r[3]),[19000,21000,23000,26000,29000]);
@@ -53,8 +52,8 @@ try{
  await route('scheda/set-1','Basic 1');assert.equal(await evaluate('document.querySelector("[data-owned]").value'),'1');
  await route('confronta','Comparatori');await change('[data-field="type"]','armor');assert.ok((await evaluate('document.querySelector("main").textContent')).includes('Protezione (punti)'));
  await route('scheda/vehicle-longhorn-van','Longhorn Van');assert.ok((await evaluate('document.querySelector("main").textContent')).includes('Configurazione del veicolo'));
- await route('calcolatore','Cargo Calculator');await change('[data-field="minutes"]',20);await change('[data-field="unitCost"]',1);await change('[data-field="qty"]',7);assert.ok((await evaluate('document.querySelector(".metrics").textContent')).includes('87.493'));
- await route('items','Oggetti');await click('#mode');assert.ok(await evaluate('document.querySelector("thead").textContent.includes("Sell Price · 5")'));
+ await route('calcolatore','Calcolatore Cargo');await change('[data-field="minutes"]',20);await change('[data-field="unitCost"]',1);await change('[data-field="qty"]',7);assert.ok((await evaluate('document.querySelector(".metrics").textContent')).includes('87.493'));
+ await route('items','Oggetti');await click('#mode');assert.ok(await evaluate('document.querySelector("thead").textContent.includes("Prezzo di vendita · 5")'));
  await click('[data-sort="items"][data-col="0"]');await click('[data-page="items"][data-to="1"]');await change('[data-filter="q"]','Black Pirate');assert.equal(await evaluate('document.querySelectorAll("tbody tr").length'),1);await click('[data-expand]');
  assert.equal(await evaluate('document.querySelectorAll("table")[1].tBodies[0].rows.length'),5);
  await evaluate("const q=document.querySelector('#global');q.value='Gold Bar';q.dispatchEvent(new Event('input'))");assert.ok(await evaluate('document.querySelector("#suggest a")?.textContent.includes("Gold Bar")'));
@@ -80,7 +79,7 @@ try{
  await change('[data-field=Sterzo0]','steering-rack-epic');await change('[data-field=Freni0]','brake-rotor-uncommon');
  const gains=await evaluate(`Array.from(document.querySelector('[data-sort=garage-configuration]').closest('table').tBodies[0].rows,row=>row.cells[3].textContent)`);
  assert.deepEqual(gains.slice(-4),['0,0525','0,125','0,0925','0,05125']);
- await route('calcolatore','Cargo Calculator');assert.equal(await evaluate('document.querySelector("[data-field=capacity]").value'),'8');
+ await route('calcolatore','Calcolatore Cargo');assert.equal(await evaluate('document.querySelector("[data-field=capacity]").value'),'8');
  assert.equal(await evaluate('document.querySelector("[data-scope=freight][data-field=investment]").value'),'');
  assert.ok(await evaluate('document.querySelector("[data-missing-offer]").textContent.includes("Totale N/A")'));
  await change('[data-field=missingPrice]','list');
@@ -120,7 +119,7 @@ try{
  assert.equal(await evaluate('document.querySelector("[data-sort=repack-levels]").closest("table").querySelector("tr.selected").cells[3].textContent'),'$ 135.000');
  assert.ok(await evaluate('!document.querySelector("[data-prices]")&&document.querySelector("[data-sort=repack-levels]")&&document.querySelector("main a[data-item=cargo-rarity-cargo-legendary]")'));
  await route('collections','Collection Table');await change('[data-filter=slot]',4);await change('[data-filter=metric]','profit');await change('[data-filter=min]',1);await click('[data-sort="set-ranking"][data-col="4"]');assert.equal(await evaluate('document.querySelector("main table").tBodies[0].rows.length'),10);
- await route('production','Meth Production');await change('[data-field=stage]','powder');await change('[data-field=powderYield]',2);await change('[data-field=cost]',1000);assert.ok(await evaluate('document.querySelector(".metrics").textContent.includes("11.000")'));
+ await route('production','Produzione in laboratorio');await change('[data-field=stage]','powder');await change('[data-field=powderYield]',2);await change('[data-field=cost]',1000);assert.ok(await evaluate('document.querySelector(".metrics").textContent.includes("11.000")'));
  assert.deepEqual((await batchValues('production')).map(r=>r[3]),[7000,7800,8600,9800,11000]);
  await route('scheda/set-1','Basic 1');
  await change('[data-field=minutes]',5);await change('[data-field=investment]',150000);
@@ -130,7 +129,7 @@ try{
    const profit=Math.round(db.byId.get(s.crate).base*1.25)-opportunity;
    return [profit,150000,profit*12,150000/(profit*12),100*profit/150000];
  })()`);
- await route('economia','Economy Dashboard');assert.ok(await evaluate('document.querySelector("main").textContent.includes("Confronto di tutti gli investimenti")&&document.querySelector("main").textContent.includes("11.000")'));
+ await route('economia','Panoramica economica');assert.ok(await evaluate('document.querySelector("main").textContent.includes("Confronto di tutti gli investimenti")&&document.querySelector("main").textContent.includes("11.000")'));
  const reported=await evaluate(`Array.from([...document.querySelector('[data-sort="cross-ranking"]').closest('table').tBodies[0].rows].find(r=>r.cells[0].textContent==='Basic 1').cells).slice(2).map(c=>c.textContent)`);
  const number=new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});const [net,initial,hourly,payback,roi]=expectedInvestment;
  assert.deepEqual(reported,['$ '+number.format(net),'$ '+number.format(initial),'$ '+number.format(hourly),number.format(payback),number.format(roi)+'%']);
@@ -146,8 +145,8 @@ try{
    const attribution=document.querySelector('main [data-provenance]'),desc=document.querySelector('main .intro');
    if(!desc?.textContent.trim()||!attribution?.querySelector('a')||attribution.dataset.provenance!==r.provenance.status||!attribution.textContent.includes(r.provenance.reviewed))throw Error('Scheda priva di descrizione o provenienza: '+r.id);
    if(r.gameDescription){
-     if(desc.dataset.description!==r.id||getComputedStyle(desc).backgroundColor!=='rgb(20, 32, 31)')throw Error('Descrizione '+r.id);
-     for(const [lang,color] of [['en','rgb(255, 255, 255)'],['it','rgb(121, 255, 155)']]){
+     if(desc.querySelectorAll('p[lang]').length!==1||desc.dataset.description!==r.id||getComputedStyle(desc).backgroundColor!=='rgb(20, 32, 31)')throw Error('Descrizione '+r.id);
+     for(const [lang,color] of [['it','rgb(121, 255, 155)']]){
        const t=desc.querySelector('p[lang='+lang+'] span:last-child');
        if(t?.textContent!==r.gameDescription[lang]||getComputedStyle(t).color!==color||!t.offsetHeight||t.scrollWidth>t.clientWidth+1)throw Error('Traduzione '+r.id+' '+lang);
      }
@@ -162,7 +161,7 @@ try{
        const el=panel.querySelector('[data-property='+row.key+']');
        const bounds=el.getBoundingClientRect();
        if(bounds.width!==bounds.height||bounds.width!==first.width||bounds.top!==first.top||el.scrollHeight>el.clientHeight+1)throw Error('Riquadro non quadrato '+r.id);
-       for(const [lang,color] of [['en','rgb(255, 255, 255)'],['it','rgb(121, 255, 155)']]){
+       for(const [lang,color] of [['it','rgb(121, 255, 155)']]){
          const line=el.querySelector('[lang='+lang+']'),value=line.querySelector('strong');
          if(line.children[1].textContent!==row[lang][0]||value.textContent!==row[lang][1]||
            getComputedStyle(value).color!==color||getComputedStyle(line).color!==color||
@@ -175,11 +174,11 @@ try{
    if(!db.versions.has(r.provenance.versionId)||r.provenance.sources.some(k=>!db.sources.has(k)))throw Error('Registro non risolto: '+r.id);
    if(r.kind==='vehicle'){
      const panel=document.querySelector('[data-vehicle-profile]');
-     if(panel?.querySelector('a[target]')?.href!==r.modelUrl||!panel.textContent.includes(r.advantage)||!panel.textContent.includes(r.limitation))throw Error('Profilo '+r.id);
+     if(!panel||panel.querySelector('a[target]')||!panel.textContent.includes(r.advantage)||!panel.textContent.includes(r.limitation))throw Error('Profilo '+r.id);
    }
    if(r.lootReport){
      const report=document.querySelector('main [data-loot]');
-     if(report?.querySelector('.source a')?.href!==r.lootReport.url||report.querySelectorAll('li').length!==r.lootReport.buildings.length)throw Error('Loot '+r.id);
+     if(report?.querySelector('.source a')?.hash!=='#/fonti'||report.querySelectorAll('li').length!==r.lootReport.buildings.length)throw Error('Loot '+r.id);
      if(!r.lootReport.spots&&!report.querySelector('summary').textContent.includes('casuali'))throw Error(r.id);
    }
    if(document.querySelector('header #level,header #mode')||document.querySelectorAll('#level').length!==1)throw Error('Intestazione '+r.id);
@@ -194,7 +193,7 @@ try{
        const i=Number(level)-1, m=db.rules.modifiers.fence[i];
        const total=r.requirements.reduce((sum,q)=>sum+Math.round(db.byId.get(q.item).base*m)*q.quantity,0);
        const payout=Math.round(db.byId.get(r.crate).base*db.rules.modifiers.smuggler[i]), gain=payout-total;
-       const expected=['×'+format.format(m),'$ '+format.format(total),'$ '+format.format(payout),'$ '+format.format(gain),format.format(gain*100/total)+'%',gain>0?'Complete Collection':gain<0?'Sell Items Individually':'Same Value'];
+       const expected=['×'+format.format(m),'$ '+format.format(total),'$ '+format.format(payout),'$ '+format.format(gain),format.format(gain*100/total)+'%',gain>0?'Completa la Collection':gain<0?'Vendi i singoli oggetti':'Valore identico'];
        if(JSON.stringify([multiplier,items,reward,profit,percent,action])!==JSON.stringify(expected))throw Error(r.id+' · livello '+level);
      }
      sets++;
@@ -232,6 +231,6 @@ try{
    const rect=row.getBoundingClientRect();
    return row.textContent==='Happy Forester Bottle'&&rect.width>0&&rect.left>=0&&rect.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth;
  })()`));
- console.log('19 sezioni, 125 schede bilingui con 270 caratteristiche e 620 schede con fonte, 170 righe Collection, ROI, riconfezionamento, venditori, mappe, prezzi, timer, immagini e persistenza verificati in Chromium desktop/mobile.');
+ console.log('19 sezioni, 125 schede monolingua con 270 caratteristiche e 620 schede con fonte, 170 righe Collection, ROI, riconfezionamento, venditori, mappe, prezzi, timer, immagini e persistenza verificati in Chromium desktop/mobile.');
 }finally{await client.close();server.close()}
 

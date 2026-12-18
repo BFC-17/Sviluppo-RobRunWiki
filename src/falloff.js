@@ -22,7 +22,7 @@ export function falloff(r){
    <div class="fall-readout" aria-live="polite"></div>
    ${pointOptions('data-fall-samples')}
    <p class="source">Le curve usano segmenti lineari tra le soglie della variante. I rombi indicano campioni isolati. La fine tabella è distinta dalla portata massima, che resta N/A.${s.count>1?' Il totale di gioco considera tutti i '+s.count+' impatti.':''}</p>
-   <div class="tablebox fall-table"></div>
+   <p class="muted" data-curve-note></p><div class="tablebox fall-table"></div>
  </div>`;
 }
 let observer;
@@ -54,6 +54,8 @@ export function mountFalloff(record){
    enabled=variants.filter((r,i)=>switches[i].checked);
    const milestones=new Map(variants.map(r=>[r,new Map(thresholdsFor(r).map(([label,m])=>[m,label]))]));
    const main=shot(record,1,rules);
+   $('[data-curve-note]').textContent=enabled.some(r=>!rules.curves?.[r.id]||!rules.plateaus?.[r.id])?
+     'Dati parziali. I tratti mancanti non sono documentati.':'Build 4055 · Punti documentati e segmenti calcolati. Versione del server da verificare.';
    const firstMin=[...milestones.get(record)].find(([,label])=>label==='Danno minimo');
    $('[data-fall-min]').textContent=fmt(main.minimum)+' pt '+(firstMin?'da '+fmt(firstMin[0]):'a '+fmt(main.end))+' m';
    switches.forEach(t=>t.disabled=enabled.length===1&&t.checked);

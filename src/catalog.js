@@ -20,6 +20,7 @@ export async function database(){
     const res=await fetch('data/'+key+'.json');if(!res.ok)throw Error(key);
     return [key,await res.json()];
   })));
+  for(const cargo of data.cargo)cargo.cargoSlots??=data.rules.cargoSlots;
   const reports=data['collection-loot'];
   const placesByName=new Map();
   for(const place of data.locations){
@@ -77,7 +78,7 @@ export async function database(){
 export const sections=[
   ['Esplora',[['home','⌂','Panoramica'],['economia','↗','Economy Dashboard'],['mappa','⌖','Mappa e luoghi']]],
   ['Database',[['items','▦','Oggetti'],['collections','▤','Collection'],['cargo','▣','Cargo'],['shipments','','Shipments'],['tables','⊞','Tavoli e postazioni'],['vehicles','◇','Veicoli'],['upgrades','⇧','Potenziamenti'],['weapons','⊕','Armi'],['armor','⬡','Armature'],['equipment','▥','Dotazioni'],['plants','♧','Coltivazione'],['production','◈','Laboratorio']]],
-  ['Strumenti',[['notoriety','◒','Notoriety'],['calcolatore','∑','Cargo Calculator'],['confronta','⇄','Comparatori'],['confronta-armi','','Confronta armi'],['confronta-armature','','Confronta armature'],['confronta-veicoli','','Compare Vehicles'],['timers','◷','Timer'],['preferiti','☆','Preferiti'],['fonti','≡','Fonti e crediti']]]
+  ['Strumenti',[['notoriety','◒','Notoriety'],['calcolatore','∑','Cargo Calculator'],['confronta','⇄','Comparatori'],['confronta-armi','','Confronta armi'],['confronta-armature','','Confronta armature'],['confronta-veicoli','','Compare Vehicles'],['timers','◷','Timer'],['favorites','☆','Preferiti'],['settings','⚙','Impostazioni'],['fonti','≡','Fonti e crediti']]]
 ];
 export const titles=Object.fromEntries(sections.flatMap(s=>s[1].map(([id,,name])=>[id,name])));
 export function group(r){

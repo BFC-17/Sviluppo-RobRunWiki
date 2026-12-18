@@ -1,7 +1,7 @@
 import {shot} from './compare-model.js';
 import {cellsPerRow,stockBars} from './vehicle-model.js';
 
-const formats={en:new Intl.NumberFormat('en-US',{maximumFractionDigits:5}),it:new Intl.NumberFormat('it-IT',{maximumFractionDigits:5})};
+const formats={ru:new Intl.NumberFormat('ru',{maximumFractionDigits:5}),en:new Intl.NumberFormat('en-US',{maximumFractionDigits:5}),it:new Intl.NumberFormat('it-IT',{maximumFractionDigits:5})};
 const amount=(n,suffix='',sign='')=>lang=>Number.isFinite(n)?sign+formats[lang].format(n)+suffix:'N/A';
 const bonus=(n,suffix='')=>amount(n,suffix,'+');
 const percent=n=>bonus(n,'%');
@@ -35,7 +35,7 @@ export function characteristics(db,r,motor){
  const add=(key,value)=>{
    const label=labels[key]||supplementary[key];
    if(!label)throw Error('Etichetta mancante '+key);
-   rows.push({key,en:[label.en,value('en')],it:[label.it,value('it')]});
+   rows.push({key,en:[label.en,value('en')],it:[label.it,value('it')],ru:[null,value('ru')]});
  };
  if(r.kind!=='item'||r.status==='Unverified')return rows;
  const model=r.model&&motor.models.get(r.model);

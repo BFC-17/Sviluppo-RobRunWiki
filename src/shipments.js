@@ -1,3 +1,4 @@
+import {t} from './i18n.js';
 import {db,byId,state,save,esc,fmt,money,pct,option,link,heading,source,notify} from './ui.js';
 import {icon,rarities} from './visuals.js';
 import {shipmentGraph,layout,computePlan,importPlan,exportPlan,togglePlan,availability,categories} from './shipments-model.js';
@@ -14,12 +15,34 @@ const profiles=Object.entries(categories).map(([name,symbol])=>{
 const offered=all.filter(n=>n.enabled);
 const initial=()=>({q:'',rarity:'',max:'',min:'',status:'',requirement:'',plan:''});
 const view={category:'All Shipments',list:false,zoom:1,focus:null,...initial()};
-let currentRoute;
+let currentRoute,revision=0;
+export function resetShipmentPlan(keepProfile=false){
+ revision++;
+ const {tier,jail}=plan().state;
+ delete state.shipmentPlan;
+ delete state.shipmentView;
+ delete state.shipmentProfile;
+ if(keepProfile&&(tier||jail))state.shipmentProfile={tier,jail};
+ currentRoute='root';
+ Object.assign(view,initial(),{category:'All Shipments',list:false,focus:null,zoom:1});
+ if(location.hash.startsWith('#/shipments/'))history.replaceState(null,'','#/shipments');
+}
 function plan(){
- try{return computePlan(graph,state.shipmentPlan)}
+ try{return computePlan(graph,state.shipmentPlan??state.shipmentProfile)}
  catch{return computePlan(graph,{})}
 }
-const prefs=()=>{state.shipmentView={category:view.category,zoom:view.zoom,list:view.list};save()};
+function prefs(){
+ state.shipmentView={category:view.category,zoom:view.zoom,list:view.list};
+ for(const k of Object.keys(initial()))state.shipmentView[k]=view[k];
+ save();
+}
+function restoreView(){
+ const stored=state.shipmentView||{};
+ Object.assign(view,initial(),{category:'All Shipments',list:stored.list===true,focus:null,zoom:1});
+ if(Object.hasOwn(categories,stored.category))view.category=stored.category;
+ if(Number.isFinite(stored.zoom)&&stored.zoom>=.016&&stored.zoom<=1.6)view.zoom=stored.zoom;
+ for(const k of Object.keys(initial()))if(typeof stored[k]==='string')view[k]=stored[k];
+}
 const action=(key,title,text,extra='')=>'<button type="button" data-ship="'+key+'" title="'+esc(title)+'" aria-label="'+esc(title)+'" '+extra+'>'+text+'</button>';
 function nodeCard(n,p,path,matched){
  const r=byId.get(n.id),status=availability(n,p),selected=p.goals.has(n.id),done=p.owned.has(n.id);
@@ -113,7 +136,7 @@ function planner(p){
    (lines?'<h3>Ordine di ricerca</h3><ol class="plan-order">'+lines+'</ol>':'');
 }
 export function shipments(id){
- if(!id&&(!currentRoute||currentRoute!=='root'||!document.querySelector('#shipments')))Object.assign(view,initial(),{category:'All Shipments',list:false,focus:null,zoom:1});
+ if(!id&&(currentRoute!=='root'||!document.querySelector('#shipments')))restoreView();
  if(graph.has(id)&&(currentRoute!==id||!document.querySelector('#shipments')))Object.assign(view,initial(),{category:graph.get(id).category,focus:id,zoom:1});
  currentRoute=id||'root';
  return heading('Shipments','Pianifica le ricerche della base. Confronta i costi e segui i rami di sblocco di Larry.')+
@@ -193,14 +216,14 @@ export function mountShipments(){
    prefs();draw(true,!!id);
  }
  function update(data){
-   state.shipmentPlan=data;save();draw();
+   revision++;delete state.shipmentProfile;state.shipmentPlan=data;save();draw();
  }
  const boardEl=find('.board');
  function syncFullscreen(){
    if(!viewport())return;
    const expanded=document.fullscreenElement===boardEl||boardEl.classList.contains('expanded-tree');
    const control=find('[data-ship=fullscreen]');
-   control.title=expanded?'Esci da schermo intero':'Schermo intero';
+   control.title=t(expanded?'Esci da schermo intero':'Schermo intero');
    control.setAttribute('aria-label',control.title);
    control.setAttribute('aria-pressed',String(expanded));
  }
@@ -244,7 +267,11 @@ export function mountShipments(){
    }
    if(key==='clearPath'){view.focus=null;draw()}
    if(key==='goal'||key==='owned'){view.focus=id;update(togglePlan(graph,plan().state,key==='goal'?'goals':'owned',id))}
-   if(key==='reset'&&confirm('Azzerare gli obiettivi e gli sblocchi del piano?'))update({...plan().state,goals:[],owned:[]});
+   if(key==='reset'&&confirm(t('Azzerare obiettivi, sblocchi e percorso? Il profilo resta salvato.'))){
+     resetShipmentPlan(true);
+     for(const input of el.querySelectorAll('[data-sf]'))input.value='';
+     save();draw(true);find('[data-ship=reset]').focus({preventScroll:true});
+   }
    if(key==='import')find('[data-plan-file]').click();
    if(key==='export'){
      const a=document.createElement('a');
@@ -258,7 +285,7 @@ export function mountShipments(){
      view[key]=e.target.value;view.focus=null;
      const p=plan(),found=view.q?all.filter(n=>matches(n,p)):[];
      if(found.length===1){view.focus=found[0].id;view.zoom=1}
-     draw(true,!!view.focus);
+     prefs();draw(true,!!view.focus);
    }
  });
  el.addEventListener('change',async e=>{
@@ -273,11 +300,14 @@ export function mountShipments(){
      update({...plan().state,[target.dataset.profile]:n});
    }
    if(target.hasAttribute('data-plan-file')&&target.files?.[0]){
+     const token=++revision;
      try{
        const file=target.files[0];if(file.size>100000)throw Error('File troppo grande');
-       const data=importPlan(graph,await file.text());
+       const contents=await file.text();
+       if(token!==revision||!el.isConnected)return;
+       const data=importPlan(graph,contents);
        update(data);notify('Piano importato.');
-     }catch{notify('Piano non valido. I dati precedenti sono rimasti intatti.')}
+     }catch{if(token===revision)notify('Piano non valido. I dati precedenti sono rimasti intatti.')}
      target.value='';
    }
  });
@@ -326,6 +356,6 @@ export function mountShipments(){
    if(drag){drag.box.scrollLeft=drag.x-e.clientX;drag.box.scrollTop=drag.y-e.clientY}
  });
  el.addEventListener('lostpointercapture',()=>{drag?.box.classList.remove('dragging');drag=null});
- draw(true,!!view.focus);
- return ()=>resize.disconnect();
+ draw(true,!!view.focus||!!state.shipmentView?.zoom);
+ return ()=>{revision++;resize.disconnect()};
 }

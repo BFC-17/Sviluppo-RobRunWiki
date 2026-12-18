@@ -221,7 +221,7 @@ footer{flex-wrap:wrap}
 .item-windows.long-copy .game-copy.intro{flex-basis:470px}
 .item-windows .intro p{line-height:1.4}
 .game-properties{display:flex;flex:none;gap:var(--gap)}
-.game-properties>div{flex:none;width:var(--side);height:var(--side);padding:0 12px;display:grid;grid-template-rows:1fr 1fr;border:1px solid #2e4340;border-radius:12px;background:#14201f;scroll-snap-align:end}
+.game-properties>div{flex:none;width:var(--side);height:var(--side);padding:0 12px;display:grid;grid-template-rows:1fr;border:1px solid #2e4340;border-radius:12px;background:#14201f;scroll-snap-align:end}
 .game-properties p{grid-template-columns:24px minmax(0,1fr);align-content:center;align-items:center;font-size:14px;line-height:1.2;gap:5px 8px}
 .game-properties p+p{border-top:1px solid #344745}
 .game-properties p span:first-child{margin:0;align-self:center}

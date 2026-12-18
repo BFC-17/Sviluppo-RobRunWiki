@@ -1,3 +1,5 @@
+import {visibleStat} from './features.js';
+import {locale,t} from './i18n.js';
 import {db,byId,state,save,esc,fmt,money,tip,heading,section,source,link,objectLink,option,notify} from './ui.js';
 import {mark,family,shot,differences,protection,distanceScale,plotSegments} from './compare-model.js';
 import {rules,pointOptions,selectMode,thresholdsFor} from './chart-ui.js';
@@ -6,9 +8,10 @@ const colors=['#8fe5cb','#ffc36a','#c5a6ff','#80bffa','#ff91a4'];
 const limit={models:4,vests:5};
 const defaults={models:['kl-545-mk1-uncommon','star-h-mk1-epic'],vests:['medium-body-armor-uncommon','heavy-body-armor-legendary']};
 const selected=k=>state.duel[k].map(id=>byId.get(id));
-const picks={q:'',rarity:'',mark:'',type:''};
+let picks;
 const unique=(field,fn)=>[...new Set(groups[field].map(fn))];
 function setup(){
+ picks=state.filters.duel??={q:'',rarity:'',mark:'',type:''};
  const saved=state.duel||{};
  const next={meters:Number.isInteger(saved.meters)&&saved.meters>=1?saved.meters:25,fullRange:saved.fullRange===true,estimate:saved.estimate===true};
  for(const k of Object.keys(groups)){
@@ -73,7 +76,7 @@ function cards(k){
  }).join('')+'</div>';
 }
 const signed=v=>v==null?'N/A':(v>0?'+':'')+fmt(v);
-const precise=value=>Number.isFinite(value)?value.toLocaleString('it-IT',{maximumFractionDigits:4}):'N/A';
+const precise=value=>Number.isFinite(value)?value.toLocaleString(locale,{maximumFractionDigits:4}):'N/A';
 function sampleAttribute(...points){
  return points.some(p=>p?.measured)?' data-sample title="Stima da un campione non confermato"':'';
 }
@@ -89,7 +92,7 @@ function attributes(models,d){
    ['Prezzo minimo rilevato',r=>r.offers?.length?Math.min(...r.offers.map(o=>o.price)):null,-1,'Offerta minima censita in valuta del gioco, escluse le ricerche.'],
    ...['Cadenza (RPM)','Caricatore','Ricarica (s)','Tempo di mira (s)','Estrazione (s)','Dispersione mirata min','Dispersione mirata max','Moltiplicatore testa'].map(k=>[k,r=>r.stats[k],/Ricarica|Tempo|Estrazione|Dispersione/.test(k)?-1:1,
      k.includes('Dispersione')?'Indice di dispersione del gioco. Non è una percentuale di precisione.':'Statistica della variante nello snapshot.']),
-   ...['Precisione (%)','Rinculo','Velocità del proiettile','Distanza massima'].map(k=>[k,()=>null,0,'Dato non confermato per questa versione.'])
+   ...['Precisione (%)','Rinculo','Velocità del proiettile','Distanza massima'].filter(visibleStat).map(k=>[k,()=>null,0,'Dato non confermato per questa versione.'])
  ];
  return section('Statistiche della variante')+'<p class="source">I valori di base provengono dalle schede di gioco. Riduzione, DPS e differenze sono calcolati. Δ rispetto alla prima colonna. ▲ indica il valore più favorevole e ▼ quello meno favorevole per la singola statistica. I pari merito restano neutri se tutti i valori coincidono.</p>'+
    '<div class="tablebox comparison-table"><table><thead><tr><th>Statistica</th>'+models.map(r=>'<th>'+link(r)+'</th>').join('')+'</tr></thead><tbody>'+
@@ -212,7 +215,7 @@ export function mountComparison(armor){
  }
  host.addEventListener('input',e=>{
    const t=e.target,d=t.dataset;
-   if(d.cfilter){picks[d.cfilter]=t.value;pick()}
+   if(d.cfilter){picks[d.cfilter]=t.value;save();pick()}
    if(t.matches('[data-distance],[data-meters]')&&t.value!==''&&t.checkValidity())distance(Number(t.value));
  });
  host.addEventListener('change',e=>{
@@ -243,7 +246,7 @@ export function mountComparison(armor){
        if(m>100&&!state.duel.fullRange){state.duel.fullRange=true;rescale()}
        distance(m);save();
      }
-     if(b.hasAttribute('data-clear-filters')){host.querySelectorAll('[data-cfilter]').forEach(t=>picks[t.dataset.cfilter]=t.value='');pick()}
+     if(b.hasAttribute('data-clear-filters')){host.querySelectorAll('[data-cfilter]').forEach(t=>picks[t.dataset.cfilter]=t.value='');save();pick()}
    }
    const svg=e.target.closest('[data-chart]');
    if(svg){const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());distance(1+(pt.x-frame.left)*(Number(svg.dataset.max)-1)/frame.span);save()}

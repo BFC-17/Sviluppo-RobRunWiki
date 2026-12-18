@@ -14,5 +14,6 @@ PROGRESS.md registra le prove effettuate e lo stato di ciascuna funzionalità. R
 - Aggiornare data/comparison.json solo con curve documentate della stessa build e regole del server confermate. Verificare la disponibilità di Smoke Grenade alla prossima patch e confrontare il grafo degli sblocchi.
 - Integrare nuove coordinate con area, sistema di riferimento e provenienza. Documentare separatamente il rischio degli eventi di gioco.
 - Per estendere il catalogo con alternative di Collection, usare alternatives soltanto dopo una prova che gli oggetti sono intercambiabili nello stesso slot.
-- La localizzazione inglese completa è una possibile evoluzione prevista dalla specifica. Usare gli stessi ID e separare i nomi del gioco dal testo dell’interfaccia.
+- Per ogni build Steam ripetere l’audit con il percorso locale del client indicato in BFC-DATA.md. Verificare anche la durata unitaria del reattore e le nove combinazioni con i freezer.
+- Per ogni patch confrontare i tre cataloghi YAML con il client, eseguire le prove in README e controllare il linguaggio delle nuove frasi dinamiche. Consultare [checklist BFC](BFC-CHECKLIST.md) e [audit per campo](BFC-DATA.md).
 

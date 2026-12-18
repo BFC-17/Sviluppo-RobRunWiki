@@ -1,5 +1,15 @@
 # Cronologia
 
+## 18 dicembre 2026 · Feature Improvements & UX Refactoring
+
+- Selettore lingua ITA, ENG, RU e cataloghi YAML. Ogni scheda mostra una sola lingua.
+- Disponibilità e mappa nelle schede con riscontri, slot Cargo, indicatori nascosti e provenienza per variante. I riferimenti tecnici rimangono in SOURCES.md.
+- Dati locali v2 con migrazione, preferiti per ID, sincronizzazione e ripristini selettivi. Il reset del piano delle spedizioni invalida anche le importazioni in attesa.
+- Tavoli e laboratori indipendenti, configurazioni copiabili, simulazione dei cicli in parallelo e timer basati su scadenze assolute.
+- Durate per fase dai tempi unitari del reattore. Corretto Legendary a 44 min 56 s. Livello del freezer selezionabile indipendentemente e timer già avviati preservati.
+- Audit per ID con impronta delle righe verificate sul client, controllo del manifesto Steam e delle cinque classificazioni.
+- Nuove verifiche di cataloghi, salvataggi, riavvio del browser e schermate in cinque formati.
+
 ## 18 dicembre 2026 · Settlement Title Uncommon
 
 - Ripristinata l’icona completa del titolo verde in tutte le viste, inclusi albero, lista e piano Shipments. L’esportazione controlla l’ID di inventario per distinguere i due sprite omonimi.

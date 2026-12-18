@@ -1,4 +1,4 @@
-// Confronto in sola lettura con il client Steam 27283535.
+// Confronto in sola lettura con il client Steam indicato dal chiamante.
 import {readFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
@@ -148,6 +148,7 @@ assert.deepEqual(rect(child(ref(item.data,4),'Container')),[0,0,spec.itemSize,sp
 const content=ref(hubs,80);
 const {x:ox,y:oy,width,height}=spec.portrait;
 assert.deepEqual(rect(child(content,'Card')),[ox,oy,width,height]);
+const matchedRoots=new Set();
 const names={Cars:'Vehicles',Ammo:'Weapons',Houses:'Construction',Furniture:'Furnishings',Farm:'Production'};
 for(let i=0;i<8;i++){
  const node=parent(parent(ref(hubs,136+i*52)));
@@ -166,8 +167,15 @@ for(let i=0;i<8;i++){
  assert.equal(String(sprite.readBigInt64LE(92)),hub.id,key);
  assert.equal(sprites.get(hub.id),hub.sprite,key);
  const guid=word(hubs,96+i*52);
- for(const [item,branch] of rootBranches)if(records.get(item).category===category)assert.equal(guid,branch,item);
+ assert.match(guid,/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i);
+ for(const [item,branch] of rootBranches){
+   if(branch!==guid)continue;
+   assert.equal(records.get(item).category,category,item);
+   assert.ok(!matchedRoots.has(item),item);
+   matchedRoots.add(item);
+ }
 }
+assert.deepEqual(matchedRoots,new Set(rootBranches.keys()));
 // Le varianti grafiche dei potenziamenti si riferiscono a sei famiglie.
 // La classe UI della statistica è distinta dalla formula che combina gli effetti.
 const upgradeList=find('CarUpgradeItemsViewDescription');

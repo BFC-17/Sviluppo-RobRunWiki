@@ -73,3 +73,11 @@ Per sterzo e freni il configuratore mostra le variazioni di aderenza anteriore e
 
 Le etichette sono state controllate nel client en-US. Le viste native non archiviano un’istantanea renderizzata di ogni combinazione di parametri e stato del giocatore. I pannelli mostrano le caratteristiche disponibili per ID. Durabilità residua, carica corrente e stati del singolo esemplare dipendono dalla partita e rimangono esclusi. Le intestazioni di velocità dei banchi e la durata dei simulatori riguardano grandezze diverse. La [scheda del Fan](https://robrunguide.app/en-US/items/fan_1) riporta +12% velocità di crescita. Il [calcolatore della community](https://robrun.pro/en/farm) applica una formula diversa dal simulatore già presente. Per risolvere la discrepanza occorre una misura del ciclo su una build identificata. I tempi e i calcoli preesistenti restano invariati.
 
+
+## BFC · 18 dicembre 2026
+
+Vedere [audit e classificazione](BFC-DATA.md). I dati del server corrente restano da verificare separatamente dagli snapshot. In particolare i bonus territoriali possono cambiare e le fonti non usano tutte lo stesso nome per l’area di raccolta.
+
+La verifica BFC ha trovato riscontro per il nome Reservoir nelle due guide geografiche elencate in SOURCES.md. Rimangono da misurare la probabilità effettiva nella partita, l’applicazione a ciascun cespuglio e l’esatto tempo osservato. Per la build 4055 la [guida di produzione](https://robrunwikijp.com/en/production/) documenta la riduzione additiva fino a 30 minuti di crescita. Il simulatore usa questo scenario. Le informazioni non consentono di generalizzarlo a ogni aggiornamento del server.
+
+Il nuovo controllo sul client Steam 27322087 distingue i riscontri di presentazione e geometria dagli effetti dipendenti dal server. [BFC-DATA.md](BFC-DATA.md) contiene i risultati e le istruzioni per la ripetizione. I tempi unitari del reattore sono disponibili nello snapshot 4055. La durata reale di un lotto dipende anche da azioni del giocatore, trasferimenti e possibili sovrapposizioni delle fasi, che il piano sequenziale non simula.

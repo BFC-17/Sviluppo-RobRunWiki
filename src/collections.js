@@ -45,7 +45,6 @@ export function tracker(s){
  (a.rows.some(r=>r.options.length>1)?'<button data-cheapest="'+s.id+'">Scegli la combinazione meno costosa</button>':'')+
  section('Ricompensa per Notoriety')+'<div class="filters">'+field(s.id,'fee','Spese extra personali',f.fee??0)+field(s.id,'minutes','Minuti per completamento',f.minutes)+field(s.id,'investment','Investimento da recuperare',f.investment??db.rules.collectionSetup.slice(0,s.slot).reduce((a,b)=>a+b,0))+'</div>'+
  table(s.id+'-levels',['Notoriety','Item Sell Multiplier','Valore oggetti','Collection Reward','Profit','Profit %','Recommended Action'],tiers)+
- source([...s.provenance.sources,'shops','loot','places'],'Requisiti e totale dei pezzi confrontati per questo slot.',s)+
- '<p class="source"><a href="'+db.rules.sources.sets+'slot-'+s.slot+'/">Elenco dello slot '+s.slot+'</a></p>';
+ source([...s.provenance.sources,'shops','loot','places'],'Requisiti e totale dei pezzi confrontati per questo slot.',s);
 }
 

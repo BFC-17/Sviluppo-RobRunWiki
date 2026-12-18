@@ -42,7 +42,7 @@ function selector(field,title,selected,choices,attr=''){
    <select data-field="${esc(field)}" data-choose ${attr}>${choices.map(o=>option(o.value,o.label,selected)).join('')}</select>
    </label><details><summary title="Cerca per nome, rarità o livello">⌕ ${esc(sample?.short||'Cerca')}</summary>
    <div class="build-menu"><input type="search" placeholder="Cerca…" aria-label="Cerca ${esc(title)}">
-   ${choices.map(o=>`<button data-pick="${o.value}" aria-pressed="${selected===o.value}">${o.item?image(o.item,'sm'):''}<span class="object-name ${o.item?gradeClass(o.item):''}">${esc(o.label)}</span></button>`).join('')}</div>
+   ${choices.map(o=>`<button data-pick="${o.value}" aria-pressed="${selected===o.value}">${o.item?image(o.item,'sm'):''}<span data-ui class="object-name ${o.item?gradeClass(o.item):''}">${esc(o.label)}</span></button>`).join('')}</div>
    </details>${sample?.item?'<div class="installed">'+(field==='model'?objectLink(sample.item,'md'):link(sample.item))+'<small>'+esc(sample.detail)+'</small></div>':''}</div>`;
 }
 function chooseCar(c,models,category=''){
@@ -319,8 +319,9 @@ export function mountGarage(record){
      if(!t.files.length)return;
      if(t.files[0].size>32768)throw Error('Dimensione');
      const parsed=motor.load(JSON.parse(await t.files[0].text()));
+     if(!root.isConnected||!t.isConnected)return;
      configs=parsed;categories=[];refresh();notify('Confronto importato.');
-   }catch{notify('File non valido o componenti incompatibili. Confronto invariato.');t.value=''}
+   }catch{if(!root.isConnected||!t.isConnected)return;notify('File non valido o componenti incompatibili. Confronto invariato.');t.value=''}
  }
  root.onchange=e=>{
    const t=e.target,d=t.dataset,i=indexOf(t);

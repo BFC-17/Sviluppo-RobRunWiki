@@ -120,8 +120,8 @@ export function stockChanges(plans){
 }
 export const percentage=(value,base)=>known(value)&&known(base)&&base!==0?difference(value,base)/Math.abs(base)*100:null;
 export const vehicleMetric=k=>({[drive]:'Accelerazione · forza motrice (m/s²)','Forza frenante (indice)':'Frenata (m/s²)'})[k]||k;
-const formatter=new Intl.NumberFormat('it-IT',{maximumFractionDigits:5});
-export const formatVehicleStat=v=>known(v)?formatter.format(v):'N/A';
+import {number} from './i18n.js';
+export const formatVehicleStat=v=>known(v)?number(v,5):'N/A';
 const speedSeries=(ref,id)=>ref.speed[id]?.map(v=>numericStat(v,'add','m/s'));
 export function vehicleSummary(db,car){
  const ref=db['vehicle-reference'],series=speedSeries(ref,car.id),profile=ref.driving[car.id],flight=ref.flight?.[car.id];

@@ -1,5 +1,6 @@
 {
   "inventoryColumns": 6,
+  "cargoSlots": 1,
   "version": "0.7.0",
   "build": "4055",
   "snapshot": "2026-11-27",
@@ -126,24 +127,24 @@
     "reactors": [
       {
         "rarity": "Uncommon",
-        "minutes": 60,
+        "resultTickMs": 900000,
         "outputs": 4,
         "price": 40000,
-        "freezer": 20000
+        "freezerPrice": 20000
       },
       {
         "rarity": "Epic",
-        "minutes": 53,
+        "resultTickMs": 530000,
         "outputs": 6,
         "price": 300000,
-        "freezer": 90000
+        "freezerPrice": 90000
       },
       {
         "rarity": "Legendary",
-        "minutes": 44.9,
+        "resultTickMs": 337000,
         "outputs": 8,
         "price": 700000,
-        "freezer": 250000
+        "freezerPrice": 250000
       }
     ],
     "freezeMinutes": 60
