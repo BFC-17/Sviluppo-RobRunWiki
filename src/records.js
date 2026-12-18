@@ -145,7 +145,7 @@ export function detail(r){
  if(engine.variesByLevel(r))output+=section('Prezzi per Notoriety')+salePanel(r);
  if(['weapons','vehicles','armor'].includes(group(r)))output+='<div class="mode-links"><button data-compare="'+r.id+'">Confronta questo modello →</button>'+
    (r.stats?.Caricatore||r.type==='Armor'?'<button data-advanced="'+r.id+'">Confronto avanzato →</button>':'')+'</div>';
- return output+source([...new Set([...r.provenance.sources,...(locations.length?['places']:[]),...(recipes.length?['production']:[]),...(sets.length?['sets']:[])])],'',r)+(db.art[r.id]?'<p class="source">Icona locale · '+(['vehicle-buletti-soltempra','buletti-soltempra-exotic','cargo-golden-statue-legendary','cargo-sheet-legendary','cargo-sheet-legendary-2'].includes(r.id)?'File del proprietario':'Client Steam ROB RUN, build 27283535')+' · © Kefir.</p>':'');
+ return output+source([...new Set([...r.provenance.sources,...(locations.length?['places']:[]),...(recipes.length?['production']:[]),...(sets.length?['sets']:[])])],'',r)+(db.art[r.id]?'<p class="source">Icona locale · '+(['vehicle-buletti-soltempra','buletti-soltempra-exotic','cargo-golden-statue-legendary','cargo-sheet-legendary','cargo-sheet-legendary-2'].includes(r.id)?'File del proprietario':'Client Steam ROB RUN · <a href="data/image-sources.json">Registro delle icone</a>')+' · © Kefir.</p>':'');
 }
 function relatedActivities(r){
  if(r.name==='Collection Table'||r.type==='Collection table upgrade')return '<p>La Collection Table converte un set completo in un Cargo da consegnare allo Smuggler. Ricerca iniziale $ 5.000, acquisto $ 15.000. Gli slot aggiuntivi si sbloccano con i documenti di ricerca.</p><a class="btn" href="#/collections">Apri i 34 set</a>';

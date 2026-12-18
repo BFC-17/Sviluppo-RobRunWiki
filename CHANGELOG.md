@@ -1,5 +1,9 @@
 # Cronologia
 
+## 18 dicembre 2026 · Settlement Title Uncommon
+
+- Ripristinata l’icona completa del titolo verde in tutte le viste, inclusi albero, lista e piano Shipments. L’esportazione controlla l’ID di inventario per distinguere i due sprite omonimi.
+
 ## 18 dicembre 2026 · Curve e confronti di gioco
 
 - Integrati i 92 punti intermedi delle 46 varianti. I tre segmenti per ID usano la stessa formula nelle schede e nei confronti di armi e armature.

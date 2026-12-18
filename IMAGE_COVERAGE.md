@@ -1,15 +1,15 @@
 # Copertura delle immagini · ROB RUN Wiki
 
-Revisione del 2026-12-12. Il catalogo ha 620 schede. Le 558 entità autonome comprendono inventario, Cargo e veicoli. Le Collection visualizzano le casse di ricompensa dello slot. I luoghi hanno schede geografiche, senza icona inventario. Gli Shipments riutilizzano gli ID degli oggetti.
+Revisione del 2026-12-18. Il catalogo ha 620 schede. Le 558 entità autonome comprendono inventario, Cargo e veicoli. Le Collection visualizzano le casse di ricompensa dello slot. I luoghi hanno schede geografiche, senza icona inventario. Gli Shipments riutilizzano gli ID degli oggetti.
 
 | Indicatore | Totale |
 |---|---:|
 | Collegamenti locali iniziali | 432 |
-| Immagini conformi prima del controllo | 411 |
-| Associazioni corrette secondo lo sprite del client | 21 |
+| Immagini conformi prima del controllo | 410 |
+| Associazioni corrette secondo lo sprite del client | 22 |
 | Nuove associazioni prima assenti | 119 |
 | File manuali scollegati integrati | 4 |
-| PNG dagli atlanti locali, inclusa la cassa Additional | 100 |
+| PNG dagli atlanti locali, inclusa la cassa Additional | 101 |
 | File acquisiti da MetaForge | 0 |
 | Immagini locali dopo la revisione | 551 / 558 · 98,75% |
 
@@ -113,6 +113,7 @@ Il controllo degli sprite tecnici è riproducibile con scripts/verify-sprites.mj
 | keycard-legendary-3 | vip_key_3 | room_key_old7 |
 | gyroscope-uncommon | weapon_trinket_4 | weapon_trinket_1 |
 | tactical-sensor-uncommon | weapon_trinket_6 | weapon_trinket_4 |
+| settlement-title-uncommon | settlement_sale_1 (3106610376606777871, 36 × 39 px) | settlement_sale_1 (5049513860864210185) |
 | chemical-laboratory-epic | meth_lab_1 | cargo_charge_workbench_garden_bed |
 | electronic-fuse-epic | defense_module_2 | defense_module_1 |
 | electronic-fuse-legendary | defense_module_3 | defense_module_1 |
@@ -125,7 +126,7 @@ Il controllo degli sprite tecnici è riproducibile con scripts/verify-sprites.mj
 
 ## Fonti e limiti
 
-Il [registro per ID](data/image-sources.json) documenta nome, rarità, tipo, chiave interna, sprite, percorso e provenienza. Il codice source rimanda a data, URL e condizioni in sources. Per importazioni future il campo acquisition conserva i dettagli del singolo file. Nella revisione del 12 dicembre sono rimasti in archivio 29 WebP preesistenti, 21 sostituiti per variante e 8 versioni più piccole dei veicoli. I file manuali sono locali e non hanno URL pubblico. Per i risultati MetaForge il campo meta indica pagina e posizione assoluta. Gli ID rimangono distinti anche a parità di nome, prezzo e rarità.
+Il [registro per ID](data/image-sources.json) documenta nome, rarità, tipo, chiave interna, sprite, percorso e provenienza. Il codice source rimanda a data, URL e condizioni in sources. Il campo acquisition, quando presente, indica la provenienza specifica del singolo file. Il 18 dicembre lo sprite di inventario di Settlement Title Uncommon ha sostituito il WebP omonimo. I vecchi file restano in archivio. I file manuali sono locali e non hanno URL pubblico. Per i risultati MetaForge il campo meta indica pagina e posizione assoluta. Gli ID rimangono distinti anche a parità di nome, prezzo e rarità.
 
 Esaminate le 482 voci di [MetaForge](https://metaforge.app/rob-run/database/all/page/1) in 13 pagine. 481 corrispondenze univoche usate per confronto. Per 16 chiavi con prezzi identici il riscontro usa i nomi dei luoghi e i distretti nelle descrizioni localizzate del client. La variante Exotic di Electronic Fuse è assente dallo snapshot economico. Harvest Package e Poker Chips corrispondono alle famiglie locali Harvest Bag e Chips per rarità, tipo e prezzo.
 

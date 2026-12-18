@@ -32,10 +32,11 @@ function initialize(){
   };
 }
 
-const jobs=new Map(),manifest={};
+const jobs=new Map(),manifest={},spriteIds=new Map();
 for(const [id,r] of Object.entries(catalog.items)){
   if(!r.path)continue;
   manifest[id]=r.path;
+  if(r.spriteId)spriteIds.set(r.path,r.spriteId);
   if(r.source==='steam-4k')jobs.set(r.path,r.sprite);
 }
 for(const r of Object.values(catalog.extras))if(r.source==='steam-4k')jobs.set(r.path,r.sprite);
@@ -50,12 +51,21 @@ if(!vendorOnly||branchesOnly){
     jobs.set(hub.path,hub.sprite);
   }
 }
+const itemOnly=process.argv[3]==='--item';
+if(itemOnly){
+  const record=catalog.items[process.argv[4]];
+  if(record?.source!=='steam-4k'||!jobs.has(record.path))throw Error('Indicare un ID del catalogo con sorgente steam-4k');
+  jobs.clear();
+  jobs.set(record.path,record.sprite);
+}
 const client=await browser();
 try{
   await client.evaluate('('+initialize.toString()+')()');
   for(const kind of vendorOnly?['4k']:['4k','cars']){
+    if(!jobs.size)break;
     const {rects,textures}=readAtlas(process.argv[2],kind);
-    const candidates=[...jobs].map(([path,name])=>[path,rects.find(r=>r.name===name&&!r.rotation)]).filter(([,r])=>r);
+    const candidates=[...jobs].map(([path,name])=>[path,rects.find(r=>r.name===name&&!r.rotation&&
+      (!spriteIds.has(path)||r.spriteId===spriteIds.get(path)))]).filter(([,r])=>r);
     for(const t of textures){
       const selected=candidates.filter(([,r])=>r.texture===t.id);
       if(!selected.length)continue;
@@ -75,7 +85,8 @@ try{
     }
   }
   if(jobs.size)throw Error('Associazioni mancanti '+[...jobs.keys()].join(', '));
-  if(branchesOnly)console.log('Otto illustrazioni di categoria · Shipments');
+  if(itemOnly)console.log(process.argv[4],manifest[process.argv[4]]);
+  else if(branchesOnly)console.log('Otto illustrazioni di categoria · Shipments');
   else if(vendorOnly)console.log('Larry · Vendor 1003589238975575578');
   else {
   for(const path of new Set(Object.values(manifest)))if(!(await stat(new URL(path,root))).size)throw Error(path);

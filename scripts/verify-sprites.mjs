@@ -34,7 +34,7 @@ for(let at=0;at+12<=inventory.length;at+=4){
    const key=word(inventory,j);
    if(!/^[a-zA-Z0-9_]+$/.test(key))continue;
    const guid=inventory.indexOf('GUID:',at+12);
-   refs.set(key,{sprite,name:words.get(inventory.readBigUInt64LE(guid+40))});
+   refs.set(key,{sprite,name:words.get(inventory.readBigUInt64LE(guid+40)),spriteId:String(inventory.readBigInt64LE(at+4))});
  }
 }
 function spriteLinks(d){
@@ -62,12 +62,14 @@ let valid=0,placeholders=0;
 for(const [id,r] of Object.entries(catalog)){
  if(r.source==='unverified'){
    const p=r.placeholder;
-   assert.deepEqual(refs.get(p.key),{sprite:p.sprite,name:p.name},'Riesaminare lo sprite di '+id);
+   const ref=refs.get(p.key);
+   assert.deepEqual([ref?.sprite,ref?.name],[p.sprite,p.name],'Riesaminare lo sprite di '+id);
    placeholders++;continue;
  }
  if(r.source==='metaforge'||r.key==='cargo_statue')continue;
  const record=refs.get(r.key);
  assert.equal(record?.sprite,r.sprite,id);
+ if(r.spriteId)assert.equal(record.spriteId,r.spriteId,id);
  if(record.name)assert.equal(record.name,r.name,id);
  valid++;
 }

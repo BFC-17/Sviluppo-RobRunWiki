@@ -1,12 +1,12 @@
 # ROB RUN Wiki · Terzo Goal e integrazioni · Cargo, configuratori, cartografia, Collections e Barter
 
-Ultimo aggiornamento **2026-12-18 02:40:20 +01:00 (Europe/Rome)**
+Ultimo aggiornamento **2026-12-18 03:03:18 +01:00 (Europe/Rome)**
 
-**Completamento complessivo 100%** `██████████` · 127 verifiche soddisfatte su 127. Ogni criterio verificato vale un punto. Le aree 1–29 coprono il terzo Goal, 30–32 la revisione mirata, 33–34 Barter ed effetti. L’area 35 verifica le integrazioni. L’area 36 verifica le anteprime delle Collection collegate. L’area 37 verifica le mappe delle chiavi. L’area 38 copre le descrizioni di gioco bilingui. L’area 39 copre i riquadri delle caratteristiche. Le aree 40–43 coprono navigazione, logo e restyling. Le integrazioni aggiungono 45 prove alle 82 iniziali.
+**Completamento complessivo 100%** `██████████` · 130 verifiche soddisfatte su 130. Ogni criterio verificato vale un punto. Le aree 1–29 coprono il terzo Goal, 30–32 la revisione mirata, 33–34 Barter ed effetti. L’area 35 verifica le integrazioni. L’area 36 verifica le anteprime delle Collection collegate. L’area 37 verifica le mappe delle chiavi. L’area 38 copre le descrizioni di gioco bilingui. L’area 39 copre i riquadri delle caratteristiche. Le aree 40–43 coprono navigazione, logo e restyling. Le integrazioni aggiungono 48 prove alle 82 iniziali. L’area 44 verifica l’icona di Settlement Title Uncommon.
 
 [Goal originale](GOAL.md) · [Avanzamento originale](PROGRESS_ORIGINALE.md) · 109/109 superate, 100%. [Secondo Goal](PROGRESS_REVISIONE.md) · 63/63 superate, 100%.
 
-**Prossimo passo** — Alla prossima patch ripetere i controlli in TERZO_GOAL.md, npm.cmd run test:all e npm.cmd run build. Riesaminare i dati di versione e le disponibilità segnalate in MISSING_DATA.md prima di aggiornare gli snapshot.
+**Prossimo passo** — Alla prossima patch riesaminare gli ID con node scripts/verify-sprites.mjs $client. Per rigenerare solo questa icona usare node scripts/export-icons.mjs $client --item settlement-title-uncommon e ripetere npm.cmd run test:all e npm.cmd run build.
 
 | Macroarea | Stato | Avanzamento | Verifiche superate | Requisiti aperti |
 |---|---|---|---|---|
@@ -53,9 +53,11 @@ Ultimo aggiornamento **2026-12-18 02:40:20 +01:00 (Europe/Rome)**
 | Logo ROB RUN Wiki | Completata | `██████████` 100% | marchio originale integro e disegno vettoriale per WIKI, BFC e Doke · firma esatta e accesso alla home da tutte le larghezze · verifica visiva su desktop, tablet e smartphone | — |
 | Restyling della wiki | Completata | `██████████` 100% | palette comune e identità delle categorie · schede, pulsanti, filtri, tabelle e comparatori coordinati · contrasto, navigazione da tastiera e movimento ridotto | — |
 | Verifica dell’aggiornamento grafico | Completata | `██████████` 100% | Chromium sulle 24 voci e sulle schede, con screenshot · suite, controllo dei tipi e lint · build locale e documentazione | — |
+| Settlement Title Uncommon | Completata | `██████████` 100% | ID grafico riscontrato nell’inventario del client · PNG autentico e riferimento centrale con provenienza · verifica Chromium di catalogo, schede, ricerca e Shipments con regressioni e build | — |
 
 ## Copertura e criticità
 
+- 1/1 icone richieste corrette. Settlement Title Uncommon usa lo sprite di inventario 5049513860864210185. Epic e Legendary conservano i riferimenti precedenti.
 - 32/47 Cargo apribili, 15 esclusi. Due utensili e una morsa in otto combinazioni. Conteggi per la build 4055. 3 mezzi di servizio esclusi dal trasporto, mantenuti nel catalogo.
 - 7/7 fondi in Chromium, 711 punti. Conservati 157, aggiunti 510 insediamenti, 27 edifici e 17 POI del client. Verificata la scelta lato server fra le due mappe e i 16 gruppi di lotti. La vista consente un riscontro locale per cella, senza attribuire uno stato comune a tutti i server. Le schede omonime incerte sono separate. Accesso locale, redistribuzione da autorizzare. Shipments, 172 schede su un piano, 171 attive e una sospesa. Le ordinate dei 171 nodi attivi sono calcolate dai dati originali. Confermati l’ordine dei 172 ID, 8 assi e 29 attacchi. Cattura del proprietario, 172 centri e rarità, 58 raccordi orizzontali, Larry e otto assi riscontrati su cinque risoluzioni. Scarto massimo dopo normalizzazione 0,93 px. Filtro per le 171 ricerche attive del client. Lo stato di Smoke Grenade resta sospeso.
 - 17/17 potenziamenti, 12/12 profili, 7 auto personalizzabili. 710.213 assegnazioni di slot inclusi i 5 profili fissi e gli ordini equivalenti. 473.472 configurazioni acquistabili con tutte le offerte dei componenti documentate. Police Radio Legendary confermata nelle sette schede per modello. Per Brake Rotor mancano offerte di acquisto. 41 marce, 33 indici di scheda su 11 auto. Trazione su 50 finiture di sette modelli verificata in quattro pannelli del client. Confrontati 126 scarti di sterzo per asse. 63 combinazioni di Turbo e Intercooler per somma, come documentato dal calcolatore della community. Riscontrate le basi laterali e a ruote bloccate per 11/11 vetture e la precisione completa per 56/56 incrementi di aderenza. 46/46 grafici con 92 punti intermedi e 138 segmenti. Superate 368/368 letture delle quattro soglie nei due confronti. Campioni non confermati e simulazione della protezione facoltativi. Le versioni delle fonti non sono tutte esplicitate.
@@ -65,7 +67,7 @@ Ultimo aggiornamento **2026-12-18 02:40:20 +01:00 (Europe/Rome)**
 - 463 testi distinti acquisiti e confrontati con Steam su 551 schede di 558. I 7 record tecnici riutilizzano la descrizione Warehouse, esclusa. 463/463 traduzioni inserite. Decoder e chiavi verificati a vista su desktop e smartphone.
 - 270 riquadri quadrati su 125 schede. Confermate 28 etichette del client. Prova completa di scorrimento a 360 px superata. Controlli precedenti delle dimensioni in Chromium a 360, 390, 820, 1040, 1140, 1280 e 1920 px, senza fuoriuscite interne. Il testo lungo nella descrizione può occupare più altezza.
 - Logo SVG locale di 58.389 byte con PNG originale integro. 24/24 sezioni e 4 schede campione controllate a dieci larghezze fra 320 e 2560 px. Schermate di home, scheda, mappa, confronti e Collection ispezionate in Chromium. Il selettore Notoriety è stato confrontato con la riga attiva dei prezzi su tutte le schede applicabili. Controlli precedenti del client ripetuti in sola lettura sulla build Steam 27322087.
-- Verifiche finali del 18 dicembre. 64/64 test Node, 7/7 verifiche dei tipi, lint, 538 immagini decodificate, sei suite Chromium, cinque riscontri sul client Steam e build statica di 638 file. [Server locale](http://127.0.0.1:4173/), [guida tecnica](TERZO_GOAL.md), [limiti](MISSING_DATA.md), [fonti](data/revision-sources.json).
+- Verifiche finali del 18 dicembre. 64/64 test Node, 7/7 verifiche dei tipi, lint, 539 immagini decodificate, sei suite Chromium, cinque riscontri sul client Steam e build statica di 639 file. [Server locale](http://127.0.0.1:4173/), [guida tecnica](TERZO_GOAL.md), [limiti](MISSING_DATA.md), [fonti](data/revision-sources.json).
 
 ## Checklist di accettazione
 
@@ -325,7 +327,25 @@ Ultimo aggiornamento **2026-12-18 02:40:20 +01:00 (Europe/Rome)**
 - [x] 43.2 suite, controllo dei tipi e lint
 - [x] 43.3 build locale e documentazione
 
+### 44. Settlement Title Uncommon
+
+- [x] 44.1 ID grafico riscontrato nell’inventario del client
+- [x] 44.2 PNG autentico e riferimento centrale con provenienza
+- [x] 44.3 verifica Chromium di catalogo, schede, ricerca e Shipments con regressioni e build
+
 ## Registro delle fasi
+
+### 2026-12-18 03:03:18 +01:00
+
+Settlement Title Uncommon verificato in Chromium a 1920 e 390 px in catalogo, scheda, preferiti, albero completo, Documents, elenco, percorso dei prerequisiti e My Plan. Confermati lo stesso PNG da 194 × 210 px nella ricerca globale e i file distinti per Epic e Legendary. Ispezionate le schermate della scheda e del nodo. Superati test:all con 620 schede, 539 immagini decodificate, lint, 7 verifiche dei tipi e build. I 639 file della copia statica coincidono con gli originali. Nessun errore residuo rilevato per questa icona.
+
+### 2026-12-18 02:59:21 +01:00
+
+Esportato e ispezionato il PNG di inventario con il titolo verde e il sigillo dorato. La selezione per ID è riproducibile con scripts/export-icons.mjs e l’opzione --item settlement-title-uncommon. Verificati 550 riferimenti del client, 34 casse e sette segnaposto. Aggiornati il riferimento centrale, la provenienza e IMAGE_COVERAGE.md. Una correzione su una richiesta, con copertura invariata di 551/558.
+
+### 2026-12-18 02:57:47 +01:00
+
+Settlement Title Uncommon ha due sprite omonimi nella build Steam 27322087. Il file WebP da 36 × 39 px corrisponde alla grafica piccola. InventoryItemViewDescriptions assegna all’oggetto lo sprite 5049513860864210185, da 194 × 210 px. Verificati anche i diversi ID delle due varianti superiori. Il nodo 35 di Documents e il catalogo risolvono entrambi settlement-title-uncommon.
 
 ### 2026-12-18 02:40:20 +01:00
 

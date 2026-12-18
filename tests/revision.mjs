@@ -46,6 +46,22 @@ try{
  assert.equal(await count('#suggest a[data-item]'),3);
  await click('#suggest [data-item="harvest-bag-epic"]');await waitFor('document.querySelector("h1.Epic")');
  await check('location.hash.endsWith("harvest-bag-epic")');
+ // Due sprite omonimi nel client. Solo il titolo di inventario misura 194 × 210.
+ const titleLink='[data-item="settlement-title-uncommon"]';
+ async function checkTitle(selector){
+   const detail=await evaluate(`(async()=>{
+     const img=document.querySelector(${JSON.stringify(selector+' .pic.Uncommon img')});
+     if(!img)return null;
+     img.loading='eager';await img.decode();
+     return [img.getAttribute('src'),img.naturalWidth,img.naturalHeight];
+   })()`);
+   assert.deepEqual(detail,['assets/icons/items/settlement-title-uncommon.png',194,210],selector);
+ }
+ await input('#global','Settlement Title');
+ await checkTitle('#suggest '+titleLink);
+ await click('#suggest '+titleLink);
+ await waitFor('document.querySelector("h1.Uncommon")');
+ await checkTitle('main');
  for(const [id,title,path] of [['vehicle-buletti-soltempra','Buletti Soltempra','vehicle-buletti-soltempra.webp'],['buletti-soltempra-exotic','Buletti Soltempra','vehicle-buletti-soltempra.webp'],['cargo-golden-statue-legendary','Golden Statue','gold-statue-kangaroo-legendary.jpg'],['cargo-sheet-legendary','Cargo Sheet','cargo-sheet-legendary.webp'],['cargo-sheet-legendary-2','Cargo Sheet','cargo-sheet-legendary-2.webp']]){
    await route('scheda/'+id,title);await waitFor('document.querySelector(".pic.lg img")?.src.endsWith('+JSON.stringify(path)+')&&document.querySelector(".pic.lg img").naturalWidth>0');
  }
@@ -93,6 +109,13 @@ try{
  await check('document.querySelector("[data-item=happy-forester-bottle-uncommon] .pic.sm img")');
  await route('mappa','Mappa e luoghi');await click('[data-pin="poi-apotheke-sunny-beach"]');await check('document.querySelector("[data-map-point] a[data-item] img")');
  await route('shipments','Shipments');
+ await click('[data-ship=tree]');
+ await checkTitle('.tree-stage '+titleLink);
+ await click('[data-ship=list]');
+ await checkTitle('.ship-list '+titleLink);
+ await click('.ship-list [data-node="settlement-title-epic"] [data-ship=goal]');
+ await checkTitle('.plan-order '+titleLink);
+ await click('.ship-list [data-node="settlement-title-epic"] [data-ship=goal]');
  await click('[data-ship=tree]');
  const branchStats=await evaluate(`(async()=>{
     const {db}=await import('./src/ui.js'),output=[];

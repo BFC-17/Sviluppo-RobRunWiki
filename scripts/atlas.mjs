@@ -43,20 +43,20 @@ export function readAtlas(dir,variant='hd') {
   const n=a.readUInt32LE(p);p+=4;
   const namesByKey=new Map();
   for(let i=0;i<n;i++,p+=12){
-    const s=sprites.get(String(a.readBigInt64LE(p+4)));
+    const spriteId=String(a.readBigInt64LE(p+4)),s=sprites.get(spriteId);
     if(!s)continue;
     const name=stringAt(s,0), k=align(4+s.readUInt32LE(0))+60;
-    namesByKey.set(s.subarray(k,k+24).toString('hex'),name);
+    namesByKey.set(s.subarray(k,k+24).toString('hex'),{name,spriteId});
   }
   const names=a.readUInt32LE(p);p+=4;
   for(let i=0;i<names;i++)p=align(p+4+a.readUInt32LE(p));
   const rects=[], entries=a.readUInt32LE(p);p+=4;
   for(let i=0;i<entries;i++){
-    const name=namesByKey.get(a.subarray(p,p+24).toString('hex'));
+    const sprite=namesByKey.get(a.subarray(p,p+24).toString('hex'));
     const texture=String(a.readBigInt64LE(p+28));
     const [x,y,width,height]=[48,52,56,60].map(k=>a.readFloatLE(p+k));
     const scale=a.readFloatLE(p+96),flags=a.readUInt32LE(p+100);
-    if(name)rects.push({name,texture,x,y,width,height,scale,rotation:(flags>>2)&15});
+    if(sprite)rects.push({...sprite,texture,x,y,width,height,scale,rotation:(flags>>2)&15});
     const secondaries=a.readUInt32LE(p+104);p+=108;
     if(secondaries)throw Error('Texture secondarie non supportate');
   }

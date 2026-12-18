@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-12",
+  "reviewed": "2026-12-18",
   "sources": {
     "manual": {
       "date": "2026-12-12",
@@ -443,7 +443,7 @@
     "high-performance-ecu-legendary": {"name":"High-performance ECU","rarity":"Legendary","type":"Car upgrade","key":"car_ecu_3","sprite":"car_ecu_1","path":"assets/icons/items/ecu-uncommon.webp","source":"steam-hd","before":"absent","meta":[5,193]},
     "reinforced-cargo-rack-legendary": {"name":"Reinforced Cargo Rack","rarity":"Legendary","type":"Car upgrade","key":"car_cargo_2","sprite":"car_cargo_1","path":"assets/icons/cargo/cargo-rack-epic.webp","source":"steam-hd","before":"absent","meta":[9,352]},
     "land-plot-title-uncommon": {"name":"Land Plot Title","rarity":"Uncommon","type":"Title deed","key":"plot_sale_1","sprite":"plot_sale_1","path":"assets/icons/items/land-plot-title-uncommon.webp","source":"steam-hd","before":"valid","meta":[6,238]},
-    "settlement-title-uncommon": {"name":"Settlement Title","rarity":"Uncommon","type":"Title deed","key":"settlement_sale_1","sprite":"settlement_sale_1","path":"assets/icons/items/settlement-title-uncommon.webp","source":"steam-hd","before":"valid","meta":[10,389]},
+    "settlement-title-uncommon": {"name":"Settlement Title","rarity":"Uncommon","type":"Title deed","key":"settlement_sale_1","sprite":"settlement_sale_1","spriteId":"5049513860864210185","path":"assets/icons/items/settlement-title-uncommon.png","source":"steam-4k","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27322087","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."},"before":"wrong","previous":"settlement_sale_1 (3106610376606777871, 36 × 39 px)","meta":[10,389]},
     "land-plot-title-epic": {"name":"Land Plot Title","rarity":"Epic","type":"Title deed","key":"plot_sale_2","sprite":"plot_sale_2","path":"assets/icons/items/land-plot-title-epic.webp","source":"steam-hd","before":"valid","meta":[6,239]},
     "settlement-title-epic": {"name":"Settlement Title","rarity":"Epic","type":"Title deed","key":"settlement_sale_2","sprite":"settlement_sale_2","path":"assets/icons/items/settlement-title-epic.png","source":"steam-4k","before":"absent","meta":[10,390]},
     "land-plot-title-legendary": {"name":"Land Plot Title","rarity":"Legendary","type":"Title deed","key":"plot_sale_3","sprite":"plot_sale_3","path":"assets/icons/items/land-plot-title-legendary.webp","source":"steam-hd","before":"valid","meta":[6,240]},
