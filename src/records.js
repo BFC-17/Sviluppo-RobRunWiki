@@ -6,7 +6,7 @@ import {characteristics} from './characteristics.js';
 import {garage,motor} from './garage.js';
 import {placeLink} from './map-model.js';
 import {workbench} from './workbench.js';
-import {carriesCargo,vehicleMetric,vehicleSummary} from './vehicle-model.js';
+import {carriesCargo,vehicleMetric,vehicleSummary,formatVehicleStat} from './vehicle-model.js';
 import {db,byId,engine,state,view,form,fmt,field,metrics,money,pct,tone,table,cell,cash,profit,link,section,source,heading,esc,option,label,kindName,image,salePanel,saleLink,breakdown,summary,href,lootReport,gradeClass} from './ui.js';
 import {group,titles,categoryDescriptions} from './catalog.js';
 import {rankSets,tracker,analyze} from './collections.js';
@@ -87,6 +87,7 @@ function itemDescription(r,sets){
  const rows=characteristics(db,r,motor);
  const extra=r.id===db.workbench.unavailable?'Valore teorico · componente non ottenibile':
    r.type==='Car upgrade'&&rows.some(row=>row.en[1].includes(' – '))?'Intervallo calcolato sui veicoli compatibili':
+   r.type==='Car keys'&&rows.length?'Indici della scheda di gioco su 100. Capacità del veicolo di serie.':
    r.stats?.Caricatore?'Danno alla testa calcolato sul danno iniziale':'';
  const length=text.en.length+text.it.length;
  const size=length>185?' long-copy':length<=90?' short-copy':'';
@@ -119,7 +120,7 @@ export function detail(r){
  if(r.keyItem||r.model)output+='<p class="related-model">'+(r.keyItem?'Scheda inventario':'Scheda del veicolo')+' · '+link(byId.get(r.keyItem||r.model))+'</p>';
  if(r.stats){
    const car=r.kind==='vehicle',stats=car?vehicleSummary(db,r):r.stats;
-   output+=section('Statistiche')+metrics(Object.entries(stats).map(([k,v])=>[car?vehicleMetric(k):k,car&&typeof v==='number'?v.toLocaleString('it-IT'):esc(v??'N/A')]));
+   output+=section('Statistiche')+metrics(Object.entries(stats).map(([k,v])=>[car?vehicleMetric(k):k,car&&typeof v==='number'?formatVehicleStat(v):esc(v??'N/A')]));
  }
  if(r.stats?.Caricatore)output+=falloff(r);
  if(r.reference)output+='<a class="link" href="'+esc(r.reference)+'">Statistiche della variante · Build 4055</a>';

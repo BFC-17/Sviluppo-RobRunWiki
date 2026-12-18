@@ -2,8 +2,8 @@
 
 PROGRESS.md registra le prove effettuate e lo stato di ciascuna funzionalità. Ripartire dai criteri ancora aperti. Il [registro delle lacune](MISSING_DATA.md) identifica, per ciascuno, fonti già consultate e prova mancante. Per i comandi ripetibili consultare [TERZO_GOAL.md](TERZO_GOAL.md).
 
-- Alla prossima patch ripetere `npm.cmd run test:expansion` e la verifica del client per Shipments. La cattura del 14 dicembre contiene anche la voce sospesa. Controllare le soglie intermedie delle varianti virtuali solo con un riscontro per ID e versione.
-- Verificare il cumulo di Turbo e Intercooler e i coefficienti laterali di partenza. I coefficienti a ruote bloccate sono stati riscontrati per tutti gli 11 modelli. Cercare un’offerta effettiva per Brake Rotor alla prossima patch. Controllare a ogni patch le ricette della Suspicious Door e la disponibilità dei moduli tecnici. Le reti stradali dipendono dal server.
+- Alla prossima patch ripetere `npm.cmd run test:expansion` e la verifica del client per Shipments. La cattura del 14 dicembre contiene anche la voce sospesa. Controllare le soglie intermedie delle varianti virtuali per ID e versione. Per i 46 ID controllare i 92 punti interni e ripetere le 368 letture nei due confronti. I riferimenti per variante sono in `curveReview.byId`.
+- Alla prossima patch ricontrollare il cumulo di Turbo e Intercooler e i coefficienti per asse. Le basi laterali e a ruote bloccate sono state riscontrate su tutti gli 11 modelli. Cercare un’offerta effettiva per Brake Rotor alla prossima patch. Controllare a ogni patch le ricette della Suspicious Door e la disponibilità dei moduli tecnici. Le reti stradali dipendono dal server.
 
 ## Manutenzione
 

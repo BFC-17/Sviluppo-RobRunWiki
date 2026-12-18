@@ -216,7 +216,7 @@ for(const [family,id] of Object.entries(get('vehicle-reference').slotIds)){
  // mai il primo colore che corrisponde al nome commerciale.
 const cars=find('CarViewDescriptions');
 const driving=get('vehicle-reference').driving;
-const views=new Map();
+const views=new Map(),drives=new Map();
 const nextString=(buf,pos)=>pos+4+align(buf.readUInt32LE(pos));
 for(let i=56;i<cars.length-40;i+=4){
  const len=cars.readUInt32LE(i);
@@ -230,6 +230,7 @@ for(let i=56;i<cars.length-40;i+=4){
  const entries=cars.readInt32LE(cursor);
  cursor+=4;
  for(let j=0;j<entries;j++)cursor=nextString(cars,cursor);
+ drives.set(key,cars.readInt32LE(cursor+12));
  views.set(key,[0,4,8].map(n=>Math.round(cars.readFloatLE(cursor+n)*100)));
 }
 assert.equal(views.size,58);
@@ -237,5 +238,45 @@ assert.equal(Object.keys(driving).length,11);
 for(const [id,d] of Object.entries(driving)){
  assert.deepEqual(views.get(d.view),d.bars,id);
 }
-console.log('58 finiture lette, 33 indici di serie confermati per le 11 auto.');
+console.log('58 finiture lette, 33 indici della scheda confermati per le 11 auto.');
+// I tre stati della scheda di inventario, in ordine di WheelDrive.
+// L'etichetta è distinta dai parametri fisici della trasmissione.
+const inventory=get('vehicle-reference').inventoryReview,shared=readBundle(join(dir,'localization-assets-shared_assets_all.bundle'));
+const codes=['FWD','RWD','AWD'];
+const tokens=codes.map(code=>{
+ const key=inventory.labels[code],at=shared.indexOf(key);
+ assert.ok(at>=12&&word(shared,at-4)===key);
+ return shared.subarray(at-12,at-4);
+});
+const displays=battle.filter(o=>o.type===114&&tokens.every((t,i)=>o.data.subarray(96+76*i,104+76*i).equals(t)));
+assert.equal(displays.length,4);
+for(const {data} of displays){
+ const drive=parent(ref(ref(data,0),4));
+ assert.equal(objectName(drive),'Drive');
+ const transport=parent(parent(drive));
+ assert.equal(objectName(transport),'CharacteristicsTransport');
+ codes.forEach((code,i)=>assert.equal(word(data,44+76*i),code));
+ const fields=children(transport).filter(t=>child(t,'Label'));
+ const keys=['tooltip_max_speed','cars_characteristic_handling','cars_characteristic_acceleration'];
+ assert.equal(fields.length,keys.length);
+ for(const [i,t] of fields.entries()){
+   const go=ref(child(t,'Label'),0);
+   const parts=Array.from({length:go.readUInt32LE(0)},(_,j)=>ref(go,4+12*j));
+   const at=shared.indexOf(keys[i]);
+   assert.ok(at>=12&&word(shared,at-4)===keys[i]);
+   assert.ok(parts.some(d=>d.subarray(76,84).equals(shared.subarray(at-12,at-4))),keys[i]);
+ }
+}
+let finishes=0;
+for(const {vehicle} of tuning){
+ const {view,cardDrive}=driving[vehicle];
+ assert.ok(codes.includes(cardDrive));
+ for(const [key,value] of drives){
+   if(key.replace(/\d+$/,'')!==view.replace(/\d+$/,''))continue;
+   assert.equal(codes[value],cardDrive,key);
+   finishes++;
+ }
+}
+assert.equal(finishes,50);
+console.log('Trazione e indicatori di inventario confermati per 7 modelli e 50 finiture in quattro pannelli del client.');
 console.log('Verificati griglia, ritratto, 171 scostamenti e ordinate, 29 collegamenti iniziali, 8 assi, 8 illustrazioni dei rami e 8 slot auto.');

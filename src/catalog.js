@@ -104,6 +104,20 @@ export const categoryDescriptions={
   equipment:'Zaini, cinture, consumabili e strumenti da portare in città.'
 };
 export const hints={
+  'Somma calcolata':'Forza motrice di serie più i contributi di Turbo e Intercooler in m/s². Il totale è calcolato dai valori di gioco.',
+  'Aderenza in curva · anteriore':'Coefficiente laterale anteriore di serie più il contributo dello sterzo. Il terreno può influire sulla tenuta effettiva.',
+  'Aderenza in curva · posteriore':'Coefficiente laterale posteriore di serie più il contributo dello sterzo. Il disco freno agisce separatamente a ruote bloccate.',
+  'Variazioni dallo Stock':'Ogni barra parte da zero. La scala di ogni statistica comprende soltanto le variazioni note delle configurazioni mostrate.',
+  'Limite di velocità lineare (m/s)':'Limite del modello fisico del Romanov R8. La velocità orizzontale effettiva non è documentata.',
+  'Danno pieno':'Seleziona la distanza fino alla quale si mantiene il valore iniziale.',
+  'Danno minimo':'Primo punto della curva in cui si raggiunge il minimo documentato.',
+  'Curve documentate':'Segmenti lineari calcolati sui punti della singola variante. I valori sono di gioco e possono cambiare con la versione.',
+  'Solo estremi':'Mostra la fascia a danno pieno e il minimo a fine tabella. Le distanze intermedie restano N/A.',
+  'Campioni ogni 25 m · stima':'Mostra le misurazioni facoltative dei giocatori, di versione ignota, come rombi isolati.',
+  'Soglia 1':'Termine del primo intervallo di riduzione.',
+  'Soglia 2':'Termine del secondo intervallo di riduzione.',
+  'Fine tabella':'Ultimo punto dei dati di gioco. La portata massima effettiva non è documentata.',
+  'Scala estesa':'Include tutte le soglie documentate dei modelli selezionati. Disattiva per tornare alla scala da 1 a 100 m.',
   'Sblocco cumulativo':'Spedizioni necessarie al veicolo, comprese quelle dei modelli precedenti.',
   'Acquisto e sblocco':'Prezzo di listino più sblocco cumulativo. Sono esclusi gli edifici e i componenti.',
   'Investimento veicolo':'Usa il costo del mezzo configurato o inserisci la tua spesa, comprese eventuali strutture.',

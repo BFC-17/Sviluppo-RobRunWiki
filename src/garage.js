@@ -1,13 +1,11 @@
-import {db,byId,state,form,save,notify,section,heading,esc,fmt,money,pct,option,metrics,table,cell,cash,link,objectLink,image,gradeClass} from './ui.js';
+import {db,byId,state,form,save,notify,tip,section,heading,esc,fmt,money,pct,option,metrics,table,cell,cash,link,objectLink,image,gradeClass} from './ui.js';
 import {known} from './economy.js';
-import {vehicleEngine,cellsPerRow,vehicleMetric as perf,groups,units,costs,stockBars,difference,percentage,direction} from './vehicle-model.js';
+import {vehicleEngine,stockChanges,combinedDrive,cellsPerRow,vehicleMetric as perf,formatVehicleStat as n,groups,units,costs,stockBars,steeringDifference,difference,percentage,direction} from './vehicle-model.js';
 
 export const motor=vehicleEngine(db);
 const models=[...motor.models.values()];
 const first='vehicle-fukurou-tensa';
 const defaults=()=>[motor.stock(first),motor.stock('vehicle-longhorn-van')];
-const num=new Intl.NumberFormat('it-IT',{maximumFractionDigits:5});
-const n=v=>known(v)?num.format(v):'N/A';
 const signed=v=>known(v)?(v>0?'+':'')+n(v):'N/A';
 const letters='ABCD';
 const empty='—';
@@ -22,7 +20,7 @@ const slotLabel=p=>{
 };
 const mapping={Polizia:'Veicolo di servizio. Solo configurazione Stock.',Noleggio:'I veicoli a noleggio non ammettono modifiche.',Elicotteri:'Nessuno slot automobilistico documentato per questo mezzo.'};
 const actions=(action,label,disabled=false)=>'<button data-garage="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
-const note='<p class="source">Prezzi del portatile della base. Ricerca componenti separata. La velocità con ECU usa i valori interni prima dell’arrotondamento del catalogo. N/A indica una base ignota o una combinazione senza formula confermata. Accelerazione calcolata in m/s² sommando alla base i contributi assoluti di Turbo e Intercooler. Il client distingue i due slot. Il totale combinato non è una misura in partita. Gli indici e l’aderenza Stock descrivono l’auto di serie. Per i freni il totale somma il modificatore alla base a ruote bloccate di ciascun asse. In curva è noto l’incremento, ma manca una base laterale distinta.</p>';
+const note='<p class="source">Prezzi del portatile della base, ricerca separata. Somma calcolata in m/s² sulla forza motrice di serie con Turbo e Intercooler. Per ciascun asse lo sterzo aumenta l’aderenza laterale e i dischi quella a ruote bloccate. I coefficienti descrivono il veicolo prima degli effetti del terreno. N/A indica un dato o una formula mancante.</p>';
 
 export function vehiclePlan(car){return motor.plan(motor.stock(car.id,form('tuning-'+car.id)))}
 
@@ -75,40 +73,105 @@ function stockGears(plans){
    '<tr><th scope="row">'+(i+1)+'ª</th>'+cars.map(c=>{
      const g=c.profile.gears[i];
      if(!g)return '<td>—</td>';
-     const label=i===c.profile.gears.length-1?'Massima':'Passaggio';
-     return '<td><strong>'+n(g[0])+' m/s²</strong><small>'+label+' · '+n(g[1])+' km/h</small></td>';
+     const last=i===c.profile.gears.length-1;
+     const label=last?'Massima':'Passaggio';
+     return '<td><strong>'+n(g[0])+' m/s²</strong><small>'+label+' · '+n(last?c.base['Velocità (km/h)']:g[1])+' km/h</small></td>';
    }).join('')+'</tr>').join('');
  return '<details class="build-log stock-gears"><summary>Cambio di serie · spinta e velocità per marcia</summary>'+
-   '<p class="muted">Dati Stock del gioco. L’ultima marcia riporta la velocità massima arrotondata. Il valore per marcia dopo le modifiche resta N/A.</p>'+
+   '<p class="muted">Dati Stock del gioco. L’ultima marcia mostra la velocità massima di serie convertita da m/s. Il valore per marcia dopo le modifiche resta N/A.</p>'+
    '<div class="tablebox"><table class="build-spec"><thead><tr><th>Marcia</th>'+columns+'</tr></thead><tbody>'+rows+'</tbody></table></div></details>';
 }
+function steeringDelta(plan,ref,key,label){
+ if(!plan.contributions[key]&&!ref.contributions[key])return '';
+ const diff=steeringDifference(plan,ref,key);
+ if(!known(diff))return '';
+ return '<small data-gain-diff="'+diff+'" class="'+(diff>0?'pos':diff<0?'neg':'muted')+'">Δ bonus '+label+' '+signed(diff)+'</small>';
+}
+function partBreakdown(entries,colors=null){
+ const grouped=new Map();
+ for(const {part,amount} of entries){
+   if(!part)continue;
+   const key=part+'@'+amount;
+   if(!grouped.has(key))grouped.set(key,{part,amount,count:0});
+   grouped.get(key).count++;
+ }
+ return [...grouped.values()].map(({part,amount,count})=>{
+   const label=link(byId.get(part))+' <b>'+signed(amount)+(count>1?' × '+count:'')+'</b>';
+   return colors?'<div><i class="piece-'+colors.indexOf(part)+'"></i>'+label+'</div>':'<small>'+label+'</small>';
+ }).join('');
+}
+function changeCharts(plans,labels,active){
+ const rows=stockChanges(plans);
+ if(!rows.length)return '';
+ const header=tip('Variazioni dallo Stock');
+ return '<details class="build-log stock-changes" open><summary>'+header+'</summary>'+
+   '<p class="muted">Ogni lettera indica una configurazione. Le barre confrontano la variazione nella stessa unità. Ogni percentuale usa come base il rispettivo veicolo di serie.</p>'+
+   '<div class="gain-grid">'+rows.map(({key,cells,low,high})=>{
+     const span=high-low;
+     const start=span?-low*100/span:0;
+     const segments=cells.flatMap(cell=>cell.segments);
+     const parts=[...new Set(segments.map(s=>s.part).filter(Boolean))];
+     const split=cells.some(c=>c.segments.length>1);
+     return '<section class="gain-card" data-gain-key="'+esc(key)+'"><h3>'+esc(perf(key))+'</h3>'+
+       cells.map(({gain,percent,bonusOnly,combined,segments},i)=>{
+         const rate=known(gain)?gain*direction(key):null;
+         const status=rate>0?'pos':rate<0?'neg':'';
+         const bar=segments.map(({amount,part})=>{
+           const hint=(part?byId.get(part).name+' · ':'')+signed(amount);
+           return '<i class="'+(split?'piece-'+parts.indexOf(part):'')+'" title="'+esc(hint)+'" style="width:'+100*Math.abs(amount)/span+'%"></i>';
+         }).join('');
+         const caption=split&&segments.some(s=>s.part)?'<div class="gain-key">'+partBreakdown(segments,parts)+'</div>':'';
+         const name=labels[i];
+         return '<div class="gain-row '+(active===i?'current':'')+'" data-gain="'+(gain??'')+'">'+
+           '<div class="gain-caption"><span>'+letters[i]+' · '+esc(name)+'</span><strong class="'+status+'">'+signed(gain)+(known(percent)?' · '+(percent>0?'+':'')+pct(percent):'')+'</strong></div>'+
+           (known(gain)?'<div class="gain-track" style="--origin:'+start+'%;--left:'+(100*(Math.min(0,gain)-low)/(span||1))+'%">'+bar+'</div>':'')+
+           caption+(bonusOnly?'<small>Solo bonus · base N/A</small>':'')+
+           (combined&&known(gain)?'<small>Somma calcolata · Turbo + Intercooler</small>':'')+'</div>';
+       }).join('')+'</section>';
+   }).join('')+'</div></details>';
+}
+function headlineStats(c,includeTrunk=false){
+ const keys=c.car.type==='Helicopter'?['Salita (m/s)','Discesa (m/s)','Quota massima (m)']:
+   ['Velocità (km/h)','Accelerazione (indice)',...(includeTrunk?['Celle bagagliaio']:[]),'Slot Cargo'];
+ return '<div class="build-numbers">'+keys.map(k=>{
+   const combined=combinedDrive(c,k);
+   return '<div><small>'+esc(perf(k))+'</small><strong>'+n(c.values[k])+'</strong>'+(combined?'<small class="combined-stat">'+tip('Somma calcolata')+'</small>':'')+'</div>';
+ }).join('')+'</div>';
+}
 function comparison(plans,labels,active=-1,levels=false){
+ const drive=plans.some(p=>p.cardDrive)?'<tr><th scope="row">Trazione · scheda</th>'+plans.map(({cardDrive:d},i)=>
+   '<td class="'+(i===active?'focus-build':'')+'" data-wheel-drive="'+(d?.code??'')+'">'+
+   (d?'<strong>'+esc(d.code)+'</strong><small>'+esc(db.descriptions.characteristics[d.key].it)+'</small>':empty)+'</td>'
+ ).join('')+'</tr>':'';
  const rows=Object.entries(groups).map(([group,keys])=>{
    const relevant=keys.filter(k=>plans.some(c=>Object.hasOwn(c.values,k)));
    if(!relevant.length)return '';
    return `<tr class="spec-group"><th colspan="${plans.length+1}">${group}</th></tr>`+relevant.map(k=>{
      const range=plans.map(c=>c.values[k]).filter(known);
      const low=Math.min(...range),high=Math.max(...range),sign=direction(k);
-     return `<tr><th scope="row">${perf(k)}</th>${plans.map((c,i)=>{
-       const v=c.values[k],mod=c.gains[k],distinct=known(v)&&low!==high&&sign;
+     return `<tr><th scope="row">${tip(perf(k))}</th>${plans.map((c,i)=>{
+       const v=c.values[k],distinct=known(v)&&low!==high&&sign;
        const grade=!distinct?'':v===(sign>0?high:low)?'best':v===(sign>0?low:high)?'worst':'';
        const fraction=known(v)&&high>0?v/(stockBars.includes(k)?100:high):0;
        const parts=c.contributions[k]||[];
+       const changed=known(v)&&known(c.base[k])&&c.base[k]!==v;
+       const sameBase=changed&&i>0&&plans[0].car.id===c.car.id&&plans[0].values[k]===c.base[k];
        return `<td class="${grade} ${i===active?'focus-build':''}" data-stat="${esc(k)}" data-value="${v??''}">
         <strong>${costs.includes(k)||k==='Noleggio'?money(v):n(v)}</strong>
-        ${k==='Accelerazione (indice)'&&parts.length>1?'<small>Calcolata · somma</small>':''}
+        ${combinedDrive(c,k)?'<small>Calcolata · somma</small>':''}
         ${known(v)&&high>0?'<div class="spec-bar"><i style="width:'+100*fraction+'%"></i></div>':''}
-        ${i?delta(k,v,plans[0].values[k],'Δ A'):''}
+        ${i?delta(k,v,plans[0].values[k],sameBase?'Δ A / Stock':'Δ A'):''}
         ${levels&&i>1?delta(k,v,plans[i-1].values[k],'Δ prec.') :''}
-        ${known(v)&&c.base[k]!==v?delta(k,v,c.base[k],'Δ Stock'):''}
-        ${parts.length&&(!known(v)||parts.length>1)?parts.map(e=>'<small>'+esc(byId.get(e.part).name)+' '+signed(e.amount)+'</small>').join(''):''}
-        ${!known(v)&&known(mod)&&levels&&i?delta(k,mod,plans[0].gains[k]??0,'Δ mod.'):''}
+        ${changed&&!sameBase?delta(k,v,c.base[k],'Δ Stock'):''}
+        ${parts.length&&(!known(v)||parts.length>1)?partBreakdown(parts):''}
+        ${!known(v)&&i?steeringDelta(c,plans[0],k,'A'):''}
+        ${!known(v)&&levels&&i>1?steeringDelta(c,plans[i-1],k,'prec.'):''}
         </td>`;
      }).join('')}</tr>`;
    }).join('');
  }).join('');
- return `<p class="muted spec-note">Δ A rispetto alla prima colonna · Δ Stock rispetto allo stesso mezzo di serie. Gli indici di gioco hanno scala 0–100. Le altre barre sono relative al massimo della riga. <b class="pos">Migliore</b> e <b class="neg">peggiore</b> tengono conto del costo.</p>
- <div class="tablebox"><table class="build-spec"><thead><tr><th>Statistica</th>${labels.map((l,i)=>'<th class="'+(i===active?'focus-build':'')+'">'+letters[i]+' · '+esc(l)+'</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div>`+stockGears(plans)+note;
+ return changeCharts(plans,labels,active)+`<p class="muted spec-note">Δ A rispetto alla prima colonna · Δ Stock rispetto allo stesso mezzo di serie. Gli indici di gioco hanno scala 0–100. Le altre barre sono relative al massimo della riga. <b class="pos">Migliore</b> e <b class="neg">peggiore</b> tengono conto del costo.</p>
+ <div class="tablebox"><table class="build-spec"><thead><tr><th>Statistica</th>${labels.map((l,i)=>'<th class="'+(i===active?'focus-build':'')+'">'+letters[i]+' · '+esc(l)+'</th>').join('')}</tr></thead><tbody>${drive}${rows}</tbody></table></div>`+stockGears(plans)+note;
 }
 function economy(c){
  if(known(c.car.rental))return '<div class="build-cost"><span>Noleggio <b>'+money(c.car.rental)+'</b></span><span>Acquisto <b>Non previsto</b></span></div>';
@@ -120,7 +183,7 @@ function economy(c){
 function result(c,i,label,record=null,active=false){
  return `<article class="build-result ${active?'focus-build':''}" data-build-result="${i}">
  <span class="eyebrow">${letters[i]} · ${esc(label)}</span>${objectLink(record||c.car,'md')}
- <div class="build-numbers">${['Velocità (km/h)','Accelerazione (indice)','Slot Cargo'].map(k=>'<div><small>'+perf(k)+'</small><strong>'+n(c.values[k])+'</strong></div>').join('')}</div>
+ ${headlineStats(c)}
  ${economy(c)}<button data-transfer="${i}">Compare Vehicles ↗</button></article>`;
 }
 function saveTools(c,index,transfer=false){
@@ -182,7 +245,7 @@ function comparePage(plans,categories){
   ${chooseCar(c,models,categories[i])}
   <details class="build-log" ${c.slots.length?'':'open'}><summary>Personalizza · ${c.slots.length} slot</summary>${slots(c)}</details>
   ${saveTools(c,i)}
-  <div class="build-numbers">${['Velocità (km/h)','Accelerazione (indice)','Celle bagagliaio','Slot Cargo'].map(k=>'<div><small>'+perf(k)+'</small><strong>'+n(c.values[k])+'</strong></div>').join('')}</div>
+  ${headlineStats(c,true)}
   ${economy(c)}
  </article>`).join('')}</div>
  ${section('Statistiche e costi')}${comparison(plans,plans.map(p=>p.car.name))}`;
@@ -219,6 +282,7 @@ export function mountGarage(record){
  const indexOf=t=>Number(t.closest('[data-editor]')?.dataset.editor||0);
  function refresh(){
    const opened=Array.from(root.querySelectorAll('[data-editor]')).map(e=>!!e.querySelector('.build-log[open]'));
+   const changesOpen=root.querySelector('.stock-changes')?.open;
    const fields=Array.from(root.querySelectorAll('[data-build-name]'),t=>t.value);
    if(record){
      const c=configs[0];
@@ -229,6 +293,8 @@ export function mountGarage(record){
      if(location.hash.startsWith('#/confronta-veicoli/'))history.replaceState(null,'','#/confronta-veicoli');
    }
    save();root.innerHTML=content(record,configs,categories);
+   const charts=root.querySelector('.stock-changes');
+   if(charts&&changesOpen!==undefined)charts.open=changesOpen;
    root.querySelectorAll('[data-editor]').forEach((el,i)=>{
      if(opened[i]&&el.querySelector('.build-log'))el.querySelector('.build-log').open=true;
      if(fields[i])el.querySelector('[data-build-name]').value=fields[i];

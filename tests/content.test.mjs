@@ -142,8 +142,8 @@ test('Testi originali e traduzioni per ciascun ID documentato',()=>{
 test('Caratteristiche bilingui risolte dalla variante, senza segnaposto o dati di un altro livello',()=>{
  const motor=vehicleEngine(db),rows=id=>characteristics(db,db.byId.get(id),motor);
  const result=db.all.flatMap(r=>rows(r.id));
- assert.equal(result.length,221);
- assert.equal(db.items.filter(r=>rows(r.id).length).length,118);
+ assert.equal(result.length,270);
+ assert.equal(db.items.filter(r=>rows(r.id).length).length,125);
  for(const row of result)for(const lang of ['en','it']){
    for(const text of row[lang]){
      assert.equal(typeof text,'string',row.key);
@@ -165,6 +165,20 @@ test('Caratteristiche bilingui risolte dalla variante, senza segnaposto o dati d
  assert.equal(rows('bastion-body-armor-exotic')[0].en[1],'25%');
  assert.equal(rows('light-body-armor-common')[0].en[1],'0%');
  assert.deepEqual(rows('alcohol-common'),[]);
+ const cars=[...motor.models.values()].filter(model=>model.cardDrive);
+ assert.equal(cars.length,7);
+ for(const {car,cardDrive,profile} of cars){
+   const details=rows(car.keyItem);
+   assert.equal(details.length,7);
+   assert.equal(details[0].key,cardDrive.key);
+   assert.equal(details[0].it[1],cardDrive.code);
+   assert.deepEqual(details.slice(1,4).map(row=>row.en[1]),profile.bars.map(n=>n+' / 100'));
+   assert.deepEqual(details.slice(4).map(row=>row.it[1]),[car.stats.Posti,car.stats['Celle bagagliaio'],car.capacity].map(String));
+ }
+ assert.deepEqual(rows('fukurou-tensa-uncommon')[0].en,['Front-Wheel Drive','FWD']);
+ assert.deepEqual(rows('longhorn-van-uncommon')[0].it,['Trazione posteriore','RWD']);
+ assert.deepEqual(rows('buletti-soltempra-exotic')[0].it,['Trazione integrale','AWD']);
+ assert.deepEqual(rows('romanov-r8-exotic'),[]);
  for(const i of db.items.filter(r=>r.type==='Car upgrade'||r.stats||(/upgrade|module/.test(r.type)&&r.status!=='Unverified')))assert.ok(rows(i.id).length,i.id);
  for(const key of Object.keys(db.descriptions.characteristics)){
    if(key!=='car_upgrade_controllability')assert.ok(result.some(r=>r.key===key),key);
@@ -173,6 +187,9 @@ test('Caratteristiche bilingui risolte dalla variante, senza segnaposto o dati d
 
 test('Il logo SVG conserva il marchio originale e usa grafica vettoriale locale',()=>{
   const svg=readFileSync(new URL('../assets/rob-run-wiki.svg',import.meta.url),'utf8');
+  const favicon=readFileSync(new URL('../assets/favicon.svg',import.meta.url),'utf8');
+  assert.ok(favicon.includes(svg.match(/<g id="firetype"[^>]*>\s*<path d="([^"]+)"/)[1]));
+  assert.doesNotMatch(favicon,/<script|href=/i);
   const original=readFileSync(new URL('../assets/rob-run.png',import.meta.url));
   assert.deepEqual(Buffer.from(svg.match(/data:image\/png;base64,([^"]+)/)[1],'base64'),original);
   assert.ok(svg.includes('ROB RUN WIKI by BFC &amp; Doke'));

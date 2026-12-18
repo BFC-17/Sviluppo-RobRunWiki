@@ -2493,6 +2493,30 @@
       "en": "Cargo Slot",
       "it": "Slot Cargo"
     },
+    "tooltip_max_speed": {
+      "en": "Max Speed",
+      "it": "Velocità massima"
+    },
+    "cars_characteristic_handling": {
+      "en": "Handling",
+      "it": "Maneggevolezza"
+    },
+    "cars_characteristic_acceleration": {
+      "en": "Acceleration",
+      "it": "Accelerazione"
+    },
+    "forward_wheel_drive": {
+      "en": "Front-Wheel Drive",
+      "it": "Trazione anteriore"
+    },
+    "rear_wheel_drive": {
+      "en": "Rear-Wheel Drive",
+      "it": "Trazione posteriore"
+    },
+    "all_wheel_drive": {
+      "en": "All-Wheel Drive",
+      "it": "Trazione integrale"
+    },
     "car_upgrade_max_speed": {
       "en": "Max Speed",
       "it": "Velocità massima"
@@ -2507,6 +2531,10 @@
     }
   },
   "supplementary": {
+    "seats": {
+      "en": "Seats",
+      "it": "Posti"
+    },
     "trunk": {
       "en": "Trunk slots",
       "it": "Celle bagagliaio"

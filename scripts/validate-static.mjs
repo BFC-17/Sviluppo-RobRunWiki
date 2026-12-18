@@ -16,6 +16,7 @@ const data=files('data').filter(f=>f.endsWith('.json'));
 const styles=files('assets').filter(f=>f.endsWith('.css'));
 const docs=readdirSync(root).filter(f=>f.endsWith('.md'));
 const index=read('index.html');
+const docLinks=docs.flatMap(f=>Array.from(read(f).matchAll(/\]\(([^):?#]+)\)/g),m=>m[1]));
 const check=f=>assert.ok(existsSync(join(root,f)),f);
 for(const path of code){
  execFileSync(process.execPath,['--check',join(root,path)]);
@@ -24,7 +25,7 @@ for(const path of code){
  if(path.startsWith('src/'))assert.doesNotMatch(source,/\bdebugger\s*;|\beval\s*\(/,path);
 }
 for(const f of data)JSON.parse(read(f));
-for(const f of docs)for(const match of read(f).matchAll(/\]\(([^):?#]+)\)/g))check(match[1]);
+docLinks.forEach(check);
 for(const [,f] of index.matchAll(/(?:src|href)="([^"#]+)"/g))if(!f.startsWith('https://'))check(f);
 for(const f of styles){
  assert.ok(index.includes('href="'+f+'"'),f);
@@ -51,5 +52,7 @@ if(process.argv[2]==='build'){
    cpSync(join(root,f),join(output,f),{errorOnExist:true,force:false});
    assert.ok(readFileSync(join(output,f)).equals(readFileSync(join(root,f))),f);
  }
+ for(const file of docLinks)assert.ok(existsSync(join(output,file)),'Collegamento assente nella build · '+file);
+ assert.ok(!existsSync(join(output,reference)),'La cattura è riservata ai test locali');
  console.log('Build locale verificata,',entries.length,'file in',output);
 }

@@ -155,7 +155,9 @@ try{
  await check('document.querySelector(".comparison-table").textContent.includes("Δ +15 · +50%")');
  await click('[data-choice-id=drm-14-mk3-legendary]');assert.equal(await count('.model-card'),4);
  assert.equal(await count('[data-chart] g[stroke]'),4);
- await click('[data-mark="100"]');assert.equal(await count('[data-chart] circle'),1);
+ await click('[data-mark="100"]');assert.equal(await count('[data-chart] circle'),4);
+ await click('[data-curve-mode][value=ends]');assert.equal(await count('[data-chart] circle'),1);
+ await click('[data-curve-mode][value=curves]');assert.equal(await count('[data-chart] circle'),4);
  await input('[data-meters]',5);assert.equal(await count('[data-chart] circle'),4);
  await check('document.querySelector(".comparison-table .pos")&&document.querySelector(".comparison-table .neg")');
  await route('confronta-armature','Confronta armature');
@@ -173,7 +175,10 @@ try{
    await click('[data-mark="'+m+'"]');assert.equal(await evaluate('document.querySelector("[data-distance]").value'),String(m));
    await check('document.querySelector("[data-armor-table] thead").textContent.includes("Danno a '+m+' m")');
  }
+ await check('Number(document.querySelector("[data-armor-table] tbody tr").cells[5].textContent)>0');
+ await click('[data-curve-mode][value=ends]');
  await check('document.querySelector("[data-armor-table] tbody tr").cells[5].textContent==="N/A"');
+ await click('[data-curve-mode][value=curves]');
  await input('[data-meters]',10);await check('document.querySelector("[data-distance]").value==="10"');
  await change('[data-family]','JP-7');assert.equal(await count('[data-armor-table] tbody tr'),9);
  await click('[data-estimate]');await check('!document.querySelector("[data-chart]")');

@@ -1,12 +1,12 @@
 # ROB RUN Wiki · Terzo Goal e integrazioni · Cargo, configuratori, cartografia, Collections e Barter
 
-Ultimo aggiornamento **2026-12-14 02:03:58 +01:00 (Europe/Rome)**
+Ultimo aggiornamento **2026-12-18 02:40:20 +01:00 (Europe/Rome)**
 
-**Completamento complessivo 96%** `█████████░` · 122 verifiche soddisfatte su 127. Ogni criterio verificato vale un punto. Le aree 1–29 coprono il terzo Goal, 30–32 la revisione mirata, 33–34 Barter ed effetti. L’area 35 verifica le integrazioni. L’area 36 verifica le anteprime delle Collection collegate. L’area 37 verifica le mappe delle chiavi. L’area 38 copre le descrizioni di gioco bilingui. L’area 39 copre i riquadri delle caratteristiche. Le aree 40–43 coprono navigazione, logo e restyling. Le integrazioni aggiungono 45 prove alle 82 iniziali.
+**Completamento complessivo 100%** `██████████` · 127 verifiche soddisfatte su 127. Ogni criterio verificato vale un punto. Le aree 1–29 coprono il terzo Goal, 30–32 la revisione mirata, 33–34 Barter ed effetti. L’area 35 verifica le integrazioni. L’area 36 verifica le anteprime delle Collection collegate. L’area 37 verifica le mappe delle chiavi. L’area 38 copre le descrizioni di gioco bilingui. L’area 39 copre i riquadri delle caratteristiche. Le aree 40–43 coprono navigazione, logo e restyling. Le integrazioni aggiungono 45 prove alle 82 iniziali.
 
 [Goal originale](GOAL.md) · [Avanzamento originale](PROGRESS_ORIGINALE.md) · 109/109 superate, 100%. [Secondo Goal](PROGRESS_REVISIONE.md) · 63/63 superate, 100%.
 
-**Prossimo passo** — Documentare la cattura e la differenza di versione. Ripetere le prove del piano e la suite di regressione, quindi la build offline.
+**Prossimo passo** — Alla prossima patch ripetere i controlli in TERZO_GOAL.md, npm.cmd run test:all e npm.cmd run build. Riesaminare i dati di versione e le disponibilità segnalate in MISSING_DATA.md prima di aggiornare gli snapshot.
 
 | Macroarea | Stato | Avanzamento | Verifiche superate | Requisiti aperti |
 |---|---|---|---|---|
@@ -15,16 +15,16 @@ Ultimo aggiornamento **2026-12-14 02:03:58 +01:00 (Europe/Rome)**
 | Configuratore Workbench | Completata | `██████████` 100% | scelte compatibili per ID e collegamenti · tempo, riduzione e rese continue · prova Chromium su apribili ed esclusi | — |
 | Compatibilità Cargo | Completata | `██████████` 100% | regola unica e vecchi salvataggi · assenza dei tre veicoli in tutti i flussi Cargo · schede generali e confronto preservati | — |
 | Albero Shipments | Completata | `██████████` 100% | riferimento originale per le posizioni · 172 nodi, rami e Larry · confronto visivo e topologico | — |
-| Navigazione Shipments | In sviluppo | `██████░░░░` 67% | albero completo e isolamento degli otto rami · centratura, zoom e filtri | piano, costi e persistenza in Chromium |
+| Navigazione Shipments | Completata | `██████████` 100% | albero completo e isolamento degli otto rami · centratura, zoom e filtri · piano, costi e persistenza in Chromium | — |
 | Pulizia interfaccia | Completata | `██████████` 100% | controlli privi di marchi · stima, calcolo e N/A distinti | — |
 | Attribuzioni | Completata | `██████████` 100% | Fonti e crediti e registro interno · link discreti e condizioni API | — |
-| Grafici individuali | In sviluppo | `██████░░░░` 67% | grafico per ciascuna delle 46 schede · tabella, slider, tooltip e touch | curve e soglie reali documentate |
+| Grafici individuali | Completata | `██████████` 100% | grafico per ciascuna delle 46 schede · curve e soglie reali documentate · tabella, slider, tooltip e touch | — |
 | Confronto MK | Completata | `██████████` 100% | varianti della famiglia e legenda · coerenza con entrambi i confronti | — |
 | Statistiche potenziamenti | Completata | `██████████` 100% | censimento dei 17 componenti · effetti e compatibilità documentati · schede e requisiti verificati | — |
 | Livelli potenziamenti | Completata | `██████████` 100% | famiglie e livelli reali · tabella varianti e selezione attiva | — |
 | Configuratore potenziamenti | Completata | `██████████` 100% | ricerca veicolo e slot fisso · confronto stock e livelli a parità di altri slot · delta, costi, barre e trasferimento | — |
 | Configuratore veicoli | Completata | `██████████` 100% | veicolo fisso e scelte compatibili · stock, configurazione e costi · preset, salvataggi e invio | — |
-| Motore veicoli | In sviluppo | `██████░░░░` 67% | modello condiviso e compatibilità · test combinazioni e coerenza tra sezioni | modificatori, accumulo e gestione ignoti |
+| Motore veicoli | Completata | `██████████` 100% | modello condiviso e compatibilità · modificatori, accumulo e gestione ignoti · test combinazioni e coerenza tra sezioni | — |
 | Compare Vehicles | Completata | `██████████` 100% | sidebar e 2–4 configurazioni indipendenti · selezione, duplicazione e ripristino · prova Guard e Tensa Epic | — |
 | Grafici veicoli | Completata | `██████████` 100% | barre e scostamenti per unità · migliori e peggiori, costi e requisiti | — |
 | Salvataggio e condivisione | Completata | `██████████` 100% | salvataggi nominati e automatici · import ed export controllati · URL ripristinabile senza memoria locale | — |
@@ -52,20 +52,20 @@ Ultimo aggiornamento **2026-12-14 02:03:58 +01:00 (Europe/Rome)**
 | Barra di navigazione e Notoriety | Completata | `██████████` 100% | ricerca e scorciatoie senza comandi economici nell’intestazione · livelli e confronti di prezzo nelle viste pertinenti · persistenza e ricalcolo verificati dopo la navigazione | — |
 | Logo ROB RUN Wiki | Completata | `██████████` 100% | marchio originale integro e disegno vettoriale per WIKI, BFC e Doke · firma esatta e accesso alla home da tutte le larghezze · verifica visiva su desktop, tablet e smartphone | — |
 | Restyling della wiki | Completata | `██████████` 100% | palette comune e identità delle categorie · schede, pulsanti, filtri, tabelle e comparatori coordinati · contrasto, navigazione da tastiera e movimento ridotto | — |
-| Verifica dell’aggiornamento grafico | In sviluppo | `███░░░░░░░` 33% | Chromium sulle 24 voci e sulle schede, con screenshot | suite, controllo dei tipi e lint · build locale e documentazione |
+| Verifica dell’aggiornamento grafico | Completata | `██████████` 100% | Chromium sulle 24 voci e sulle schede, con screenshot · suite, controllo dei tipi e lint · build locale e documentazione | — |
 
 ## Copertura e criticità
 
 - 32/47 Cargo apribili, 15 esclusi. Due utensili e una morsa in otto combinazioni. Conteggi per la build 4055. 3 mezzi di servizio esclusi dal trasporto, mantenuti nel catalogo.
 - 7/7 fondi in Chromium, 711 punti. Conservati 157, aggiunti 510 insediamenti, 27 edifici e 17 POI del client. Verificata la scelta lato server fra le due mappe e i 16 gruppi di lotti. La vista consente un riscontro locale per cella, senza attribuire uno stato comune a tutti i server. Le schede omonime incerte sono separate. Accesso locale, redistribuzione da autorizzare. Shipments, 172 schede su un piano, 171 attive e una sospesa. Le ordinate dei 171 nodi attivi sono calcolate dai dati originali. Confermati l’ordine dei 172 ID, 8 assi e 29 attacchi. Cattura del proprietario, 172 centri e rarità, 58 raccordi orizzontali, Larry e otto assi riscontrati su cinque risoluzioni. Scarto massimo dopo normalizzazione 0,93 px. Filtro per le 171 ricerche attive del client. Lo stato di Smoke Grenade resta sospeso.
-- 17/17 potenziamenti, 12/12 profili, 7 auto personalizzabili. 710.213 assegnazioni di slot inclusi i 5 profili fissi e gli ordini equivalenti. 473.472 configurazioni acquistabili con tutte le offerte dei componenti documentate. Police Radio Legendary confermata nelle sette schede per modello. Per Brake Rotor mancano offerte di acquisto. 41 marce, 33 indici di serie su 11 auto. 63 combinazioni di Turbo e Intercooler calcolate per somma su richiesta. Da riscontrare in partita l’effetto congiunto e la base di aderenza laterale. Recuperate le basi a ruote bloccate per 11/11 vetture e la precisione completa per 56/56 incrementi di aderenza. 46/46 schede con grafico, soglie iniziali e finali. Campioni non confermati facoltativi. Tre intervalli per ID, soglie intermedie esatte da verificare.
+- 17/17 potenziamenti, 12/12 profili, 7 auto personalizzabili. 710.213 assegnazioni di slot inclusi i 5 profili fissi e gli ordini equivalenti. 473.472 configurazioni acquistabili con tutte le offerte dei componenti documentate. Police Radio Legendary confermata nelle sette schede per modello. Per Brake Rotor mancano offerte di acquisto. 41 marce, 33 indici di scheda su 11 auto. Trazione su 50 finiture di sette modelli verificata in quattro pannelli del client. Confrontati 126 scarti di sterzo per asse. 63 combinazioni di Turbo e Intercooler per somma, come documentato dal calcolatore della community. Riscontrate le basi laterali e a ruote bloccate per 11/11 vetture e la precisione completa per 56/56 incrementi di aderenza. 46/46 grafici con 92 punti intermedi e 138 segmenti. Superate 368/368 letture delle quattro soglie nei due confronti. Campioni non confermati e simulazione della protezione facoltativi. Le versioni delle fonti non sono tutte esplicitate.
 - Le fonti differiscono sul tagliatore al plasma. La build 4055 non lo rende ottenibile. Lo stato di disponibilità va riesaminato alla prossima patch.
 - 8/8 scambi del Motel collegati a 16 Items, 9 ricette individuate e una esclusa perché non offerta dal venditore. 34/34 Collection con 116 richieste e 16 quantità multiple. Notoriety pertinente a 542 schede. 46 effetti disponibili e quattro schede tecniche con parametri recuperati, disponibilità in partita da verificare. Per i tre moduli del reattore manca la probabilità numerica. Anteprime anche nelle 108 schede dei requisiti e nelle tre casse. Verificate 150 righe e 520 icone per risoluzione.
 - 33 chiavi e carte con destinazione fissa. 28 punti di utilizzo nella scena city e 5 edifici. Altre 3 mappe per gli oggetti da scambiare o completare. Le coordinate della serratura e il POI dell’edificio sono distinti. Superate le 72 navigazioni delle mappe in Chromium a 1920 e 360 px.
 - 463 testi distinti acquisiti e confrontati con Steam su 551 schede di 558. I 7 record tecnici riutilizzano la descrizione Warehouse, esclusa. 463/463 traduzioni inserite. Decoder e chiavi verificati a vista su desktop e smartphone.
-- 221 riquadri quadrati su 118 schede. Lato uniforme tra 156 e 196 px. Confermate 22 etichette del client. Confronti delle dimensioni in Chromium a 360, 390, 820, 1040, 1140, 1280 e 1920 px, senza fuoriuscite interne. Il testo lungo nella descrizione può occupare più altezza.
+- 270 riquadri quadrati su 125 schede. Confermate 28 etichette del client. Prova completa di scorrimento a 360 px superata. Controlli precedenti delle dimensioni in Chromium a 360, 390, 820, 1040, 1140, 1280 e 1920 px, senza fuoriuscite interne. Il testo lungo nella descrizione può occupare più altezza.
 - Logo SVG locale di 58.389 byte con PNG originale integro. 24/24 sezioni e 4 schede campione controllate a dieci larghezze fra 320 e 2560 px. Schermate di home, scheda, mappa, confronti e Collection ispezionate in Chromium. Il selettore Notoriety è stato confrontato con la riga attiva dei prezzi su tutte le schede applicabili. Controlli precedenti del client ripetuti in sola lettura sulla build Steam 27322087.
-- Verifiche in corso dopo il riallineamento dei rami. I risultati precedenti sono nel registro delle fasi. [Server locale](http://127.0.0.1:4173/), [guida tecnica](TERZO_GOAL.md), [prove mancanti](MISSING_DATA.md), [fonti](data/revision-sources.json).
+- Verifiche finali del 18 dicembre. 64/64 test Node, 7/7 verifiche dei tipi, lint, 538 immagini decodificate, sei suite Chromium, cinque riscontri sul client Steam e build statica di 638 file. [Server locale](http://127.0.0.1:4173/), [guida tecnica](TERZO_GOAL.md), [limiti](MISSING_DATA.md), [fonti](data/revision-sources.json).
 
 ## Checklist di accettazione
 
@@ -103,7 +103,7 @@ Ultimo aggiornamento **2026-12-14 02:03:58 +01:00 (Europe/Rome)**
 
 - [x] 6.1 albero completo e isolamento degli otto rami
 - [x] 6.2 centratura, zoom e filtri
-- [ ] 6.3 piano, costi e persistenza in Chromium
+- [x] 6.3 piano, costi e persistenza in Chromium
 
 ### 7. Pulizia interfaccia
 
@@ -118,7 +118,7 @@ Ultimo aggiornamento **2026-12-14 02:03:58 +01:00 (Europe/Rome)**
 ### 9. Grafici individuali
 
 - [x] 9.1 grafico per ciascuna delle 46 schede
-- [ ] 9.2 curve e soglie reali documentate
+- [x] 9.2 curve e soglie reali documentate
 - [x] 9.3 tabella, slider, tooltip e touch
 
 ### 10. Confronto MK
@@ -152,7 +152,7 @@ Ultimo aggiornamento **2026-12-14 02:03:58 +01:00 (Europe/Rome)**
 ### 15. Motore veicoli
 
 - [x] 15.1 modello condiviso e compatibilità
-- [ ] 15.2 modificatori, accumulo e gestione ignoti
+- [x] 15.2 modificatori, accumulo e gestione ignoti
 - [x] 15.3 test combinazioni e coerenza tra sezioni
 
 ### 16. Compare Vehicles
@@ -322,10 +322,138 @@ Ultimo aggiornamento **2026-12-14 02:03:58 +01:00 (Europe/Rome)**
 ### 43. Verifica dell’aggiornamento grafico
 
 - [x] 43.1 Chromium sulle 24 voci e sulle schede, con screenshot
-- [ ] 43.2 suite, controllo dei tipi e lint
-- [ ] 43.3 build locale e documentazione
+- [x] 43.2 suite, controllo dei tipi e lint
+- [x] 43.3 build locale e documentazione
 
 ## Registro delle fasi
+
+### 2026-12-18 02:40:20 +01:00
+
+Completata la verifica locale dei 638 file della build, identici byte per byte ai rispettivi originali. La cattura shipment_tree.png resta nel progetto per i test e non entra nella build. Confrontati anche a vista i rami e Larry con la cattura. In Chromium sulla copia statica sono passati 136 controlli di pagina e 28 aperture di mappe a 1920 × 1080, 2560 × 1440, 820 × 1180 e 390 × 844. Per ciascuna risoluzione verificati 711 marker. Nessuna risorsa mancante, richiesta esterna o eccezione JavaScript. Documentazione e registro dei dati mancanti aggiornati. I 127 criteri riguardano il funzionamento locale. Restano da verificare i dati elencati in MISSING_DATA.md e i diritti di redistribuzione.
+
+### 2026-12-18 02:36:35 +01:00
+
+Superate la suite test:all e le verifiche della build Steam 27322087. Confermati i testi per 551 schede, 28 etichette, 34 casse delle Collection, 550 sprite automatici, 28 serrature, 537 celle, 13 centri, 171 posizioni attive di Shipments e 77 abbinamenti auto e componenti. Controllate 620 schede in Chromium, incluse 125 con 270 caratteristiche. Confermati 172 centri e 58 raccordi nella cattura del proprietario, scarto massimo dopo normalizzazione 0,93 px. Nessun errore nelle prove di regressione.
+
+### 2026-12-18 02:34:48 +01:00
+
+Ripresa sul progetto Git. Verificate le 46 schede e le 368 letture delle quattro soglie in entrambi i confronti. Ispezionate le schermate con tre varianti abilitate a 1376 e 390 px, valori simultanei a 85 m e minimo riportato da 120 m per KL-545 Mk1. Superate le cinque risoluzioni della prova di espansione con tutte le mappe, il garage e il confronto con la cattura Shipments. Aggiornate documentazione, fonti e limitazioni del calcolo. Server locale riavviato, HTTP 200. La verifica della build e la suite di regressione sono ancora in corso.
+
+### 2026-12-17 14:40:04 +01:00
+
+Implementato il modello per 46 ID con 138 segmenti. Verificati i valori prodotti da shot contro 223 distanze dei profili di riferimento su 45 varianti e contro le quattro soglie della Vulture 50 Mk2. Superati 7 controlli sul modello, compresi i dati incompleti e le cinque armature. Suite Node 64/64. Lint e controllo dei tipi superati. Avviati i confronti in Chromium.
+
+### 2026-12-17 14:36:52 +01:00
+
+Ricostruiti 92 punti interni su 46 varianti del gioco, tenendo separati gli ID. Confrontati 223 valori indipendenti su 45 profili, di cui 136 fra gli estremi. Coincidenza entro la precisione della fonte. Vulture 50 Mk2 verificata sui quattro punti di due riferimenti, perché assente dal secondo calcolatore. Escluso il vecchio profilo KL-545 Mk2 da 31 a 136 m. Nessuna tabella Wikily importata. Riaperti i test per passare dai punti isolati agli intervalli confermati.
+
+### 2026-12-17 14:32:49 +01:00
+
+Riscontrati il cumulo dei componenti e la distinzione tra basi laterali e a ruote bloccate. Completato 15.2 su fonti della community, con risultati calcolati e verifica dei valori ignoti. Ripristinate righe coerenti dopo aver aggiunto una quarta auto con sterzo. Superati lint, 7 verifiche del tipo, 63 test Node, tutte le prove Chromium fino a 620 schede, 538 immagini decodificate. Controllo visivo della Tensa a 1450 e 390 px con i due livelli di sterzo e percentuali per asse. Resta il riscontro di tutte le curve di gioco nella stessa versione.
+
+### 2026-12-17 14:27:45 +01:00
+
+Inserite nel modello le basi laterali per i 10 profili pneumatici degli 11 modelli. Verifiche Node 14/14 sul garage e 63/63 sull’intero progetto. Superate 63 combinazioni motore, 63 sterzo e freni, 126 confronti fra livelli e il caso sintetico con una sola base ignota. In corso i test Chromium estesi per gli incrementi e le differenze percentuali.
+
+### 2026-12-17 14:26:14 +01:00
+
+Terminata test:all senza errori, inclusi i controlli finali sulle 620 schede. Nuovo riscontro per 15.2. La [regola degli incrementi](https://robrun.city/calculators/vehicle-build) descrive il cumulo dei due componenti e distingue aderenza laterale e ruote bloccate. La vista statica del calcolatore resta su Royal E per ogni query. Per le altre vetture ho confrontato le schede individuali con le tabelle della build 4055. Coincidono 22 valori Stock su 11 modelli, 28 incrementi motore e 28 variazioni dello sterzo alla precisione pubblicata. Riaperti i controlli sul calcolo e sulla vista del garage.
+
+### 2026-12-17 14:24:35 +01:00
+
+Superata la prova del clic su entrambe le viste a 820 px dopo l’uscita da schermo intero. Superati i controlli a 1920, 2560, 820, 390 e 360 px, incluse le cinque verifiche della cattura Shipments. Superati 62 test Node, 7 verifiche dei tipi, lint, test delle integrazioni e della navigazione. Documentati origine e uso dei 30 nuovi punti di gioco. In corso il controllo delle 620 schede.
+
+### 2026-12-17 14:20:57 +01:00
+
+Verificati in Chromium i 46 grafici, i tooltip, il touch e 244 letture nelle due tabelle, incluse 60 sui nuovi punti datati. Ispezionate le schermate del grafico a 1366 px e del confronto a 390 px. Prima esecuzione interrotta al clic a 820 px dopo il ritorno da schermo intero. Il clic isolato funziona in entrambi i grafici. Aggiunto controllo del bersaglio a layout stabile e ridotta la ripetizione della data.
+
+### 2026-12-17 14:18:00 +01:00
+
+Superati 6/6 test del modello. Per ogni variante e per ciascuna delle cinque armature verificati i punti esposti, l’assenza di estensioni sulle distanze vicine, il totale dei colpi multipli e la precedenza sui campioni facoltativi. Inseriti 30/30 punti con 15 URL individuali. Restano da verificare le viste in Chromium.
+
+### 2026-12-17 14:17:03 +01:00
+
+Superati lint, 7 verifiche dei tipi, test:all con 61 test Node e regressioni Chromium dopo il controllo delle statistiche di serie dei veicoli. Documentate le fonti della build 4055. Riscontrati per 15 ID Mk1 valore iniziale, distanza a danno pieno, minimo e fine tabella nelle schede del 1° dicembre. Riaperti i controlli grafici e di coerenza per integrare 30 punti intermedi della seconda versione senza interpolarli.
+
+### 2026-12-17 14:11:00 +01:00
+
+Provate insieme Van, Royal J, Titan e Tensa al massimo livello. Mancavano indicatori di quantità per pezzi identici nel nuovo grafico. Ora il riepilogo raggruppa le ripetizioni per ID e incremento, mantenendo ciascun segmento e mostrando il conteggio. Ispezionate le schermate prima e dopo. Nessun overflow delle otto metriche a 360 px. Superati lint, 7/7 verifiche dei tipi e 61/61 test Node. Report immagini invariato.
+
+### 2026-12-17 14:09:57 +01:00
+
+`npm.cmd run test:expansion` superato sulle cinque risoluzioni. Controllate le quattro velocità precise, gli ID delle due icone, i segmenti equivalenti dell’esempio Epic, la Spark e il limite lineare dell’R8. Variazioni coerenti fra auto, tre componenti e confronto. Verificati quattro profili simultanei, schermate senza overflow e stato del pannello dopo una duplicazione. Le schede Royal J e Van confermano che più moduli dello stesso tipo di trasporto possono essere combinati. Le informazioni pubblicate non dimostrano ancora l’ordine di accumulo dei due moduli motore.
+
+### 2026-12-17 14:08:34 +01:00
+
+Implementato il grafico delle variazioni dallo Stock nelle viste condivise. Il confronto Guard / Tensa Epic mostra +6,12 km/h per la ECU e i due segmenti da +0,5 m/s². Il totale di 9,2 m/s² resta un risultato calcolato. Il grafico omette la percentuale quando manca la base e mostra N/A quando manca un contributo necessario. Superati 13/13 test del modello. Controllate le schermate del confronto su desktop e smartphone.
+
+### 2026-12-17 14:06:09 +01:00
+
+Superati 12/12 test di `tests/vehicles.test.mjs`, comprese le quattro velocità precise dei mezzi fissi e la separazione fra limite lineare e velocità orizzontale. In Chromium verificati nel confronto rapido 100,98 e 115,2 km/h per Guard e Wild Guard e N/A per entrambe le velocità potenziate. Controllati anche i cinque nuovi campi del Romanov. Statistiche rapide e tabelle usano lo stesso modello e il medesimo formato a cinque decimali al massimo.
+
+### 2026-12-17 14:04:45 +01:00
+
+Aggiornati i profili e il registro delle fonti. Riscontro per tutti gli 11 ID di auto su velocità di serie, chiave di guida, chiave della geometria, passo e carreggiata. Verificata la finitura di noleggio con passo 2,63639 m. Inseriti cinque parametri del Romanov R8 con rimandi a motore, fisica e guida. La massa è 780 kg, il limite lineare è 35 m/s. La velocità orizzontale non è determinata.
+
+### 2026-12-17 14:03:54 +01:00
+
+Alla ripresa il server non rispondeva e la precedente sessione non esisteva più. Ripristinato con `npm.cmd start` e verificata risposta HTTP 200. Riconciliati 11 profili con carDescriptions, carHandlingDescriptions, carWheelsBaseDescriptions e carPhysicsDescriptions della build 4055. Quattro auto usavano valori di velocità interi. La finitura fukurou_spark_6 richiede la geometria fukurou_spark_2. Riscontrati anche i parametri del Romanov R8, con ID distinti da quelli dell’R22. Riaperta la verifica delle differenze grafiche rispetto allo Stock perché le barre esistenti confrontano i soli valori finali.
+
+### 2026-12-17 10:52:00 +01:00
+
+Build locale verificata, 637 file. Il primo tentativo ha rilevato un collegamento dalla guida a un test escluso dall’output. Sostituiti i due link ai test con i percorsi nel progetto e ripetuta la build con esito positivo. Su 32 percorsi a 1920 × 1080, 2560 × 1440, 820 × 1180 e 390 × 844 sono passati 128 controlli della copia statica senza errori, fuoriuscite o richieste esterne. La cattura Shipments non viene distribuita. Restano aperti 9.2 e 15.2, descritti in [MISSING_DATA.md](MISSING_DATA.md).
+
+### 2026-12-17 10:50:55 +01:00
+
+`npm.cmd run test:all` superato con codice 0. Le prove precedenti restano valide su 620 schede, 34 Collection, 8 ricette, 36 mappe delle chiavi e 24 voci di navigazione. Confermato il ripristino dopo ricarica della scala e dei campioni. In una prova aggiuntiva, il primo script di controllo ha riusato pulsanti già sostituiti dal rendering e selezionato solo tre armature. Leggendo i comandi correnti sono state verificate tutte le 20 serie da 320 a 2560 px con pannelli aperti e senza errori. Lint e typecheck ripetuti dopo le modifiche alla documentazione.
+
+### 2026-12-17 10:49:21 +01:00
+
+Documentati scala estesa, precisione dei confronti e limiti delle fonti. Superati lint, 7/7 verifiche dei tipi, 58/58 test Node, 538 decodifiche e le prove revision ed expansion in Chromium. Il report immagini mantiene 551/558 associazioni. Superati anche `verify-world`, `verify-client`, `verify-descriptions`, `verify-sprites` e `verify-key-map` sul client installato. I controlli aggiuntivi della documentazione pubblica non confermano le soglie intermedie né l’accumulo effettivo in partita.
+
+### 2026-12-17 10:46:43 +01:00
+
+`npm.cmd run test:expansion` superato. Confermati i 46 grafici individuali e 184 controlli delle soglie nelle due viste, inclusi campioni, valori N/A, persistenza, cambio famiglia, scala standard ed estesa. La prima esecuzione ha segnalato due notifiche ResizeObserver durante il cambio di risoluzione. Ora il ridimensionamento osserva il righello e ridisegna il solo grafico al fotogramma successivo. Seconda esecuzione senza errori, con mouse e touch da 360 a 2560 px. La cattura di Shipments corrisponde in tutte le cinque risoluzioni.
+
+### 2026-12-17 10:44:47 +01:00
+
+Integrati comandi per entrambe le soglie di ciascuna variante, scala estesa e ritorno a 100 m, rombi per le stime e barre distinte nei confronti. In Chromium verificati il passaggio a 150 m, l’apertura della scala a 210 m e la distinzione tra dato noto e campione alla stessa distanza. Corrette le etichette piccole su smartphone dopo il primo controllo. Ispezionate le schermate aggiornate a 390 e 1280 px. Nessun valore nuovo nel database.
+
+### 2026-12-17 10:41:56 +01:00
+
+Superati 5/5 test mirati con `node --test tests/compare.test.mjs` e il controllo sintattico di `src/falloff.js`. La scala e la separazione fra intervalli e punti isolati sono condivise. Verificati estremi e provenienza per 46 varianti con e senza campioni e per cinque armature. Riaperti i controlli grafici e di regressione per l’integrazione nelle viste.
+
+### 2026-12-17 10:41:10 +01:00
+
+Ricontrollata la cattura `assets/shipments/shipment_tree.png` dal server locale a 1920 × 1080 con `verifyTreeCapture`. Confermati impronta, 172 posizioni e rarità, otto categorie, Larry e 58 raccordi con scarto massimo di 0,93 px. Confronto visivo della schermata con la vista completa superato. Nei confronti di gioco il limite fisso a 100 m esclude le 46 soglie finali già consultabili sulle schede.
+
+### 2026-12-17 10:36:38 +01:00
+
+Concluse lint, typecheck, test:all e build. Nessuna regressione su desktop, tablet e smartphone. Le [46 varianti della build 4055](https://robrunwikijp.com/en/data/tables/weaponDescriptions/) corrispondono per ID, valore di partenza e soglia iniziale. Il campo intervals indica tre elementi per ciascun ID senza esporne le coordinate. Confermati i 55 dati di [trasmissione](https://robrunwikijp.com/en/data/tables/carTransmissionDescriptions/) per 11 profili. La Longhorn Wild Guard condivide con la versione civile il riferimento pneumatici e ha una trasmissione distinta. Riscontrati 50 e 120 ms rispettivamente. Nessuna sostituzione di parametri incerti. I criteri 9.2 e 15.2 restano aperti.
+
+### 2026-12-17 10:34:01 +01:00
+
+Build locale con 637 file. I 32 percorsi verificati su ciascuna delle quattro risoluzioni 1920 × 1080, 2560 × 1440, 820 × 1180 e 390 × 844 hanno superato le prove senza fuoriuscite, errori di caricamento o richieste esterne. Verificata anche l’assenza del PNG di riferimento di Shipments nell’output. Ispezionati i riquadri bilingui della Tensa su desktop e della Van su smartphone e la tabella dello sterzo.
+
+### 2026-12-17 10:32:54 +01:00
+
+Nella prima verifica della build il browser richiedeva favicon.ico con risposta 404. Aggiunta un’icona SVG con lo stesso tracciato della W del marchio. Verificati 32 percorsi dal server di lavoro a 390 px senza errori o richieste esterne. Corretti tre collegamenti ai file dei test nella guida tecnica. La build controlla le destinazioni dei documenti e l’esclusione della cattura riservata.
+
+### 2026-12-17 10:30:10 +01:00
+
+Superate la suite test:all, la verifica sintattica, il collegamento dei moduli e i sette controlli dei tipi. In totale 56/56 test Node, 538 immagini decodificate, 620 schede, 125 con 270 caratteristiche, test Chromium su 24 sezioni. Il nuovo confronto dello sterzo ha superato anche il cambio di modello e il ripristino degli slot. Controllati a vista i riquadri della Tensa e della Van. Confermati i 172 centri sull’immagine fornita e i 58 tratti orizzontali. Restano aperti i dati primari per 9.2 e 15.2.
+
+### 2026-12-17 10:26:17 +01:00
+
+La prova test:integrations ha aperto in Chromium le 125 schede a 360 px, con 540 righe bilingui in 270 riquadri quadrati e scorrimento controllato fino all’ultima voce. Confermate mappe delle chiavi, Collection e Barter. Dieci test veicoli superati, inclusi 126 confronti dei bonus laterali. Il primo passaggio Chromium sul garage ha mostrato una differenza di $68.000. La prova aveva lasciato installato lo sterzo Epic passando alla scheda ECU. Ora verifica anche la persistenza e lo disinstalla prima del confronto a parità di componenti.
+
+### 2026-12-17 10:24:14 +01:00
+
+Confrontati i quattro pannelli del client con i token inglesi. Trazione verificata per le 50 finiture di 7 auto. Aggiunti 49 riquadri bilingui alle chiavi delle auto con trazione documentata, indici della scheda e capacità di serie. Sette test dei contenuti superati, 28 etichette confermate su Steam. La coppia di parentesi nella voce interna di accelerazione varia tra pannelli. La prova ora confronta direttamente la chiave localizzata.
+
+### 2026-12-17 10:21:32 +01:00
+
+Ripresa nella copia Git di sviluppo. Server su 127.0.0.1:4173 con risposta HTTP 200. Cattura di Shipments verificata tramite impronta. La prova Chromium test:revision ha superato otto rami, percorsi, prerequisiti condivisi, salvataggio, ripristino, importazione ed esportazione. Confermato il residuo di $75.000 dopo la ricarica e $50.000 dopo la rimozione dell’obiettivo.
 
 ### 2026-12-14 02:03:58 +01:00
 

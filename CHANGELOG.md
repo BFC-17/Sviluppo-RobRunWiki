@@ -1,5 +1,40 @@
 # Cronologia
 
+## 18 dicembre 2026 · Curve e confronti di gioco
+
+- Integrati i 92 punti intermedi delle 46 varianti. I tre segmenti per ID usano la stessa formula nelle schede e nei confronti di armi e armature.
+- Le modalità Curve documentate, Solo estremi e Campioni ogni 25 m sostituiscono la vista provvisoria dei punti Mk1. La scelta resta salvata nel browser.
+- Il grafico della protezione mostra valori interi a gradini. Restano distinti i dati per variante e le stime facoltative.
+
+## 17 dicembre 2026 · Aderenza per asse
+
+- Aggiunti i totali e gli scarti percentuali dello sterzo in ogni configuratore. I due assi usano separatamente la base in curva e quella a ruote bloccate.
+- Riscontrata la regola di cumulo di Turbo e Intercooler. I confronti continuano a distinguere i risultati calcolati dai dati di serie.
+
+## 17 dicembre 2026 · Punti delle varianti Mk1
+
+- Aggiunti 30 valori isolati del 1º dicembre su 15 varianti. Le schede, i grafici e le due tabelle di confronto distinguono questi valori e permettono di nasconderli con una preferenza comune.
+- Separata la fine della tabella dalla prima distanza a cui si può raggiungere il minimo. Controllate 244 letture in Chromium.
+
+## 17 dicembre 2026 · Confronto con lo Stock
+
+- Aggiunti i grafici degli incrementi a Compare Vehicles e ai due configuratori. Le quantità ripetute sono raggruppate e gli incrementi calcolati hanno un’indicazione dedicata.
+- Uniformate le velocità di serie delle undici auto. Corretto il passo della Spark di noleggio e verificata la carreggiata per ciascun profilo.
+- Aggiunti cinque parametri del Romanov R8. La scheda di configurazione riassume salita, discesa e quota.
+
+## 17 dicembre 2026 · Grafici dei confronti
+
+- Nei due confronti si possono selezionare le soglie di ciascuna variante. La scala estesa mostra anche quelle oltre i 100 m e conserva la selezione locale.
+- I rombi distinguono i campioni facoltativi dalle linee documentate. I grafici condividono soglie e intervalli con le 46 schede e si ridimensionano senza ricreare le tabelle.
+- Aggiunti test sulle 184 corrispondenze tra schede e confronti, sulla scala e sulla selezione tramite mouse e touch.
+
+## 17 dicembre 2026 · Veicoli e inventario
+
+- Aggiunti 49 riquadri alle sette chiavi auto con profilo di inventario verificato. Trazione, tre indici di gioco e capacità sono condivisi con il garage.
+- Compare Vehicles, schede auto e livelli dei componenti mostrano la trazione e lo scarto fra i bonus laterali della stessa vettura. Un modificatore ignoto resta distinto da uno slot vuoto.
+- Aggiunte verifiche sul client per 50 finiture e sulle differenze per asse di tutte le 126 coppie di configurazioni di sterzo.
+- L’icona della scheda del browser riprende la W del marchio. La build locale verifica i collegamenti della documentazione ed esclude il PNG di controllo di Shipments.
+
 ## 14 dicembre 2026 · Shipments
 
 - Corrette 118 ascisse sulla cattura del proprietario. Verificati 172 centri e rarità, otto categorie, Larry e 58 raccordi orizzontali in Chromium.

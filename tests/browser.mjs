@@ -107,7 +107,7 @@ try{
  await change('[data-field="cargo"]','cargo-contraband-cargo-uncommon');assert.equal(await evaluate('document.querySelector("[data-field=unitCost]").value'),'1');
  await change('[data-field=vendor]','district-cargo');assert.ok(await evaluate('document.querySelector(".metrics").textContent.includes("52.500")'));
  await change('[data-field=vendor]','manual');assert.equal(await evaluate('document.querySelector("[data-field=unitCost]").value'),'1');
- await route('confronta','Comparatori');await change('[data-field="type"]','weapons');assert.ok(await evaluate('document.querySelector("main").textContent.includes("Dispersione mirata max")'));await change('[data-field="type"]','vehicles');assert.ok(await evaluate('document.querySelector("main").textContent.includes("101")'));
+ await route('confronta','Comparatori');await change('[data-field="type"]','weapons');assert.ok(await evaluate('document.querySelector("main").textContent.includes("Dispersione mirata max")'));await change('[data-field="type"]','vehicles');assert.ok(await evaluate('Array.from(document.querySelectorAll("main tbody tr")).some(r=>r.cells[0].textContent==="Velocità (km/h)"&&r.cells[1].textContent==="100,98"&&r.cells[2].textContent==="115,2")'));
  await change('[data-field="type"]','armor');assert.ok(await evaluate('document.querySelector("main table").innerText.includes("50") && document.querySelector("main table").innerText.includes("25")'));
  await route('notoriety','Notoriety');assert.ok(await evaluate('document.querySelector("main").textContent.includes("800.000")'));
  await route('scheda/black-pirate-bottle-uncommon','Black Pirate Bottle');await change('[data-field="method"]','City liquor seller');assert.ok(await evaluate('Number(document.querySelector("tr.selected").cells[7].textContent.replace(/[^0-9]/g,""))===4590'));
@@ -218,7 +218,7 @@ try{
    visited++;
  }
  return {visited,sets,properties,panels,errors:window.wikiErrors};
- })()`);assert.equal(audit.visited,620);assert.equal(audit.panels,118);assert.equal(audit.properties,221);assert.equal(audit.sets,34);assert.deepEqual(audit.errors,[]);
+ })()`);assert.equal(audit.visited,620);assert.equal(audit.panels,125);assert.equal(audit.properties,270);assert.equal(audit.sets,34);assert.deepEqual(audit.errors,[]);
  await route('scheda/black-pirate-bottle-uncommon','Black Pirate Bottle');await evaluate("document.querySelector('.pic img').dispatchEvent(new Event('error'))");assert.ok(await evaluate("document.querySelector('main .pic.missing')?.textContent.includes('N/A')"));
  await client.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await route('','Atlante diLooty Bay');await click('#menu');assert.ok(await evaluate('document.body.classList.contains("open")'));assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'));
  await route('mappa','Mappa e luoghi');await change('[data-field=map]','world');await click('[data-pin=district-9]');
@@ -232,6 +232,6 @@ try{
    const rect=row.getBoundingClientRect();
    return row.textContent==='Happy Forester Bottle'&&rect.width>0&&rect.left>=0&&rect.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth;
  })()`));
- console.log('19 sezioni, 118 riquadri bilingui con 221 caratteristiche e 620 schede con fonte, 170 righe Collection, ROI, riconfezionamento, venditori, mappe, prezzi, timer, immagini e persistenza verificati in Chromium desktop/mobile.');
+ console.log('19 sezioni, 125 schede bilingui con 270 caratteristiche e 620 schede con fonte, 170 righe Collection, ROI, riconfezionamento, venditori, mappe, prezzi, timer, immagini e persistenza verificati in Chromium desktop/mobile.');
 }finally{await client.close();server.close()}
 

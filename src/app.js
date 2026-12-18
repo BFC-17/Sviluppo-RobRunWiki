@@ -71,9 +71,9 @@ function sourcesPage(){return heading('Fonti e crediti','Il catalogo economico f
  section('Dati e metodo')+'<p>Statistiche e prezzi possono cambiare con patch e impostazioni del server. I dati manuali nei calcolatori valgono soltanto come stime personali. N/A indica un valore mancante o un rapporto indefinito.</p>'+
  Object.entries(db.rules.sources).map(([k,url])=>'<a class="pill" href="'+esc(url)+'">'+esc(new URL(url).hostname+' / '+k)+'</a>').join('')+
  '<p><a href="SOURCES.md">Registro delle fonti</a> · <a href="MISSING_DATA.md">Lacune documentate</a> · <a href="ECONOMY.md">Formule economiche</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="PROGRESS.md">Avanzamento del progetto</a></p></div>'}
-let releaseTree;
+let releaseView;
 function render(){
- releaseTree?.();releaseTree=null;
+ releaseView?.();releaseView=null;
  const path=route();page=path[0]||'home';key=page;record=page==='scheda'?byId.get(path[1]):null;
  const routeId=path.join('/'),changed=previous!==routeId;
  releaseMap();
@@ -113,9 +113,9 @@ function render(){
      previous='mappa';
    }
  });
- if(page==='shipments')releaseTree=mountShipments();
+ if(page==='shipments')releaseView=mountShipments();
  if(page==='confronta-veicoli'||record?.kind==='vehicle'||record?.type==='Car upgrade')mountGarage(record);
- else if(page.startsWith('confronta-'))mountComparison(page==='confronta-armature');
+ else if(page.startsWith('confronta-'))releaseView=mountComparison(page==='confronta-armature');
  main.insertAdjacentHTML('beforeend',contextPrices());
  mountPrices();
  document.title=(record?.name||titles[page]||'Scheda')+' · ROB RUN Wiki';tick();

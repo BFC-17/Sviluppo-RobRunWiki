@@ -1,5 +1,5 @@
 import {shot} from './compare-model.js';
-import {cellsPerRow} from './vehicle-model.js';
+import {cellsPerRow,stockBars} from './vehicle-model.js';
 
 const formats={en:new Intl.NumberFormat('en-US',{maximumFractionDigits:5}),it:new Intl.NumberFormat('it-IT',{maximumFractionDigits:5})};
 const amount=(n,suffix='',sign='')=>lang=>Number.isFinite(n)?sign+formats[lang].format(n)+suffix:'N/A';
@@ -38,6 +38,17 @@ export function characteristics(db,r,motor){
    rows.push({key,en:[label.en,value('en')],it:[label.it,value('it')]});
  };
  if(r.kind!=='item'||r.status==='Unverified')return rows;
+ const model=r.model&&motor.models.get(r.model);
+ if(model?.car.keyItem===id&&model.cardDrive){
+   const {code,key}=model.cardDrive,base=motor.plan(motor.stock(r.model)).base;
+   add(key,both(code,code));
+   ['tooltip_max_speed','cars_characteristic_acceleration','cars_characteristic_handling'].forEach((label,i)=>{
+     if(Number.isFinite(base[stockBars[i]]))add(label,amount(base[stockBars[i]],' / 100'));
+   });
+   for(const [label,k] of [['seats','Posti'],['trunk','Celle bagagliaio'],['cargo','Slot Cargo']]){
+     if(Number.isFinite(base[k]))add(label,amount(base[k]));
+   }
+ }
  if(r.type==='Belt')add('belt_slot_count',bonus(s.Tasche));
  if(r.type==='Backpack')add('stat_slot_count',bonus(s['Righe aggiunte']*db.rules.inventoryColumns));
  if(r.type==='Armor'){

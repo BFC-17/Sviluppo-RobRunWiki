@@ -1,4 +1,4 @@
-import {vehicleMetric,vehicleSummary} from './vehicle-model.js';
+import {vehicleMetric,vehicleSummary,formatVehicleStat} from './vehicle-model.js';
 import {db,byId,engine,state,view,form,fmt,field,metrics,money,pct,tone,table,cell,cash,profit,link,section,source,heading,esc,option,label,kindName,objectLink} from './ui.js';
 import {group,typesIT} from './catalog.js';
 import {analyze} from './collections.js';
@@ -26,7 +26,7 @@ export function comparator(){
  return heading('Comparatori','Affianca due modelli. Le barre confrontano soltanto valori della stessa statistica.')+
  '<div class="mode-links"><a class="btn" href="#/confronta-armi">Confronta armi →</a><a class="btn" href="#/confronta-armature">Confronta armature →</a><a class="btn" href="#/confronta-veicoli">Compare Vehicles →</a></div>'+
  '<div class="fields">'+field('compare','type','Categoria',type,{options:[['vehicles','Veicoli'],['weapons','Armi'],['armor','Armature']]})+field('compare','a','Modello A',a.id,{options:opts})+field('compare','b','Modello B',b.id,{options:opts})+'</div><div class="cards">'+[a,b].map(r=>'<div class="card">'+objectLink(r,'md')+'</div>').join('')+'</div>'+
- section('Statistiche a confronto')+table('comparator',['Statistica',label(a),label(b)],fields.map(k=>{const x=value(a,k),y=value(b,k),max=Math.max(Number(x)||0,Number(y)||0);return [cell(type==='vehicles'?vehicleMetric(k):k),...[x,y].map(v=>cell(v,(v==null?'N/A':type==='vehicles'&&typeof v==='number'?v.toLocaleString('it-IT'):esc(v))+(typeof v==='number'&&max>0?'<div class="bar"><i style="width:'+100*v/max+'%"></i></div>':'')))]}))+
+ section('Statistiche a confronto')+table('comparator',['Statistica',label(a),label(b)],fields.map(k=>{const x=value(a,k),y=value(b,k),max=Math.max(Number(x)||0,Number(y)||0);return [cell(type==='vehicles'?vehicleMetric(k):k),...[x,y].map(v=>cell(v,(v==null?'N/A':type==='vehicles'&&typeof v==='number'?formatVehicleStat(v):esc(v))+(typeof v==='number'&&max>0?'<div class="bar"><i style="width:'+100*v/max+'%"></i></div>':'')))]}))+
  source([type==='armor'?'gear':type]);
 }
 export function dashboard(){

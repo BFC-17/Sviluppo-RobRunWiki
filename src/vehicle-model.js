@@ -11,21 +11,22 @@ export const cellsPerRow=6;
 export const families={ECU:[speed],Intercooler:[drive],Turbo:[drive],Sterzo:turn,Freni:brake,Bagagliaio:[trunk],Portacarichi:[cargo],Radio:[]};
 export const units={ECU:'km/h',Turbo:'m/s² di forza motrice',Intercooler:'m/s² di forza motrice',Sterzo:'aderenza in curva ant. / post.',Freni:'aderenza a ruote bloccate ant. / post.',Portacarichi:'slot Cargo',Bagagliaio:'righe da '+cellsPerRow+' celle',Radio:'Feed degli eventi di Looty Bay'};
 export const costs=['Veicolo','Componenti','Totale','Ricerca veicolo','Ricerca e acquisto'];
-const mass='Massa (kg)',wheelbase='Passo (m)',front='Ripartizione anteriore (%)',steering='Angolo di sterzata (°)',shift='Cambio marcia (ms)';
+const mass='Massa (kg)',wheelbase='Passo (m)',track='Carreggiata (m)',front='Ripartizione anteriore (%)',steering='Angolo di sterzata (°)',shift='Cambio marcia (ms)';
 const start='Avviamento (ms)',cooldown='Attesa fra cambi (ms)',brakeFront='Frenata anteriore (%)',handbrake='Freno a mano (m/s²)',reverse='Accelerazione in retromarcia (m/s²)';
+const stop='Arresto motore (ms)',tilt='Inclinazione massima (°)',linearLimit='Limite di velocità lineare (m/s)';
 const stockTires=['Aderenza Stock · anteriore','Aderenza Stock · posteriore'];
 export const stockBars=['Velocità · indice','Accelerazione · indice','Maneggevolezza · indice'];
 export const groups={
- 'Motore e prestazioni':[speed,drive,'Retromarcia (km/h)','Marce',shift,start,cooldown,reverse],
+ 'Motore e prestazioni':[speed,drive,'Retromarcia (km/h)','Marce',shift,start,stop,cooldown,reverse],
  'Controllo':['Forza frenante (indice)',...turn,...brake],
- 'Telaio e trasmissione':[mass,wheelbase,front,steering,brakeFront,handbrake],
+ 'Telaio e trasmissione':[mass,wheelbase,track,front,steering,brakeFront,handbrake],
  'Pneumatici di serie':stockTires,
- 'Indicatori di gioco · Stock / 100':stockBars,
+ 'Indicatori della scheda · su 100':stockBars,
  'Trasporto':['Posti',trunk,cargo],
- 'Volo':['Salita (m/s)','Discesa (m/s)','Quota massima (m)','Inizio perdita di portanza (m)'],
+ 'Volo':[tilt,linearLimit,'Salita (m/s)','Discesa (m/s)','Quota massima (m)','Inizio perdita di portanza (m)'],
  'Costi · $':[...costs,'Noleggio']
 };
-export const direction=k=>costs.includes(k)||k==='Noleggio'||[shift,start,cooldown].includes(k)?-1:[brakeFront,mass,wheelbase,front,steering,'Marce','Discesa (m/s)','Inizio perdita di portanza (m)'].includes(k)?0:1;
+export const direction=k=>costs.includes(k)||k==='Noleggio'||[shift,start,stop,cooldown].includes(k)?-1:[tilt,linearLimit,brakeFront,mass,wheelbase,track,front,steering,'Marce','Discesa (m/s)','Inizio perdita di portanza (m)'].includes(k)?0:1;
 // Somma e prodotto su decimali di catalogo, senza arrotondare i contributi.
 function decimal(n){
  const [mantissa,power='0']=String(n).split('e'),scale=(mantissa.split('.')[1]?.length||0)-Number(power);
@@ -75,17 +76,72 @@ export function combinedStat(base,entries,unit=''){
 }
 const unitOf=stat=>stat===drive?'m/s²':stat===speed?'km/h':'';
 export const difference=(value,base)=>known(value)&&known(base)?sum(value,-base):null;
+// Su due configurazioni della stessa auto la base laterale ignota si elide.
+// L'assenza del componente è l'unico caso che vale zero senza un valore misurato.
+export function steeringDifference(plan,reference,key){
+ if(!turn.includes(key)||plan.car.id!==reference.car.id)return null;
+ const increment=c=>{
+   const slot=c.slots.find(s=>s.family==='Sterzo');
+   if(!slot)return null;
+   if(!slot.selected)return 0;
+   const entries=c.contributions[key];
+   if(entries?.length!==1||entries[0].kind!=='add')return null;
+   return c.gains[key];
+ };
+ return difference(increment(plan),increment(reference));
+}
+// Confronto tra ogni configurazione e la propria base. Il grafico usa un’unità per riga.
+export function combinedDrive(plan,key){
+ const parts=plan.contributions[key];
+ return key===drive&&known(plan.values[key])&&parts?.length>1&&parts.every(e=>e.kind==='add');
+}
+export function stockChanges(plans){
+ const affected=Object.values(groups).flat().filter(k=>plans.some(c=>c.contributions[k]?.length));
+ return affected.map(key=>{
+   const cells=plans.map(c=>{
+     const entries=c.contributions[key]||[];
+     const base=c.base[key],value=c.values[key];
+     const gain=entries.length?c.gains[key]:
+       turn.includes(key)&&c.slots.some(s=>s.family==='Sterzo'&&!s.selected)?0:difference(value,base);
+     const percent=percentage(value,base);
+     const additive=entries.every(e=>e.kind==='add');
+     const combined=combinedDrive(c,key);
+     // A base ignota si può mostrare soltanto il bonus assoluto documentato.
+     const bonusOnly=known(gain)&&!known(value);
+     const segments=known(gain)&&additive&&entries.length&&entries.every(e=>e.amount*gain>=0)&&gain!==0
+       ?entries.map(e=>({part:e.part,amount:e.amount}))
+       :known(gain)&&gain!==0?[{part:null,amount:gain}]:[];
+     return {gain,percent,combined,bonusOnly,segments};
+   });
+   const low=Math.min(0,...cells.map(c=>c.gain).filter(known));
+   const high=Math.max(0,...cells.map(c=>c.gain).filter(known));
+   return {key,cells,low,high};
+ });
+}
 export const percentage=(value,base)=>known(value)&&known(base)&&base!==0?difference(value,base)/Math.abs(base)*100:null;
 export const vehicleMetric=k=>({[drive]:'Accelerazione · forza motrice (m/s²)','Forza frenante (indice)':'Frenata (m/s²)'})[k]||k;
+const formatter=new Intl.NumberFormat('it-IT',{maximumFractionDigits:5});
+export const formatVehicleStat=v=>known(v)?formatter.format(v):'N/A';
+const speedSeries=(ref,id)=>ref.speed[id]?.map(v=>numericStat(v,'add','m/s'));
 export function vehicleSummary(db,car){
- const ref=db['vehicle-reference'],series=ref.speed[car.id]?.map(n=>numericStat(n,'add','m/s')),profile=ref.driving[car.id];
+ const ref=db['vehicle-reference'],series=speedSeries(ref,car.id),profile=ref.driving[car.id],flight=ref.flight?.[car.id];
  const stats=Object.fromEntries(Object.entries(car.stats).map(([k,v])=>[k,numericStat(v,'add',unitOf(k))]));
  if(series){
    if(known(series[0]))stats[speed]=product(series[0],3.6);
-   if(known(series.at(-1)))stats['Velocità potenziata (km/h)']=product(series.at(-1),3.6);
+   if(series.length>1&&known(series.at(-1)))stats['Velocità potenziata (km/h)']=product(series.at(-1),3.6);
  }
  if(known(car.rental))stats.Noleggio=car.rental;
+ if(flight){
+   Object.assign(stats,{[mass]:flight.mass,[start]:flight.start,[stop]:flight.stop,[tilt]:flight.tilt,[linearLimit]:flight.linearLimit});
+ }
  if(profile){
+   Object.assign(stats,{[mass]:profile.mass,[wheelbase]:profile.wheelbase,[track]:profile.track,[front]:profile.front,[steering]:profile.steering,[shift]:profile.shift});
+   // Usare la coppia laterale soltanto per i profili pneumatici già confrontati.
+   const reviewed=ref.drivingReview.upgradeReview?.lateralKeys.includes(profile.tireKey);
+   stockTires.forEach((key,i)=>{
+     stats[key]=numericStat(profile.tires?.[i]);
+     stats[turn[i]]=reviewed?stats[key]:null;
+   });
    stockBars.forEach((key,i)=>stats[key]=profile.bars[i]);
    brake.forEach((key,i)=>stats[key]=numericStat(profile.blocked?.[i]));
    Object.assign(stats,{[start]:profile.start,[cooldown]:profile.cooldown,[reverse]:profile.reverse,
@@ -101,7 +157,7 @@ export function vehicleEngine(db){
  const models=new Map(),parts=new Map(),research=new Map(db.shipments.map(n=>[n.id,n]));
  for(const car of db.vehicles){
    const tuning=db.tuning.find(t=>t.vehicle===car.id),slots=[];
-   const sourceSpeed=db['vehicle-reference'].speed[car.id]?.map(n=>numericStat(n,'add','m/s'));
+   const sourceSpeed=speedSeries(db['vehicle-reference'],car.id);
    const profile=driving[car.id];
    if(tuning){
      const rows=[...tuning.parts];
@@ -126,7 +182,9 @@ export function vehicleEngine(db){
      }
    }
    const combinations=onlyPriced=>slots.reduce((p,s)=>p*(1+s.options.filter(o=>!onlyPriced||known(o.price)).length),1);
-   models.set(car.id,{car,tuning,profile,sourceSpeed,slots,count:combinations(false),pricedCount:combinations(true),category:categoryOf(car)});
+   const code=profile?.cardDrive,key=car.keyItem&&db['vehicle-reference'].inventoryReview.labels[code];
+   const cardDrive=key?{code,key}:null;
+   models.set(car.id,{car,tuning,profile,cardDrive,sourceSpeed,slots,count:combinations(false),pricedCount:combinations(true),category:categoryOf(car)});
  }
  function clean(c,strict=false){
    const model=models.get(c?.vehicle);
@@ -161,13 +219,6 @@ export function vehicleEngine(db){
      ?vehicleCosts(car,partial+missingOffers.reduce((sum,p)=>sum+p.list,0)):null;
    const base={...vehicleSummary(db,car),[cargo]:car.capacity};
    delete base['Velocità potenziata (km/h)'];
-   if(model.profile){
-     const d=model.profile;
-     Object.assign(base,{[mass]:d.mass,[wheelbase]:d.wheelbase,[front]:d.front,[steering]:d.steering,[shift]:d.shift});
-     stockTires.forEach((key,i)=>base[key]=d.tires[i]);
-   }
-   // La base Block è esplicita per i freni. Per lo sterzo manca una base Lat separata.
-   if(model.tuning)for(const k of turn)base[k]=null;
    const values={...base},gains={},contributions={};
    for(const p of picks){
      families[p.family].forEach((stat,i)=>{

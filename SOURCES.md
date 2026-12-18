@@ -1,10 +1,16 @@
 # Registro delle fonti
 
-Consultazioni dall’11 al 14 dicembre 2026. La wiki distingue conferme primarie, estrazioni pubblicate dalla community, informazioni da verificare e numeri superati.
+Consultazioni dall’11 al 17 dicembre 2026. La wiki distingue conferme primarie, estrazioni pubblicate dalla community, informazioni da verificare e numeri superati.
 
 Il [registro del terzo aggiornamento](data/revision-sources.json) alimenta [Fonti e crediti](http://127.0.0.1:4173/#/fonti). Le [note tecniche](TERZO_GOAL.md) documentano i risultati riproducibili e le [lacune](MISSING_DATA.md) distinguono i dati da verificare dalle funzionalità disponibili.
 
 I fondi cartografici, il ritratto, le otto illustrazioni di categoria e gli assi dell’albero sono stati verificati sui livelli del client Steam 27283535. L’uso rimane locale. Il progetto cita [MetaForge](https://metaforge.app/rob-run) nel footer e riporta [le condizioni di accesso](https://metaforge.app/api-access) nei crediti. Nessuna chiamata a servizi esterni è necessaria durante la consultazione ordinaria.
+
+Il 17 dicembre 2026 è stata verificata la corrispondenza tra le [finiture delle auto](https://robrunwikijp.com/en/data/tables/carDescriptions/), i [profili di guida](https://robrunwikijp.com/en/data/tables/carHandlingDescriptions/) e le [dimensioni](https://robrunwikijp.com/en/data/tables/carWheelsBaseDescriptions/) della build 4055. Il [Romanov R8](https://robrunwikijp.com/en/data/tables/helicopterDescriptions/) utilizza le proprie tabelle di [fisica](https://robrunwikijp.com/en/data/tables/helicopterPhysicsDescriptions/), [guida](https://robrunwikijp.com/en/data/tables/helicopterHandlingDescriptions/) e [motore](https://robrunwikijp.com/en/data/tables/vehicleEngineDescriptions/). I campi impiegati sono registrati in [vehicle-reference.json](data/vehicle-reference.json).
+
+Il 17 dicembre 2026 sono stati ricontrollati i dati locali del client Steam 27322087. Le associazioni tra `WheelDrive`, le tre sigle, gli indici e le etichette inglesi di `CharacteristicsTransport` sono verificate da `scripts/verify-client.mjs` e `scripts/verify-descriptions.mjs`. I [profili](data/vehicle-reference.json) mantengono separati i parametri fisici, la trazione della scheda e la finitura di riferimento. [ROB RUN Companion](https://robruncompanion.com/vehicles/fukurou-tensa/) riporta anche indici stimati. Non vengono usati per derivare una forza motrice o un coefficiente laterale.
+
+Il 17 dicembre sono state ricontrollate anche le [soglie delle varianti](https://robrunwikijp.com/en/data/tables/weaponDescriptions/) della build 4055. Il [catalogo JSON del 21 novembre](https://robrun-wiki.online/data/weapons.json) riporta la prima soglia e non documenta i punti intermedi. La [scheda dell’Intercooler](https://robrun-wiki.com/en/wiki/vehicles/intercooler/) lascia aperto il cumulo dei due incrementi motore. Il riscontro successivo sul calcolatore di RobRun City è descritto nella sezione dedicata all’aderenza e alla forza motrice.
 
 Il 14 dicembre 2026 il proprietario ha fornito `assets/shipments/shipment_tree.png` (1497 × 805, versione non specificata) come riferimento di Shipments. [Coordinate e impronta](data/shipment-layout.json) e [metodo di verifica](TERZO_GOAL.md) documentano le 172 posizioni. Le immagini del tutorial Shipments_2 e Shipments_3 servono ai controlli degli interassi. La build locale Steam 27322087 resta il riferimento per le 171 voci attive, gli scostamenti verticali e i prerequisiti. La cattura rimane nel progetto per i test. Non è prevista la sua distribuzione.
 
@@ -89,4 +95,24 @@ Per le [destinazioni](data/cartography.json) sono state confrontate le chiavi en
 ### Caratteristiche degli oggetti
 
 Le etichette provengono dalle viste degli oggetti nella build Steam 27283535 e dalla tabella en-US. Le traduzioni sono della wiki. I valori sono collegati ai record di equipaggiamento, ai profili del garage, alle regole dei banchi e agli effetti dei moduli. Per le tre varianti di Decoder sono stati confrontati i [dati sui Decoder](https://robrunwikijp.com/en/guides/decoder/) con il [calcolatore di gioco](https://robrun.fun/en/raid/). Le borse sono state riscontrate nel [catalogo equipaggiamento](https://robrunwiki.com/en/loadout/). Il dato di resistenza è verificato nella [tabella delle protezioni](https://rr-wiki.com/en/guides/bronya-sumki-poyasa-i-snaryazhenie). Il [registro delle fonti](data/revision-sources.json) include gli altri riscontri.
+
+## Riscontro del client · 18 dicembre 2026
+
+Sulla build Steam 27322087 sono stati rieseguiti i cinque controlli in sola lettura indicati nella [guida tecnica](TERZO_GOAL.md). Confermate 537 celle, 13 centri, 171 posizioni attive di Shipments, 29 collegamenti iniziali, otto assi, otto slot, 77 abbinamenti tra componenti e vetture, 58 finiture e 28 punti di uso delle chiavi. La localizzazione conferma 463 testi associati a 551 schede e 28 etichette. Le 34 casse delle Collection e 550 sprite corrispondono ai riferimenti del client. La Gold Statue usa l’immagine del proprietario.
+
+## Curve delle 46 varianti · 17 e 18 dicembre 2026
+
+[RobRun City](https://robrun.city/weapons) pubblica 15 schede, con riscontro dell’8 dicembre su [dati di gioco del 1º dicembre](https://robrun.city/sources). Nella vista iniziale di ciascuna scheda sono stati verificati il modello, la variante Mk1, il danno iniziale, la fine del danno pieno, il minimo e la fine della tabella. Esempio verificabile nella [scheda KL-545](https://robrun.city/weapons/kl-545). La tabella termina a 150 m, mentre il valore minimo è riportato anche a 120 m. Le coppie interne di tutti gli ID e i riferimenti puntuali sono in [comparison.json](data/comparison.json) sotto `curves` e `curveReview.byId`.
+
+Il [confronto delle varianti](https://rr-wiki.com/guides/oruzhie-modeli-harakteristiki-i-patrony) riporta i punti e le differenze tra livelli. Riscontrate anche le singole schede, per esempio [KL-545 Mk2](https://rr-wiki.com/en/items/kl545_m2), [JP-7 Mk2](https://rr-wiki.com/en/items/jp7_m2), [PDW90 Mk3](https://robfun.ru/en/items/pdw90_m3/) e [LM 249 Mk2](https://robfun.ru/en/items/lmg_m2/). Le [schede della build 4055](data/weapon-details.json) indicano il comportamento lineare entro ciascun intervallo.
+
+Il controllo incrociato sulle [schede di Rob Run Romania](https://robrun.ro/en/arme) ha restituito 223 corrispondenze su 45 varianti alla precisione pubblicata, incluse 136 distanze interne. Per [Vulture 50 Mk2](https://robrunmap.wiki/weapons/vulture-50-mk2/) sono stati confrontati i quattro punti con la guida delle varianti. Esclusi i profili storici incompatibili, come quello di KL-545 Mk2 con estremi di 31 e 136 m. Gli ID e le soglie prevalgono sulla somiglianza del nome.
+
+Attendibilità Community Reported. Le fonti secondarie non dichiarano tutte lo stesso numero di build. Nessun codice, grafico o asset esterno è necessario per consultare i confronti. Non sono state importate le tabelle di Wikily.
+
+## Aderenza e forza motrice · 17 dicembre 2026
+
+Il [calcolatore per veicolo](https://robrun.city/calculators/vehicle-build) distingue coefficienti laterali e a ruote bloccate e specifica il cumulo di Turbo e Intercooler. La vista statica restituisce sempre il profilo iniziale della Royal E anche se si richiede un altro modello. Il riscontro è quindi avvenuto sulle [schede dei singoli modelli](https://robrun.city/vehicles), elencate in [vehicle-reference.json](data/vehicle-reference.json), e per chiave della [tabella dei pneumatici](https://robrunwikijp.com/en/data/tables/carTireFrictionDescriptions/) della build 4055. La Royal E riporta 2,35 e 2,48 in curva, 2,35 e 2,15 a ruote bloccate.
+
+Confermate 11 coppie Stock e 10 profili distinti. Wild e Wild Guard condividono il profilo delle gomme. Le schede delle sette auto personalizzabili concordano con i 28 incrementi motore e con le 28 variazioni dello sterzo alla precisione visualizzata. Per il calcolo si conservano i valori della [tabella per componente](https://robrunwikijp.com/en/data/tables/carUpgradeDescriptions/). Attendibilità Community Reported. I risultati calcolati non sono misure di una sessione di guida.
 

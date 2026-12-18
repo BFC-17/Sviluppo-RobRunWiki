@@ -155,8 +155,8 @@ try{
        }
        return [list.length,n];
      })()`);
-     assert.deepEqual(mobile,[118,442]);
-     console.log('360 · 118 riquadri delle caratteristiche e 442 righe EN/IT verificati');
+     assert.deepEqual(mobile,[125,540]);
+     console.log('360 · 125 schede con caratteristiche e 540 righe EN/IT verificati');
    }
    if(w===820)continue;
    const keyStats=await evaluate(`(async()=>{
