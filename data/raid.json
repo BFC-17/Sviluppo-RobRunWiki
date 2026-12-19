@@ -1,0 +1,453 @@
+{
+  "snapshot": "2026-12-19",
+  "build": "27506826",
+  "sources": {
+    "structures": "https://wikily.gg/rob-run/base-defense",
+    "plot": "https://robruncompanion.com/raid-calculator/",
+    "panels": "https://robrunmap.wiki/systems/base-building/",
+    "placements": "https://robrunstatus.com/guides/keys",
+    "cargo": "https://pro-robrun.ru/en/guides/keys/",
+    "cupboards": "https://robrunwiki.com/en/guides/keys/",
+    "bushes": "https://robrun.pro/en/guides/ref-bushes",
+    "fixed": "https://robrunstatus.com/map",
+    "armory": "https://timesaver.gg/blog/rob-run-police-station",
+    "upcoming": "https://robrundb.com/coming-soon"
+  },
+  "bunker": 3,
+  "usbCapacity": 5,
+  "tabletCapacity": 4,
+  "structures": {
+    "trailer-uncommon": {
+      "group": "main",
+      "base": 5,
+      "slots": 9
+    },
+    "small-house-epic": {
+      "group": "main",
+      "base": 15,
+      "slots": 27
+    },
+    "mansion-legendary": {
+      "group": "main",
+      "base": 30,
+      "slots": 42,
+      "technical": true
+    },
+    "car-garage-uncommon": {
+      "group": "secondary",
+      "base": 4,
+      "slots": 6
+    },
+    "large-car-garage-epic": {
+      "group": "secondary",
+      "base": 6,
+      "slots": 12
+    },
+    "warehouse-epic": {
+      "group": "secondary",
+      "base": 10,
+      "slots": 15
+    },
+    "grow-room-epic": {
+      "group": "secondary",
+      "base": 5,
+      "slots": 9
+    },
+    "chemical-laboratory-epic": {
+      "group": "secondary",
+      "base": 3,
+      "slots": 6
+    },
+    "workshop-epic": {
+      "group": "secondary",
+      "base": 5,
+      "slots": 9
+    },
+    "car-lift-uncommon": {
+      "group": "secondary",
+      "base": 0,
+      "slots": 0
+    },
+    "helipad-legendary": {
+      "group": "secondary",
+      "base": 0,
+      "slots": 0
+    },
+    "crypto-farm-1-epic": {
+      "group": "secondary",
+      "base": 5,
+      "slots": 9,
+      "technical": true
+    },
+    "farm-fence-common": {
+      "group": "fence",
+      "base": 0,
+      "slots": 0
+    },
+    "mesh-fence-uncommon": {
+      "group": "fence",
+      "base": 2,
+      "slots": 3,
+      "level": 1
+    },
+    "metal-fence-epic": {
+      "group": "fence",
+      "base": 5,
+      "slots": 6,
+      "level": 2
+    },
+    "concrete-fence-legendary": {
+      "group": "fence",
+      "base": 10,
+      "slots": 9,
+      "level": 3
+    }
+  },
+  "rooms": {
+    "room-key-epic": {
+      "scene": "EquipShop_01",
+      "usb": 1,
+      "safes": 2,
+      "cabinets": 3,
+      "cargo": [
+        2,
+        4
+      ],
+      "guaranteed": 2,
+      "variants": [
+        "cargo-equipment-crate-uncommon",
+        "cargo-equipment-crate-epic"
+      ],
+      "guide": "loot-equipment-store-west",
+      "computers": 1
+    },
+    "room-key-epic-2": {
+      "scene": "WeaponShop_01",
+      "usb": 1,
+      "safes": 2,
+      "cabinets": 2,
+      "cargo": [
+        2,
+        4
+      ],
+      "guide": "loot-weapon-store-west",
+      "guaranteed": 2,
+      "variants": [
+        "cargo-weapon-parts-box-uncommon",
+        "cargo-weapon-parts-box-epic"
+      ],
+      "note": "guns",
+      "computers": 1
+    },
+    "room-key-epic-3": {
+      "scene": "EquipShop_02",
+      "usb": 1,
+      "safes": 2,
+      "cabinets": 3,
+      "cargo": [
+        2,
+        4
+      ],
+      "guide": "loot-equipment-store-east",
+      "guaranteed": 2,
+      "variants": [
+        "cargo-equipment-crate-uncommon",
+        "cargo-equipment-crate-epic"
+      ],
+      "computers": 1
+    },
+    "room-key-epic-4": {
+      "scene": "Cottage_05",
+      "usb": 2,
+      "safes": 1,
+      "cabinets": 3,
+      "cargo": null,
+      "guide": "loot-cottage-west",
+      "loot": [
+        "powder-epic"
+      ],
+      "computers": 1
+    },
+    "room-key-epic-5": {
+      "scene": "MiniMarket_02",
+      "usb": 1,
+      "safes": 1,
+      "cabinets": 3,
+      "cargo": [
+        1,
+        1
+      ],
+      "guide": "loot-minimarket-1",
+      "computers": 1
+    },
+    "room-key-epic-6": {
+      "scene": "Hotel_02",
+      "usb": 1,
+      "safes": 2,
+      "cabinets": 5,
+      "cargo": [
+        4,
+        4
+      ],
+      "guide": "loot-reef-hotel",
+      "reported": [
+        [
+          "cargo-closed-money-bag-uncommon",
+          2
+        ]
+      ],
+      "computers": 1
+    },
+    "room-key-epic-7": {
+      "scene": "Pharmacy_02",
+      "usb": 1,
+      "safes": 1,
+      "cabinets": 3,
+      "cargo": [
+        2,
+        2
+      ],
+      "guide": "loot-pharmacy-1",
+      "computers": 1
+    },
+    "room-key-epic-8": {
+      "scene": "Pharmacy_01",
+      "usb": 1,
+      "safes": 1,
+      "cabinets": 3,
+      "cargo": [
+        2,
+        2
+      ],
+      "guide": "loot-pharmacy-2",
+      "computers": 1
+    },
+    "room-key-epic-9": {
+      "scene": "WeaponShop_02",
+      "usb": 1,
+      "safes": 2,
+      "cabinets": 2,
+      "cargo": [
+        2,
+        4
+      ],
+      "guide": "loot-weapon-store-east",
+      "guaranteed": 2,
+      "variants": [
+        "cargo-weapon-parts-box-uncommon",
+        "cargo-weapon-parts-box-epic"
+      ],
+      "note": "guns",
+      "computers": 1
+    },
+    "room-key-epic-10": {
+      "scene": "GasStation",
+      "usb": 1,
+      "safes": 1,
+      "cabinets": 3,
+      "cargo": [
+        4,
+        4
+      ],
+      "guide": "loot-gas-station",
+      "loot": [
+        "brick-common"
+      ],
+      "note": "left",
+      "computers": 1
+    },
+    "room-key-epic-11": {
+      "scene": "MiniMarket_01",
+      "usb": 1,
+      "safes": 1,
+      "cabinets": 3,
+      "cargo": [
+        1,
+        1
+      ],
+      "guide": "loot-minimarket-3",
+      "computers": 1
+    },
+    "room-key-legendary": {
+      "scene": "StripClub_01",
+      "usb": 2,
+      "safes": 2,
+      "cabinets": 3,
+      "cargo": null,
+      "guide": "loot-strip-club",
+      "cash": 1,
+      "loot": [
+        "powder-epic",
+        "dp-9-mk2-uncommon"
+      ],
+      "computers": 1
+    },
+    "room-key-legendary-2": {
+      "scene": "GasStation",
+      "usb": 1,
+      "safes": 2,
+      "cabinets": 1,
+      "cargo": [
+        7,
+        7
+      ],
+      "guide": "loot-gas-station",
+      "cash": 1,
+      "note": "right",
+      "cashRanges": [
+        [
+          40000,
+          80000
+        ]
+      ],
+      "computers": 1
+    },
+    "keycard-legendary": {
+      "scene": "Gallery",
+      "usb": 2,
+      "safes": 2,
+      "cabinets": null,
+      "cargo": null,
+      "guide": "steal-big-egg",
+      "random": [
+        "cargo-golden-statue-legendary"
+      ],
+      "loot": [
+        "brick-common",
+        "fragile-figurine-uncommon",
+        "cheap-antiques-common"
+      ],
+      "note": "gallery",
+      "computers": 1
+    },
+    "keycard-legendary-2": {
+      "scene": "PoliceStation",
+      "usb": null,
+      "safes": null,
+      "cabinets": null,
+      "cargo": null,
+      "guide": "raid-police-station",
+      "note": "police",
+      "next": "id-card-exotic",
+      "siteSafes": 3,
+      "computers": null
+    },
+    "keycard-legendary-3": {
+      "scene": "Cottage_03",
+      "usb": 1,
+      "safes": 2,
+      "cabinets": 3,
+      "cargo": null,
+      "guide": "loot-cottage-north",
+      "estimate": 8,
+      "cash": 1,
+      "note": "plants",
+      "loot": [
+        "powder-epic",
+        "brick-common"
+      ],
+      "bushes": [
+        "cargo-growing-bush-epic",
+        "cargo-growing-bush-legendary"
+      ],
+      "computers": 1
+    },
+    "keycard-legendary-4": {
+      "scene": "GrandHotel",
+      "usb": 2,
+      "safes": 2,
+      "cabinets": 2,
+      "cargo": [
+        8,
+        8
+      ],
+      "guide": "steal-buletti-soltempra",
+      "cash": 1,
+      "loot": [
+        "powder-epic",
+        "alcohol-common"
+      ],
+      "random": [
+        "cargo-bank-money-bag-legendary"
+      ],
+      "rareBush": true,
+      "computers": 1
+    },
+    "id-card-exotic": {
+      "scene": "PoliceStation",
+      "usb": 2,
+      "safes": null,
+      "cabinets": null,
+      "cargo": [
+        3,
+        3
+      ],
+      "guide": "raid-police-station",
+      "requires": "keycard-legendary-2",
+      "loot": [
+        "lm-249-mk2-exotic",
+        "gas-grenade-legendary"
+      ],
+      "note": "armory",
+      "reported": [
+        [
+          "cargo-weapon-parts-box-legendary",
+          3
+        ]
+      ],
+      "cash": 2,
+      "siteSafes": 3,
+      "cashRanges": [
+        [
+          40000,
+          80000
+        ],
+        [
+          70000,
+          120000
+        ]
+      ],
+      "computers": 1
+    },
+    "id-card-exotic-2": {
+      "scene": "Bank",
+      "usb": null,
+      "safes": 0,
+      "cabinets": null,
+      "cargo": null,
+      "guide": "rob-luti-bay-bank",
+      "requires": "drill-legendary",
+      "loot": [
+        "gold-bar-legendary"
+      ],
+      "note": "gold",
+      "computers": null
+    },
+    "drill-legendary": {
+      "scene": "Bank",
+      "usb": null,
+      "safes": 3,
+      "cabinets": null,
+      "cargo": null,
+      "guide": "rob-luti-bay-bank",
+      "estimate": 5,
+      "reported": [
+        [
+          "cargo-bank-money-bag-legendary",
+          5
+        ]
+      ],
+      "next": "id-card-exotic-2",
+      "note": "vault",
+      "loot": [
+        "gold-bar-legendary"
+      ],
+      "cash": 6,
+      "tools": [
+        "deposit-box-keys-legendary-2"
+      ],
+      "computers": null
+    }
+  },
+  "safeSeconds": 60
+}

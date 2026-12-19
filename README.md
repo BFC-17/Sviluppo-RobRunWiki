@@ -95,3 +95,8 @@ I progressi verificati, gli interventi aperti e il metodo di calcolo delle perce
 Eseguire `npm.cmd run test:christmas` per controllare la pagina dedicata e le schede in italiano, inglese e russo con Chromium. Gli screenshot di prova si trovano nella cartella temporanea rob-run-christmas-qa. Le conferme del client precedente sono archiviate in qa-bfc/steam-27322087.json. Il controllo dei nuovi nomi, testi, azioni e sprite richiede la build Steam 27506826. Usare `node scripts/audit-stats.mjs --check` per controllare il registro locale.
 
 Per riprodurre il confronto in `qa-christmas/comparison.json` eseguire `node scripts/christmas-diff.mjs` dalla radice con lo storico Git locale disponibile. Il comando legge il riferimento 49a710d e genera soltanto il confronto. Vedere il [report natalizio](CHRISTMAS-REPORT.md).
+
+
+## Raid Calculator
+
+Aprire `#/raid` dagli strumenti oppure una scheda di accesso e scegliere la guida al raid. Il [report](RAID-REPORT.md) elenca copertura, fonti e limiti. Eseguire `npm.cmd run test:raid` per il controllo in Chromium delle tre lingue. Le catture finiscono nella cartella temporanea `rob-run-raid-qa`. Con il client installato usare `node scripts/verify-raid.mjs "<percorso a StandaloneWindows64>"` per confrontare la scena city.

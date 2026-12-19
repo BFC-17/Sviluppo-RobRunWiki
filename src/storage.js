@@ -1,3 +1,4 @@
+import {normalizeRaid} from './raid-model.js';
 import {titles} from './catalog.js';
 import {detect,languages} from './i18n.js';
 import {shipmentGraph,normalizePlan} from './shipments-model.js';
@@ -56,6 +57,7 @@ export function normalize(raw,db){
  for(const [key,v] of entries(raw.forms)){
    if(!object(v))continue;
    const f=s.forms[key]=['plants','production'].includes(key)?configuration(v,db):formFields(v);
+   if(key==='raid'&&db.raid)s.forms.raid=normalizeRaid(db,f);
    if(key==='map'){
      if(f.decorations!==true)delete f.decorations;
      if(!text(f.q))delete f.q;

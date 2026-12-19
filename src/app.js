@@ -1,3 +1,4 @@
+import {raidPage,roomGuide,mountRaid} from './raid.js';
 import {holidayPage,holidayNote,holidayRecord} from './christmas.js';
 import {count,t as translate} from './i18n.js';
 import {settings,resetDomain} from './settings.js';
@@ -118,6 +119,7 @@ function render(){
  else if(page.startsWith('confronta-'))body=comparison(page==='confronta-armature');
  else if(page==='confronta')body=comparator();
  else if(page==='notoriety')body=notoriety();
+ else if(page==='raid')body=raidPage();
  else if(page==='calcolatore')body=cargoTool();
  else if(page==='plants'||page==='production')body=activity(page);
  else if(page==='timers')body=timerList();
@@ -126,12 +128,13 @@ function render(){
  else if(page==='favorites')body=favorites();
  else if(Object.hasOwn(titles,page))body=catalog(page,page==='items'?db.items:db.all.filter(r=>group(r)===page));
  else body=heading('Pagina non trovata')+'<a href="#/">Torna alla panoramica</a>';
- if(record)body+=holidayRecord(record);
+ if(record)body+=holidayRecord(record)+roomGuide(record);
  if(['economia','shipments'].includes(page))body+=holidayNote('payment');
  if(page==='items')body+=holidayNote('raid');
  if(page==='vehicles')body+=holidayNote('cars');
  main.innerHTML=crumb(record?[[active,titles[active]],record.name]:[titles[page]||'Scheda'])+body;
  attachStar(page,record,path);
+ if(page==='raid'||record)mountRaid(render,record);
  if(page==='christmas'&&path[1]){
    const target=Array.from(main.querySelectorAll('[data-holiday]')).find(el=>el.dataset.holiday===path[1]);
    if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}

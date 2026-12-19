@@ -66,3 +66,26 @@ if(file===current){
  assert.deepEqual(decorations,get('christmas').decorations);
  console.log(decorations.length,'decorazioni in posizione nella scena city');
 }
+
+function objectName(data){
+ const offset=data.readUInt32LE(0)*12+8;
+ return data.toString('utf8',offset+4,offset+4+data.readUInt32LE(offset));
+}
+export function cityObjects(pattern){
+ const result=[];
+ for(const {data,type} of scene){
+   if(type!==1)continue;
+   const name=objectName(data);
+   if(!pattern.test(name))continue;
+   const transform=point(data,8);
+   let root=name;
+   for(let node=transform;node;){
+     const d=node.data;
+     root=objectName(point(d,4).data);
+     node=point(d,60+d.readUInt32LE(52)*12);
+   }
+   result.push({name,transform,root});
+ }
+ return result;
+}
+export const scenePoint=o=>position(o.transform);

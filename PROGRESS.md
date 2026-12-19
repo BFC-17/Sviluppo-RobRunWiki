@@ -1,3 +1,61 @@
+# Raid Calculator e Room Raid Guide
+
+### Raid · 2026-12-19 15:23:41 Europe/Rome · 100%
+
+Dati e fonti 100% ██████████ · Raid Calculator 100% ██████████ · Guide e trasporto 100% ██████████ · Integrazione e lingue 100% ██████████ · Test e report 100% ██████████
+
+Completati sviluppo e verifiche previste per il goal Raid. test:visual superato su 120 combinazioni di pagina, lingua e dimensione. Report e 6 screenshot disponibili. Verifiche server residue in MISSING_DATA.md e RAID-REPORT.md. Nessuna modifica pubblicata.
+
+Prossima operazione — Alla prossima build ripetere node scripts/verify-raid.mjs con il percorso StandaloneWindows64 e confrontare le quantità segnalate nei punti aperti.
+
+### Raid · 2026-12-19 15:22:48 Europe/Rome · 98%
+
+Dati e fonti 100% ██████████ · Raid Calculator 100% ██████████ · Guide e trasporto 100% ██████████ · Integrazione e lingue 100% ██████████ · Test e report 90% █████████░
+
+Aggiunti RAID-REPORT.md, sei screenshot in qa-raid e aggiornamenti a README, SOURCES, ECONOMY, MISSING_DATA e CHANGELOG. npm.cmd run test:all superato. Test raid ripetuto con verifica dei 20 pulsanti di accesso, svuotamento e limite fusibili in Chromium. Passano 92 test, typecheck 8/8, lint, images:report e build locale di 713 file. Restano ignote le probabilità lato server e le posizioni puntuali contestate, registrate in MISSING_DATA.md.
+
+Prossima operazione — Controllare l’esito di npm.cmd run test:visual e ultimare il report QA, git diff --check e git status.
+
+### Raid · 2026-12-19 15:19:57 Europe/Rome · 94%
+
+Dati e fonti 100% ██████████ · Raid Calculator 100% ██████████ · Guide e trasporto 95% █████████░ · Integrazione e lingue 100% ██████████ · Test e report 75% ███████░░░
+
+src/raid.js e assets/raid.css aggiungono scorciatoie nelle schede. data/raid.json e scripts/verify-raid.mjs distinguono computer e punti. Confermati 17 computer, 6 edifici con punti contanti, 8 posizioni Cargo. Test indipendente sui minimi per soglie 1–50 superato. Ispezionate le schermate desktop e mobile delle tre lingue. Dati di bottino non quantificabili segnalati in pagina.
+
+Prossima operazione — Aggiornare le fonti e il report. Verificare esito di npm.cmd run test:all e build finale.
+
+### Raid · 2026-12-19 15:16:18 Europe/Rome · 90%
+
+Dati e fonti 100% ██████████ · Raid Calculator 95% █████████░ · Guide e trasporto 95% █████████░ · Integrazione e lingue 95% █████████░ · Test e report 65% ██████░░░░
+
+Confermata la persistenza di 27 fusibili Epic nella Small House dopo il riavvio di Chromium (96 punti). Escluse ora anche le simulazioni di Mansion dopo il controllo ROB RUN Database. 14 scelte attive su 16 record. Le tre casseforti della polizia sono indicate per l’edificio a causa di indicazioni discordanti. Il nuovo riferimento Git esterno è b8f2cfd su features/BFC. tests/sessions.mjs supera la prova isolata.
+
+Prossima operazione — Verificare i test completi, le combinazioni contro enumerazione indipendente, il costo delle flotte e i controlli grafici. Documentare esiti e dati non disponibili.
+
+### Raid · 2026-12-19 15:14:19 Europe/Rome · 85%
+
+Dati e fonti 98% █████████░ · Raid Calculator 92% █████████░ · Guide e trasporto 90% █████████░ · Integrazione e lingue 90% █████████░ · Test e report 55% █████░░░░░
+
+Prima verifica Chromium su 180 visualizzazioni e 27 voci di navigazione superata. Corretto il titolo iniziale di PROGRESS.md dopo test:browser. Scena verificata con otto posizioni Cargo e sei edifici con punti contanti. Nuovi riscontri su Growing Bushes, armeria e banca. Aggiunti pulsanti di navigazione e svuotamento, proposta per dimensione del convoglio.
+
+Prossima operazione — Rieseguire test:all dopo la correzione del titolo, verificare le schermate e documentare le fonti.
+
+### Raid · 2026-12-19 15:10:54 Europe/Rome · 76%
+
+Dati e fonti 95% █████████░ · Raid Calculator 85% ████████░░ · Guide e trasporto 80% ████████░░ · Integrazione e lingue 85% ████████░░ · Test e report 35% ███░░░░░░░
+
+Aggiunti src/raid.js, assets/raid.css, integrazione in app.js, index.html e tre YAML. Conteggio navigazione nei test aggiornato a 27. I 90 test unitari passano, compresi slot, strutture, pannelli indipendenti, trasporto e chiavi. In corso test:all.
+
+Prossima operazione — Verificare il percorso utente con tests/raid-browser.mjs su tre lingue e tre larghezze. Controllare console e screenshot.
+
+### Raid · 2026-12-19 15:07:30 Europe/Rome · 44%
+
+Dati e fonti 95% █████████░ · Raid Calculator 50% █████░░░░░ · Guide e trasporto 45% ████░░░░░░ · Integrazione e lingue 10% █░░░░░░░░░ · Test e report 20% ██░░░░░░░░
+
+data/raid.json e src/raid-model.js, 16 strutture censite di cui 15 configurabili e 1 tecnica esclusa. 19 chiavi e accesso Drill. Integrazione catalogo, navigazione, storage e preferiti predisposta. Quattro test modello superati. scripts/verify-raid.mjs verifica i 17 computer e quattro edifici con punto contanti, correggendo il doppio abbinamento dei terminali di Gas Station.
+
+Prossima operazione — Integrare src/raid.js, CSS e YAML. Verificare in Chromium tutte le schede e la persistenza.
+
 ### Raid · 2026-12-19 15:03:43 Europe/Rome · 15%
 
 Dati e fonti 75% ███████░░░ · Raid Calculator 0% ░░░░░░░░░░ · Guide e trasporto 0% ░░░░░░░░░░ · Integrazione e lingue 0% ░░░░░░░░░░ · Test e report 0% ░░░░░░░░░░

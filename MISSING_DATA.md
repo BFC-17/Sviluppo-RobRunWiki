@@ -103,3 +103,8 @@ Il punto interrogativo nella checklist distingue un limite delle prove da un’a
 | 12.2, 12.15–16 | PARZIALMENTE COMPLETATA. Quattro effetti del client. Restano da verificare posizioni di ulteriori zone, mitigazione, immunità, costruzione e manutenzione. |
 | 13.3 | DA VERIFICARE nel client o con cattura in partita. Ricetta e durata sono riscontri secondari. Il ritorno dello scambio e l’aumento del tempo sono ufficiali. |
 | 14.6, 15.4–5, 15.7 | PARZIALMENTE COMPLETATA. Mancano durata esatta del blocco, casistiche della confisca, algoritmo dei valori, eventuale soglia ed eccezioni. Il messaggio sul rilascio a terra e la regola di distruzione non provano gli stessi controlli per ogni azione. |
+
+
+## Raid · 19 dicembre 2026
+
+Restano aperte le distribuzioni del loot lato server, il totale Cargo di Cottage 05, Strip Club, Gallery, primo accesso alla polizia e caveau interno e le quantità esatte di Cottage 03 e banca. Per la polizia va verificata la posizione delle tre casseforti. Mancano conferme in partita di installabilità per Mansion e Crypto Farm e di un pannello per Car Lift, Helipad e Farm Fence. Consultare il [registro per stanza](RAID-REPORT.md) prima di rinnovare le conferme.

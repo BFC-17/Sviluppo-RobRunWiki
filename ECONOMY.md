@@ -80,3 +80,8 @@ Per acquisti e Connections la scelta fra contanti, conto e pagamento misto non i
 Il 18 dicembre 2026 si aggiungono Barbed Wire ed Electrified Barbed Wire. La ricerca costa rispettivamente 60.000 e 180.000, per un totale di 240.000. Le offerte del Black Market di 40.000 e 80.000 sono acquisti separati. Fonte secondaria in SOURCES.md.
 
 I tre New Year’s Gift valgono 40.000 (dorato) e 25.000 (verde o blu) a Notoriety 1. Valuable Cargo Exotic vale 400.000 e il sequestro 100.000. Il confronto usa i cinque moltiplicatori Smuggler di rules.json, lasciando separato il sequestro. I 30 minuti di apertura sono la durata prima degli attrezzi. I valori di inventario dei regali sono di listino. I ricavi al Fence sono documentati per ID, senza dedurli automaticamente dal listino. Le casse Uncommon valgono 6.250 al sequestro, quella Epic 10.000. Per Grenade Launcher Shell il listino aggiornato è 500.000 e il ricavo a Notoriety 1 è 200.000.
+
+
+## Pianificazione dei raid
+
+Il costo opportunità dei Decoder somma la rivendita al Fence calcolata per ciascun pezzo alla Notoriety attuale. Serve a confrontare il ricavo sacrificato. I prezzi di acquisto dei Decoder restano da accertare. Per i veicoli si usa l’investimento del garage, comprensivo dei Cargo Rack installati. La ricerca è esclusa. Le configurazioni prive di un prezzo completo non ricevono il primato economico. Il numero di viaggi non moltiplica il costo di acquisto.

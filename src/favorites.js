@@ -5,6 +5,7 @@ import {t} from './i18n.js';
 import {icon} from './visuals.js';
 
 const previews={
+ raid:['decoder-epic','raid.intro'],
  plants:['grow-table-uncommon','Segui la crescita nel Grow Room e stima il valore dei sacchi per raccolto.'],
  production:['chemical-reactor-epic','Pianifica i cicli virtuali del Chemical Laboratory e il valore del Cargo prodotto.'],
  shipments:[null,'Pianifica le ricerche della base. Confronta i costi e segui i rami di sblocco di Larry.'],

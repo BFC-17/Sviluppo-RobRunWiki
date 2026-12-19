@@ -183,3 +183,10 @@ La [guida natalizia](https://robrunguide.app/en-US/news/christmas-update) e ROB 
 Il controllo della build 27506826 legge anche le tabelle complete in ordine inverso rispetto al catalogo. Confronta 513 chiavi distinte, comprese 7 tecniche, e 85 configurazioni Cargo. Le 34 casse di Collection e le quattro statue hanno schede raggruppate. Le azioni Open sono 12. Parcel è preesistente, gli altri 11 oggetti sono natalizi.
 
 La lacuna storica di Electronic Fuse Exotic è colmata. Il client risolve defense_module_4 sullo stesso sprite di defense_module_1. [ROB RUN Info](https://robrun.info/en/items/defense_module_4/) e [Rob Run Pro](https://robrun.pro/en/items/defense_module_4) documentano il bottino raro, la dimensione, i punti difesa e l’economia. Il listino non è un’offerta. La variante è precedente alla patch, senza nuovo sblocco Shipments.
+
+
+## Raid · client 27506826 del 19 dicembre 2026
+
+Le posizioni USB, Cargo e contanti sono confrontate con la scena city tramite `scripts/verify-raid.mjs`. Le descrizioni del client, i suggerimenti da loading_tip_pro_57 a loading_tip_pro_61 e gli effetti dei moduli distinguono pannelli e consumabili. Per basi, capienze e bonus si vedano [Wikily](https://wikily.gg/rob-run/base-defense), [Companion](https://robruncompanion.com/raid-calculator/), [Base Building](https://robrunmap.wiki/systems/base-building/) e [ROB RUN Database](https://robrundb.com/coming-soon).
+
+Le quantità nelle stanze derivano dalle [guide per chiave](https://pro-robrun.ru/en/guides/keys/), con slug per variante in `data/raid.json`. Altri riscontri riguardano [USB](https://pro-robrun.ru/en/guides/usb-hacking-tool/), [punti e denaro](https://robrunstatus.com/guides/keys), [armadietti](https://robrunwiki.com/en/guides/keys/), [Growing Bushes](https://robrun.pro/en/guides/ref-bushes) e [mappa](https://robrunstatus.com/map). Il [report raid](RAID-REPORT.md) distingue collocazioni e probabilità.

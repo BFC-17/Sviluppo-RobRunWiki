@@ -44,9 +44,13 @@ try{
  await e('(()=>{const n=document.querySelector("[data-field=minutes]");n.value="0.03";n.dispatchEvent(new Event("change",{bubbles:true}));document.querySelector("[data-start=manual]").click()})()');
  const until=await e('document.querySelectorAll("time")[1].dataset.until');
  assert.ok(Number(until)>Date.now());
+ await e('location.hash="/raid"');await wait('!!document.querySelector("[data-requirement]")');
+ await e(`(()=>{const s=document.querySelector('[data-r="slot0"]');s.value='small-house-epic';s.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('[data-act="fill-0-electronic-fuse-epic"]').click()})()`);
  await delay(400);chrome=await chrome.restart();
  await delay(Math.max(0,Number(until)-Date.now()+80));
- await open('timers');
+ await open('raid');
+ assert.equal(await e('document.querySelector("[data-requirement]").textContent'),'96');
+ await e('location.hash="/timers"');await wait('!!document.querySelector("time")');
  assert.equal(await e('document.querySelectorAll("time")[1].textContent'),'Completato');
  assert.equal(await e('document.documentElement.lang'),'it');
  assert.equal(await e('document.querySelector("time").dataset.paused'),left);

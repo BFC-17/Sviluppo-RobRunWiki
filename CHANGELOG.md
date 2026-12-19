@@ -144,3 +144,8 @@ Mappa di Looty Bay con livello opzionale di 64 decorazioni, accessibile dai cinq
 Confermati ricavi e dimensioni dei 13 oggetti, premi di sequestro dei tre carichi regalo, compatibilità dei tre tipi di recinzione e rivalutazione di Grenade Launcher Shell.
 
 Recuperata la scheda storica di Electronic Fuse Exotic e verificata l’apertura di Parcel. Confronto bidirezionale di 513 chiavi inventario e 85 configurazioni Cargo.
+
+
+## 19 dicembre 2026 · Raid
+
+Aggiunti Raid Calculator, filtri Decoder, preferiti, ripristino e salvataggio del plot. Le schede di 19 chiavi e del Drill includono strumenti, bottino, slot e veicoli per squadre di uno, due o tre giocatori. Aggiunti test di calcolo, controlli scena e prove Chromium in tre lingue. Vedi il [report](RAID-REPORT.md).

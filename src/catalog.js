@@ -1,6 +1,6 @@
 import {t} from './i18n.js';
 import {barterIndex} from './barter-model.js';
-const tableNames=['christmas','items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
+const tableNames=['raid','christmas','items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
 function recordSources(r){
   if(r.kind==='set')return ['sets','cargo','payout','levels'];
   if(r.kind==='place')return ['places','city'];
@@ -91,7 +91,7 @@ export async function database(){
 export const sections=[
   ['Esplora',[['home','⌂','Panoramica'],['christmas','','Christmas Update'],['economia','↗','Economy Dashboard'],['mappa','⌖','Mappa e luoghi']]],
   ['Database',[['items','▦','Oggetti'],['collections','▤','Collection'],['cargo','▣','Cargo'],['shipments','','Shipments'],['tables','⊞','Tavoli e postazioni'],['vehicles','◇','Veicoli'],['upgrades','⇧','Potenziamenti'],['weapons','⊕','Armi'],['armor','⬡','Armature'],['equipment','▥','Dotazioni'],['plants','♧','Coltivazione'],['production','◈','Laboratorio']]],
-  ['Strumenti',[['notoriety','◒','Notoriety'],['calcolatore','∑','Cargo Calculator'],['confronta','⇄','Comparatori'],['confronta-armi','','Confronta armi'],['confronta-armature','','Confronta armature'],['confronta-veicoli','','Compare Vehicles'],['timers','◷','Timer'],['favorites','☆','Preferiti'],['settings','⚙','Impostazioni'],['fonti','≡','Fonti e crediti']]]
+  ['Strumenti',[['notoriety','◒','Notoriety'],['calcolatore','∑','Cargo Calculator'],['raid','','Raid Calculator'],['confronta','⇄','Comparatori'],['confronta-armi','','Confronta armi'],['confronta-armature','','Confronta armature'],['confronta-veicoli','','Compare Vehicles'],['timers','◷','Timer'],['favorites','☆','Preferiti'],['settings','⚙','Impostazioni'],['fonti','≡','Fonti e crediti']]]
 ];
 export const titles=Object.fromEntries(sections.flatMap(s=>s[1].map(([id,,name])=>[id,name])));
 export function group(r){

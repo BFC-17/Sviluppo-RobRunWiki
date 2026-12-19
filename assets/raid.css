@@ -1,0 +1,48 @@
+.raid{container-type:inline-size;overflow-wrap:anywhere;--raid-border:#324459;margin-block:18px;font-variant-numeric:tabular-nums}
+.raid :is(.panel,.raid-controls>*,.raid-line>*,.raid-car>*,.raid-fuse>div){min-width:0}
+.raid :is(h2,h3){margin:0 0 14px}
+.raid h3:not(:first-child){margin-top:24px;border-top:1px solid var(--raid-border);padding-top:16px}
+.raid :is(.object-link,button,input,select){max-width:100%}
+.raid-results,.raid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:16px;align-items:start}
+.raid-results{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr)}
+.raid .panel{padding:18px;margin:0}
+.raid .raid-total,.raid-demand{border:1px solid #35665e;background:linear-gradient(125deg,#183b39,#142236 90%)}
+.raid-total output{display:block;color:var(--mint);font-size:clamp(38px,6cqw,65px);font-weight:850;line-height:1.1}
+.raid-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block:12px}
+.raid-metrics strong,.raid small{display:block}
+.raid-metrics strong,.raid-line>strong,.raid-fuse b{color:var(--mint)}
+.raid-metrics strong{font-size:19px}
+.raid-controls,.raid-line,.raid-links,.raid-combo summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.raid-line,.raid-combo summary{justify-content:space-between}
+.raid-line{padding:9px 0;border-bottom:1px solid var(--raid-border);font-size:14px}
+.raid-links{margin-block:8px;gap:8px 12px}
+.raid-controls{margin:10px 0;align-items:end}
+.raid-controls label,.raid-structure label{display:grid;gap:6px;flex:1 1 124px;color:#c2d4e5;font-size:13px;font-weight:650}
+.raid-controls label:has(input[type=checkbox]){display:flex;align-items:center;align-self:center;flex-basis:210px}
+.raid-controls input[type=checkbox]{width:19px;height:19px;accent-color:var(--mint)}
+.raid-controls button[aria-pressed=true]{background:#b4ed64;color:#112220}
+.raid-controls :is(select,input),.raid-structure select{width:100%;min-width:0}
+.raid-structure progress{width:100%;height:8px;accent-color:var(--mint)}
+.raid-structure .danger{margin-top:12px}
+.raid-fuse{display:grid;grid-template-columns:minmax(0,1fr) 64px 46px auto;align-items:center;gap:8px;border-bottom:1px solid var(--raid-border);padding-block:10px}
+.raid-fuse input{min-width:0;width:100%;padding:7px}
+.raid-fuse button{padding:7px}
+.raid-scroll{max-height:430px;overflow:auto;scrollbar-gutter:stable}
+.raid details{border:1px solid var(--raid-border);border-radius:10px;margin:8px 0;background:#101b29;padding:12px}
+.raid summary{color:#dbe9f5;cursor:pointer;font-weight:700}
+.raid-combo summary:before{content:'+';color:var(--mint)}
+.raid-combo[open] summary:before{content:'−'}
+.raid-combo summary span:first-child{margin-right:auto}
+.raid-chip{display:inline-block;font-size:12px;line-height:1.35;border:1px solid #42665a;color:#a6f1c8;background:#16332f;border-radius:6px;padding:3px 7px;margin:2px}
+.raid-steps{margin-top:12px}
+.raid .muted,.raid small{font-size:13px;line-height:1.5;color:#b9c9dd}
+.raid-demand{padding:12px;border-radius:10px;margin:14px 0}
+.raid-fleet{margin-top:14px;padding:12px;background:#101b29;border-radius:10px;border:1px solid var(--raid-border)}
+.raid-car{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 0;border-bottom:1px solid var(--raid-border)}
+.raid .object-link b{color:#fff;padding-inline:4px}
+.raid .object-link{white-space:normal}
+@container(max-width:850px){.raid-results,.raid-grid{grid-template-columns:minmax(0,1fr)}.raid-scroll{max-height:350px}}
+@container(max-width:460px){.raid .panel,.raid .raid-fleet,.raid details{padding:11px}.raid-fuse{grid-template-columns:1fr 55px auto}.raid-fuse>div{grid-column:1/-1}.raid-car{grid-template-columns:1fr}.raid-controls button{flex-grow:1}.raid-links{gap:6px}.raid .raid-line{font-size:13px}.raid .object-name{white-space:normal}}
+
+.raid .raid-combo summary:before{content:"▸"}.raid .raid-combo[open] summary:before{content:"▾"}.raid-results,.raid-grid{scroll-margin-top:100px}
+.raid-jump{margin:8px 0}.raid-room{scroll-margin-top:100px}
