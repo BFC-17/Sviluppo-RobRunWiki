@@ -10,7 +10,9 @@ function adjacent(a, b) {
 }
 
 export function districtCells(district) {
-  const buildings = Object.entries(district.buildings);
+  const buildings = Array.isArray(district.buildings)
+    ? district.buildings.map(({name,grid})=>[name,grid])
+    : Object.entries(district.buildings);
   const settlements = district.settlements.map((grid, index) => ({
     number: index + 1,
     grid,

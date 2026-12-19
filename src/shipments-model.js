@@ -3,7 +3,7 @@ export function shipmentGraph(nodes){
   const graph=new Map();
   for(const node of nodes){
     if(!node.id||graph.has(node.id)||!Object.hasOwn(categories,node.category)||
-       ![node.cost,node.tier,node.jail].every(n=>Number.isSafeInteger(n)&&n>=0)||node.tier>3||
+       ![node.cost,node.tier,...(node.jail===null?[]:[node.jail])].every(n=>Number.isSafeInteger(n)&&n>=0)||node.tier>3||
        typeof node.available!=='boolean')throw Error('Nodo Shipment non valido · '+node.id);
     graph.set(node.id,{...node,children:[]});
   }
@@ -19,7 +19,7 @@ export function shipmentGraph(nodes){
     node.path=[...(parent?.path||[]),id];
     node.total=(parent?.total||0)+node.cost;
     node.requiredTier=Math.max(node.tier,parent?.requiredTier||0);
-    node.requiredJail=Math.max(node.jail,parent?.requiredJail||0);
+    node.requiredJail=Math.max(node.jail??0,parent?.requiredJail||0);
     node.enabled=node.available&&(!parent||parent.enabled);
     visiting.delete(id);
     return node;
@@ -62,7 +62,7 @@ export function computePlan(graph,input){
     result.cost+=n.cost;sub.cost+=n.cost;sub.count++;
     if(owned.has(id))result.done++;
     else {result.left+=n.cost;sub.left+=n.cost}
-    result.tier=Math.max(result.tier,n.tier);result.jail=Math.max(result.jail,n.jail);
+    result.tier=Math.max(result.tier,n.tier);result.jail=Math.max(result.jail,n.jail??0);
   }
   result.progress=ids.size?100*result.done/ids.size:0;
   return result;
@@ -70,7 +70,7 @@ export function computePlan(graph,input){
 export function availability(node,plan){
   if(!node.enabled)return 'suspended';
   if(plan.owned.has(node.id))return 'unlocked';
-  return (!node.parent||plan.owned.has(node.parent))&&node.tier<=plan.state.tier&&node.jail<=plan.state.jail?'ready':'locked';
+  return (!node.parent||plan.owned.has(node.parent))&&node.tier<=plan.state.tier&&(node.jail===null||node.jail<=plan.state.jail)?'ready':'locked';
 }
 // Coordinate di griglia fisse. Cambiare filtro ritaglia il piano, senza spostare i rami.
 export function layout(graph,ids,spec){

@@ -4,9 +4,10 @@ import {db,byId,state,save,notify,form,fmt,field,metrics,pct,table,cell,cash,lin
 import {typesIT} from './catalog.js';
 import {icon} from './visuals.js';
 import {districtCells} from './settlements.js';
-import {useMarker,matchingLayouts,clamp,destination,fold,filtered,lengthOf,mapAreas,mapLink,names,readView,shareView,unproject} from './map-model.js';
+import {useMarker,matchingLayouts,clamp,destination,fold,filtered,lengthOf,mapAreas,mapLink,names,readView,shareView,project,unproject} from './map-model.js';
 
-const areas=mapAreas(db);
+const standard=mapAreas(db),alternative=mapAreas(db,'v1');
+let areas=standard;
 const useIndex=new Map(areas.flatMap(area=>area.points.flatMap(point=>point.uses.map(use=>[use.id,{area,point:useMarker(area,point,use.id)}]))));
 export function keyMap(item){
  const destination=useIndex.get(item.id);
@@ -37,10 +38,18 @@ const colors={Heists:'#ff9582',Shops:'#80eafa',Sell:'#cee96d',Loot:'#fbd465',Exi
 const goMap=(id,pin='')=>'<a class="btn" href="'+mapLink(id,pin)+'" data-area="'+id+'">'+names[id]+' ↗</a>';
 const findArea=f=>areas.find(a=>a.id===f.map)||areas.find(a=>a.id==='city');
 const txt=l=>({Districts:'Distretti',Shops:'Negozi',Heists:'Rapine',Services:'Servizi',Sell:'Vendita',Transport:'Parcheggi',Exits:'Uscite',Hangars:'Hangar','Settlement services':'Servizi locali',Destinations:'Destinazioni',Buildings:'Edifici',Settlement:'Insediamenti','Land plots':'Lotti'})[l]||typesIT[l]||l;
-const world=areas.find(a=>a.id==='world');
+let world=areas.find(a=>a.id==='world');
+const alternate=()=>areas===alternative;
+const districts=()=>alternate()?db.settlements.alternate:db.settlements.districts;
+const scope=id=>alternate()?'v1-'+id:id;
+const realm=()=>alternate()?'v1':undefined;
+function chooseLayout(value){
+ areas=value==='v1'?alternative:standard;
+ world=areas.find(a=>a.id==='world');
+}
 let dispose;
 // Un riscontro riguarda un singolo insediamento della partita del lettore.
-const observationKey=id=>'observed-plots-'+id;
+const observationKey=id=>'observed-plots-'+scope(id);
 function observed(id){
  const value=state.choices[observationKey(id)];
  return areas.find(a=>a.id===value?.map)?.plotSets?.[value?.plotSet-1]&&Number.isInteger(value.plotSet)?value:null;
@@ -49,7 +58,7 @@ function savedLayout(id){
  const entry=observed(id);
  if(!entry)return '';
  const {map,plotSet,comment,day}=entry;
- return '<p class="observed-layout"><a class="btn" data-observed href="'+shareView({map,plotSet,origin:id})+'">Apri layout '+(map==='settlement'?'A · gruppo '+plotSet:'B · fisso')+' ↗</a><small>Osservazione personale · '+esc(day)+' <span translate="no">'+esc(comment)+'</span></small></p>';
+ return '<p class="observed-layout"><a class="btn" data-observed href="'+shareView({map,plotSet,origin:id,realm:realm()})+'">Apri layout '+(map==='settlement'?'A · gruppo '+plotSet:'B · fisso')+' ↗</a><small>Osservazione personale · '+esc(day)+' <span translate="no">'+esc(comment)+'</span></small></p>';
 }
 function plotTools(context){
  const id=context?.number?context.id:null;
@@ -64,35 +73,42 @@ function plotTools(context){
 }
 function settlementView(district) {
   const {settlements, places, columns} = districtCells(district);
-  const settings = form(district.id);
-  const filter = settings.near || '';
+  const settings = form(scope(district.id));
+  const filter = places.some(p=>p.name===settings.near)?settings.near:'';
   const matches = settlements.filter(s => !filter || s.near.includes(filter));
   const selected = matches.find(s => s.number === Number(settings.number)) || matches[0];
   const position = cell => 'style="grid-column:'+cell.col+' / span 2;grid-row:'+cell.row+'"';
   const buttons = settlements.map(cell => {
     const active = selected === cell;
     const title = district.name+' #'+cell.number+' · '+(cell.near.join(', ') || 'Nessun edificio adiacente');
-    return '<button class="plot" '+position(cell)+' data-district="'+district.id+'" data-number="'+cell.number+
+    return '<button class="plot" '+position(cell)+' data-district="'+scope(district.id)+'" data-number="'+cell.number+
       '" aria-pressed="'+active+'" title="'+esc(title)+'" aria-label="'+esc(title)+'"'+
       (matches.includes(cell)?'':' disabled')+'>'+cell.number+'</button>';
   });
   const landmarks = places.map((cell, index) =>
-    '<button class="landmark" '+position(cell)+' data-district="'+district.id+'" data-near="'+esc(cell.name)+
+    '<button class="landmark" '+position(cell)+' data-district="'+scope(district.id)+'" data-near="'+esc(cell.name)+
     '" aria-label="'+esc(cell.name)+'" title="'+esc(cell.name)+'" aria-pressed="'+(cell.name===filter)+'">'+String.fromCharCode(65+index)+'</button>');
   const options = [['','Tutti'], ...places.map((cell,index)=>[cell.name,String.fromCharCode(65+index)+' · '+cell.name])];
   const links = [];
   if(selected.near.includes('Laboratory'))links.push('<a class="btn" href="#/production">Laboratorio</a>');
   if(selected.near.includes('Reservoir'))links.push('<a class="btn" href="#/plants">Coltivazione</a>');
   return section('Insediamenti di '+district.name)+
-    '<div class="fields">'+field(district.id,'near','Edificio adiacente',filter,{options})+
-    field(district.id,'number','Insediamento',selected.number,{options:matches.map(s=>[s.number,'#'+s.number])})+'</div>'+
+    '<div class="fields">'+field(scope(district.id),'near','Edificio adiacente',filter,{options})+
+    field(scope(district.id),'number','Insediamento',selected.number,{options:matches.map(s=>[s.number,'#'+s.number])})+'</div>'+
     '<div class="district-layout"><div class="district-grid" style="--columns:'+columns+'">'+buttons.join('')+landmarks.join('')+'</div>'+
     '<div class="district-info"><h3>'+esc(district.name)+' #'+selected.number+'</h3>'+
     '<p class="muted">Griglia X '+selected.grid[0]+' / Y '+selected.grid[1]+' · '+matches.length+' di '+settlements.length+' insediamenti</p>'+
     '<p>Edifici adiacenti · '+(selected.near.map(esc).join(', ') || 'Nessuno')+'</p>'+links.join(' ')+
     savedLayout(district.id+'-'+selected.number)+
     '<p><button data-locate="'+district.id+'-'+selected.number+'">Centra sulla World Map</button></p><p>Seleziona una lettera per filtrare gli insediamenti adiacenti a un edificio. Selezionala di nuovo per mostrare tutti i numeri.</p>'+
-    '<p class="source">Coordinate · Client Steam '+esc(db.settlements.steamBuild)+' · 12/12/2026. Gli effetti di Arms Factory, Black Market e Bunker richiedono conferma.</p></div></div>';
+    '<p class="source">Coordinate · Client Steam '+esc(db.settlements.steamBuild)+' · 18/12/2026. Gli effetti di Arms Factory, Black Market e Bunker richiedono conferma.</p></div></div>';
+}
+function seasonalOverlay(area){
+ if(area.id!=='city')return '';
+ return '<div class="geo-decorations" aria-hidden="true">'+db.christmas.decorations.map(([,x,z])=>{
+   const [u,v]=project(area.bounds,[x,z]);
+   return '<i style="left:'+u*100+'%;top:'+v*100+'%"></i>';
+ }).join('')+'</div>';
 }
 function pinDetail(map,p){
  const buildings=p.buildings;
@@ -100,6 +116,7 @@ function pinDetail(map,p){
  const offers=vendor?[...db.items,...db.cargo].flatMap(r=>(r.offers||[]).filter(o=>o.vendorId===vendor.id).map(o=>[cell(r.name,link(r)),cell(r.rarity),cash(o.price)])):[];
  const district=db.districts.districts.find(d=>map.id==='world'&&(d.name===p.name||db.settlements.districts.find(c=>c.id===p.district)?.name===d.name));
  let body='<h3>'+esc(p.name)+'</h3><span class="muted">'+esc(txt(p.layer))+' · X '+fmt(p.position[0])+' / Z '+fmt(p.position[1])+'</span>';
+ if(['poi-krankenhaus','poi-polizeiwache','poi-grand-hotel','poi-kunstgalerie','poi-looty-bay-bank'].includes(p.id))body+='<p><a class="link" href="#/christmas/decor">'+esc(t('holiday.decor'))+' ↗</a></p>';
  if(p.uses.length)body+='<div class="key-uses"><strong>'+(map.id==='lair'?'Scambi con oggetti completi':'Chiavi e accessi')+'</strong>'+p.uses.map(k=>'<div'+(p.use===k?' data-key-selected="'+k.id+'"':'')+'>'+link(byId.get(k.id))+'<small>'+esc(k.target)+'</small></div>').join('')+'</div>';
  if(p.id==='hub-hubbar')body+='<details><summary>Barter · Suspicious Door ('+db.barter.length+')</summary><p>Al Motel, vicino al bancone. Porta gli strumenti completi.</p>'+tradeCards(db.barter)+'</details>';
  if(p.plot){
@@ -114,13 +131,17 @@ function pinDetail(map,p){
  if(p.layer==='Heists')body+='<p>Grand Heist. L’evento viene annunciato alla città in gioco. La probabilità di perdere il bottino è N/A.</p>';
  if(vendor?.id==='fence')body+='<p>Qui puoi vendere gli oggetti al Fence. Il ricavo usa il moltiplicatore del tuo livello di Notoriety.</p><a class="btn" href="#/notoriety">Calcola il Sell Price</a>';
  if(vendor?.id==='smuggler')body+='<p>Punto di consegna dei Cargo e delle casse Collection.</p><a class="btn" href="#/calcolatore">Calcola il viaggio</a>';
+ if(offers.length)body+='<p>'+esc(t('holiday.payInfo'))+' <a class="link" href="#/christmas/payment">'+esc(t('holiday.pay'))+' ↗</a></p>';
  if(offers.length)body+=table('map-offers',['In vendita','Rarità','Prezzo di acquisto'],offers,{pageSize:8});
  if(district){
+   const selectedDistrict=districts().find(d=>d.name===district.name);
+   const names=alternate()?selectedDistrict.buildings.map(b=>b.name):district.buildings;
    body+=metrics([['Tier',fmt(district.tier)],['Insediamenti',fmt(db.districts.settlementsPerDistrict)],['Bonus vendita contrabbando nel distretto',pct(db.districts.contrabandBonusByTier[district.tier-1]*100)]])+
-   '<p>Edifici speciali · '+district.buildings.map(esc).join(', ')+'</p><p>Distretti collegati · '+(p.connections||[]).map(esc).join(', ')+'</p>';
-   const area=db.settlements.districts.find(d=>d.id===(p.district||p.id));
+   '<p>Edifici speciali · '+names.map(esc).join(', ')+'</p><p>Distretti collegati · '+(p.connections||[]).map(esc).join(', ')+'</p>';
+   const area=districts().find(d=>d.id===(p.district||p.id));
    body+='<p class="geo-actions">'+goMap('sectorcenter')+goMap('settlement')+goMap('settlement2')+'</p>'+
    '<p class="muted">Il server sceglie la rete stradale. Confronta le due mappe con la tua partita. La mappa standard ha 15 gruppi di lotti possibili, la seconda ne ha uno fisso. Il gruppo attivo e gli edifici personalizzati dipendono dal server.</p>';
+   if(names.includes('Abandoned Checkpoint'))body+='<p>'+esc(t('holiday.wire'))+'</p>'+link(byId.get('barbed-wire'))+' · '+link(byId.get('electrified-barbed-wire'));
    body+=settlementView(area);
  }
  return '<div class="panel" data-map-point="'+esc(p.id)+'">'+body+'</div>';
@@ -143,11 +164,11 @@ function territory(area){
 }
 export function mapView(path,changed){
  if(changed&&path[1]){
-   const restored=readView(path,areas);
+   const restored=readView(path,standard,alternative);
    if(restored){
-     state.forms.map=restored;
+     state.forms.map=restored;chooseLayout(restored.realm);
      const plot=restored.map==='world'&&world.points.find(p=>p.id===restored.pin&&p.number);
-     if(plot)state.forms[plot.district]={number:plot.number};
+     if(plot)state.forms[scope(plot.district)]={number:plot.number};
      save();
    }
    else notify('Link mappa non valido.');
@@ -198,9 +219,12 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
    const near=p?points.filter(r=>r!==p&&(!active()||!r.district)&&Math.hypot((r.u-p.u)*area.bounds[2],(r.v-p.v)*area.bounds[3])*scale()<26):[];
    $('.geo-detail').innerHTML=(near.length?'<div class="geo-actions">Punti vicini '+near.map(r=>'<button data-locate="'+r.id+'">'+esc(r.name)+'</button>').join('')+'</div>':'')+(p?pinDetail(area,p):'<p>Nessun indicatore visibile. Cambia i filtri per vedere altri luoghi.</p>');
    for(const node of el.querySelectorAll('[data-area]')){
-     if(node.dataset.area==='world')continue;
+     if(node.dataset.area==='world'){
+       if(alternate())node.href=shareView({map:'world',pin:f.origin,realm:realm()});
+       continue;
+     }
      const origin=active()?selected?.id:f.origin;
-     if(origin)node.href=mapLink(node.dataset.area)+'/from/'+origin;
+     if(origin)node.href=alternate()?shareView({map:node.dataset.area,origin,realm:realm()}):mapLink(node.dataset.area)+'/from/'+origin;
    }
  }
  function filter(center=false){
@@ -214,7 +238,7 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
      }else delete f.keyId;
    }
    f.pin=selected?.id;
-   if((f.focus||center)&&selected?.number)state.forms[selected.district]={number:selected.number};
+   if((f.focus||center)&&selected?.number)state.forms[scope(selected.district)]={number:selected.number};
    $('.geo-pick').innerHTML=field('map','pin','Punto di interesse · '+points.length,f.pin,{options:points.map(p=>[p.id,p.name])});
    $('.geo-pins').innerHTML=points.map(p=>marker(p,selected)).join('');
    for(const b of el.querySelectorAll('[data-layer]'))b.setAttribute('aria-pressed',String((!f.layer||f.layer===b.dataset.layer)&&!f.hidden?.includes(b.dataset.layer)));
@@ -222,8 +246,16 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
    delete f.focus;showDetail();persist();
  }
  const plotKey=()=>'map-plots-'+area.id+'-'+(f.origin||'all');
+ function toggleDecorations(enabled){
+   if(area.id!=='city')return;
+   if(enabled)f.decorations=true;else delete f.decorations;
+   $('.geo-decorations').hidden=!enabled;
+   $('[data-decor-note]').hidden=!enabled;
+   $('[data-geo=decor]').setAttribute('aria-pressed',String(enabled));
+ }
  function setup(){
    resize?.disconnect();pointers.clear();
+   chooseLayout(f.realm);
    area=findArea(f);f.map=area.id;onArea(area.id);
    if(area.plotSets){
      const choice=f.plotSet??state.choices[plotKey()];
@@ -239,15 +271,17 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
       ${field('map','layer','Categoria',f.layer||'',{options:[['','Tutte'],...area.layers.map(l=>[l,txt(l)])]})}
       <div class="geo-pick"></div>
     </div>
+    ${active()?'<div class="geo-plots">'+field('map','realm',t('holiday.grid'),realm()||'v0',{options:[['v0','RealmGrid v0'],['v1','RealmGrid v1']]})+'<small>'+esc(t('holiday.gridNote'))+'</small></div>':''}
     ${area.plotSets?`<div class="geo-plots">${field('map','plotSet','Lotti · layout '+(area.id==='settlement'?'A':'B'),f.plotSet,{options:[[0,'Tutte le 31 posizioni'],...area.plotSets.map((g,i)=>[i+1,area.plotSets.length===1?'10 lotti fissi':'Gruppo '+(i+1)+' · 10 lotti'])]})}
       <small>${fromDistrict?esc(context.name)+' · ':''}${area.plotSets.length>1?'Scegli il gruppo che corrisponde al tuo insediamento. La scelta è personale.':'Il layout B utilizza sempre gli stessi dieci lotti.'} Il tratteggio distingue le posizioni inutilizzate.</small></div>`:''}
     <div class="geo-actions geo-layers"><button data-geo="all">Tutti</button><button data-geo="none">Nascondi tutti</button>
     ${area.layers.map(l=>'<button data-layer="'+esc(l)+'" style="--ink:'+(colors[l]||'#dce4e7')+'">'+icon(icons[l]||'build')+esc(txt(l))+'</button>').join('')}</div>
+    ${area.id==='city'?'<div class="geo-actions"><button data-geo="decor">'+icon('christmas')+esc(t('holiday.decor'))+'</button><small data-decor-note>'+esc(t('holiday.decorLegend'))+'</small></div>':''}
     <div class="geo-stage" tabindex="0" aria-label="${area.name} · usa frecce e tasti più o meno">
      <div class="geo-layer">
       <img class="geo-base" draggable="false" alt="${area.name}" src="assets/maps/${active()?'world-preview.webp':area.id+'.png'}">
       ${active()?`<img draggable="false" class="geo-base geo-hd" alt=""><img draggable="false" class="geo-inset" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" src="assets/maps/city-region.webp" alt="">`:''}
-      ${territory(area)}<div class="geo-pins"></div>
+      ${territory(area)}<div class="geo-pins"></div>${seasonalOverlay(area)}
       <svg class="geo-trace" viewBox="0 0 ${area.bounds[2]} ${area.bounds[3]}"></svg>
      </div>
      <div class="geo-tools"><button data-geo="in" aria-label="Ingrandisci">+</button><output data-zoom-value></output><button data-geo="out" aria-label="Riduci">−</button><button data-geo="home" title="Ripristina mappa">↺</button><button data-geo="full" title="Schermo intero">⛶</button></div>
@@ -260,6 +294,7 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
       <output class="geo-distance"></output></div>
     ${area.plotSets?plotTools(context)+'<p class="muted">Le mappe mostrano i lotti di base. Edifici personalizzati e occupazione dipendono dalla partita.</p>':''}
     <div class="geo-detail" id="geo-info"></div>`;
+   toggleDecorations(f.decorations===true);
    stage=$('.geo-stage');layer=$('.geo-layer');scene=stage.getBoundingClientRect();
    cam=f.camera||home();line=[];measure=false;draw();filter();
    resize=new ResizeObserver(()=>draw());resize.observe(stage);
@@ -332,7 +367,7 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
      const raw=e.target.value,matches=matchingLayouts(areas,raw);
      $('[data-layout-results]').innerHTML=!raw.trim()?'':!matches?'Usa i numeri da 1 a 31.':
        !matches.length?'Nessun gruppo compatibile. Controlla i lotti inseriti.':
-       'Gruppi compatibili · '+matches.length+' '+matches.map(({map,plotSet})=>'<a class="btn" data-layout-match href="'+shareView({map,plotSet,origin:f.origin})+'">'+(map==='settlement'?'A · '+plotSet:'B · fisso')+'</a>').join('');
+       'Gruppi compatibili · '+matches.length+' '+matches.map(({map,plotSet})=>'<a class="btn" data-layout-match href="'+shareView({map,plotSet,origin:f.origin,realm:realm()})+'">'+(map==='settlement'?'A · '+plotSet:'B · fisso')+'</a>').join('');
      return;
    }
    if(e.target.matches('[data-geo-query]')){f.q=e.target.value;filter(!!f.q)}};
@@ -344,6 +379,11 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
      delete f.plotSet;
      Object.assign(f,{map:t.value,layer:'',q:'',hidden:[],origin,pin:t.value==='world'?origin:null,camera:null,focus:t.value==='world'&&!!origin});
      setup();
+   }else if(d.field==='realm'){
+     f.realm=t.value==='v1'?'v1':undefined;
+     delete f.origin;
+     if(!selected?.number)f.pin=selected?.district||selected?.id;
+     f.focus=true;setup();
    }else if(d.field==='plotSet'){
      state.choices[plotKey()]=f.plotSet=Number(t.value);filter();
    }else if(d.field==='layer'){f.layer=t.value;f.hidden=[];filter(true)}
@@ -376,7 +416,9 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
      notify(a==='remember'?'Layout salvato per questo insediamento.':'Osservazione rimossa.');
      return;
    }
+   if(a==='decor'){toggleDecorations(!f.decorations);persist();return}
    if(a==='all'||a==='none'){
+     if(a==='none')toggleDecorations(false);
      if(area.plotSets&&a==='all'){f.plotSet=0;delete state.choices[plotKey()];$('[data-field=plotSet]').value='0'}
      f.layer='';f.q='';f.hidden=a==='none'?[...area.layers]:[];$('[data-field=layer]').value='';$('[data-geo-query]').value='';filter()}
    if(a==='in'||a==='out')zoom(a==='in'?1.35:1/1.35);

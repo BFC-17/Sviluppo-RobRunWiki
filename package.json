@@ -19,7 +19,8 @@
     "test:images": "node scripts/check-images.mjs",
     "images:audit": "node scripts/sync-images.mjs",
     "images:report": "node scripts/image-coverage.mjs",
-    "test:all": "npm run test && npm run test:images && npm run test:revision && npm run test:expansion && npm run test:integrations && npm run test:identity && npm run test:browser && npm run test:bfc"
+    "test:christmas": "node tests/christmas.mjs && node tests/realm.mjs",
+    "test:all": "npm run test && npm run test:images && npm run test:revision && npm run test:expansion && npm run test:integrations && npm run test:identity && npm run test:browser && npm run test:bfc && npm run test:christmas"
   },
   "engines": {
     "node": ">=22"

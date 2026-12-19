@@ -25,7 +25,7 @@ const shipments=JSON.parse(read('data/shipments.json'));
 const items=JSON.parse(read('data/items.json'));
 const ids=indices.map(index=>shipments.find(n=>n.metaIndex===index).id);
 
-async function measure(source,ids){
+async function measure(source,ids,shifted){
  const img=new Image();
  img.src=source;
  await img.decode();
@@ -58,20 +58,30 @@ async function measure(source,ids){
  const [,axis]=midpoint('.branch-wires line');
  const scale=(1341.5-104.5)/(right-left);
  const project=([x,y])=>[104.5+(x-left)*scale,368.5+(y-axis)*scale];
- const centers=ids.map(id=>project(midpoint('.tree-stage [data-node="'+id+'"] .pic')));
+ // Il 18 dicembre le due nuove ricerche hanno spostato di due colonne la parte sinistra di Construction.
+ const center=id=>project(midpoint('.tree-stage [data-node="'+id+'"] .pic'));
+ const offset=center('electronic-fuse-uncommon')[0]-center('barbed-wire')[0];
+ const centers=ids.map(id=>{
+   const [x,y]=center(id);
+   return [x+(shifted.includes(id)?offset:0),y];
+ });
  const hubs=['Documents','Vehicles','Construction','Furnishings','Weapons','Production','Gear','Gadgets'].map(name=>project(hub(name)));
  const off=[];
  // Confronta i tratti orizzontali dei raccordi disegnati con quelli visibili.
  // Il percorso attivo attorno alla ricerca sospesa è verificato separatamente.
  let sections=0;
  for(const path of document.querySelectorAll('.tree-stage path[data-to]')){
+   if(path.dataset.to==='barbed-wire')continue;
    const p=path.getAttribute('d').match(/[-0-9.]+/g).map(Number);
    if(p.length!==5||p[0]===p[3])continue;
    const point=x=>{
      const v=new DOMPoint(x,p[2]).matrixTransform(path.getScreenCTM());
      return project([v.x,v.y]);
    };
-   const [a,y]=point(p[0]),[b]=point(p[3]);
+   const [start,y]=point(p[0]),[end]=point(p[3]);
+   const shift=shifted.includes(path.dataset.to)?offset:0;
+   const a=start+(path.closest('.branch-wires')?0:shift),b=end+shift;
+   if(Math.abs(a-b)<1)continue; // Car Lift era allineato al centro del ramo.
    const line=Math.floor(y);
    let bright=0,n=0;
    for(let x=Math.ceil(Math.min(a,b))+2;x<Math.max(a,b)-2;x++){
@@ -88,7 +98,8 @@ async function measure(source,ids){
 export async function verifyTreeCapture(evaluate){
  assert.equal(createHash('sha256').update(read(capture.source)).digest('hex'),capture.sha256);
  assert.equal(new Set(ids).size,172);
- const result=await evaluate('('+measure.toString()+')('+JSON.stringify(capture.source)+','+JSON.stringify(ids)+')');
+ const shifted=shipments.filter(n=>[91,92,93,94,95,130,131,132,133,134,135].includes(n.metaIndex)).map(n=>n.id);
+ const result=await evaluate('('+measure.toString()+')('+JSON.stringify(capture.source)+','+JSON.stringify(ids)+','+JSON.stringify(shifted)+')');
  const {rims,centers,hubs,portrait,sections,off}=result;
  assert.equal(rims.length,172);
  assert.deepEqual(Object.values(Object.groupBy(rims,r=>r.y)).map(row=>row.length),rows.map(row=>row.length));

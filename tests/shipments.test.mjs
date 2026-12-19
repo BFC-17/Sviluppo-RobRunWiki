@@ -4,15 +4,15 @@ import {readFileSync} from 'node:fs';
 import {shipmentGraph,layout,computePlan,importPlan,exportPlan,togglePlan,availability,categories} from '../src/shipments-model.js';
 const get=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url)));
 const nodes=get('shipments'),graph=shipmentGraph(nodes),items=get('items'),art=get('art');
-test('172 Shipments, 8 categorie, tutte le schede e tutti gli archi',()=>{
- assert.equal(graph.size,172);assert.equal(graph.size,nodes.length);
- assert.equal(nodes.reduce((t,n)=>t+n.cost,0),36182000);
+test('174 Shipments, 8 categorie, tutte le schede e tutti gli archi',()=>{
+ assert.equal(graph.size,174);assert.equal(graph.size,nodes.length);
+ assert.equal(nodes.reduce((t,n)=>t+n.cost,0),36422000);
  const active=nodes.filter(n=>n.available);
- assert.equal(active.length,171);assert.equal(active.reduce((t,n)=>t+n.cost,0),36132000);
- assert.equal(computePlan(graph,{goals:active.map(n=>n.id)}).cost,36132000);
+ assert.equal(active.length,173);assert.equal(active.reduce((t,n)=>t+n.cost,0),36372000);
+ assert.equal(computePlan(graph,{goals:active.map(n=>n.id)}).cost,36372000);
  const sources=get('image-sources');
- assert.deepEqual(nodes.map(n=>n.metaIndex).sort((a,b)=>a-b),Array.from({length:172},(_,i)=>i+1));
- assert.equal(nodes.filter(n=>!n.parent).length,30);
+ assert.deepEqual(nodes.map(n=>n.metaIndex).sort((a,b)=>a-b),Array.from({length:174},(_,i)=>i+1));
+ assert.equal(nodes.filter(n=>!n.parent).length,31);
  for(const n of graph.values()){
    assert.equal(sources.items[n.id].key,n.gameKey);
    const legacy=items.find(r=>r.id===(n.full||n.id)),item=items.find(r=>r.id===n.id);
@@ -56,8 +56,8 @@ test('import ed export sicuri, nodi non disponibili, cicli e prerequisiti mancan
 
 test('Le coordinate rimangono fisse dopo il filtro di categoria',()=>{
  const spec=get('shipment-layout'),tree=layout(graph,graph.keys(),spec);
- assert.equal(tree.cells.length,172);assert.equal(tree.starts.length,29);
- assert.equal(tree.anchors.length,8);assert.equal(tree.edges.length,142);assert.ok(tree.full);
+ assert.equal(tree.cells.length,174);assert.equal(tree.starts.length,30);
+ assert.equal(tree.anchors.length,8);assert.equal(tree.edges.length,143);assert.ok(tree.full);
  assert.deepEqual(tree.anchors.map(a=>a.name),['Documents','Vehicles','Construction','Furnishings','Weapons','Production','Gear','Gadgets']);
  for(const a of tree.anchors)assert.equal(a.x-tree.origin.x,spec.axis[a.name]/60*145);
  for(const a of tree.cells){
@@ -152,4 +152,24 @@ test('La ricerca sospesa occupa solo lo spazio del catalogo, senza diventare un 
    assert.equal(p.x-live.origin.x,x*145,n.id);
    assert.equal(p.y-live.origin.y,y*live.level,n.id);
  }
+});
+
+test('Construction · cattura 0.7.4.4084, prerequisito e costo delle due recinzioni',()=>{
+ const tree=layout(graph,graph.keys(),get('shipment-layout'));
+ const hub=tree.anchors.find(a=>a.name==='Construction');
+ const cell=id=>tree.cells.find(c=>c.id===id);
+ const first=cell('barbed-wire'),second=cell('electrified-barbed-wire');
+ assert.ok(tree.starts.some(e=>e.from===hub&&e.to===first));
+ assert.ok(tree.edges.some(e=>e.from===first&&e.to===second));
+ // Centri nella schermata del proprietario, 41,6 pixel per colonna.
+ for(const [id,x,y] of [['mesh-fence-uncommon',537,661],['trailer-uncommon',620,661],['car-lift-uncommon',745,661],['workshop-epic',786,537],['barbed-wire',870,661],['electrified-barbed-wire',870,412],['electronic-fuse-uncommon',953,661]]){
+   const c=cell(id);
+   assert.ok(Math.abs((c.x-hub.x)*41.6/145+828-x)<2,id);
+   assert.ok(Math.abs((c.y-first.y)*41.6/145+661-y)<2,id);
+ }
+ const p=computePlan(graph,{goals:[second.id]});
+ assert.deepEqual(p.order,[first.id,second.id]);
+ assert.equal(p.cost,240000);
+ assert.equal(computePlan(graph,{goals:[second.id],owned:[first.id]}).left,180000);
+ assert.deepEqual(p.order.map(id=>items.find(r=>r.id===id).rarity),['Uncommon','Epic']);
 });

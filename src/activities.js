@@ -3,10 +3,10 @@ import {stationsPanel,freezerOptions} from './stations.js';
 import {freightVehicle} from './vehicle-model.js';
 import {productionScenario} from './production-model.js';
 import {vehiclePlan} from './garage.js';
-import {db,byId,engine,state,form,fmt,field,metrics,money,pct,batchPrices,table,cell,cash,profit,link,section,source,heading,esc} from './ui.js';
+import {label,db,byId,engine,state,form,fmt,field,metrics,money,pct,batchPrices,table,cell,cash,profit,link,section,source,heading,esc} from './ui.js';
 
 import {known} from './economy.js';
-const options=rows=>rows.map(r=>[r.id,r.name+(r.rarity?' · '+r.rarity:'')]);
+const options=rows=>rows.map(r=>[r.id,r.variant?label(r):r.name+(r.rarity?' · '+r.rarity:'')]);
 export function freightPlan(cargo,f=form('freight'),level=state.level){
  const requested=byId.get(f.vehicle);
  if(f.vehicle&&!freightVehicle(requested))f={...f,capacity:null,investment:null,missingPrice:null};

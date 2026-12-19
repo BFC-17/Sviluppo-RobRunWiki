@@ -170,5 +170,7 @@
   {"id":"drm-14-mk3-legendary","category":"Weapons","parent":"drm-14-mk2-legendary","tier":3,"cost":800000,"jail":1000,"available":true,"gameKey":"drm14_m3","metaIndex":168},
   {"id":"tag-12k-mk3-legendary","category":"Weapons","parent":"tag-12k-mk2-legendary","tier":3,"cost":1600000,"jail":0,"available":true,"gameKey":"tag12k_m3","metaIndex":52},
   {"id":"ap-scalar-mk3-legendary","category":"Weapons","parent":"ap-scalar-mk2-legendary","tier":3,"cost":1600000,"jail":0,"available":true,"gameKey":"apscalar_m3","metaIndex":61},
-  {"id":"sr-reaper-mk3-legendary","category":"Weapons","parent":"sr-reaper-mk2-legendary","tier":3,"cost":1600000,"jail":0,"available":true,"gameKey":"srreaper_m3","metaIndex":70}
+  {"id":"sr-reaper-mk3-legendary","category":"Weapons","parent":"sr-reaper-mk2-legendary","tier":3,"cost":1600000,"jail":0,"available":true,"gameKey":"srreaper_m3","metaIndex":70},
+  {"id":"barbed-wire","category":"Construction","parent":null,"tier":1,"cost":60000,"jail":null,"available":true,"gameKey":"barbed_wire_1","metaIndex":173},
+  {"id":"electrified-barbed-wire","category":"Construction","parent":"barbed-wire","tier":2,"cost":180000,"jail":null,"available":true,"gameKey":"barbed_wire_electric_1","metaIndex":174}
 ]

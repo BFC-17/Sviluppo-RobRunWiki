@@ -99,3 +99,31 @@ test('Le chiavi puntano all’uso, mantenendo separati serratura, edificio e loo
  assert.equal(readView(['mappa','city','poi-grand-hotel','uso','room-key-epic-4'],areas).keyId,undefined);
  assert.ok(!uses['master-key-epic']&&!uses['yacht-key-exotic']);
 });
+
+test('RealmGrid v1 · 510 insediamenti, 41 edifici e condivisione senza collisioni con v0',()=>{
+ const alternate=mapAreas(db,'v1');
+ const world=alternate.find(a=>a.id==='world');
+ assert.equal(new Set(world.points.map(p=>p.id)).size,world.points.length);
+ const points=world.points.filter(p=>p.district);
+ assert.equal(points.filter(p=>p.number).length,510);
+ assert.equal(points.filter(p=>!p.number).length,41);
+ assert.equal(new Set(points.map(p=>String(p.grid))).size,551);
+ for(const p of points){
+   const f={map:'world',realm:'v1',pin:p.id};
+   const parsed=readView(shareView(f).slice(2).split('/'),areas,alternate);
+   assert.equal(parsed.realm,'v1');assert.equal(parsed.pin,p.id);
+ }
+ assert.equal(readView(['mappa','world','district-9-23'],areas,alternate).realm,undefined);
+ assert.equal(world.points.filter(p=>p.district==='district-7'&&p.name.includes('Abandoned Checkpoint')).length,2);
+});
+
+test('Decorazioni urbane · posizioni stagionali separate dal loot e dai POI',()=>{
+ const map=areas.find(a=>a.id==='city');
+ assert.equal(map.points.length,37);
+ assert.equal(db.christmas.decorations.length,64);
+ for(const [,x,z] of db.christmas.decorations)assert.ok(project(map.bounds,[x,z]).every(n=>n>=0&&n<=1));
+ for(const [id,on] of [['city',true],['city','true'],['world',true]]){
+   const path=shareView({map:id,decorations:on}).slice(2).split('/');
+   assert.equal(readView(path,areas).decorations,id==='city'&&on===true?true:undefined);
+ }
+});

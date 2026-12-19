@@ -32,6 +32,10 @@ function buildEffects(){
    put(unlock,'Slot Collection','Slot '+(i+1)+' · '+name,'Sblocca lo slot delle Collection '+name+' sul tavolo. Nel catalogo ci sono '+count+' set per questo slot.','Ogni modulo abilita la propria categoria. La ricompensa dipende dalla cassa e dalla Notoriety.',['collection-table-uncommon']);
  });
  for(const [id,value] of Object.entries(m.desk.bonuses))put(id,'Laundering Desk','+'+pct(value)+' velocità',t('Aumenta del {rate} la velocità del Laundering Desk. Con un solo contatore si passa da {start} a {end} all’ora.',{rate:pct(value),start:money(m.desk.hourly),end:money(m.desk.hourly*(100+value)/100)}),'Richiede uno slot del Laundering Desk. I bonus di più contatori si sommano sulla velocità base.');
+ for(const [id,{damage,intervalSeconds,movementPercent}] of Object.entries(m.wire)){
+   const stat=t('christmas.wireDamage',{damage,seconds:intervalSeconds.toLocaleString(locale),rate:damage/intervalSeconds});
+   put(id,t('christmas.slot'),stat,t('christmas.climb',{speed:movementPercent}),t('christmas.wireLimits'),m.wireFences);
+ }
  for(const [id,n] of Object.entries(m.defense))put(id,'Protezione della base','+'+n+' difesa','Aumenta il livello di difesa della struttura di '+n+(n===1?' punto.':' punti.'),'Richiede lo slot Protection del Security System.');
  for(const [id,who] of Object.entries(m.alerts))put(id,'Avvisi della base','Avviso · '+who,'All’inizio di un’intrusione nel gioco avvisa '+who+'.','Richiede lo slot Special Module del Security System. Cambiano i destinatari dell’avviso.');
  // Parametri di catalogo distinti dalla disponibilità effettiva nella partita.

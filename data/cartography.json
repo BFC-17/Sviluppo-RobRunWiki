@@ -1,6 +1,7 @@
 {
   "build": "27283535",
   "reviewed": "2026-12-13",
+  "locksBuild": "27506826",
   "keyUses": {
     "safe-key-uncommon": {"pin":"poi-seasons-hotel","target":"Cassaforte"},
     "safe-key-uncommon-2": {"pin":"poi-reef-hotel","target":"Cassaforte","lock":[-356.649,-20.169]},
@@ -14,7 +15,7 @@
     "safe-key-uncommon-10": {"pin":"poi-apotheke-downtown","target":"Cassaforte"},
     "safe-key-uncommon-11": {"pin":"poi-rusty-burgers-cafe","target":"Cassaforte","lock":[245.006,31.307]},
     "safe-key-uncommon-12": {"pin":"poi-tankstelle-downtown","target":"Cassaforte","lock":[233.648,126.002]},
-    "safe-key-uncommon-13": {"pin":"poi-elektronik-sunny-beach","target":"Cassaforte","lock":[-257.185,49.065]},
+    "safe-key-uncommon-13": {"pin":"poi-elektronik-sunny-beach","target":"Cassaforte","lock":[-257.14,49.119]},
     "safe-key-uncommon-14": {"pin":"poi-cottage-no-4","target":"Cassaforte","lock":[-254.772,482.211]},
     "code-tablet-epic": {"pin":"hub-hubbar","target":"Scambio alla Suspicious Door, vicino al bancone"},
     "room-key-epic": {"pin":"poi-ausruestung-sunny-beach","target":"Stanza chiusa","lock":[-303.334,81.445]},

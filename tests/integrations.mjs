@@ -36,7 +36,7 @@ try{
    const exchange=db.items.filter(i=>db.barter.some(t=>t.receive.item===i.id||t.give.some(g=>g.item===i.id)));
    return {modules:modules.map(i=>i.id),barter:exchange.map(i=>i.id),prices:db.all.filter(engine.variesByLevel).length}
  })()`);
- assert.equal(snapshot.modules.length,50);assert.equal(snapshot.barter.length,16);assert.equal(snapshot.prices,542);
+ assert.equal(snapshot.modules.length,53);assert.equal(snapshot.barter.length,18);assert.equal(snapshot.prices,560);
  const open=async key=>{
    await evaluate('location.hash='+JSON.stringify('/'+key));
    await waitFor('location.hash==='+JSON.stringify('#/'+key)+' && document.querySelector("main h1")');
@@ -155,8 +155,8 @@ try{
        }
        return [list.length,n];
      })()`);
-     assert.deepEqual(mobile,[125,270]);
-     console.log('360 · 125 schede con caratteristiche e 270 righe monolingua verificati');
+     assert.deepEqual(mobile,[126,271]);
+     console.log('360 · 126 schede con caratteristiche e 271 righe monolingua verificati');
    }
    if(w===820)continue;
    const keyStats=await evaluate(`(async()=>{
@@ -228,9 +228,9 @@ try{
    await waitFor('document.querySelector("[data-barter=used]")');
    await click('[data-barter=used] [data-item=drill-legendary]');
    await waitFor('document.querySelector("[data-fav]")?.dataset.fav==="drill-legendary"');
-   console.log(w,'· 34 Collection, 116 requisiti, 16 schede di scambio, 50 schede moduli');
+   console.log(w,'· 34 Collection, 116 requisiti, 18 schede di scambio, 53 schede moduli');
  }
- await open('mappa/lair/hub-hubbar');await waitFor('document.querySelectorAll(".geo-detail .trade-card").length===8');
+ await open('mappa/lair/hub-hubbar');await waitFor('document.querySelectorAll(".geo-detail .trade-card").length===9');
  await click('.geo-detail details:has(.trade-card) summary');
  await check('document.querySelectorAll(".geo-detail .trade-variant").length===7');
  await check('Array.from(document.querySelectorAll(".geo-detail .trade-variant"),n=>n.textContent).filter(v=>v==="Completo").length===5');

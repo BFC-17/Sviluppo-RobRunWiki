@@ -23,6 +23,13 @@ for(let i=0;i<eng.length-12;i+=4){
 const sc=join(dir,'scriptableobjects_assets_all.bundle');
 const so=objects(readBundle(sc,Number(readBundle(sc,64).readBigUInt64BE(24))));
 const word=(d,p=0)=>d.toString('utf8',p+4,p+4+d.readUInt32LE(p));
+const zones=so.find(o=>o.type===114&&word(o.data,28)==='DamageZoneEffectViewDescriptions').data;
+const effects=get('christmas').effects;
+assert.equal(zones.readUInt32LE(64),new Set(effects).size);
+for(const effect of effects){
+ const start=zones.indexOf(Buffer.from(effect+'\0'));
+ assert.ok(start>=4&&word(zones,start-4)===effect,effect);
+}
 const inv=so.find(o=>o.type===114&&word(o.data,28)==='InventoryItemViewDescriptions').data;
 // Le chiavi delle icone identificano anche sprite condivisi. Le eccezioni risolvono
 // gli ID di inventario indipendentemente dallo sprite, verificando il nome del client.
@@ -46,9 +53,44 @@ function offset(buf,id){
    if(at>=4&&at%4===0&&buf.readUInt32LE(at-4)===bytes.length)return at+Math.ceil(bytes.length/4)*4;
  }
 }
+for(const pack of get('christmas').packs){
+ assert.equal(dict[pack.key],pack.name.toUpperCase());
+ for(const skin of pack.skins)for(const key of skin.keys)assert.equal(dict[key],skin.name,key);
+}
+// Controllo inverso. Partire anche dal client evita di perdere nuove chiavi
+// quando il nome o lo sprite sono condivisi da più varianti.
+const sourceItems=get('image-sources').items;
+const inventoryKeys=new Set(),actions=new Set();
+for(let i=68;i<inv.length-136;i+=4){
+ const len=inv.readUInt32LE(i);
+ if(!len||len>100)continue;
+ const key=word(inv,i);
+ if(!/^[a-zA-Z0-9_]+$/.test(key))continue;
+ const start=i+4+4*Math.ceil(len/4);
+ const at=[start,start+32].find(p=>words.has(token(inv,p+60))&&words.has(token(inv,p+128)));
+ if(!at)continue;
+ inventoryKeys.add(key);
+ if(dict[words.get(token(inv,at+208))]==='Open')actions.add(key);
+}
+assert.equal(inventoryKeys.size,inv.readUInt32LE(64));
+assert.deepEqual(inventoryKeys,new Set(items.map(i=>lookup[i.id]||sourceItems[i.id].placeholder?.key||i.name)));
+assert.deepEqual(actions,new Set(items.filter(r=>r.openInInventory).map(i=>i.gameKey)));
+const cargoKeys=new Set();
+for(let p=60,j=0;j<cv.readUInt32LE(56);j++){
+ const key=word(cv,p);
+ cargoKeys.add(key);
+ p+=4+4*Math.ceil(key.length/4)+32;
+}
+const expectedCargo=cargo.filter(i=>i.type!=='Collection'&&i.id!=='cargo-golden-statue-legendary').map(i=>lookup[i.id]);
+for(const set of get('collections'))expectedCargo.push('collection_reward_cargo_'+(Number(set.id.slice(4))-1));
+for(const n of [1,2,3,4])expectedCargo.push('cargo_statue_'+n);
+assert.equal(cargoKeys.size,cv.readUInt32LE(56));
+assert.deepEqual(cargoKeys,new Set(expectedCargo));
+console.log(inventoryKeys.size,'chiavi inventario,',actions.size,'azioni Open,',cargoKeys.size,'configurazioni Cargo');
 const records={},entries={};let fail=[];
 for(const i of all){
  const code=lookup[i.id]||i.name;
+ if(i.steamBuild||i.reviewBuild)assert.equal(code,i.gameKey,i.id);
  let label,desc;
  if(i.id==='cargo-golden-statue-legendary'){
    for(const variant of [1,2,3,4]){
@@ -68,13 +110,25 @@ for(const i of all){
  }else if(vehicles.includes(i)){
    label=code==='car_fukurou_spark'?code:code+'_name';desc=code+'_description';
  }else{
-   const at=offset(inv,code)+(code==='cash_1'?32:0); // Cash contiene due riferimenti grafici aggiuntivi.
+   // Alcune voci hanno riferimenti grafici aggiuntivi prima del nome.
+   const start=offset(inv,code);
+   const at=start&&[start,start+32].find(p=>words.has(token(inv,p+60))&&words.has(token(inv,p+128)));
    if(at){
      label=words.get(token(inv,at+60));
      desc=words.get(token(inv,at+128));
+     if(i.openInInventory){
+       const action=words.get(token(inv,at+208));
+       assert.equal(action,code==='package_1'?'consumable_package_use_name':'consumable_'+code+'_use_name',code);
+       assert.equal(dict[action],'Open');
+     }
    }
  }
  const en=dict[desc]?.replace(/<[^>]+>/g,'').replaceAll('\\n','\n').trim();
+ if(i.openAt){
+   assert.equal(i.openAt,get('workbench').station);
+   assert.ok(get('workbench').cargo.includes(i.id));
+   assert.match(en,/opened at a Cargo Workbench/i);
+ }
  if(dict[label]!==i.name&&i.status!=='Unverified')throw Error('Nome '+i.id+' '+dict[label]);
  if(!en||!(/_description(?:_\d+)?$/.test(desc)||desc==='vinyl_1_desription')||!dict[label]||i.status==='Unverified'){
     fail.push([i.id,code,dict[label],desc]);continue

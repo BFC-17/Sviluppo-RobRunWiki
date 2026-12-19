@@ -37,10 +37,10 @@ for(let at=0;at+12<=inventory.length;at+=4){
    refs.set(key,{sprite,name:words.get(inventory.readBigUInt64LE(guid+40)),spriteId:String(inventory.readBigInt64LE(at+4))});
  }
 }
-function spriteLinks(d){
+function spriteLinks(d,ids=false){
  const result=[];
  for(let p=0;p+12<=d.length;p+=4){
-   if(d.readUInt32LE(p)===6&&sprites.has(d.readBigInt64LE(p+4)))result.push(sprites.get(d.readBigInt64LE(p+4)));
+   if(d.readUInt32LE(p)===6&&sprites.has(d.readBigInt64LE(p+4)))result.push(ids?String(d.readBigInt64LE(p+4)):sprites.get(d.readBigInt64LE(p+4)));
  }
  return result;
 }
@@ -48,7 +48,10 @@ const cargo=config('CargoViewDescriptions');
 for(let p=60,j=0;j<cargo.readUInt32LE(56);j++){
  const key=word(cargo,p);p+=4+Math.ceil(cargo.readUInt32LE(p)/4)*4;
  const record=configs.find(v=>v.id===cargo.readBigInt64LE(p+4));
- refs.set(key,{sprite:spriteLinks(record.data)[0]});p+=12;
+ assert.ok(record,key);
+ refs.set(key,{sprite:spriteLinks(record.data)[0],spriteId:spriteLinks(record.data,true)[0]});
+ // La build natalizia aggiunge 20 byte dopo il riferimento alla configurazione.
+ p+=cargo.readUInt32LE(88)===0?32:12;
 }
 const cars=config('CarSkinViewDescriptions');
 const police=spriteLinks(cars);

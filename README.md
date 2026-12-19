@@ -89,3 +89,9 @@ La prova `npm.cmd run test:visual` produce 180 catture nella sottocartella rob-r
 
 I progressi verificati, gli interventi aperti e il metodo di calcolo delle percentuali sono in [PROGRESS.md](PROGRESS.md). [ECONOMY.md](ECONOMY.md) contiene le convenzioni di calcolo. [SOURCES.md](SOURCES.md) e [MISSING_DATA.md](MISSING_DATA.md) documentano fonti e limiti. Per la manutenzione consultare [AGENTS.md](AGENTS.md) e [TODO.md](TODO.md).
 
+
+## Christmas Update
+
+Eseguire `npm.cmd run test:christmas` per controllare la pagina dedicata e le schede in italiano, inglese e russo con Chromium. Gli screenshot di prova si trovano nella cartella temporanea rob-run-christmas-qa. Le conferme del client precedente sono archiviate in qa-bfc/steam-27322087.json. Il controllo dei nuovi nomi, testi, azioni e sprite richiede la build Steam 27506826. Usare `node scripts/audit-stats.mjs --check` per controllare il registro locale.
+
+Per riprodurre il confronto in `qa-christmas/comparison.json` eseguire `node scripts/christmas-diff.mjs` dalla radice con lo storico Git locale disponibile. Il comando legge il riferimento 49a710d e genera soltanto il confronto. Vedere il [report natalizio](CHRISTMAS-REPORT.md).

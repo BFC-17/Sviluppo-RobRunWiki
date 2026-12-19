@@ -118,3 +118,29 @@
 ## Riferimenti temporali del gioco
 
 Il 10 dicembre il bonus iniziale del giocatore solo in Mixed è passato dal livello 4 al livello 5. La base economica qui usata risale al 27 novembre. Le coordinate cartografiche consultate risalgono al 21 novembre. [Notoriety](https://robrunwiki.com/en/guides/notoriety/) · [Versione dei dati](https://robrunwikijp.com/en/about/).
+
+## Christmas Update · 18 dicembre 2026
+
+Longhorn Guard passa da quattro a due posti. Scheda e confronti condividono il dato. Le auto di servizio restano escluse dal trasporto Cargo.
+
+La pagina Christmas Update documenta regali, cargo, moduli, veicoli, pagamenti, sfratto e Raid Block. Inserite 17 schede e 18 icone, compreso l'aggiornamento di Parcel. Le schede distinguono gli oggetti apribili nell'inventario da quelli del Cargo Workbench. Aggiunto il controllo Chromium nelle tre lingue.
+
+## 19 dicembre 2026
+
+Ripristinato il Barter di Eviction Right sulle schede dei due Decoder e del titolo, nella pagina natalizia e sulla mappa del Motel. La tabella mostra il valore di rivendita ai cinque livelli. Aggiunto anche il selettore delle due griglie dei distretti.
+
+## 19 dicembre 2026 · Construction
+
+Aggiunti i due moduli di filo spinato in Shipments e i collegamenti alle schede. Aggiornati gradienti, filtri e metadati per 13 oggetti e 4 Cargo.
+
+Aggiornati 11 valori base, 4 prezzi Cargo, 4 tempi di apertura e il sequestro di Valuable Cargo Exotic. Aggiunto il confronto delle due varianti per livello.
+
+Aggiunta la galleria dei due pacchetti con anteprime e collegamenti alle cinque serie di armi.
+
+Integrati il confronto del movimento, il timer di sfratto e gli avvisi contestuali di pagamento e Raid Block.
+
+Mappa di Looty Bay con livello opzionale di 64 decorazioni, accessibile dai cinque luoghi collegati alla pagina natalizia.
+
+Confermati ricavi e dimensioni dei 13 oggetti, premi di sequestro dei tre carichi regalo, compatibilità dei tre tipi di recinzione e rivalutazione di Grenade Launcher Shell.
+
+Recuperata la scheda storica di Electronic Fuse Exotic e verificata l’apertura di Parcel. Confronto bidirezionale di 513 chiavi inventario e 85 configurazioni Cargo.

@@ -308,3 +308,14 @@ test('Una base laterale ignota resta distinta dalla base a ruote bloccate',()=>{
  assert.equal(plan.values[rear],null);
  assert.equal(plan.gains[rear],.15);
 });
+
+test('Christmas Update · posti della vettura standard e varianti di servizio',()=>{
+ const police=db.vehicles.filter(v=>v.type==='Police car');
+ assert.deepEqual(Object.fromEntries(police.map(v=>[v.id,v.stats.Posti])),{
+   'vehicle-longhorn-guard':2,'vehicle-longhorn-wild-guard':2,'vehicle-longhorn-outrider':4
+ });
+ for(const v of police){
+   assert.equal(v.capacity,0);
+   assert.equal(v.maxCapacity,0);
+ }
+});

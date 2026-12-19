@@ -214,7 +214,15 @@
       ]
     },
     {
-      "title": "Barter · Lenny’s Motel",
+      "title": "Eviction Right · Christmas Update",
+      "acquired": "2026-12-19",
+      "version": "Patch 2026-12-18",
+      "status": "Community Reported",
+      "scope": "La nota ufficiale riattiva lo scambio. Il proprietario conferma Decoder Epic. Le quantità e la seconda rarità sono riportate dalla community. Il client descrive la porta del Motel come luogo di Barter.",
+      "urls": ["https://robrun.info/en/updates/patch-2026-12-18/"]
+    },
+    {
+      "title": "Barter · Lenny’s Motel · storico",
       "acquired": "2026-12-13",
       "version": "4055 e verifica incrociata di dicembre",
       "status": "Community Reported",

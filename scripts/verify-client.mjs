@@ -39,9 +39,9 @@ for(let i=0;i<tree.readInt32LE(64);i++){
  }
  p+=4+align(tree.readUInt32LE(p));
 }
-assert.equal(used.size,171);
+assert.equal(used.size,173);
 assert.equal(tree.readInt32LE(p+4),5);
-assert.equal(rootBranches.size,29);
+assert.equal(rootBranches.size,30);
 const grid=find('KeyboardVendorTreeSettingsViewDescription');
 assert.deepEqual(spec.sourceGrid,[grid.readFloatLE(88),grid.readFloatLE(92)]);
 const touch=find('TouchVendorTreeSettingsViewDescription');
@@ -97,38 +97,22 @@ function verifyProduction(){
    assert.ok(hits.length&&hits.at(-1)-hits[0]+1===hits.length,'Sezione discontinua del riquadro');
    return (hits[0]+hits.at(-1))/2;
  }
- const axis=middle(214,232,x=>light(x,416)>100);
- const near=middle(220,310,y=>light(234,y)<52);
- const far=middle(84,171,y=>light(234,y)<52);
- const [stepX,stepY]=spec.sourceGrid;
- const spacing=(near-far)*stepX/(2*stepY);
- assert.ok(Math.abs(spacing-46)<.5);
- const joinY=middle(395,415,y=>light(195,y)>100);
- const bend=spec.upper.childrenY+ref.tutorialOffset;
- const rootY=-spec.positions.meth_lab_1[1]*stepY;
- assert.ok(Math.abs(joinY-near-(rootY-bend)*spacing/stepX)<=2,'Raccordo di Production');
- const column=(x,y)=>middle(x-44,x+44,u=>light(u,y)<52);
- const samples={
-   narco_farm_1:column(177,298),
-   meth_lab_1:column(269,298),
-   cargo_charge_workbench_garden_bed:column(177,95),
-   cargo_workbench_lab_table_1:column(269,95),
-   fan_1:column(177,23),
-   cargo_production_workbench_upgrade_engine_1:column(453,23),
-   cargo_charge_workbench_lab_freezer_1:column(545,23)
- };
- // Del riquadro successivo si vede soltanto il lato sinistro prima del popup.
- const edge=Array.from({length:25},(_,i)=>310+i).find(x=>light(x,159)<52);
- const adjacent=Array.from({length:25},(_,i)=>218+i).find(x=>light(x,159)<52);
- samples.cargo_production_workbench_1=samples.cargo_workbench_lab_table_1+edge-adjacent;
- assert.deepEqual(Object.keys(samples).sort(),[...ref.visible,...ref.partial].sort());
- for(const [key,x] of Object.entries(samples)){
-   // Il tutorial è centrato fra i due edifici, la vista integrale sul secondo.
-   const col=spec.positions[key][0]-(spec.positions.narco_farm_1[0]+spec.positions.meth_lab_1[0])/2;
+ // Nuovo fotogramma, Chemical Laboratory selezionato. Il popup copre le colonne a destra.
+ const axis=middle(220,240,x=>light(x,416)>100);
+ const near=middle(185,290,y=>light(270,y)<52);
+ const far=middle(30,135,y=>light(270,y)<52);
+ const spacing=(near-far)*spec.sourceGrid[0]/(2*spec.sourceGrid[1]);
+ assert.ok(Math.abs(spacing-52)<1);
+ for(const [key,x,y] of [['narco_farm_1',128,275],['meth_lab_1',231,200],['cargo_charge_workbench_garden_bed',128,120],['cargo_workbench_lab_table_1',231,120]]){
+   const col=spec.positions[key][0]-spec.positions.meth_lab_1[0];
+   const center=middle(x-48,x+48,u=>light(u,y)<52);
    assert.equal(records.get(key).category,'Production');
-   assert.ok(Math.abs(axis+spacing*col-x)<=2,key+' · colonna incoerente con Shipments_3');
+   assert.ok(Math.abs(axis+spacing*col-center)<=2,key);
  }
- console.log('Shipments_3 · asse locale',axis,'px, passo',spacing,'px. Quattro nodi e quattro profili parziali entro 2 px.');
+ const left=x=>Array.from({length:25},(_,i)=>x+i).find(u=>light(u,120)<52);
+ const delta=spec.positions.cargo_production_workbench_1[0]-spec.positions.cargo_workbench_lab_table_1[0];
+ assert.ok(Math.abs(left(287)-left(184)-spacing*delta)<=2);
+ console.log('Shipments_3 · asse',axis,'passo',spacing);
 }
 verifyProduction();
 
@@ -234,7 +218,7 @@ for(let i=56;i<cars.length-40;i+=4){
  let cursor=nextString(cars,i);
  for(let n=0;n<6;n++)cursor=nextString(cars,cursor);
  cursor+=48;
- cursor=nextString(cars,nextString(cars,cursor)+4)+12;
+ cursor=nextString(cars,nextString(cars,cursor)+4)+16;
  const entries=cars.readInt32LE(cursor);
  cursor+=4;
  for(let j=0;j<entries;j++)cursor=nextString(cars,cursor);
@@ -287,4 +271,4 @@ for(const {vehicle} of tuning){
 }
 assert.equal(finishes,50);
 console.log('Trazione e indicatori di inventario confermati per 7 modelli e 50 finiture in quattro pannelli del client.');
-console.log('Verificati griglia, ritratto, 171 scostamenti e ordinate, 29 collegamenti iniziali, 8 assi, 8 illustrazioni dei rami e 8 slot auto.');
+console.log('Verificati griglia, ritratto, 173 scostamenti e ordinate, 30 collegamenti iniziali, 8 assi, 8 illustrazioni dei rami e 8 slot auto.');

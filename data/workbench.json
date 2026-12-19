@@ -22,6 +22,10 @@
   ],
   "unavailable": "plasma-cargo-cutter-legendary",
   "cargo": [
+    "cargo-newyear-1",
+    "cargo-newyear-common-1",
+    "cargo-newyear-common-2",
+    "cargo-valuable-2",
     "cargo-contraband-cargo-uncommon",
     "cargo-spare-parts-crate-uncommon",
     "cargo-electronics-crate-uncommon",

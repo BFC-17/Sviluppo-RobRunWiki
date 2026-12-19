@@ -1,5 +1,6 @@
 import {db,byId,link,fmt,money,pct,metrics,section,form,cell,table} from './ui.js';
 import {opening,combinations} from './workbench-model.js';
+import {t} from './i18n.js';
 const rule=db.workbench;
 function time(seconds){
  const s=Math.round(seconds);
@@ -9,6 +10,7 @@ export function workbench(cargo){
  if(!rule.cargo.includes(cargo.id))return '';
  const scope='workbench',chosen=rule.upgrades.filter(u=>form(scope)[u.id]==='on').map(u=>u.id);
  const value=opening(cargo,rule,chosen,byId);
+ if(!value)return '<div class="panel copy">'+link(byId.get(rule.station))+' · '+t('christmas.noDuration')+'</div>';
  const modules=rule.upgrades.map(u=>'<div class="bench-slot">'+link(byId.get(u.id))+
    '<label><input type="checkbox" data-bench="'+u.id+'" '+(chosen.includes(u.id)?'checked':'')+'> '+(u.slots?'+1 slot':'−'+pct(u.reduction)+' durata')+' · '+money(byId.get(u.id).list)+'</label></div>').join('');
  const rows=combinations(rule).map(ids=>{

@@ -65,7 +65,7 @@ try{
   await client.send('Page.navigate',{url:root});
   await waitFor('!!document.querySelector(".hero")&&document.querySelector(".brand img").complete');
   const nav=await evaluate('[...document.querySelectorAll("#nav a")].map(a=>a.hash.slice(2))');
-  assert.equal(nav.length,25);
+  assert.equal(nav.length,26);
   const minimum=await evaluate('('+contrast+')()');
   assert.ok(minimum>=4.5,'Contrasto minimo '+minimum);
   assert.ok(await evaluate('new Set([...document.querySelectorAll(".card[data-category] strong")].map(el=>getComputedStyle(el).color)).size')>=5);

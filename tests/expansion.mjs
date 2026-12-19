@@ -28,12 +28,16 @@ try{
    window.confirm=()=>true;
  `});
  await client.send('Page.navigate',{url:root});await waitFor('document.querySelector(".hero")');
- const cargoRows=await evaluate(`(async()=>{const {db}=await import('./src/ui.js');return db.cargo.map(r=>[r.id,r.name,db.workbench.cargo.includes(r.id)])})()`);
- assert.equal(cargoRows.length,47);
- for(const [id,title,canOpen] of cargoRows){
+ const cargoRows=await evaluate(`(async()=>{const {db}=await import('./src/ui.js');return db.cargo.map(r=>[r.id,r.name,db.workbench.cargo.includes(r.id),r.openTime])})()`);
+ assert.equal(cargoRows.length,51);
+ for(const [id,title,canOpen,duration] of cargoRows){
    await route('scheda/'+id,title);await waitFor('document.querySelector("[data-fav]")?.dataset.fav==='+JSON.stringify(id));
-   assert.equal(await count('[data-opening]'),Number(canOpen),id);
-   if(canOpen){
+   assert.equal(await count('[data-opening]'),Number(canOpen&&!!duration),id);
+   if(canOpen&&!duration){
+     await check('document.querySelector("main").textContent.includes("Il tempo di apertura non è ancora documentato.")');
+     await check('document.querySelector(\'main a[href="#/scheda/cargo-workbench-uncommon"]\')!==null');
+   }
+   if(canOpen&&duration){
      assert.equal(await count('.bench tbody tr'),8);
      assert.equal(await count('.bench-slot .object-link img'),3);
      await check('document.querySelector(".bench-heading a").hash==="#/scheda/cargo-workbench-uncommon"');
@@ -58,8 +62,8 @@ try{
    await check('!document.querySelector("footer a[href*=metaforge]")');
  }
  await click('[data-all-ships]');
- assert.equal(await count('.tree-stage [data-node]'),172);
- assert.equal(await count('.tree-hub'),8);assert.equal(await count('.tree-stage>svg path'),142);
+ assert.equal(await count('.tree-stage [data-node]'),174);
+ assert.equal(await count('.tree-hub'),8);assert.equal(await count('.tree-stage>svg path'),143);
  await check('document.querySelector(".tree-center img").alt==="Larry"');
  {
    await click('[data-ship=fit]');
@@ -89,18 +93,18 @@ try{
    await size(1920,1080);await click('[data-ship=fit]');
  }
  await input('[data-sf=status]','active');
- assert.equal(await count('.tree-stage [data-node]'),171);
+ assert.equal(await count('.tree-stage [data-node]'),173);
  assert.equal(await count('.tree-stage .suspended'),0);
- assert.equal(await count('.branch-wires path'),29);
- assert.equal(await count('.tree-stage>svg path'),142);
+ assert.equal(await count('.branch-wires path'),30);
+ assert.equal(await count('.tree-stage>svg path'),143);
  assert.equal(await count('.tree-center'),1);
  await input('[data-sf=status]','');
  assert.equal(await count('.tree-stage .suspended [data-ship=goal]:disabled'),1);
  await click('[data-hub=Weapons]');await click('[data-all-ships]');
  await click('.tree-stage [data-node=buletti-soltempra-exotic]');
- assert.equal(await count('.tree-stage .path'),4);assert.equal(await count('.tree-stage [data-node]'),172);
+ assert.equal(await count('.tree-stage .path'),4);assert.equal(await count('.tree-stage [data-node]'),174);
  assert.equal(await count('.plan [data-raid-limit]'),1);
- assert.equal(await count('.branch-wires path'),29);
+ assert.equal(await count('.branch-wires path'),30);
  await check('document.querySelector(".branch-wires path:last-child").classList.contains("entry-hot")');
  await check('document.querySelector(".tree-stage>svg path:last-child").classList.contains("hot")');
  await check(`(()=>{
@@ -118,7 +122,7 @@ try{
  for(const group of groups)assert.ok(group.title && group.urls.length);
  const details=await (await fetch(root+'/data/weapon-details.json')).json();
  assert.equal(new Set(Object.values(details).map(d=>new URL(d.url).href)).size,46);
- console.log('47 schede, 32 banchi e 15 esclusioni, configurazione, vincoli trasporto e attribuzioni verificati');
+ console.log('51 schede, 36 banchi con durata e 15 esclusioni, configurazione, vincoli trasporto e attribuzioni verificati');
  await input('#global','Highlands #23');await check('document.querySelector("#suggest a[href*=district-9-23]")');
  await route('mappa/world','Mappa e luoghi');
  for(const [id,n] of Object.entries({world:550,city:37,lair:14,sectorcenter:20,settlement:43,settlement2:43,prison:4})){
@@ -202,6 +206,10 @@ try{
      if(measured){
        const profile=await evaluate(`Object.fromEntries(Array.from(document.querySelectorAll('[data-stat]'),e=>[e.dataset.stat,e.dataset.value]))`);
        assert.equal(profile['Velocità (km/h)'],measured);
+       if(id==='vehicle-longhorn-guard'){
+         assert.equal(profile.Posti,'2');
+         await check('document.querySelector("main").textContent.includes("Due posti e un bagagliaio da 42 celle.")');
+       }
        if(id==='vehicle-fukurou-spark')assert.equal(profile['Passo (m)'],'2.63639');
        await check('document.querySelector(".stock-gears tr:last-child small").textContent.includes('+JSON.stringify(measured.replace('.',','))+')');
      }
@@ -475,7 +483,7 @@ try{
        await waitFor('Array.from(document.querySelectorAll("[data-hub] img")).every(img=>img.naturalWidth===312&&img.naturalHeight===348)');
        const completeTree=`(()=>{const v=document.querySelector('.tree-viewport').getBoundingClientRect();
          const nodes=[...document.querySelectorAll('.node-cell .pic img, .tree-hub img,.tree-hub span,.tree-center img')];
-         return nodes.length===189&&nodes.every(n=>{const r=n.getBoundingClientRect();return r.width>2&&r.height>1&&r.top>=v.top-1&&r.left>=v.left-1&&r.bottom<=v.bottom+1&&r.right<=v.right+1})})()`;
+         return nodes.length===191&&nodes.every(n=>{const r=n.getBoundingClientRect();return r.width>2&&r.height>1&&r.top>=v.top-1&&r.left>=v.left-1&&r.bottom<=v.bottom+1&&r.right<=v.right+1})})()`;
        await check(completeTree);
        await click('[data-ship=fullscreen]');
        await waitFor('!!document.querySelector(".board:is(:fullscreen,.expanded-tree) .tree-switch")');
@@ -493,6 +501,9 @@ try{
          return d>0&&Math.abs((x-l)/d-2)<.01&&Math.abs(r-x)<.02&&Math.abs(t-r)<.02&&Math.abs(j-h)<.02;
        })()`;
        await check(productionSpacing);
+       await change('.tree-switch','Construction');
+       assert.equal(await count('.tree-stage [data-node]'),19);
+       await check('document.querySelector("[data-node=barbed-wire] .pic.Uncommon") && !!document.querySelector("[data-node=electrified-barbed-wire] .pic.Epic")');
        await change('.tree-switch','Production');
        assert.equal(await count('.tree-stage [data-node]'),19);
        await check(productionSpacing);

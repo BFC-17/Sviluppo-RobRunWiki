@@ -17,3 +17,7 @@ PROGRESS.md registra le prove effettuate e lo stato di ciascuna funzionalità. R
 - Per ogni build Steam ripetere l’audit con il percorso locale del client indicato in BFC-DATA.md. Verificare anche la durata unitaria del reattore e le nove combinazioni con i freezer.
 - Per ogni patch confrontare i tre cataloghi YAML con il client, eseguire le prove in README e controllare il linguaggio delle nuove frasi dinamiche. Consultare [checklist BFC](BFC-CHECKLIST.md) e [audit per campo](BFC-DATA.md).
 
+
+## Dopo il Christmas Update
+
+Ripartire dal [registro per criterio](MISSING_DATA.md#verifiche-residue-per-criterio). Alla prossima build confrontare il registro delle statistiche prima di rinnovare le conferme. Conservare separatamente dati di presentazione del client, osservazioni in partita e listini della community.

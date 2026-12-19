@@ -52,6 +52,7 @@ function description(r,sets){
    if(r.id==='vehicle-fukurou-spark')return 'Noleggio gratuito. All’arrivo dell’auto di proprietà, la Spark viene ritirata. Svuota prima il bagagliaio.';
    return 'Sblocca il modello nelle spedizioni e acquistalo dal portatile della base in un distretto di tier '+r.tier+' o superiore.';
  }
+ if(r.openAt)return t(r.gameKey.startsWith('cargo_newyear')?'christmas.seasonal':'christmas.event');
  if(r.kind==='cargo')return (sets.length?'Cassa ottenibile completando i set elencati sotto. ':'')+'Puoi consegnare questo carico allo Smuggler’s Van.';
  if(r.type==='Cash')return 'Contanti di gioco. Il valore nominale resta costante a ogni livello di Notoriety.';
  if(sets.length)return 'È un requisito di '+sets.length+(sets.length===1?' Collection.':' Collection diverse.')+' Confronta il Profit dei set prima di cederlo al Fence.';
@@ -107,17 +108,23 @@ export function detail(r){
  const sets=db.collections.filter(s=>s.crate===r.id||s.requirements.some(q=>q.item===r.id||q.alternatives?.includes(r.id)));
  const locations=db.locations.filter(l=>l.items.includes(r.id));
  const unit=summary(r);
- let output=title+itemDescription(r,sets)+metrics([...(engine.variesByLevel(r)?[['Sell Price',money(unit.final)],['Notoriety','<span data-level-slot></span>'],['Venditore',r.kind==='cargo'?'Smuggler':'Fence']]:r.type==='Cash'?[['Valore nominale',money(r.list)]]:[['Sell Price',money(unit.final)]]),...(r.kind==='item'?[['Ingombro',esc(r.size||'N/A')],['Pila massima',fmt(r.stack)]]:[])]);
+ let output=title+itemDescription(r,sets);
+ if(!r.steamBuild||unit.final!=null)output+=metrics([...(engine.variesByLevel(r)?[['Sell Price',money(unit.final)],['Notoriety','<span data-level-slot></span>'],['Venditore',r.kind==='cargo'?'Smuggler':'Fence']]:r.type==='Cash'?[['Valore nominale',money(r.list)]]:[['Sell Price',money(unit.final)]]),...(r.kind==='item'?[['Ingombro',esc(r.size||'N/A')],...(r.stack==null?[]:[['Pila massima',fmt(r.stack)]])]:[])]);
+ if(r.openInInventory){
+   output+=section(t('christmas.open'))+'<div class="panel copy" data-open-inventory>'+
+     '<p class="muted">'+esc(t('christmas.noLoot'))+'</p></div>';
+ }
  output+=availability(r,locations,sets);
  if(r.kind==='item'){
    output+=keyMap(r);
-   output+='<div class="panel copy">'+
+   if(r.steamBuild&&r.openInInventory&&r.list!=null)output+='<p class="muted">'+esc(t('holiday.evidence'))+' · '+esc(t('holiday.valueInfo'))+'</p>';
+   if(!r.steamBuild||r.list!=null||r.shipmentId)output+='<div class="panel copy">'+
    (r.shipmentId&&r.shipmentId===r.id?researchInfo(r):'')+
-   '<p><strong>Base Value</strong> '+money(r.list)+(features.itemWeight&&r.weight!=null?' · <strong>Peso</strong> '+fmt(r.weight):'')+'</p></div>';
+   (r.list==null?'':'<p><strong>Base Value</strong> '+money(r.list)+(features.itemWeight&&r.weight!=null?' · <strong>Peso</strong> '+fmt(r.weight):'')+'</p>')+'</div>';
  }
  if(r.shipmentId){
    const node=db.shipments.find(n=>n.id===r.shipmentId);
-   if(!node.available||node.full===r.id)output+='<p class="related-model"><a class="btn" href="#/shipments/'+node.id+'">Shipments · '+esc(node.category)+' ↗</a> '+(node.full&&node.full===r.id?'Ricerca della variante da riempire · '+link(byId.get(node.id)):'')+'</p>';
+   if(r.steamBuild||!node.available||node.full===r.id)output+='<p class="related-model"><a class="btn" href="#/shipments/'+node.id+'">Shipments · '+esc(node.category)+' ↗</a> '+(node.full&&node.full===r.id?'Ricerca della variante da riempire · '+link(byId.get(node.id)):'')+'</p>';
  }
  if(r.keyItem||r.model)output+='<p class="related-model">'+(r.keyItem?'Scheda inventario':'Scheda del veicolo')+' · '+link(byId.get(r.keyItem||r.model))+'</p>';
  if(r.stats){
@@ -131,7 +138,8 @@ export function detail(r){
  if(r.kind==='vehicle')output+=vehicleProfile(r)+garage(r);
  if(r.type==='Car upgrade')output+=garage(r);
  if(r.kind==='cargo'){
-   output+=workbench(r)+section('Movimentazione')+metrics([...(r.id.startsWith('cargo-hard-crystals-')?[['Lab Table',esc(r.openTime)]]:[]),['Ricompensa sequestro',money(r.seizure)],['N. Slot Cargo',fmt(r.cargoSlots)]])+'<p>Veicoli con slot di serie</p><p>'+db.vehicles.filter(carriesCargo).map(v=>'<span class="pill">'+link(v)+'</span>').join('')+'</p><button data-freight="'+r.id+'">Valuta il viaggio →</button>';
+   if(r.openAt)output+='<p class="muted">'+esc(t('holiday.evidence'))+' · '+esc(t('holiday.cargoInfo'))+'</p>';
+   output+=workbench(r)+section('Movimentazione')+metrics([...(r.id.startsWith('cargo-hard-crystals-')?[['Lab Table',esc(r.openTime)]]:[]),...(r.seizure==null?[]:[['Ricompensa sequestro',money(r.seizure)]]),['N. Slot Cargo',fmt(r.cargoSlots)]])+'<p>Veicoli con slot di serie</p><p>'+db.vehicles.filter(carriesCargo).map(v=>'<span class="pill">'+link(v)+'</span>').join('')+'</p><button data-freight="'+r.id+'">Valuta il viaggio →</button>';
  }
  const activities=relatedActivities(r);
  if(activities)output+=section('Postazioni e attività')+activities;

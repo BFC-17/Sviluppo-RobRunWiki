@@ -1,5 +1,5 @@
 export function baseSeconds(cargo,rule){
- if(!rule.cargo.includes(cargo.id))return null;
+ if(!rule.cargo.includes(cargo.id)||cargo.openTime===null)return null;
  const match=/^(\d+)\s*(h|min|s)$/.exec(cargo.openTime);
  if(!match||+match[1]<=0)throw Error('Durata non valida · '+cargo.id);
  return Number(match[1])*({h:3600,min:60,s:1})[match[2]];

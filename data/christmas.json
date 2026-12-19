@@ -1,0 +1,587 @@
+{
+  "build": "27506826",
+  "snapshot": "2026-12-18",
+  "secondary": "https://robrunstatus.com/patch-notes/update-2026-12-18",
+  "revaluation": {"id":"grenade-launcher-shell-legendary","previousList":260000,"previousSale":104000},
+  "packs": [
+    {
+      "id": "christmas",
+      "name": "Merry Christmas",
+      "key": "merry_christmas_pack_header",
+      "price": 1049,
+      "cover": "assets/icons/holiday/shoppack-christmas-big.webp",
+      "icon": "assets/icons/holiday/shoppack-christmas-small.png",
+      "skins": [
+        {
+          "id": "mask_54_type_1_paint_1",
+          "name": "Santa",
+          "kind": "mask",
+          "keys": [
+            "skin_center_character_skin_masks_54_c1"
+          ],
+          "images": [
+            "assets/icons/holiday/mask-54-type-1-paint-1.png",
+            "assets/icons/holiday/f-mask-54-type-1-paint-1.png"
+          ]
+        },
+        {
+          "id": "bag_34_type_1_paint_1",
+          "name": "Festive",
+          "kind": "bag",
+          "keys": [
+            "skin_center_character_skin_bags_34_c1"
+          ],
+          "images": [
+            "assets/icons/holiday/bag-34-type-1-paint-1.png",
+            "assets/icons/holiday/f-bag-34-type-1-paint-1.png"
+          ]
+        },
+        {
+          "id": "keychain_53_paint_1",
+          "name": "Snow Globe",
+          "kind": "keychain",
+          "keys": [
+            "skin_center_character_skin_keychain_53_c1"
+          ],
+          "images": [
+            "assets/icons/holiday/keychain-53-paint-1.png"
+          ]
+        },
+        {
+          "id": "dp_9_s_14",
+          "name": "Fireworks Paint",
+          "kind": "weapon",
+          "keys": [
+            "skin_center_weapon_skin_dp_9_s_14"
+          ],
+          "family": "DP-9",
+          "images": [
+            "assets/icons/holiday/dp-9-s-14.png"
+          ]
+        },
+        {
+          "id": "kl_545_s_16",
+          "name": "Christmas Eve Paint",
+          "kind": "weapon",
+          "keys": [
+            "skin_center_weapon_skin_kl_545_s_16"
+          ],
+          "family": "KL-545",
+          "images": [
+            "assets/icons/holiday/kl-545-s-16.png"
+          ]
+        },
+        {
+          "id": "mc_10_s_12",
+          "name": "Merry Christmas Paint",
+          "kind": "weapon",
+          "keys": [
+            "skin_center_weapon_skin_mc_10_s_12"
+          ],
+          "family": "MC-10",
+          "images": [
+            "assets/icons/holiday/mc-10-s-12.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veteran",
+      "name": "Veteran",
+      "key": "veteran_pack_header",
+      "price": 3299,
+      "cover": "assets/icons/holiday/shoppack-veteran-big.webp",
+      "icon": "assets/icons/holiday/shoppack-veteran-small.png",
+      "skins": [
+        {
+          "id": "body_53_type_1_paint_1",
+          "name": "Veteran",
+          "kind": "body",
+          "keys": [
+            "skin_center_character_skin_m_body_53_c1",
+            "skin_center_character_skin_f_body_53_c1"
+          ],
+          "images": [
+            "assets/icons/holiday/body-53-type-1-paint-1.png",
+            "assets/icons/holiday/f-body-53-type-1-paint-1.png"
+          ]
+        },
+        {
+          "id": "mask_24_type_1_paint_1",
+          "name": "Skull Pilot",
+          "kind": "mask",
+          "keys": [
+            "skin_center_character_skin_masks_24_c1"
+          ],
+          "images": [
+            "assets/icons/holiday/mask-24-type-1-paint-1.png",
+            "assets/icons/holiday/f-mask-24-type-1-paint-1.png"
+          ]
+        },
+        {
+          "id": "mask_24_type_1_paint_2",
+          "name": "Patriot Pilot",
+          "kind": "mask",
+          "keys": [
+            "skin_center_character_skin_masks_24_c2"
+          ],
+          "images": [
+            "assets/icons/holiday/mask-24-type-1-paint-2.png",
+            "assets/icons/holiday/f-mask-24-type-1-paint-2.png"
+          ]
+        },
+        {
+          "id": "bag_17_type_1_paint_1",
+          "name": "Patriot Military",
+          "kind": "bag",
+          "keys": [
+            "skin_center_character_skin_bags_17_c1"
+          ],
+          "images": [
+            "assets/icons/holiday/bag-17-type-1-paint-1.png",
+            "assets/icons/holiday/f-bag-17-type-1-paint-1.png"
+          ]
+        },
+        {
+          "id": "bag_17_type_1_paint_2",
+          "name": "Defense Military",
+          "kind": "bag",
+          "keys": [
+            "skin_center_character_skin_bags_17_c2"
+          ],
+          "images": [
+            "assets/icons/holiday/bag-17-type-1-paint-2.png",
+            "assets/icons/holiday/f-bag-17-type-1-paint-2.png"
+          ]
+        },
+        {
+          "id": "rc_556_s_9",
+          "name": "Mercenary Paint",
+          "kind": "weapon",
+          "keys": [
+            "skin_center_weapon_skin_rc_556_s_9"
+          ],
+          "family": "RC 5.56",
+          "images": [
+            "assets/icons/holiday/rc-556-s-9.png"
+          ]
+        },
+        {
+          "id": "lbr_44_s_4",
+          "name": "Sergeant Paint",
+          "kind": "weapon",
+          "keys": [
+            "skin_center_weapon_skin_lbr_44_s_4"
+          ],
+          "family": "LBR-44",
+          "images": [
+            "assets/icons/holiday/lbr-44-s-4.png"
+          ]
+        }
+      ]
+    }
+  ],
+  "eviction": {
+    "previousSeconds": 15,
+    "seconds": 45
+  },
+  "movement": [
+    {
+      "id": "medical",
+      "items": [
+        "afak-uncommon",
+        "injector-epic",
+        "injector-legendary",
+        "painkillers-uncommon",
+        "painkillers-epic"
+      ],
+      "sprint": [
+        6.3,
+        6
+      ],
+      "walk": [
+        4.35,
+        4.25
+      ],
+      "crouch": [
+        2.95,
+        2.25
+      ]
+    },
+    {
+      "id": "plate",
+      "items": [
+        "steel-plate-uncommon",
+        "steel-plate-legendary"
+      ],
+      "sprint": [
+        5.3,
+        5.3
+      ],
+      "walk": [
+        3.95,
+        3.95
+      ],
+      "crouch": [
+        2.95,
+        2.25
+      ]
+    },
+    {
+      "id": "grenade",
+      "items": [
+        "flash-grenade-epic",
+        "frag-grenade-legendary",
+        "gas-grenade-legendary",
+        "smoke-grenade-epic"
+      ],
+      "sprint": null,
+      "walk": null,
+      "crouch": null
+    }
+  ],
+  "raid": {
+    "rarities": [
+      "Epic",
+      "Legendary",
+      "Exotic"
+    ],
+    "types": [
+      "Cash",
+      "Roulette chip"
+    ],
+    "name": "Safe Key"
+  },
+  "decorations": [
+    [
+      "CityEntrancePalmGarland_01",
+      -500.648,
+      -30.411
+    ],
+    [
+      "CityEntrancePalmGarland_02",
+      487.158,
+      -22.083
+    ],
+    [
+      "HospitalPalmGarland_01",
+      22.599,
+      -58.33
+    ],
+    [
+      "NewYearBow_01",
+      -79.325,
+      -94.911
+    ],
+    [
+      "NewYearBow_01",
+      -77.043,
+      -105.991
+    ],
+    [
+      "NewYearBow_01",
+      -76.672,
+      -92.042
+    ],
+    [
+      "NewYearBow_01",
+      -71.11,
+      -87.342
+    ],
+    [
+      "NewYearBow_01",
+      -67.607,
+      -112.92
+    ],
+    [
+      "NewYearBow_01",
+      -67.349,
+      -89.837
+    ],
+    [
+      "NewYearBow_01",
+      -60.978,
+      -90.305
+    ],
+    [
+      "NewYearBow_01",
+      -55.093,
+      -102.977
+    ],
+    [
+      "NewYearBow_01",
+      -54.717,
+      -107.75
+    ],
+    [
+      "NewYearBow_01",
+      -54.172,
+      -111.261
+    ],
+    [
+      "NewYearBow_02",
+      -81.994,
+      -98.892
+    ],
+    [
+      "NewYearBow_02",
+      -69.069,
+      -111.471
+    ],
+    [
+      "NewYearBow_02",
+      -56.018,
+      -97.685
+    ],
+    [
+      "NewYearBow_02",
+      -55.868,
+      -102.542
+    ],
+    [
+      "NewYearBow_02",
+      -54.117,
+      -111.279
+    ],
+    [
+      "NewYearBow_02_Gold",
+      -79.796,
+      -95.821
+    ],
+    [
+      "NewYearBow_02_Gold",
+      -72.319,
+      -109.128
+    ],
+    [
+      "NewYearBow_02_Gold",
+      -71.078,
+      -88.496
+    ],
+    [
+      "NewYearBow_02_Gold",
+      -68.572,
+      -112.501
+    ],
+    [
+      "NewYearBow_02_Gold",
+      -64.949,
+      -89.868
+    ],
+    [
+      "NewYearBow_02_Gold",
+      -61.979,
+      -114.336
+    ],
+    [
+      "NewYearBow_02_Gold",
+      -55.84,
+      -98.943
+    ],
+    [
+      "NewYearBow_02_Green",
+      -76.741,
+      -91.184
+    ],
+    [
+      "NewYearBow_02_Green",
+      -73.758,
+      -107.825
+    ],
+    [
+      "NewYearBow_02_Green",
+      -66.367,
+      -89.589
+    ],
+    [
+      "NewYearBow_02_Green",
+      -55.338,
+      -103.835
+    ],
+    [
+      "NewYearChristmasTree_01",
+      -346.96,
+      221.22
+    ],
+    [
+      "NewYearChristmasTree_01",
+      -330.207,
+      221.266
+    ],
+    [
+      "NewYearChristmasTree_01",
+      -67.786,
+      -1.644
+    ],
+    [
+      "NewYearChristmasTree_01",
+      -4.72,
+      -115.61
+    ],
+    [
+      "NewYearChristmasTree_01",
+      337.06,
+      371.41
+    ],
+    [
+      "NewYearChristmasTree_01",
+      350.18,
+      374.98
+    ],
+    [
+      "NewYearGarlandGreen_04",
+      344.195,
+      371.159
+    ],
+    [
+      "NewYearSurfTree_01",
+      -67,
+      -98
+    ],
+    [
+      "NewYear_GiftBox_01_Lilac",
+      -76.878,
+      -91.477
+    ],
+    [
+      "NewYear_GiftBox_01_Lilac",
+      -73.58,
+      -108.47
+    ],
+    [
+      "NewYear_GiftBox_01_Lilac",
+      -66.69,
+      -89.576
+    ],
+    [
+      "NewYear_GiftBox_01_Lilac",
+      -54.74,
+      -103.534
+    ],
+    [
+      "NewYear_GiftBox_02_Blue",
+      -79.328,
+      -94.909
+    ],
+    [
+      "NewYear_GiftBox_02_Blue",
+      -67.61,
+      -112.92
+    ],
+    [
+      "NewYear_GiftBox_02_Blue",
+      -67.112,
+      -89.137
+    ],
+    [
+      "NewYear_GiftBox_02_Blue",
+      -54.158,
+      -107.266
+    ],
+    [
+      "NewYear_GiftBox_02_Yellow",
+      -77.232,
+      -91.542
+    ],
+    [
+      "NewYear_GiftBox_02_Yellow",
+      -77.044,
+      -105.994
+    ],
+    [
+      "NewYear_GiftBox_02_Yellow",
+      -70.437,
+      -87.675
+    ],
+    [
+      "NewYear_GiftBox_02_Yellow",
+      -60.978,
+      -90.302
+    ],
+    [
+      "NewYear_GiftBox_02_Yellow",
+      -55.09,
+      -102.976
+    ],
+    [
+      "NewYear_GiftBox_02_Yellow",
+      -54.17,
+      -111.264
+    ],
+    [
+      "NewYear_GiftBox_03_GreenPoints",
+      -79.798,
+      -95.827
+    ],
+    [
+      "NewYear_GiftBox_03_GreenPoints",
+      -68.566,
+      -112.499
+    ],
+    [
+      "NewYear_GiftBox_03_GreenPoints",
+      -64.955,
+      -89.868
+    ],
+    [
+      "NewYear_GiftBox_03_GreenPoints",
+      -55.846,
+      -98.941
+    ],
+    [
+      "NewYear_GiftBox_03_Red",
+      -72.314,
+      -109.132
+    ],
+    [
+      "NewYear_GiftBox_03_Red",
+      -71.084,
+      -88.493
+    ],
+    [
+      "NewYear_GiftBox_03_Red",
+      -61.977,
+      -114.33
+    ],
+    [
+      "NewYear_GiftBox_04_Purple",
+      -82.004,
+      -98.893
+    ],
+    [
+      "NewYear_GiftBox_04_Purple",
+      -69.07,
+      -111.481
+    ],
+    [
+      "NewYear_GiftBox_04_Purple",
+      -56.012,
+      -97.677
+    ],
+    [
+      "NewYear_GiftBox_04_Purple",
+      -55.87,
+      -102.532
+    ],
+    [
+      "NewYear_GiftBox_04_Purple",
+      -54.113,
+      -111.27
+    ],
+    [
+      "PoliceStationPalmGarland_01",
+      -59.31,
+      -58.3
+    ]
+  ],
+  "decorativeVehicles": {
+    "spots": 122,
+    "models": 7
+  },
+  "effects": [
+    "default",
+    "fire",
+    "barbed_wire",
+    "barbed_wire_electric"
+  ]
+}

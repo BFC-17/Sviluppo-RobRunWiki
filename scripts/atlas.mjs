@@ -1,16 +1,20 @@
 import {readBundle} from './unity-bundle.mjs';
 import {join} from 'node:path';
-import {readdirSync} from 'node:fs';
+import {existsSync,readdirSync} from 'node:fs';
 const align = n=>Math.ceil(n/4)*4;
 const stringAt=(b,p)=>b.toString('utf8',p+4,p+4+b.readUInt32LE(p));
 export function objects(b, fieldName) {
   const offset=Number(b.readBigUInt64BE(32));
   let p=b.indexOf(0,48)+6;
+  // Unity 6000.3 può omettere il TypeTree e le dipendenze dei tipi.
+  const hasTree=b[p-1]===1;
+  if(!hasTree&&fieldName)throw Error("TypeTree assente, campo non verificabile: "+fieldName);
   const count=b.readUInt32LE(p);p+=4;
   const types=[];
   for(let i=0;i<count;i++){
     const type=b.readInt32LE(p);
     p+=23+(type===114?16:0);
+    if(!hasTree){types.push(type);continue;}
     const nodes=b.readUInt32LE(p),strings=b.readUInt32LE(p+4);
     p+=8+nodes*32;
     const matches=!fieldName||b.subarray(p,p+strings).includes(fieldName+'\0');
@@ -31,11 +35,20 @@ export function objects(b, fieldName) {
 
 export function readAtlas(dir,variant='hd') {
   const cars=variant==='cars';
-  const file=join(dir,cars?'ui-spriteatlas_assets_carsspriteatlas_4k.bundle':
+  // Build 27506826. I nomi fisici sono hash, verifichiamo il nome interno.
+  const bundles={cars:'d3984aea2330033c77cda0692a858ef6',hd:'dd0d3b9972beadf6076253d086a3278d',qhd:'361777d4ecee2c333b3982268ba708c1','4k':'a3a419192025bca0708946c9a7ed36dc'};
+  const hashed=join(dir,bundles[variant]+'.bundle');
+  const current=existsSync(hashed);
+  const file=current?hashed:join(dir,cars?'ui-spriteatlas_assets_carsspriteatlas_4k.bundle':
     readdirSync(dir).find(f=>f.includes('fullspriteatlas_'+variant+'.spriteatlasv2')));
+  const spriteFile=current&&cars?join(dir,'72d2eaf4744fbd4eb68a03c54ffb5895.bundle'):join(dir,cars?'ui-skincenter-icons_assets_vehicles.bundle':'space-global_assets_all.bundle');
+  return atlasFiles(file,spriteFile,current?(cars?'CarsSpriteAtlas_4K':'_FullSpriteAtlas_'+variant.toUpperCase()):null);
+}
+
+export function atlasFiles(file,spriteFile,expected){
   const b=readBundle(file), all=objects(b);
   const a=all.find(o=>o.type===687078895).data;
-  const spriteFile=join(dir,cars?'ui-skincenter-icons_assets_vehicles.bundle':'space-global_assets_all.bundle');
+  if(expected&&stringAt(a,0)!==expected)throw Error('Atlante inatteso');
   const meta=readBundle(spriteFile,64);
   const source=objects(readBundle(spriteFile,Number(meta.readBigUInt64BE(24))));
   const sprites=new Map(source.filter(o=>o.type===213).map(o=>[String(o.id),o.data]));

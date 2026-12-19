@@ -28,7 +28,7 @@ try{
  `});
  await client.send('Page.navigate',{url:root});await waitFor('document.querySelector(".hero")');
  const nav=await evaluate(`Array.from(document.querySelectorAll('#nav a'),a=>a.hash)`);
- assert.equal(nav.length,25);assert.equal(await count('#nav a svg'),25);
+ assert.equal(nav.length,26);assert.equal(await count('#nav a svg'),26);
  for(const id of [0,1,2]){
    await click('[data-nav="'+id+'"]');await check('document.querySelector("#nav-'+id+'").hidden');
    await click('[data-nav="'+id+'"]');
@@ -41,7 +41,7 @@ try{
    assert.equal(await count('main [data-prices]'),hash==='#/economia'?1:0,hash);
    await noOverflow();
  }
- console.log('Sidebar, persistenza e 24 voci di navigazione verificate');
+ console.log('Sidebar, persistenza e 26 voci di navigazione verificate');
  await input('#global','Harvest Bag');
  assert.equal(await count('#suggest a[data-item]'),3);
  await click('#suggest [data-item="harvest-bag-epic"]');await waitFor('document.querySelector("h1.Epic")');
@@ -129,7 +129,7 @@ try{
     }
     return output;
  })()`);
- assert.equal(branchStats.length,8);assert.equal(branchStats.reduce((s,n)=>s+n.count,0),172);
+ assert.equal(branchStats.length,8);assert.equal(branchStats.reduce((s,n)=>s+n.count,0),174);
  for(const n of branchStats){assert.ok(n.ok,n.group);assert.deepEqual(n.invalid,[],n.group)}
  await click('[data-branch=Vehicles]');
  const treeScale=()=>evaluate('new DOMMatrix(getComputedStyle(document.querySelector(".tree-stage")).transform).a');
@@ -171,7 +171,7 @@ try{
  await click('[data-ship=reset]');await evaluate('finishRead(exported)');await delay(60);
  for(let pass=0;pass<2;pass++){
    assert.equal(await count('.plan-order li,.path-strip,.board .hot,.board .path,.board .entry-hot,.board .planned,.board .goal,.board .prerequisite'),0);
-   assert.equal(await count('.board .ship-node'),172);
+   assert.equal(await count('.board .ship-node'),174);
    await check('!JSON.parse(localStorage.getItem("rob-run-atlante.v2")).shipmentPlan');
    await check('document.querySelector("[data-left]").dataset.left==="0"');
    if(!pass){await client.send('Page.reload');await waitFor('!!document.querySelector(".board .ship-node")')}

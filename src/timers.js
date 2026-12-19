@@ -40,6 +40,12 @@ export function timerList(){
 }
 export function startTimer(type){
  const now=Date.now(),f=form('timers');
+ if(type==='eviction'){
+   const timer=makeTimer('Eviction Right',db.christmas.eviction.seconds*1000,now);
+   if(!timer)return false;
+   state.timers.push(timer);
+   return true;
+ }
  if(type==='stations'){
    const key=typeOf(f),list=state.stations[key];
    const chosen=new Set(Array.from(document.querySelectorAll('[data-time-choice]:checked'),el=>el.dataset.timeChoice));

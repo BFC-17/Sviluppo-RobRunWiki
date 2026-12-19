@@ -1,17 +1,17 @@
 # Copertura delle immagini · ROB RUN Wiki
 
-Revisione del 2026-12-18. Il catalogo ha 620 schede. Le 558 entità autonome comprendono inventario, Cargo e veicoli. Le Collection visualizzano le casse di ricompensa dello slot. I luoghi hanno schede geografiche, senza icona inventario. Gli Shipments riutilizzano gli ID degli oggetti.
+Revisione del 2026-12-18. Il catalogo ha 638 schede. Le 576 entità autonome comprendono inventario, Cargo e veicoli. Le Collection visualizzano le casse di ricompensa dello slot. I luoghi hanno schede geografiche, senza icona inventario. Gli Shipments riutilizzano gli ID degli oggetti.
 
 | Indicatore | Totale |
 |---|---:|
 | Collegamenti locali iniziali | 432 |
 | Immagini conformi prima del controllo | 410 |
 | Associazioni corrette secondo lo sprite del client | 22 |
-| Nuove associazioni prima assenti | 119 |
+| Nuove associazioni prima assenti | 137 |
 | File manuali scollegati integrati | 4 |
-| PNG dagli atlanti locali, inclusa la cassa Additional | 101 |
+| PNG dagli atlanti locali, inclusa la cassa Additional | 119 |
 | File acquisiti da MetaForge | 0 |
-| Immagini locali dopo la revisione | 551 / 558 · 98,75% |
+| Immagini locali dopo la revisione | 569 / 576 · 98,78% |
 
 ## Categorie
 
@@ -21,13 +21,13 @@ Le ultime due righe si sovrappongono alle precedenti. Le varianti con la stessa 
 |---|---:|---:|---:|
 | weapons | 54 | 54 | 100% |
 | armor | 7 | 7 | 100% |
-| equipment | 32 | 32 | 100% |
-| items | 332 | 336 | 98,81% |
+| equipment | 43 | 43 | 100% |
+| items | 335 | 339 | 98,82% |
 | upgrades | 17 | 17 | 100% |
 | tables | 50 | 53 | 94,34% |
-| cargo | 47 | 47 | 100% |
+| cargo | 51 | 51 | 100% |
 | vehicles | 12 | 12 | 100% |
-| Shipments | 172 | 172 | 100% |
+| Shipments | 174 | 174 | 100% |
 | Collection | 34 | 34 | 100% |
 
 ## Dettaglio per tipo
@@ -50,12 +50,12 @@ Le ultime due righe si sovrappongono alle precedenti. Le varianti con la stessa 
 | Collection | 3 | 3 | 100% |
 | Collection table upgrade | 3 | 3 | 100% |
 | Compound wall | 4 | 4 | 100% |
-| Consumable | 9 | 9 | 100% |
+| Consumable | 20 | 20 | 100% |
 | Container key | 15 | 15 | 100% |
-| Contraband | 4 | 4 | 100% |
+| Contraband | 8 | 8 | 100% |
 | Crypto rig upgrade | 0 | 2 | 0% |
 | Decoder | 3 | 3 | 100% |
-| Defense module | 3 | 3 | 100% |
+| Defense module | 6 | 6 | 100% |
 | Exchange workbench upgrade | 4 | 4 | 100% |
 | Furniture | 24 | 25 | 96% |
 | Grenade | 4 | 4 | 100% |
@@ -133,5 +133,7 @@ Esaminate le 482 voci di [MetaForge](https://metaforge.app/rob-run/database/all/
 Il lettore web mostra la documentazione generale delle [API](https://metaforge.app/api-access). La shell non può scaricare file dal servizio. Le immagini provengono dal client Steam 27283535 del proprietario, tramite riferimenti diretti alle texture e alle varianti, o dai quattro file forniti. Le icone slot 1, 2, 3 e 4 usano Cargo_CollectionBox_01, 02, 03 e 04. Il secondo slot usa assets/icons/cargo/collection-slot-2.png, estratto il 12 dicembre 2026 con gli stessi diritti del client. Lo sblocco non cambia il valore della cassa.
 
 Il modello Buletti Soltempra e la sua scheda inventario condividono il WebP fornito a risoluzione superiore. La Golden Statue usa il JPEG del canguro. I due Cargo Sheet Legendary, pieno e cumulativo, sono copie preesistenti delle icone del livello iniziale. Il client conferma il riuso. Le immagini non sono ritagliate dal CSS.
+
+Il registro holiday include 24 anteprime e icone cosmetiche della build 27506826. Sono conteggiate separatamente dalle schede degli oggetti.
 
 Uso locale. © Kefir e rispettivi titolari. Verificare le licenze di ogni risorsa prima della pubblicazione. [Condizioni MetaForge](https://metaforge.app/terms).

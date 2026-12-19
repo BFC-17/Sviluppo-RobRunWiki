@@ -275,6 +275,7 @@ footer a {float:none;color:var(--mint);margin-inline:5px}
  header{gap:5px}
 }
 @media(max-width:470px){
+ .brand{flex-shrink:1;min-width:0}
  .search:not(:focus-within){flex:0 0 42px;height:42px;padding:0;justify-content:center;position:relative}
  .search:not(:focus-within)>span{display:flex;pointer-events:none}
  .search:not(:focus-within) #global{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}

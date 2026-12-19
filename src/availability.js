@@ -1,4 +1,5 @@
 import {db,byId,esc,link,section,money,lootReport} from './ui.js';
+import {t} from './i18n.js';
 import {placeLink,mapLink} from './map-model.js';
 
 // La destinazione di una chiave e il punto di vendita del bottino non sono fonti.
@@ -8,6 +9,9 @@ export function availability(r,locations,sets){
  const places=list=>list.map(place=>'<span>'+link(place)+' <a class="pill" href="'+placeLink(db,place)+'">⌖ Mappa</a></span>').join('');
  const buildings=r.lootReport?.buildings.map(b=>byId.get(b.placeId)).filter(Boolean)||[];
  add('Luoghi visitabili',places([...new Set([...locations,...buildings])]));
+ if(r.id==="electronic-fuse-exotic")add("Loot",esc(t("holiday.rareFuse")));
+ if(r.openInInventory)add('Loot',esc(t(r.gameKey.startsWith('gift_')?'christmas.gift':'holiday.random')));
+ if(r.id==='cargo-valuable-2'||r.id==='cargo-valuable-cargo-legendary')add('Valuable Cargo','<a class="pill" href="#/christmas/event">'+esc(t('holiday.event'))+'</a>');
  if(r.loot)add('Loot',esc(r.loot));
  for(const o of r.offers||[]){
    const vendor=db.vendors.find(v=>v.id===o.vendorId);

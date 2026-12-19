@@ -1,3 +1,4 @@
+import {holidayPage,holidayNote,holidayRecord} from './christmas.js';
 import {count,t as translate} from './i18n.js';
 import {settings,resetDomain} from './settings.js';
 import {mountProduction} from './production.js';
@@ -107,6 +108,7 @@ function render(){
  $('#nav').innerHTML=navigation(sections,active,closed);
  let body;
  if(page==='home')body=home();
+ else if(page==='christmas')body=holidayPage();
  else if(page==='scheda')body=record?detail(record):heading('Scheda non trovata');
  else if(page==='collections')body=heading('Collection Table','Confronta le ricompense e registra i pezzi che hai già trovato. La classifica usa il valore di vendita al tuo livello di Notoriety.')+rankSets()+source(['sets','payout']);
  else if(page==='economia')body=dashboard();
@@ -124,8 +126,16 @@ function render(){
  else if(page==='favorites')body=favorites();
  else if(Object.hasOwn(titles,page))body=catalog(page,page==='items'?db.items:db.all.filter(r=>group(r)===page));
  else body=heading('Pagina non trovata')+'<a href="#/">Torna alla panoramica</a>';
+ if(record)body+=holidayRecord(record);
+ if(['economia','shipments'].includes(page))body+=holidayNote('payment');
+ if(page==='items')body+=holidayNote('raid');
+ if(page==='vehicles')body+=holidayNote('cars');
  main.innerHTML=crumb(record?[[active,titles[active]],record.name]:[titles[page]||'Scheda'])+body;
  attachStar(page,record,path);
+ if(page==='christmas'&&path[1]){
+   const target=Array.from(main.querySelectorAll('[data-holiday]')).find(el=>el.dataset.holiday===path[1]);
+   if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
+ }
  if(page==='plants'||page==='production')mountStations(page,render);
  if(page==='production')mountProduction(render);
  mountFalloff(record);
@@ -240,7 +250,9 @@ main.addEventListener('click',e=>{
  else if(d.advanced){compareFromRecord(d.advanced);return}
  else if(d.compare){state.forms.compare={type:group(byId.get(d.compare)),a:d.compare};save();location.hash='/confronta';return}
  else if(d.start||d.pause||d.removeTimer||t.hasAttribute('data-pick-all')){
-   if(timerAction(t)){render();if(d.pause)main.querySelector('[data-pause="'+d.pause+'"]')?.focus({preventScroll:true})}
+   if(timerAction(t)){
+     if(d.start==='eviction'){location.hash='/timers';return}
+     render();if(d.pause)main.querySelector('[data-pause="'+d.pause+'"]')?.focus({preventScroll:true})}
    return;
  }
  else return;update();

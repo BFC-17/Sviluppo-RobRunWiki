@@ -1,5 +1,6 @@
+import {t} from './i18n.js';
 import {barterIndex} from './barter-model.js';
-const tableNames=['items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
+const tableNames=['christmas','items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
 function recordSources(r){
   if(r.kind==='set')return ['sets','cargo','payout','levels'];
   if(r.kind==='place')return ['places','city'];
@@ -63,6 +64,11 @@ export async function database(){
   data.versions=new Map([[versionId,{id:versionId,version,build,snapshot}]]);
   data.sources=new Map(Object.entries(data.rules.sources).map(([id,url])=>[id,{id,url}]));
   const copy=data.descriptions;
+  const variants={cargo_newyear_1:'gold',cargo_newyear_common_1:'green',cargo_newyear_common_2:'blue',valuable_cargo_2:'black'};
+  const steamId='steam-'+copy.build;
+  data.versions.set(steamId,{id:steamId,version:'Steam',build:copy.build,snapshot:copy.reviewed});
+  data.sources.set('christmas-report',{id:'christmas-report',url:null});
+  data.sources.set(steamId,{id:steamId,url:null});
   for(const r of data.all){
     const text=copy.entries[copy.records[r.id]];
     if(text){
@@ -71,12 +77,19 @@ export async function database(){
       r.gameDescription={en:render(text.en),it:render(text.it)};
     }
     for(const o of r.offers||[])o.vendorId=vendorsByName.get(o.vendor).id;
+    if(r.steamBuild||r.reviewBuild||r.id===data.christmas.revaluation.id){
+      const variant=variants[r.gameKey];
+      if(variant)Object.defineProperty(r,'variant',{get:()=>t('christmas.'+variant)});
+      r.status='Community Reported';
+      r.provenance={versionId:steamId,reviewed:r.reviewed||copy.reviewed,status:r.status,sources:[steamId,'christmas-report']};
+      continue;
+    }
     r.provenance={versionId,reviewed:r.reviewed||reviewed,status:r.status||'Community Reported',sources:recordSources(r)};
   }
   return data;
 }
 export const sections=[
-  ['Esplora',[['home','⌂','Panoramica'],['economia','↗','Economy Dashboard'],['mappa','⌖','Mappa e luoghi']]],
+  ['Esplora',[['home','⌂','Panoramica'],['christmas','','Christmas Update'],['economia','↗','Economy Dashboard'],['mappa','⌖','Mappa e luoghi']]],
   ['Database',[['items','▦','Oggetti'],['collections','▤','Collection'],['cargo','▣','Cargo'],['shipments','','Shipments'],['tables','⊞','Tavoli e postazioni'],['vehicles','◇','Veicoli'],['upgrades','⇧','Potenziamenti'],['weapons','⊕','Armi'],['armor','⬡','Armature'],['equipment','▥','Dotazioni'],['plants','♧','Coltivazione'],['production','◈','Laboratorio']]],
   ['Strumenti',[['notoriety','◒','Notoriety'],['calcolatore','∑','Cargo Calculator'],['confronta','⇄','Comparatori'],['confronta-armi','','Confronta armi'],['confronta-armature','','Confronta armature'],['confronta-veicoli','','Compare Vehicles'],['timers','◷','Timer'],['favorites','☆','Preferiti'],['settings','⚙','Impostazioni'],['fonti','≡','Fonti e crediti']]]
 ];

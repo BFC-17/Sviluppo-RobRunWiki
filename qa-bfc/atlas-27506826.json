@@ -1,0 +1,74 @@
+{
+  "gift_1": {
+    "sprite": "Gift_NewYear_01",
+    "spriteId": "-4775213167550928002"
+  },
+  "gift_2": {
+    "sprite": "Gift_NewYear_02",
+    "spriteId": "-3426309836714291980"
+  },
+  "gift_3": {
+    "sprite": "Gift_NewYear_03",
+    "spriteId": "1499453324059055886"
+  },
+  "package_2": {
+    "sprite": "Package_2",
+    "spriteId": "3069112519990782515"
+  },
+  "trinketbox_1": {
+    "sprite": "Jewellry_giftbox_01",
+    "spriteId": "4824929911656487199"
+  },
+  "doll_1": {
+    "sprite": "Matryoshka_04",
+    "spriteId": "3057485069363153954"
+  },
+  "doll_2": {
+    "sprite": "Matryoshka_03",
+    "spriteId": "-7972859588396729493"
+  },
+  "doll_3": {
+    "sprite": "Matryoshka_02",
+    "spriteId": "7370363721255983290"
+  },
+  "doll_4": {
+    "sprite": "Matryoshka_01",
+    "spriteId": "-1018830154816661553"
+  },
+  "police_case_1": {
+    "sprite": "PoliceBriefcase_01",
+    "spriteId": "6629279361858112876"
+  },
+  "poker_case_1": {
+    "sprite": "PockerCase_01",
+    "spriteId": "8056203680406969533"
+  },
+  "barbed_wire_1": {
+    "sprite": "module_barbed_wire",
+    "spriteId": "3478078433713211682"
+  },
+  "barbed_wire_electric_1": {
+    "sprite": "module_barbed_wire_electro",
+    "spriteId": "7863136478835568257"
+  },
+  "cargo_newyear_1": {
+    "sprite": "Cargo_NewYear_3",
+    "spriteId": "-1992697746005355189"
+  },
+  "cargo_newyear_common_1": {
+    "sprite": "Cargo_NewYear_1",
+    "spriteId": "-3036853952965774342"
+  },
+  "cargo_newyear_common_2": {
+    "sprite": "Cargo_NewYear_2",
+    "spriteId": "-1119522225188999847"
+  },
+  "valuable_cargo_2": {
+    "sprite": "CargoWeaponCase_01_Elite",
+    "spriteId": "6962379559799921802"
+  },
+  "package_1": {
+    "sprite": "Package_1",
+    "spriteId": "2369157138962060992"
+  }
+}

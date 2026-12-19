@@ -135,3 +135,51 @@ Il manifesto dell'applicazione Steam 4262460 riporta 27322087, coerente con la [
 L'[aggiornamento Steam del 10 dicembre](https://store.steampowered.com/news/app/4262460/view/717924069889016062) conferma il livello iniziale 5 per chi gioca da solo in Mixed. L'[hotfix dell'11 dicembre](https://steamcommunity.com/games/4262460/announcements) riporta a quattro gli agenti in Mixed. La [cronologia della community](https://robrunstash.pages.dev/updates/) segnala stabilità di prezzi e costi rispetto alla patch precedente. La [nota metodologica della build 4055](https://robrunwikijp.com/en/about/) spiega i limiti di questa fonte per le regole del server.
 
 Per il laboratorio sono state consultate le tabelle [durata per risultato e numero di risultati](https://robrunwikijp.com/en/data/tables/cargoProductionWorkbenchDescriptions/), [capacità e tempo di raccolta](https://robrunwikijp.com/en/data/tables/cargoChargeWorkbenches/) e [riduzioni degli accessori](https://robrunwikijp.com/en/data/tables/cargoChargeWorkbenchSpeedupUpgrades/). Il dato di 44,9 minuti della guida è arrotondato. Per il timer prevale il calcolo 337.000 × 8 ms. Le capacità 4, 6 e 8 derivano dal freezer scelto. La sequenza per lotto è illustrata in [ECONOMY.md](ECONOMY.md).
+
+## Christmas Update · 18 dicembre 2026
+
+La voce police_car_name del client Steam 27506826 identifica Longhorn Guard. In vehicle-reference la chiave grafica è police_car_1. Il punto 7 della sezione 25 di [Christmas Update](christmas-update-objective.md) riduce i posti da quattro a due. Le altre due varianti hanno chiavi distinte.
+
+Il manifesto Steam 4262460 installato il 18 dicembre indica 27506826. Le note originali sono nella sezione 25 dell’obiettivo natalizio. Il client usa CargoViewDescriptions per cargo_newyear_1, cargo_newyear_common_1, cargo_newyear_common_2 e valuable_cargo_2. I riferimenti di InventoryItemViewDescriptions associano l'azione Open a gift_1–3, package_2, police_case_1, poker_case_1, trinketbox_1 e doll_1–4. Le descrizioni barbed_wire_1 e barbed_wire_electric_1 specificano lo slot e gli effetti qualitativi. Il registro delle immagini documenta l’uso locale. Verificare i diritti prima della distribuzione.
+
+La pagina Christmas Update usa location_event_take_cargo_desc, mixed_payment_no_bank_account_description, mixed_payment_cash_first_description, mixed_payment_bank_account_first_description, surrender_to_feds_raid_lock_dialog_description, codex_buff_raid_lock_description e raid_lock_unset_valuable_item_notification. La possibilità di rilascio del bottino e il divieto di distruzione provengono dalle note. La notifica del client riguarda il rilascio di oggetti di valore. SkinCenterShopPacksViewDescriptions contiene merry_christmas_pack e i riferimenti ShopPack_Christmas_Big e ShopPack_Christmas_Small. I nomi delle skin nel catalogo da soli non dimostrano l'inclusione nel pacchetto.
+
+Il 19 dicembre è stato ripristinato il nono scambio. La nota ufficiale del 18 dicembre conferma il ritorno di Eviction Right e l’aumento dei requisiti. Il proprietario ha segnalato il legame con Decoder Epic. [ROB RUN Info](https://robrun.info/en/updates/patch-2026-12-18/) riporta 50 Epic e 5 Legendary, con una unità di Eviction Right come risultato. La collocazione generale degli scambi è documentata da codex_barter_description. La singola offerta non è stata osservata in partita.
+
+La build 27506826 contiene due gerarchie Runtime_RealmGrid. Il confronto dei vertici delle mesh conferma 537 celle per v0 e 551 per v1. Le 510 posizioni degli insediamenti v0 restano invariate. City conserva 28 punti di uso verificati, con la nuova posizione della serratura safe-key-uncommon-13 a X −257,14 e Z 49,119.
+
+## Shipments e rarità del 18 dicembre 2026
+
+Nella schermata 0.7.4.4084 fornita dal proprietario, Barbed Wire si trova tra Car Lift ed Electronic Fuse, con Electrified Barbed Wire sopra. Il proprietario conferma Uncommon ed Epic. La build 27506826 conferma i due identificativi e gli scostamenti verticali. Gli indici 173 e 174 sono locali. La cattura precedente resta il riferimento per i 172 nodi storici, con una traslazione di due colonne per 11 nodi Construction. Il test indipendente della nuova cattura confronta sette centri.
+
+Il [resoconto della patch](https://robrunstatus.com/patch-notes/update-2026-12-18) documenta costi di sblocco, offerte del Black Market e rarità di 11 oggetti e 4 carichi. I tre New Year's Gift sono associati per variante grafica e chiave del client. Lo stato aggregato delle 17 schede riflette la presenza di dati secondari. I singoli riscontri sono nel CSV. Le 24 immagini di holiday provengono dagli atlanti locali indicati in data/image-sources.json, © Kefir e rispettivi titolari. Uso locale, diritti di redistribuzione da verificare.
+
+Il resoconto del 18 dicembre indica per i due moduli 10 e 15 danni a intervalli di 0,2 secondi. Il rapporto tra danno e intervallo dà 50 e 75 danni al secondo, senza stime sulla protezione. Velocità residua del 10%, corsa e salto disabilitati. Quarto slot delle recinzioni di livello 1–3. Valori della community in data/module-effects.json.
+
+Il [confronto delle build 27322087 e 27506826](https://robrunstatus.com/patch-notes/update-2026-12-18) documenta anche i valori di base degli 11 contenitori, le consegne allo Smuggler a Notoriety 1 e i tempi per i 4 Cargo. Il CSV mantiene questi valori come secondari. I file Steam confermano i nomi e la modalità di apertura.
+
+## Cosmetici del 18 dicembre
+
+data/christmas.json raccoglie i nomi dei pacchetti e delle 13 skin. scripts/verify-descriptions.mjs confronta tutte le chiavi con la tabella inglese di Steam. scripts/export-holiday.mjs usa atlanti e texture della build 27506826. Le 24 risorse comprendono quattro copertine e venti immagini delle skin, incluse sette coppie di anteprime per personaggio. Il [resoconto della patch](https://robrunstatus.com/patch-notes/update-2026-12-18) documenta la composizione e i prezzi di Merry Christmas e Veteran. Il secondo non è citato nelle note ufficiali. I collegamenti Mk rimandano alle schede della stessa serie.
+
+## Movimento, blocco e sfratto
+
+Il [confronto della community del 18 dicembre](https://robrunstatus.com/patch-notes/update-2026-12-18) documenta velocità con l’oggetto in mano, durata dello sfratto e gruppi di valori protetti. In data/christmas.json i riferimenti alle schede sono per famiglia. Nessuna velocità è assegnata a una granata. I valori appartengono alla famiglia riportata, senza misure distinte per rarità. Il confronto esprime la differenza in m/s rispetto alla versione precedente. Il timer usa la durata corrente di 45 secondi con lo stesso modello delle altre scadenze locali.
+
+Controllati nel client surrender_to_feds_raid_lock_dialog_description, codex_buff_raid_lock_description, loading_tip_pro_5, raid_lock_unset_valuable_item_notification, cant_move_plot_when_raid_lock_active, vendor_tree_locked_by_raid_lock e le voci mixed_payment. Il client parla di confisca e di divieto di lasciare a terra gli oggetti. La nota ufficiale distingue possibilità di rilascio del bottino e divieto di distruzione.
+
+## Decorazioni e zone di danno
+
+scripts/verify-key-map.mjs risolve le trasformazioni gerarchiche della scena city nella build 27506826. Le 64 decorazioni comprendono 6 alberi di Natale, 1 albero a tema surf, 26 fiocchi, 26 pacchi scenografici e 5 ghirlande. Esclusi gli oggetti Editor e le repliche LOD. L’indicatore dorato non attesta loot. I 122 posti e 7 modelli decorativi provengono dal resoconto di Rob Run Status, senza conferma individuale dei parcheggi. Nessun modello aggiunto ai veicoli guidabili. DamageZoneEffectViewDescriptions include quattro tipi, default, fire, barbed_wire e barbed_wire_electric. La sola definizione visiva non identifica i punti di danno nel mondo.
+
+## Dimensioni e ricavi del 18 dicembre
+
+La [tabella ROB RUN Database](https://robrundb.com/guide/december-18-2026-update) documenta le dimensioni degli 11 oggetti, i premi di sequestro e il valore di base dei fili. Le diverse pagine degli oggetti di Rob Run Stash, RobRun City e ROB RUN Database documentano i ricavi al primo livello. Il CSV registra il riferimento per ID. Le rarità seguono il client e il proprietario per i fili e la tabella per gli altri oggetti, anche quando i siti usano etichette diverse.
+
+La [guida natalizia](https://robrunguide.app/en-US/news/christmas-update) e ROB RUN Database confermano Mesh, Metal e Concrete Fence, il quarto slot separato dai tre allarmi e l’uso di Eviction Right sulla planimetria. [Rob Run Stash](https://robrunstash.pages.dev/guides/defending/) esclude la recinzione in legno. Per la scheda Grenade Launcher Shell il confronto Rob Run Status documenta il nuovo valore base, mentre [Rob Run Stash](https://robrunstash.pages.dev/) riporta 200.000 al Fence al 18 dicembre. I valori dello snapshot precedente, 260.000 e 104.000, restano nel registro storico.
+
+## Controllo inverso inventario
+
+Il controllo della build 27506826 legge anche le tabelle complete in ordine inverso rispetto al catalogo. Confronta 513 chiavi distinte, comprese 7 tecniche, e 85 configurazioni Cargo. Le 34 casse di Collection e le quattro statue hanno schede raggruppate. Le azioni Open sono 12. Parcel è preesistente, gli altri 11 oggetti sono natalizi.
+
+La lacuna storica di Electronic Fuse Exotic è colmata. Il client risolve defense_module_4 sullo stesso sprite di defense_module_1. [ROB RUN Info](https://robrun.info/en/items/defense_module_4/) e [Rob Run Pro](https://robrun.pro/en/items/defense_module_4) documentano il bottino raro, la dimensione, i punti difesa e l’economia. Il listino non è un’offerta. La variante è precedente alla patch, senza nuovo sblocco Shipments.

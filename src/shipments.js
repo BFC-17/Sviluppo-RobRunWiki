@@ -48,7 +48,7 @@ function nodeCard(n,p,path,matched){
  const r=byId.get(n.id),status=availability(n,p),selected=p.goals.has(n.id),done=p.owned.has(n.id);
  const parent=n.parent?byId.get(n.parent):null;
  const notes=[!n.enabled?'Sospeso nella versione di riferimento':'Ricerca cumulativa '+money(n.total),parent?'Richiede '+parent.name+' · '+parent.rarity:n.enabled?'Nodo iniziale':'Fuori dal piano',
-   'Settlement '+tier(n.tier),'Jail Time '+fmt(n.jail)].join(' · ');
+   'Settlement '+tier(n.tier),'Jail Time '+(n.jail===null?'—':fmt(n.jail))].join(' · ');
  return '<article data-node="'+n.id+'" class="ship-node '+status+(selected?' goal':p.ids.has(n.id)?' prerequisite':'')+(path.has(n.id)?' path':'')+(matched?'':' context')+'" title="'+esc(notes)+'">'+
    '<div class="node-id">'+link(r)+'<button class="path-button" data-ship="path" aria-label="Mostra percorso di '+esc(r.name)+'" title="Evidenzia i prerequisiti">↖</button></div>'+
    '<div class="node-price"><b>'+money(n.cost)+'</b><span>'+statusNames[status]+'</span></div>'+
@@ -112,6 +112,8 @@ function board(p){
  return header+route+result;
 }
 function planner(p){
+ const unknownJail=p.order.some(id=>graph.get(id).jail===null);
+ const jailLabel=unknownJail?(p.jail?'≥ '+fmt(p.jail):'—'):fmt(p.jail);
  const lines=p.order.map(id=>{
    const n=graph.get(id),goal=p.goals.has(id),done=p.owned.has(id);
    return '<li data-node="'+id+'" class="'+(done?'complete':'')+'">'+link(byId.get(id))+
@@ -125,7 +127,7 @@ function planner(p){
    '<div class="plan-total"><small>Costo residuo</small><strong data-left="'+p.left+'">'+money(p.left)+'</strong></div>'+
    '<div class="plan-row">Costo ricerche <b>'+money(p.cost)+'</b></div>'+
    '<div class="plan-row">Sblocchi <b>'+p.done+' / '+p.ids.size+'</b></div><div class="plan-row">Obiettivi <b>'+p.goals.size+'</b></div>'+
-   '<div class="plan-row">Settlement <b>'+tier(p.tier)+'</b></div><div class="plan-row">Jail Time <b>'+fmt(p.jail)+'</b></div>'+
+   '<div class="plan-row">Settlement <b>'+tier(p.tier)+'</b></div><div class="plan-row">Jail Time <b>'+jailLabel+'</b></div>'+
    (rows?'<h3>Residuo / totale</h3>'+rows:'<p class="muted">Seleziona + Piano su un nodo per includere tutta la catena. I requisiti condivisi contano una volta.</p>')+
    (db['shipment-layout'].isBlockedUnderRaid?'<p class="source" data-raid-limit>Durante un raid alla base l’albero di ricerca è bloccato in gioco. Puoi continuare a modificare il piano qui.</p>':'')+
    '<h3>Il mio profilo</h3><div class="profile-fields"><label>Settlement<select data-profile="tier">'+[0,1,2,3].map(n=>option(n,tier(n),p.state.tier)).join('')+'</select></label>'+

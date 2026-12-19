@@ -57,6 +57,7 @@ export function normalize(raw,db){
    if(!object(v))continue;
    const f=s.forms[key]=['plants','production'].includes(key)?configuration(v,db):formFields(v);
    if(key==='map'){
+     if(f.decorations!==true)delete f.decorations;
      if(!text(f.q))delete f.q;
      f.hidden=array(v.hidden).filter(text);
      if(Array.isArray(v.camera)&&v.camera.length===3&&v.camera.every(Number.isFinite)&&v.camera[2]>0)f.camera=v.camera.map((n,i)=>i===2?Math.max(.6,Math.min(55,n)):Math.max(0,Math.min(1,n)));

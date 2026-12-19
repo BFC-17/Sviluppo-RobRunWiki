@@ -5,12 +5,18 @@ import {opening,combinations,baseSeconds} from '../src/workbench-model.js';
 import {freightVehicle,carriesCargo} from '../src/vehicle-model.js';
 const get=n=>JSON.parse(readFileSync(new URL('../data/'+n+'.json',import.meta.url)));
 const rule=get('workbench'),cargo=get('cargo'),items=new Map(get('items').map(r=>[r.id,r]));
-test('47 Cargo, 32 apribili e otto configurazioni per banco',()=>{
- assert.equal(cargo.length,47);assert.equal(new Set(rule.cargo).size,32);
+test('51 Cargo, 36 apribili con durate note e otto configurazioni per banco',()=>{
+ assert.equal(cargo.length,51);assert.equal(new Set(rule.cargo).size,36);
  const combos=combinations(rule);assert.equal(combos.length,8);
  let matched=0;
  for(const c of cargo){
    if(['Reagents','Value'].includes(c.type)){assert.equal(opening(c,rule,[],items),null);continue}
+   if(c.openAt){
+     assert.equal(c.openAt,rule.station);
+     assert.ok(rule.cargo.includes(c.id));
+     assert.equal(c.openTime,'30 min');
+     assert.equal(opening({...c,openTime:null},rule,[],items),null);
+   }
    matched++;
    const base=c.type==='Collection'?900:c.name.includes('Safe')?3600:1800;
    assert.equal(baseSeconds(c,rule),base);
@@ -26,7 +32,7 @@ test('47 Cargo, 32 apribili e otto configurazioni per banco',()=>{
      assert.equal(result.cost,ids.reduce((s,id)=>s+items.get(id).list,0));
    }
  }
- assert.equal(matched,32);
+ assert.equal(matched,36);
  for(const ids of [[rule.unavailable],['laboratory-scales-uncommon'],[rule.upgrades[0].id,rule.upgrades[0].id]])assert.throws(()=>opening(cargo[0],rule,ids,items));
  assert.equal(opening(cargo[0],rule,combos.at(-1),new Map()).cost,null);
 });

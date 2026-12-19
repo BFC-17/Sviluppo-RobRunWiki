@@ -1,5 +1,6 @@
 // Paths originali su griglia 24x24, con tratto comune per menu e controlli.
 const paths={
+ christmas:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C2 9 5 0 9 4l3 5 3-5c4-4 7 5-3 5',
  home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',
  economia:'M3 20h18M5 16v-5m6 5V8m6 8V5M3 8l6-4 4 1 7-3',
  mappa:'M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17',

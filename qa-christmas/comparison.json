@@ -1,0 +1,243 @@
+{
+  "base": "49a710dbb2523e2ae23bff0ad04f8f94bc21f109",
+  "tables": {
+    "data/art.json": {
+      "added": [
+        "electronic-fuse-exotic",
+        "small-gift",
+        "medium-gift",
+        "large-gift",
+        "u-pax-parcel",
+        "jewelry-box",
+        "sheriff-matryoshka",
+        "robber-matryoshka",
+        "crime-boss-matryoshka",
+        "skull-matryoshka",
+        "police-case",
+        "poker-case",
+        "barbed-wire",
+        "electrified-barbed-wire",
+        "cargo-newyear-1",
+        "cargo-newyear-common-1",
+        "cargo-newyear-common-2",
+        "cargo-valuable-2"
+      ],
+      "removed": [],
+      "changed": {
+        "parcel-uncommon": true
+      }
+    },
+    "data/barter.json": {
+      "added": [
+        "8"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "data/cargo.json": {
+      "added": [
+        "cargo-newyear-1",
+        "cargo-newyear-common-1",
+        "cargo-newyear-common-2",
+        "cargo-valuable-2"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "data/cartography.json": {
+      "added": [
+        "locksBuild"
+      ],
+      "removed": [],
+      "changed": {
+        "keyUses": true
+      }
+    },
+    "data/christmas.json": "added",
+    "data/collection-loot.json": "unchanged",
+    "data/collections.json": "unchanged",
+    "data/comparison.json": "unchanged",
+    "data/descriptions.json": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "build": true,
+        "reviewed": true,
+        "records": true,
+        "entries": true
+      }
+    },
+    "data/districts.json": "unchanged",
+    "data/icon-references.json": "unchanged",
+    "data/icons.json": {
+      "added": [
+        "electronic-fuse-exotic",
+        "small-gift",
+        "medium-gift",
+        "large-gift",
+        "u-pax-parcel",
+        "jewelry-box",
+        "sheriff-matryoshka",
+        "robber-matryoshka",
+        "crime-boss-matryoshka",
+        "skull-matryoshka",
+        "police-case",
+        "poker-case",
+        "barbed-wire",
+        "electrified-barbed-wire",
+        "cargo-newyear-1",
+        "cargo-newyear-common-1",
+        "cargo-newyear-common-2",
+        "cargo-valuable-2"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "data/image-sources.json": {
+      "added": [
+        "holiday"
+      ],
+      "removed": [],
+      "changed": {
+        "items": true
+      }
+    },
+    "data/item-variants.json": "unchanged",
+    "data/items.json": {
+      "added": [
+        "electronic-fuse-exotic",
+        "small-gift",
+        "medium-gift",
+        "large-gift",
+        "u-pax-parcel",
+        "jewelry-box",
+        "sheriff-matryoshka",
+        "robber-matryoshka",
+        "crime-boss-matryoshka",
+        "skull-matryoshka",
+        "police-case",
+        "poker-case",
+        "barbed-wire",
+        "electrified-barbed-wire"
+      ],
+      "removed": [],
+      "changed": {
+        "parcel-uncommon": [
+          "gameKey",
+          "openInInventory",
+          "reviewBuild"
+        ],
+        "grenade-launcher-shell-legendary": [
+          "list",
+          "base",
+          "reviewed"
+        ]
+      }
+    },
+    "data/locations.json": "unchanged",
+    "data/maps.json": "unchanged",
+    "data/module-effects.json": {
+      "added": [
+        "wireFences",
+        "wire"
+      ],
+      "removed": [],
+      "changed": {
+        "defense": true
+      }
+    },
+    "data/recipes.json": "unchanged",
+    "data/revision-sources.json": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "groups": true
+      }
+    },
+    "data/rules.json": "unchanged",
+    "data/settlements.json": {
+      "added": [
+        "alternate"
+      ],
+      "removed": [],
+      "changed": {
+        "steamBuild": true
+      }
+    },
+    "data/shipment-layout.json": {
+      "added": [
+        "previousProductionReference"
+      ],
+      "removed": [],
+      "changed": {
+        "build": true,
+        "productionReference": true,
+        "positions": true
+      }
+    },
+    "data/shipments.json": {
+      "added": [
+        "barbed-wire",
+        "electrified-barbed-wire"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "data/tuning.json": "unchanged",
+    "data/vehicle-reference.json": "unchanged",
+    "data/vehicles.json": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "vehicle-longhorn-guard": [
+          "stats",
+          "reviewed",
+          "advantage"
+        ]
+      }
+    },
+    "data/vendors.json": "unchanged",
+    "data/weapon-details.json": "unchanged",
+    "data/workbench.json": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "cargo": true
+      }
+    }
+  },
+  "steam": {
+    "same": 2753,
+    "changed": [
+      {
+        "id": "parcel-uncommon",
+        "field": "sprite",
+        "before": [
+          "package_1",
+          "package"
+        ],
+        "after": [
+          "package_1",
+          "Package_1"
+        ]
+      },
+      {
+        "id": "safe-key-uncommon-13",
+        "field": "utilizzo · serratura X/Z",
+        "before": [
+          -257.185,
+          49.065
+        ],
+        "after": [
+          -257.14,
+          49.119
+        ]
+      }
+    ],
+    "suspended": [
+      "smoke-grenade-epic|ricerca · nel grafo attivo"
+    ],
+    "otherSnapshots": [],
+    "absent": []
+  }
+}
