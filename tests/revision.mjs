@@ -139,7 +139,7 @@ try{
  await click('[data-ship=fit]');await click('[data-ship=center]');await click('[data-ship=plus]');
  await click('[data-branch=Weapons]');
  await click('.tree-stage [data-node=kl-545-mk1-uncommon]');
- await check('document.querySelector("[data-zoom]").textContent==="100%"');
+ await waitFor('document.querySelector("[data-zoom]").textContent==="100%"');
  const target=await evaluate(`(()=>{const box=document.querySelector('.tree-viewport');box.scrollIntoView({block:'center'});const r=box.getBoundingClientRect();return {x:r.x+8,y:r.y+370}})()`);
  await client.send('Input.dispatchMouseEvent',{type:'mousePressed',...target,button:'left',buttons:1,clickCount:1});
  await client.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:target.x,y:target.y-160,button:'left',buttons:1});

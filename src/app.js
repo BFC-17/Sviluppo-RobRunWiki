@@ -17,6 +17,7 @@ import {navigation,icon} from './visuals.js';
 import {db,byId,engine,state,store,view,save,notify,form,fmt,money,pct,tone,section,source,heading,esc,option,label,image,link,href,crumb,field,salePanel,objectLink} from './ui.js';
 import {group,titles,sections} from './catalog.js';
 import {rankSets,analyze} from './collections.js';
+import {syncAlerts,enableAudio,changeAlert,previewAlert} from './timer-audio.js';
 import {timerList,tick,timerAction} from './timers.js';
 import {activity,cargoTool} from './activities.js';
 import {dashboard,notoriety,comparator} from './explore.js';
@@ -134,7 +135,7 @@ function render(){
  if(page==='vehicles')body+=holidayNote('cars');
  main.innerHTML=crumb(record?[[active,titles[active]],record.name]:[titles[page]||'Scheda'])+body;
  attachStar(page,record,path);
- if(page==='raid'||record)mountRaid(render,record);
+ if(page==='raid'||record)mountRaid(render,record,changed&&path[2]==='guida');
  if(page==='christmas'&&path[1]){
    const target=Array.from(main.querySelectorAll('[data-holiday]')).find(el=>el.dataset.holiday===path[1]);
    if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
@@ -158,6 +159,7 @@ function render(){
  main.insertAdjacentHTML('beforeend',contextPrices());
  mountPrices();
  activeIds=runningTimers();
+ syncAlerts();
  document.title=(record?.name||t(titles[page]||'Scheda'))+' · ROB RUN Wiki';tick();
 }
 function update(){save();render()}
@@ -200,10 +202,23 @@ search.addEventListener('input',suggestions);search.addEventListener('focus',sug
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))suggest.replaceChildren()});
 document.addEventListener('keydown',e=>{if((e.key==='/'&&!e.target.matches('input,textarea,select'))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();search.focus()}if(e.key==='Escape'){if(e.target.closest('.search'))e.target.blur();if(document.body.classList.contains('open'))$('#menu').focus();suggest.replaceChildren();document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
  if(e.target===search&&['Enter','ArrowDown'].includes(e.key)){const a=suggest.querySelector('a');if(a){e.preventDefault();if(e.key==='Enter')a.click();else a.focus()}}});
+// Un gesto esplicito riabilita Web Audio dopo la riapertura del browser.
+document.addEventListener('pointerdown',enableAudio);
+document.addEventListener('keydown',enableAudio);
+main.addEventListener('pointerdown',e=>{
+ const input=e.target;
+ if(input.matches('input[type=number]')&&input!==document.activeElement&&input.value!==''){
+   input.addEventListener('click',()=>input.select(),{once:true});
+ }
+});
+main.addEventListener('input',e=>{
+ if(e.target.dataset.alert==='volume')e.target.nextElementSibling.textContent=e.target.value+'%';
+});
 main.addEventListener('change',e=>{
  const t=e.target,d=t.dataset;
  view.openPrices=!!t.closest('[data-prices]');
  if(!t.checkValidity()) {t.reportValidity();return}
+ if(d.alert){changeAlert(t);return}
  if(t.hasAttribute('data-density')){state.compact=t.checked;save();document.body.classList.toggle('compact',state.compact);return}
  if(d.filter){(view.filters[key]??={})[d.filter]=t.value;view.page[key]=0;view.page['set-ranking']=0;update();return}
  if(d.bench){(state.forms.workbench??={})[d.bench]=t.checked?'on':'off';update();main.querySelector('[data-bench="'+d.bench+'"]')?.focus({preventScroll:true});return}
@@ -225,6 +240,7 @@ main.addEventListener('error',e=>{
 },true);
 main.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.hasAttribute('data-preview-alert')){previewAlert();return}
  if(d.reset){
    if(resetDomain(d.reset)){
      view.page={};view.expanded=null;view.openPrices=false;selectLocale(state.language);translateShell();render();
@@ -264,6 +280,7 @@ let activeIds=runningTimers();
 render();
 function runningTimers(){return state.timers.filter(t=>t.end>Date.now()).map(t=>t.id).join(',')}
 function refreshTimers(){
+ syncAlerts();
  const active=runningTimers();
  if(active!==activeIds&&['plants','production','timers'].includes(page)){
    if(main.querySelector('input:focus,select:focus')){tick();return}

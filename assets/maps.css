@@ -29,6 +29,12 @@
 .geo-tools button{width:36px;height:36px;font:21px system-ui;padding:0}
 .geo-caption{bottom:10px;left:10px;pointer-events:none;font:12px var(--mono);padding:8px;gap:5px}
 .geo-detail{scroll-margin:90px;overflow-wrap:anywhere}
+.geo-cargo{padding:10px 14px;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.geo-cargo>summary{cursor:pointer;color:var(--lime);font-weight:700}
+.geo-cargo small{display:block;color:var(--soft);margin-top:8px}
+.geo-room{padding:10px 0;border-bottom:1px solid var(--line)}
+.geo-room>.link{display:inline-block;margin-left:10px}
+.geo-room p{margin:6px 0}
 .geo-detail summary{cursor:pointer;color:var(--lime);padding:10px 0}
 .geo-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(204px,100%),1fr));max-height:270px;overflow:auto}
 .geo-distance{font:13px var(--mono);color:var(--lime)}
@@ -68,6 +74,8 @@
 .key-uses>div{padding:7px 10px;border-left:2px solid #415858}
 .key-uses [data-key-selected]{border-color:#b9fa77;background:#b9fa770b}
 .key-uses small{margin-top:4px}
+.key-row{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap}
+.key-guide{font-weight:600;padding:7px 0;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:670px){
  .key-location{grid-template-columns:minmax(0,1fr);padding:11px;gap:12px}
  .key-preview{height:156px}
@@ -79,3 +87,14 @@
 .geo-decorations i{position:absolute;width:9px;height:9px;transform:translate(-50%,-50%);background:#ffd564;border:1px solid #402300;border-radius:50%;box-shadow:0 0 5px #ffcc66}
 .geo-actions [data-geo=decor][aria-pressed=true]{border-color:#ffd564;color:#ffd564}
 .geo-actions [data-decor-note]{flex:1 1 240px;line-height:1.5}
+
+.geo-stage .pin-info{
+ position:absolute;z-index:6;transform:translate(-50%,calc(-100% - 24px));
+ pointer-events:auto;display:grid;gap:4px;width:max-content;max-width:min(220px,58vw);
+ padding:10px 16px;border:1px solid var(--sky);border-radius:10px;
+ background:#102135;color:var(--sky);box-shadow:0 6px 20px #0008;
+ font-size:14px;text-align:center;white-space:normal;overflow-wrap:anywhere;
+}
+.pin-info strong{color:white}
+.pin-info::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--sky)}
+.geo-detail{scroll-margin-top:calc(var(--bar-height,80px) + 18px)}

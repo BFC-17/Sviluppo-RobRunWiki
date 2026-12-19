@@ -1,5 +1,5 @@
 #garage{--muted:var(--faint);container-type:inline-size}
-.build-cards,.build-results,.build-grid{display:grid;gap:12px;align-items:start;margin:14px 0}
+.build-cards,.build-results,.build-grid{display:grid;gap:12px;align-items:stretch;margin:14px 0}
 .build-cards{grid-template-columns:repeat(var(--cars),minmax(0,1fr))}
 .build-results{grid-template-columns:repeat(auto-fit,minmax(min(223px,100%),1fr))}
 .build-grid{grid-template-columns:repeat(auto-fit,minmax(min(226px,100%),1fr))}

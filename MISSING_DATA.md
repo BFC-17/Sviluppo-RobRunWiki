@@ -1,5 +1,9 @@
 # Copertura e informazioni aperte
 
+## Casse e Cargo · 19 dicembre 2026
+
+I 170 punti casuali dei 28 edifici possono cambiare contenuto. Per questi punti mancano distribuzioni per tipo, frequenze e probabilità di trovarli vuoti. Le indicazioni delle guide riguardano le singole stanze. Per Reef Hotel restano da identificare due dei quattro Cargo segnalati nella stanza. La sezione Collection collegate indica ricette compatibili con gli oggetti segnalati nel luogo.
+
 I valori economici descrivono lo snapshot indicato in ogni pagina. La copertura del catalogo può cambiare dopo una patch. Il registro delle lacune distingue fatti sconosciuti, variabilità di gioco e limiti delle fonti.
 
 ## Riscontro del 17 e 18 dicembre 2026

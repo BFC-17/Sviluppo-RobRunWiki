@@ -14,12 +14,15 @@ const reset=(key,label)=>`<button type="button" class="danger" data-act="${key}"
 const metric=(k,v)=>`<div><small>${tr(k)}</small><strong>${v}</strong></div>`;
 const line=(label,value)=>`<div class="raid-line"><span>${label}</span><b>${value}</b></div>`;
 const total=(parts,key)=>parts.reduce((s,p)=>s+(p[key]||0),0);
-function structure(p){
- const {i,group,id,slots,free}=p;
+function structurePicker(p){
+ const {i,group,id}=p;
  const choices=Object.entries(db.raid.structures).filter(([,v])=>v.group===group);
  const list=choices.map(([key,r])=>option(key,(r.technical?t('raid.preview')+' · ':'')+byId.get(key).name+(r.level?' · '+t('raid.tier',{n:r.level}):'')+' · '+r.base+' + '+r.slots+' '+t('raid.slots'),id).replace('<option ',r.technical?'<option disabled ':'<option ')).join('');
- const title=`<label>${name(p)}<select data-r="slot${i}">${option('',t('raid.empty'),id)}${list}</select></label>`;
- const contents=!id?'':`<div class="raid-line">${objectLink(byId.get(id),'md')}<strong>${p.total}</strong></div>
+ return `<label>${name(p)}<select data-r="slot${i}">${option('',t('raid.empty'),id)}${list}</select></label>`;
+}
+function structure(p){
+ const {i,id,slots,free}=p;
+ const contents=`<div class="raid-line">${objectLink(byId.get(id),'md')}<strong>${p.total}</strong></div>
  ${slots?`<div class="raid-line"><span>${tr('slots')} · ${slots-free}/${slots}</span><span>${tr('free',{n:free})}</span></div>
  <progress value="${slots-free}" max="${slots}" aria-label="${tr('slots')}"></progress>
  ${p.fuses.map(f=>{
@@ -30,7 +33,7 @@ function structure(p){
  }).join('')}
  ${line(tr('base')+' + '+tr('fuses')+' + '+tr('bonus'),p.base+' + '+p.added+' + '+p.bonus+' = '+p.total)}`:note('noPanel')}
  <div class="raid-controls">${slots?`<button data-act="wipe-${i}">${tr('remove')}</button>`:''}${reset('clear'+i,'clear')}</div>`;
- return `<article class="panel raid-structure" data-part="${i}">${title}${contents}</article>`;
+ return `<article class="panel raid-structure" data-part="${i}"><h3>${name(p)}</h3>${contents}</article>`;
 }
 function combinationCard(row,parts,types){
  const list=qty=>qty.map((n,j)=>n?link(types[j].id,n):'').join('');
@@ -63,7 +66,9 @@ export function raidPage(){
  <div class="raid-controls"><label><input type="checkbox" data-r="bunker" ${form.bunker?'checked':''}> ${tr('bunker',{n:db.raid.bunker})}</label>
  <button data-act="configure">${tr('configure')} ↓</button>${reset('all','reset')}</div>
  ${results(parts,form)}
- <div class="raid-grid">${parts.map(structure).join('')}</div>
+ <div class="raid-grid">
+ <div class="panel raid-pickers">${parts.map(structurePicker).join('')}</div>
+ ${parts.filter(p=>p.id).map(structure).join('')}</div>
  <button data-act="show">↑ ${tr('show')} · ${fmt(total(parts,'total'))}</button>${note('sources')}<div class="raid-links">${link('master-key-epic')}${link('eviction-right-exotic')}</div></div>`;
 }
 let transport;
@@ -101,19 +106,22 @@ function fleetView(room,form){
  ${choices.length>3?`<details><summary>${tr('more')}</summary>${choices.slice(3,10).map(recommendation).join('')}</details>`:''}`:note(count?'noMatches':'enter')}
  ${note('vehicleNote')}</section>`;
 }
+export function cargoTypes(room){
+ const {variants=[]}=room,max=room.cargo?.[1];
+ return `${variants.length?`<p>${tr('guaranteed',{n:room.guaranteed,extra:max-room.guaranteed})}</p><div class="raid-links">${variants.map(id=>link(id)).join('')}</div>`:''}
+ ${room.reported?`<p>${tr('reported')}</p><div class="raid-links">${room.reported.map(([id,n])=>link(id,n)).join('')}</div>`:''}
+ ${room.random?`<p>${tr('possible')}</p>${room.random.map(id=>link(id)).join('')}`:''}`;
+}
 function loot(room){
  const [min,max]=room.cargo||[];
  const slots=x=>cargoDemand(db,room,x);
  const unknown=tr('unknown');
  const amount=max?min===max?min:min+'–'+max:room.estimate?'≈ '+room.estimate:unknown;
- const variants=room.variants||[];
  return `<h3>${tr('loot')}</h3>
  ${line(tr('cargo'),amount)}
  <div class="raid-demand"><strong>${tr('required')}</strong>
  ${max?`<div class="raid-metrics">${metric('min',slots(min))}${metric('max',slots(max))}${metric('recommended',slots(max))}</div>`:line(tr('estimate'),amount===unknown?unknown:'≈ '+slots(room.estimate))}</div>
- ${variants.length?`<p>${tr('guaranteed',{n:room.guaranteed,extra:max-room.guaranteed})}</p><div class="raid-links">${variants.map(id=>link(id)).join('')}</div>`:''}
- ${room.reported?`<p>${tr('reported')}</p><div class="raid-links">${room.reported.map(([id,n])=>link(id,n)).join('')}</div>`:''}
- ${room.random?`<p>${tr('possible')}</p>${room.random.map(id=>link(id)).join('')}`:''}
+ ${cargoTypes(room)}
  ${note('random')}
  <h3>${tr('additional')}</h3>
  ${room.note?note(room.note):''}
@@ -145,7 +153,7 @@ export function roomGuide(record){
  ${loot(room)}</section>${fleetView(room,state.forms['raid-'+record.id]||{})}</div></section>`;
 }
 
-export function mountRaid(refresh,record){
+export function mountRaid(refresh,record,openGuide=false){
  const root=document.querySelector('[data-raid]');
  const title=document.querySelector('main .item-title');
  if(title&&record){
@@ -160,6 +168,7 @@ export function mountRaid(refresh,record){
        root.scrollIntoView({block:'start'});
      };
      title.after(jump);
+     if(openGuide)jump.click();
    }else if(db.raid.structures[id]||effects.defense[id]||effects.breaching[id]){
      title.insertAdjacentHTML('afterend',`<a class="btn raid-jump" href="#/raid">${esc(t('Raid Calculator'))} ↗</a>`);
    }

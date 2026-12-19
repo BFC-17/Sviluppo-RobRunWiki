@@ -301,6 +301,21 @@ button.star[aria-pressed=true]{background:#42331e;border-color:var(--gold)}
 .favorite p{margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .danger,[data-ship=reset]{border-color:#ad5769;color:#ffacbc}
 
-.cards.favorite-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
 .favorite .object-link{min-width:0}
 .favorite-grid .object-name{line-height:1.35}
+
+.hero .star{position:absolute;inset:14px 14px auto auto;z-index:1}
+.hero .eyebrow{display:block;padding-right:48px}
+.hero>div{min-width:0}
+.fields label,.station-fields label{min-width:0;align-content:end}
+.fields :is(select,input:not([type=checkbox])),.filters :is(select,input:not([type=checkbox])){min-height:42px}
+main input[type=number]{font-variant-numeric:tabular-nums}
+main :is(input,select):focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.home-grid>section{display:flex;flex-direction:column;min-width:0}
+.home-grid>section>.panel{flex:1}
+.cards.favorite-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+@media(max-width:600px){
+ .hero .star{top:10px;right:10px}
+ .hero .eyebrow{min-height:30px}
+ main :is(select,input:not([type=checkbox],[type=radio],[type=range])){font-size:16px}
+}

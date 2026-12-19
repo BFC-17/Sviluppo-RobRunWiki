@@ -62,7 +62,7 @@ export const option=(value,text,selected)=>'<option value="'+esc(value)+'"'+(Str
 export function field(scope,key,title,value,opts={}){
   const attrs=' data-scope="'+esc(scope)+'" data-field="'+esc(key)+'"';
   const options=opts.options;
-  return '<label>'+tip(title)+(options?'<select'+attrs+'>'+options.map(([id,n])=>option(id,n,value)).join('')+'</select>':'<input type="number" min="'+(opts.min??0)+'" step="'+(opts.step??'any')+'" '+(opts.max!=null?'max="'+opts.max+'"':'')+' value="'+esc(value)+'" placeholder="N/A"'+attrs+'>')+'</label>';
+  return '<label>'+tip(title)+(options?'<select'+attrs+'>'+options.map(([id,n])=>option(id,n,value)).join('')+'</select>':'<input type="number" min="'+(opts.min??0)+'" step="'+(opts.step??'any')+'" '+(opts.max!=null?'max="'+opts.max+'"':'')+' value="'+esc(value)+'" inputmode="'+(opts.step===1?'numeric':'decimal')+'"'+attrs+'>')+'</label>';
 }
 export const form=key=>state.forms[key]||{};
 export function textval(value, fallback){return value===undefined?fallback:value}

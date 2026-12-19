@@ -2,7 +2,7 @@ import {star} from './favorites.js';
 import {availability} from './availability.js';
 import {features,visibleStat} from './features.js';
 import {t,locale,count} from './i18n.js';
-import {keyMap} from './maps.js';
+import {keyMap,placeCargo} from './maps.js';
 import {moduleEffects} from './module-effects.js';
 import {barterSections,collectionPreview} from './exchanges.js';
 import {falloff} from './falloff.js';
@@ -76,8 +76,8 @@ function placeProfile(r){
    '<p class="source">Community Reported · '+esc(db['collection-loot'].reviewed)+' · Uno stesso punto può contenere oggetti diversi. I conteggi per oggetto non si sommano.</p>'+
    table('place-'+r.id,['Oggetto','Rarità','Punti possibili'],rows,{initial:[2,-1]}):'';
  return '<p class="intro">Edificio di Looty Bay. La scheda di gioco segnala '+r.items.length+' varianti di bottino.</p>'+
-   metrics([['Punti loot',fmt(r.nodes)],['Contenitori',fmt(r.containers)]])+section('Bottino segnalato')+(loot||'N/A')+
-   '<p class="source">Probabilità di ritrovamento per singola visita · N/A.</p><a class="btn" href="'+placeLink(db,r)+'">Apri mappa</a>'+report+source(r.provenance.sources,'',r);
+   metrics([['Punti loot',fmt(r.nodes)],['Contenitori',fmt(r.containers)]])+(loot?section('Bottino segnalato')+loot:'')+
+   '<a class="btn" href="'+placeLink(db,r)+'">Apri mappa</a>'+placeCargo(r)+report+source(r.provenance.sources,'',r);
 }
 function copyLine(lang,text,value){
  return '<p lang="'+lang+'"><span aria-hidden="true">'+lang.toUpperCase()+'</span><span>'+esc(text)+'</span>'+

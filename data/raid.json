@@ -11,7 +11,9 @@
     "bushes": "https://robrun.pro/en/guides/ref-bushes",
     "fixed": "https://robrunstatus.com/map",
     "armory": "https://timesaver.gg/blog/rob-run-police-station",
-    "upcoming": "https://robrundb.com/coming-soon"
+    "upcoming": "https://robrundb.com/coming-soon",
+    "spots": "https://unofficialrobrun.com/odds/cargo",
+    "reef": "https://rr-wiki.com/en/guides/oteli-reef-i-seasons"
   },
   "bunker": 3,
   "usbCapacity": 5,
@@ -449,5 +451,39 @@
       "computers": null
     }
   },
-  "safeSeconds": 60
+  "safeSeconds": 60,
+  "randomSpots": {
+    "poi-tankstelle-downtown": 19,
+    "poi-cottage-no-3": 14,
+    "poi-looty-bay-bank": 9,
+    "poi-polizeiwache": 10,
+    "poi-grand-hotel": 10,
+    "poi-kunstgalerie": 8,
+    "poi-reef-hotel": 8,
+    "poi-strip-club": 7,
+    "poi-convenience-store-downtown-north": 6,
+    "poi-convenience-store-sunny-beach": 6,
+    "poi-cottage-no-5": 6,
+    "poi-cottage-no-4": 5,
+    "poi-ausruestung-downtown": 5,
+    "poi-ausruestung-sunny-beach": 5,
+    "poi-waffen-downtown": 5,
+    "poi-waffen-sunny-beach": 5,
+    "poi-apotheke-downtown": 5,
+    "poi-apotheke-sunny-beach": 5,
+    "poi-elektronik-downtown": 4,
+    "poi-cottage-no-2": 4,
+    "poi-juwelier-downtown": 4,
+    "poi-juwelier-sunny-beach": 4,
+    "poi-aristocrats-mansion": 4,
+    "poi-convenience-store-downtown-middle": 3,
+    "poi-rusty-burgers-cafe": 3,
+    "poi-seasons-hotel": 3,
+    "poi-ocean-breeze-cafe": 2,
+    "poi-elektronik-sunny-beach": 1
+  },
+  "fixedRooms": {
+    "poi-looty-bay-bank": "drill-legendary",
+    "poi-polizeiwache": "id-card-exotic"
+  }
 }

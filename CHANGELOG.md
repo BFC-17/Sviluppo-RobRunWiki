@@ -1,5 +1,12 @@
 # Cronologia
 
+## 19 dicembre 2026 · Mappe, timer e interfaccia
+
+- La mappa collega le chiavi alle guide. Le 28 strutture mostrano «Casse e Cargo nell’edificio», separata da bottino e Collection collegate.
+- I punti della mappa aprono «Consulta info». Mappa e Spedizioni si spostano gradualmente e rispettano la preferenza di movimento ridotto.
+- I timer offrono tre segnali acustici, volume e anteprima. Il suono è disattivato all’avvio e richiede una scheda aperta con audio consentito.
+- Stella dei preferiti in alto a destra, campi numerici più semplici, pannelli Raid adattivi e avviso Grand Heist senza probabilità sconosciuta.
+
 ## 18 dicembre 2026 · Feature Improvements & UX Refactoring
 
 - Selettore lingua ITA, ENG, RU e cataloghi YAML. Ogni scheda mostra una sola lingua.

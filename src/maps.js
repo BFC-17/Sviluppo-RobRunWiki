@@ -1,6 +1,8 @@
+import {cargoTypes} from './raid.js';
+import {cameraMotion,interpolateCamera,scrollBehavior} from './motion.js';
 import {locale,t} from './i18n.js';
 import {tradeCards} from './exchanges.js';
-import {db,byId,state,save,notify,form,fmt,field,metrics,pct,table,cell,cash,link,section,source,heading,esc,kindName} from './ui.js';
+import {db,byId,state,save,notify,form,fmt,field,metrics,pct,table,cell,cash,href,link,section,source,heading,esc,kindName} from './ui.js';
 import {typesIT} from './catalog.js';
 import {icon} from './visuals.js';
 import {districtCells} from './settlements.js';
@@ -110,6 +112,40 @@ function seasonalOverlay(area){
    return '<i style="left:'+u*100+'%;top:'+v*100+'%"></i>';
  }).join('')+'</div>';
 }
+function accessRow(k,selected){
+ const item=byId.get(k.id);
+ const guide=db.raid.rooms[k.id]?item:byId.get(Object.keys(db.raid.rooms).find(id=>db.raid.rooms[id].tools?.includes(k.id)));
+ const advice=guide?'<a class="link key-guide" href="'+href(guide)+'/guida">'+esc(t('map.roomTips'))+' →</a>':
+   k.id==='deposit-box-keys-legendary'?'<a class="link key-guide" href="'+href(item)+'">'+esc(t('map.tradeTips'))+' →</a>':'';
+ return '<div'+(selected?' data-key-selected="'+k.id+'"':'')+'><div class="key-row">'+link(item)+advice+'</div><small>'+esc(k.target)+'</small></div>';
+}
+function cargoAt(p){
+ const spots=db.raid.randomSpots[p.id];
+ if(!spots)return '';
+ const fixed=db.raid.fixedRooms[p.id];
+ const ids=new Set(p.uses.map(k=>k.id));
+ if(fixed)ids.add(fixed);
+ const rows=[];
+ for(const id of ids){
+   const room=db.raid.rooms[id];
+   if(!room)continue;
+   const types=cargoTypes(room).trim();
+   if(!types&&!room.cargo&&!room.estimate)continue;
+   const target=p.uses.find(k=>k.id===id)?.target;
+   const [min,max]=room.cargo||[];
+   const count=max?(min===max?min:min+'–'+max):room.estimate?'≈ '+room.estimate:'';
+   const label=id===fixed?t('map.fixedCargo'):target;
+   rows.push(`<div class="geo-room"><strong>${esc(label)}${count?' · '+count+' Cargo':''}</strong>
+    <a class="link" href="${href(byId.get(id))}/guida">${esc(byId.get(id).name)} ↗</a>
+    ${types||'<small>'+esc(t('map.unknownCargo'))+'</small>'}</div>`);
+ }
+ return `<details class="geo-cargo" open><summary>${esc(t('map.cargo'))}</summary>
+   ${rows.join('')}<small>${esc(t('map.spots',{n:spots}))}</small></details>`;
+}
+export function placeCargo(place){
+ const matches=standard.find(a=>a.id==='city').points.filter(p=>p.buildings.some(b=>b.id===place.id));
+ return matches.length===1?cargoAt(matches[0]):'';
+}
 function pinDetail(map,p){
  const buildings=p.buildings;
  const vendor=db.vendors.find(v=>v.places.includes(p.name));
@@ -117,7 +153,7 @@ function pinDetail(map,p){
  const district=db.districts.districts.find(d=>map.id==='world'&&(d.name===p.name||db.settlements.districts.find(c=>c.id===p.district)?.name===d.name));
  let body='<h3>'+esc(p.name)+'</h3><span class="muted">'+esc(txt(p.layer))+' · X '+fmt(p.position[0])+' / Z '+fmt(p.position[1])+'</span>';
  if(['poi-krankenhaus','poi-polizeiwache','poi-grand-hotel','poi-kunstgalerie','poi-looty-bay-bank'].includes(p.id))body+='<p><a class="link" href="#/christmas/decor">'+esc(t('holiday.decor'))+' ↗</a></p>';
- if(p.uses.length)body+='<div class="key-uses"><strong>'+(map.id==='lair'?'Scambi con oggetti completi':'Chiavi e accessi')+'</strong>'+p.uses.map(k=>'<div'+(p.use===k?' data-key-selected="'+k.id+'"':'')+'>'+link(byId.get(k.id))+'<small>'+esc(k.target)+'</small></div>').join('')+'</div>';
+ if(p.uses.length)body+='<div class="key-uses"><strong>'+(map.id==='lair'?'Scambi con oggetti completi':'Chiavi e accessi')+'</strong>'+p.uses.map(k=>accessRow(k,p.use===k)).join('')+'</div>';
  if(p.id==='hub-hubbar')body+='<details><summary>Barter · Suspicious Door ('+db.barter.length+')</summary><p>Al Motel, vicino al bancone. Porta gli strumenti completi.</p>'+tradeCards(db.barter)+'</details>';
  if(p.plot){
    const fixed=map.plotSets.length===1;
@@ -125,10 +161,11 @@ function pinDetail(map,p){
      fixed?'<p>Uno dei dieci lotti fissi del layout B.</p>':'<p>Gruppi che includono questo lotto · '+p.groups.join(', ')+'</p>';
  }
  if(buildings.length)body+='<p>'+(buildings.length>1?'Schede omonime. La corrispondenza con questo punto è da verificare. ':'Bottino elencato nella scheda del luogo. ')+buildings.map(l=>link(l)).join(' · ')+'</p>';
- if(p.loot.length)body+='<details open><summary>Bottino segnalato · '+p.loot.length+'</summary><div class="geo-list">'+p.loot.map(link).join('')+'</div></details>';
- if(p.sets.length)body+='<details><summary>Collection collegate · '+p.sets.length+'</summary><div class="geo-list">'+p.sets.map(link).join('')+'</div></details>';
+ body+=cargoAt(p);
+ if(p.loot.length)body+='<details open><summary>Bottino segnalato · '+p.loot.length+'</summary><div class="geo-list geo-loot">'+p.loot.map(link).join('')+'</div></details>';
+ if(p.sets.length)body+='<details><summary>Collection collegate · '+p.sets.length+'</summary><div class="geo-list geo-sets">'+p.sets.map(link).join('')+'</div></details>';
  if(destination[p.id])body+='<p>'+goMap(destination[p.id])+'</p>';
- if(p.layer==='Heists')body+='<p>Grand Heist. L’evento viene annunciato alla città in gioco. La probabilità di perdere il bottino è N/A.</p>';
+ if(p.layer==='Heists')body+='<p>'+esc(t('map.heistNotice'))+'</p>';
  if(vendor?.id==='fence')body+='<p>Qui puoi vendere gli oggetti al Fence. Il ricavo usa il moltiplicatore del tuo livello di Notoriety.</p><a class="btn" href="#/notoriety">Calcola il Sell Price</a>';
  if(vendor?.id==='smuggler')body+='<p>Punto di consegna dei Cargo e delle casse Collection.</p><a class="btn" href="#/calcolatore">Calcola il viaggio</a>';
  if(offers.length)body+='<p>'+esc(t('holiday.payInfo'))+' <a class="link" href="#/christmas/payment">'+esc(t('holiday.pay'))+' ↗</a></p>';
@@ -193,26 +230,43 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
    save();
  }
  const home=()=>active()?[.49,.516,1.8]:[.5,.5,1];
- const reset=()=>{cam=home();draw()};
+ const motion=cameraMotion();
+ let displayed;
+ const reset=()=>flyTo(home());
+ function flyTo(destination){
+   cancelAnimationFrame(frame);
+   const start=cam.slice();
+   cam=destination;
+   f.camera=destination.slice();
+   motion.start(progress=>paint(interpolateCamera(start,destination,progress)));
+ }
+ function interrupt(){
+   if(!motion.cancel())return;
+   cam=displayed.slice();
+   f.camera=cam.slice();
+ }
  const scale=()=>Math.min(stage.clientWidth/area.bounds[2],stage.clientHeight/area.bounds[3])*cam[2];
  function draw(){
    f.camera=cam.slice();
    cancelAnimationFrame(frame);
-   frame=requestAnimationFrame(()=>{
-     const w=area.bounds[2]*scale(),h=area.bounds[3]*scale();
-     Object.assign(layer.style,{width:w+'px',height:h+'px',transform:`translate3d(${stage.clientWidth/2-cam[0]*w}px,${stage.clientHeight/2-cam[1]*h}px,0)`});
+   frame=requestAnimationFrame(()=>paint(cam));
+ }
+ function paint([u,v,zoom]){
+     displayed=[u,v,zoom];
+     const factor=Math.min(stage.clientWidth/area.bounds[2],stage.clientHeight/area.bounds[3])*zoom;
+     const w=area.bounds[2]*factor,h=area.bounds[3]*factor;
+     Object.assign(layer.style,{width:w+'px',height:h+'px',transform:`translate3d(${stage.clientWidth/2-u*w}px,${stage.clientHeight/2-v*h}px,0)`});
      layer.classList.toggle('detailed',w>3600||!!f.q||['Buildings','Settlement'].includes(f.layer));
      layer.classList.toggle('sparse',w<780);
      layer.classList.toggle('overview',active()&&w<1850&&!f.q&&!f.layer&&!f.hidden?.length);
-     $('[data-zoom-value]').textContent=fmt(cam[2])+'×';
-     f.camera=cam.slice();
+     $('[data-zoom-value]').textContent=fmt(zoom)+'×';
      if(measure&&line.length)trace();
      if(active()&&w>1920&&!$('.geo-hd').getAttribute('src'))$('.geo-hd').src='assets/maps/world.webp';
-   });
  }
- function focus(p){
+ function focus(p,animate=true){
    if(!p)return;
-   cam=[p.u,p.v,Math.max(cam[2],p.use?7:p.district?Math.max(9,3400/stage.clientWidth):active()?3:area.id==='city'?2.8:area.id==='sectorcenter'?15:7)];draw();
+   const destination=[p.u,p.v,Math.max(cam[2],p.use?7:p.district?Math.max(9,3400/stage.clientWidth):active()?3:area.id==='city'?2.8:area.id==='sectorcenter'?15:7)];
+   if(animate){interrupt();flyTo(destination)}else{cam=destination;draw()}
  }
  function showDetail(){
    const p=selected;
@@ -227,7 +281,27 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
      if(origin)node.href=alternate()?shareView({map:node.dataset.area,origin,realm:realm()}):mapLink(node.dataset.area)+'/from/'+origin;
    }
  }
+ function closePopup(){
+   $('.pin-info')?.remove();
+ }
+ function openPopup(){
+   if(!selected)return;
+   closePopup();
+   const button=document.createElement('button');
+   button.className='pin-info';
+   button.dataset.geo='detail';
+   button.setAttribute('aria-controls','geo-info');
+   button.style.left=100*selected.u+'%';
+   button.style.top=100*selected.v+'%';
+   const name=document.createElement('strong');
+   name.textContent=selected.name;
+   name.translate=false;
+   button.append(name,t('map.viewInfo')+' ↓');
+   layer.append(button);
+   button.focus({preventScroll:true});
+ }
  function filter(center=false){
+   closePopup();
    points=filtered(area,f);
    selected=points.find(p=>p.id===f.pin)||points[0];
    if(f.keyId){
@@ -242,7 +316,7 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
    $('.geo-pick').innerHTML=field('map','pin','Punto di interesse · '+points.length,f.pin,{options:points.map(p=>[p.id,p.name])});
    $('.geo-pins').innerHTML=points.map(p=>marker(p,selected)).join('');
    for(const b of el.querySelectorAll('[data-layer]'))b.setAttribute('aria-pressed',String((!f.layer||f.layer===b.dataset.layer)&&!f.hidden?.includes(b.dataset.layer)));
-   if(center||f.focus)focus(selected);else draw();
+   if(center||f.focus)focus(selected,center);else draw();
    delete f.focus;showDetail();persist();
  }
  const plotKey=()=>'map-plots-'+area.id+'-'+(f.origin||'all');
@@ -254,6 +328,7 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
    $('[data-geo=decor]').setAttribute('aria-pressed',String(enabled));
  }
  function setup(){
+   motion.cancel();
    resize?.disconnect();pointers.clear();
    chooseLayout(f.realm);
    area=findArea(f);f.map=area.id;onArea(area.id);
@@ -296,12 +371,17 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
     <div class="geo-detail" id="geo-info"></div>`;
    toggleDecorations(f.decorations===true);
    stage=$('.geo-stage');layer=$('.geo-layer');scene=stage.getBoundingClientRect();
-   cam=f.camera||home();line=[];measure=false;draw();filter();
-   resize=new ResizeObserver(()=>draw());resize.observe(stage);
+   cam=f.camera||home();displayed=cam;line=[];measure=false;draw();filter();
+   resize=new ResizeObserver(()=>paint(displayed||cam));resize.observe(stage);
    stage.onwheel=e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-200,200)*.002),e);save()}; 
    stage.onpointerdown=start;stage.onpointermove=move;stage.onpointerup=stop;
    stage.onpointercancel=e=>pointers.delete(e.pointerId);
    stage.onkeydown=e=>{
+     if(e.key==='Escape'&&$('.pin-info')){
+       closePopup();
+       $('.pin[aria-pressed=true]')?.focus({preventScroll:true});
+       return;
+     }
      const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
      if(d){e.preventDefault();pan(-60*d[0],-60*d[1])}
      const step=['+','=','-'].includes(e.key);
@@ -310,6 +390,7 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
    };
  }
  function pan(dx,dy){
+   interrupt();
    cam[0]=clamp(cam[0]-dx/scale()/area.bounds[2],0,1);
    cam[1]=clamp(cam[1]-dy/scale()/area.bounds[3],0,1);draw();
  }
@@ -318,6 +399,7 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
    return [e.clientX-scene.left-scene.width/2,e.clientY-scene.top-scene.height/2];
  }
  function zoom(mult,e){
+   interrupt();
    const old=cam[2];cam[2]=clamp(old*mult,.6,55);
    const [x,y]=e?relative(e):[0,0];pan(x*(1-cam[2]/old),y*(1-cam[2]/old));
  }
@@ -327,7 +409,7 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
    return b?Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY):0;
  }
  function start(e){
-   if(e.target.closest('.geo-tools')||e.button!==0)return;
+   if(e.target.closest('.geo-tools,.pin-info')||e.button!==0)return;
    dragged=pointers.size>0;pointers.set(e.pointerId,e);
  }
  function move(e){
@@ -390,12 +472,14 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
    else locate(t.value);
  };
  el.onclick=async e=>{
-   const t=e.target.closest('button,a');if(!t)return;
+   const t=e.target.closest('button,a');
+   if(stage.contains(e.target)&&!t)closePopup();
+   if(!t)return;
    const d=t.dataset,a=d.geo;
    if(d.pin){
-     e.stopPropagation();if(!measure&&(!dragged||!e.detail))locate(d.pin);return;
+     e.stopPropagation();if(!measure&&(!dragged||!e.detail)){locate(d.pin);openPopup()}return;
    }
-   if(d.locate){locate(d.locate);stage.scrollIntoView({block:'center'});return}
+   if(d.locate){locate(d.locate);stage.scrollIntoView({block:'center',behavior:scrollBehavior()});return}
    if(d.layer){
      f.hidden=f.layer?area.layers.filter(l=>l!==f.layer):f.hidden||[];f.layer='';
      $('[data-field=layer]').value='';
@@ -422,9 +506,17 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
      if(area.plotSets&&a==='all'){f.plotSet=0;delete state.choices[plotKey()];$('[data-field=plotSet]').value='0'}
      f.layer='';f.q='';f.hidden=a==='none'?[...area.layers]:[];$('[data-field=layer]').value='';$('[data-geo-query]').value='';filter()}
    if(a==='in'||a==='out')zoom(a==='in'?1.35:1/1.35);
-   if(a==='home')reset();
+   if(a==='home'){interrupt();reset()}
    if(a==='center')focus(selected);
-   if(a==='detail')$('.geo-detail').scrollIntoView({block:'start'});
+   if(a==='detail'){
+     closePopup();
+     const info=$('.geo-detail');
+     info.tabIndex=-1;
+     info.focus({preventScroll:true});
+     info.scrollIntoView({block:'start',behavior:scrollBehavior()});
+   }
+   if(a==='measure'||a==='home')closePopup();
+   if(a==='measure')interrupt();
    if(a==='measure'){measure=!measure;t.setAttribute('aria-pressed',String(measure));line=[];stage.classList.toggle('measuring',measure);trace()}
    if(a==='undo'){line.pop();trace()}
    if(a==='share'){
@@ -439,5 +531,5 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
  };
  setup();
  initial=JSON.stringify(f);
- dispose=()=>{resize?.disconnect();cancelAnimationFrame(frame)};
+ dispose=()=>{motion.cancel();resize?.disconnect();cancelAnimationFrame(frame)};
 }

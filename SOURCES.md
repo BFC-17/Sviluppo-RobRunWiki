@@ -1,6 +1,14 @@
 # Registro delle fonti
 
-Consultazioni dall’11 al 17 dicembre 2026. La wiki distingue conferme primarie, estrazioni pubblicate dalla community, informazioni da verificare e numeri superati.
+## Mappa e Collection · 19 dicembre 2026
+
+Il [censimento dei punti Cargo](https://unofficialrobrun.com/odds/cargo) distingue 170 punti casuali in 28 edifici e 8 posizioni fisse, 5 in banca e 3 in armeria. In `data/raid.json`, `randomSpots` è indicizzato per punto sulla mappa e `fixedRooms` rimanda alle stanze verificate. Per i cottage si confrontano le serrature della [Keycard a nord](https://unofficialrobrun.com/wiki/item/vip_key_3), della [Room Key centrale](https://unofficialrobrun.com/wiki/item/room_key_7) e della [Safe Key a sud](https://unofficialrobrun.com/wiki/item/safe_key_14). Il quarto cottage corrisponde per esclusione all’Elite Cottage. La seconda sede Downtown del Convenience Store è indicata come sud dalla fonte e come centrale nella mappa. Le schede omonime senza associazione univoca rimandano alla mappa.
+
+Le guide delle stanze documentano solo alcuni tipi. Per esempio, la [guida a Reef e Seasons](https://rr-wiki.com/en/guides/oteli-reef-i-seasons) segnala quattro Cargo nella stanza chiusa del Reef, tra cui due Closed Money Bag. Un punto casuale può essere vuoto. I conteggi per stanza e i punti dell’intero edificio non si sommano.
+
+La descrizione di gioco `description.collection_table_description` e le schermate di [Rob Run Collection Table and Collections Explained](https://allthings.how/rob-run-collections/) documentano il confezionamento degli oggetti alla Collection Table. La cassa è il risultato della ricetta. Le corrispondenze con i requisiti e le alternative servono alla ricerca e alla sezione «Collection collegate». Per il bottino restano le varianti del luogo e le segnalazioni di `data/collection-loot.json`, senza dedurre nuovi drop dalle ricette. Per le guide si usano gli ID degli accessi e le stanze di `data/raid.json`.
+
+Consultazioni dall’11 al 19 dicembre 2026. La wiki distingue conferme primarie, estrazioni pubblicate dalla community, informazioni da verificare e numeri superati.
 
 Il [registro del terzo aggiornamento](data/revision-sources.json) alimenta [Fonti e crediti](http://127.0.0.1:4173/#/fonti). Le [note tecniche](TERZO_GOAL.md) documentano i risultati riproducibili e le [lacune](MISSING_DATA.md) distinguono i dati da verificare dalle funzionalità disponibili.
 

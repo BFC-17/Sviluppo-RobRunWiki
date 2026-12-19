@@ -1,3 +1,9 @@
+# Mappe, timer e interfaccia · 2026-12-19 17:19 Europe/Rome · 100%
+
+Interfaccia e raid 100% ██████████ · Audio 100% ██████████ · Mappe e spedizioni 100% ██████████ · Chiavi e bottino 100% ██████████ · Verifiche finali 100% ██████████
+
+Verificati 17 accessi viola e gialli e 21 strutture con componenti di Collection. Ripristinate tutte le Collection collegate. Censiti 170 punti casuali e 8 fissi in 28 edifici. Verificati al Reef Hotel 30 oggetti, 17 Collection e due Closed Money Bag segnalate tra quattro Cargo. Corretto il salto di fotogrammi sotto carico. Ripetuto con esito positivo il test dei distretti interrotto durante le modifiche. Restano da confermare in gioco i dati segnalati dalla community. Superati lint, build, typecheck, 92 test unitari, test Doke, immagini, revisione ed espansione. Superati `npm.cmd run test:all` e `npm.cmd run test:visual`, incluse 20 guide in 3 lingue su 3 larghezze. Per riprodurre la verifica aprire `#/mappa/city/poi-reef-hotel` e seguire il link accanto alla Room Key.
+
 # Raid Calculator e Room Raid Guide
 
 ### Raid · 2026-12-19 15:23:41 Europe/Rome · 100%

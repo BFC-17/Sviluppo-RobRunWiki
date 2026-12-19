@@ -1,3 +1,4 @@
+import {cameraMotion,interpolateCamera,scrollBehavior} from './motion.js';
 import {t} from './i18n.js';
 import {db,byId,state,save,esc,fmt,money,pct,option,link,heading,source,notify} from './ui.js';
 import {icon,rarities} from './visuals.js';
@@ -151,13 +152,36 @@ export function shipments(id){
 export function mountShipments(){
  const el=document.querySelector('#shipments'),find=q=>el.querySelector(q);
  const viewport=()=>find('.tree-viewport');
- function center(){
+ const motion=cameraMotion();
+ function camera(){
+   const box=viewport(),stage=find('.tree-stage');
+   if(!box||!stage)return null;
+   const bounds=box.getBoundingClientRect(),rect=stage.getBoundingClientRect();
+   const scale=rect.width/stage.offsetWidth;
+   return [(bounds.left+bounds.width/2-rect.left)/scale,
+     (bounds.top+bounds.height/2-rect.top)/scale,scale];
+ }
+ function center(from=null){
    const target=graph.has(view.focus)?find('.board [data-node="'+view.focus+'"]'):null;
    const box=viewport();
-   if(!box){if(target)target.scrollIntoView({block:'nearest'});return}
-   const node=target?.parentElement;
-   box.scrollLeft=((node?node.offsetLeft+122:find('.tree-stage').offsetWidth/2)*view.zoom-box.clientWidth/2);
-   box.scrollTop=((node?node.offsetTop+94:find('.tree-stage').offsetHeight/2)*view.zoom-box.clientHeight/2);
+   if(!box){if(target)target.scrollIntoView({block:'nearest',behavior:scrollBehavior()});return}
+   const node=target?.parentElement,stage=find('.tree-stage'),space=find('.tree-space');
+   const width=stage.offsetWidth,height=stage.offsetHeight;
+   const x=node?node.offsetLeft+122:width/2,y=node?node.offsetTop+94:height/2;
+   const endZoom=view.zoom;
+   function place(cx,cy,scale){
+     view.zoom=scale;
+     stage.style.transform='scale('+scale+')';
+     space.style.width=width*scale+'px';
+     space.style.height=height*scale+'px';
+     styleZoom();
+     box.scrollLeft=cx*scale-box.clientWidth/2;
+     box.scrollTop=cy*scale-box.clientHeight/2;
+     find('[data-zoom]').textContent=Math.round(100*scale)+'%';
+   }
+   if(!from){place(x,y,endZoom);return}
+   const destination=[x,y,endZoom];
+   motion.start(progress=>place(...interpolateCamera(from,destination,progress)));
  }
  function styleZoom(){
    const stage=find('.tree-stage');if(!stage)return;
@@ -169,9 +193,10 @@ export function mountShipments(){
  // della finestra. Per lo zoom conta la posizione effettiva del piano.
  let fitEnabled=false,gesture,wheelOrigin;
  const resize=new ResizeObserver(([entry])=>{
-   if(fitEnabled&&entry.target===viewport()&&el.isConnected)zoom(0);
+   if(fitEnabled&&!motion.active&&entry.target===viewport()&&el.isConnected)zoom(0);
  });
  function zoom(multiplier,anchor,target=anchor){
+   motion.cancel();
    const box=viewport(),stage=find('.tree-stage'),space=find('.tree-space');
    if(!box||!box.clientWidth||!box.clientHeight)return;
    fitEnabled=multiplier===0;
@@ -197,7 +222,9 @@ export function mountShipments(){
    wheelOrigin=anchor?.wheel?{x,y,screenX:point.x,screenY:point.y,left:box.scrollLeft,top:box.scrollTop}:null;
    find('[data-zoom]').textContent=Math.round(100*view.zoom)+'%';
  }
- function draw(reset=false,focus=false){
+ function draw(reset=false,focus=false,anchor=null){
+   motion.cancel();
+   const from=(focus&&!reset)||anchor?camera():null;
    const p=plan(),x=viewport()?.scrollLeft||0,y=viewport()?.scrollTop||0;
    find('.branches').innerHTML='<button data-all-ships aria-pressed="'+(view.category==='All Shipments'&&!view.q)+'">'+icon('shipments')+'<span>All Shipments<small>'+all.length+' · '+money(total(all))+'</small></span></button>'+profiles.map(b=>'<button data-branch="'+b.name+'" aria-pressed="'+(view.category===b.name&&!view.q)+'">'+icon(b.symbol)+'<span>'+b.name+'<small>'+b.count+' · '+money(b.cost)+'</small>'+(b.active<b.count?'<small>'+b.active+' attivi · '+money(b.availableCost)+'</small>':'')+'</span></button>').join('');
    resize.disconnect();gesture=null;wheelOrigin=null;
@@ -210,12 +237,22 @@ export function mountShipments(){
    syncFullscreen();
    if(focus)fitEnabled=false;
    if(reset&&viewport()&&!focus)zoom(0);
-   if(focus||reset)center();
+   if(anchor&&from){
+     const next=find(anchor.selector);
+     if(next){
+       from[0]+=next.offsetLeft-anchor.x;
+       from[1]+=next.offsetTop-anchor.y;
+     }
+   }
+   if(focus||reset)center(from);
  }
  function branch(name,id=null){
+   const selector='[data-hub="'+CSS.escape(name)+'"]';
+   const hub=find(selector);
+   const anchor=hub?{selector,x:hub.offsetLeft,y:hub.offsetTop}:null;
    Object.assign(view,initial(),{category:name,focus:id,zoom:1});
    for(const input of el.querySelectorAll('[data-sf]'))input.value='';
-   prefs();draw(true,!!id);
+   prefs();draw(true,!!id,anchor);
  }
  function update(data){
    revision++;delete state.shipmentProfile;state.shipmentPlan=data;save();draw();
@@ -248,7 +285,7 @@ export function mountShipments(){
    if(card&&view.zoom<.52&&!e.target.closest('button')){
      e.preventDefault();e.stopPropagation();view.focus=card.dataset.node;view.zoom=1;draw(false,true);return;
    }
-   if(card&&!e.target.closest('button,a')){view.focus=card.dataset.node;draw();return}
+   if(card&&!e.target.closest('button,a')){view.focus=card.dataset.node;draw(false,true);return}
    const btn=e.target.closest('button');
    if(!btn)return;
    e.stopPropagation();
@@ -261,11 +298,15 @@ export function mountShipments(){
    if(key==='list')boardEl.classList.remove('expanded-tree');
    if(key==='tree'||key==='list'){view.list=key==='list';prefs();draw(true,!!view.focus)}
    if(key==='plus'||key==='minus'||key==='fit'){zoom(({plus:1.2,minus:1/1.2,fit:0})[key]);prefs()}
-   if(key==='center')center();
+   if(key==='center')center(camera());
    if(key==='fullscreen')fullscreen();
    if(key==='path'||key==='jump'){
-     if(key==='path'&&!view.q){view.focus=id;draw(false,true)}else branch(graph.get(id).category,id);
-     if(key==='jump')find('.board').scrollIntoView({block:'nearest'});
+     if(!view.q&&find('.board [data-node="'+id+'"]')){
+       view.focus=id;
+       if(key==='jump')view.zoom=1;
+       draw(false,true);
+     }else branch(graph.get(id).category,id);
+     if(key==='jump')find('.board').scrollIntoView({block:'nearest',behavior:scrollBehavior()});
    }
    if(key==='clearPath'){view.focus=null;draw()}
    if(key==='goal'||key==='owned'){view.focus=id;update(togglePlan(graph,plan().state,key==='goal'?'goals':'owned',id))}
@@ -350,6 +391,7 @@ export function mountShipments(){
  });
  el.addEventListener('pointerdown',e=>{
    const box=e.target.closest('.tree-viewport');
+   if(box)motion.cancel();
    if(!box||e.target.closest('a,button,.node-cell')||e.button!==0||e.pointerType==='touch')return;
    box.setPointerCapture(e.pointerId);box.classList.add('dragging');
    drag={box,x:e.clientX+box.scrollLeft,y:e.clientY+box.scrollTop};
@@ -359,5 +401,5 @@ export function mountShipments(){
  });
  el.addEventListener('lostpointercapture',()=>{drag?.box.classList.remove('dragging');drag=null});
  draw(true,!!view.focus||!!state.shipmentView?.zoom);
- return ()=>{revision++;resize.disconnect()};
+ return ()=>{motion.cancel();revision++;resize.disconnect()};
 }

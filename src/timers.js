@@ -2,6 +2,7 @@ import {db,state,engine,esc,form,field,heading,section,image,save,notify} from '
 import {planStations,stationCycle,remaining} from './production-model.js';
 import {makeTimer,startCycleTimers,togglePause} from './timer-model.js';
 import {t,clockTime} from './i18n.js';
+import {alertControls} from './timer-audio.js';
 import {duration} from './stations.js';
 
 const types={plants:'Coltivazione',production:'Laboratorio',workbench:'Cargo Workbench',collections:'Collection Table'};
@@ -32,10 +33,10 @@ export function timerList(){
      '<button class="danger" data-remove-timer="'+timer.id+'">'+(left?'Annulla':'Rimuovi')+'</button></div>';
  }).join('');
  return heading('Timer di produzione','Le scadenze sono salvate su questo dispositivo e proseguono anche a pagina chiusa.')+
-   '<section class="panel timer-controls"><div class="fields">'+chooser+
+   '<div class="timer-setup"><section class="panel timer-controls"><div class="fields">'+chooser+
    (configured?'':field('timers','minutes','Durata in minuti',f.minutes,{min:0.01}))+'</div>'+
    (configured?'<div class="timer-picks">'+(none?'':'<button data-pick-all>Seleziona tutti</button>')+choices+'</div>':'')+
-   '<div class="station-actions"><button class="primary" data-start="'+(configured?'stations':'manual')+'" '+(none?'disabled':'')+'>Avvia timer</button><a class="btn" href="#/'+urls[type]+'">'+setup+' ↗</a></div></section>'+
+   '<div class="station-actions"><button class="primary" data-start="'+(configured?'stations':'manual')+'" '+(none?'disabled':'')+'>Avvia timer</button><a class="btn" href="#/'+urls[type]+'">'+setup+' ↗</a></div></section>'+alertControls()+'</div>'+
    section('Scadenze')+(events||'<p class="muted">Nessun timer attivo.</p>');
 }
 export function startTimer(type){

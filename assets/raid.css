@@ -3,7 +3,7 @@
 .raid :is(h2,h3){margin:0 0 14px}
 .raid h3:not(:first-child){margin-top:24px;border-top:1px solid var(--raid-border);padding-top:16px}
 .raid :is(.object-link,button,input,select){max-width:100%}
-.raid-results,.raid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:16px;align-items:start}
+.raid-results,.raid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:16px;align-items:stretch}
 .raid-results{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr)}
 .raid .panel{padding:18px;margin:0}
 .raid .raid-total,.raid-demand{border:1px solid #35665e;background:linear-gradient(125deg,#183b39,#142236 90%)}
@@ -17,11 +17,11 @@
 .raid-line{padding:9px 0;border-bottom:1px solid var(--raid-border);font-size:14px}
 .raid-links{margin-block:8px;gap:8px 12px}
 .raid-controls{margin:10px 0;align-items:end}
-.raid-controls label,.raid-structure label{display:grid;gap:6px;flex:1 1 124px;color:#c2d4e5;font-size:13px;font-weight:650}
+.raid-controls label,.raid-pickers label{display:grid;gap:6px;flex:1 1 124px;color:#c2d4e5;font-size:13px;font-weight:650}
 .raid-controls label:has(input[type=checkbox]){display:flex;align-items:center;align-self:center;flex-basis:210px}
 .raid-controls input[type=checkbox]{width:19px;height:19px;accent-color:var(--mint)}
 .raid-controls button[aria-pressed=true]{background:#b4ed64;color:#112220}
-.raid-controls :is(select,input),.raid-structure select{width:100%;min-width:0}
+.raid-controls :is(select,input),.raid-pickers select{width:100%;min-width:0}
 .raid-structure progress{width:100%;height:8px;accent-color:var(--mint)}
 .raid-structure .danger{margin-top:12px}
 .raid-fuse{display:grid;grid-template-columns:minmax(0,1fr) 64px 46px auto;align-items:center;gap:8px;border-bottom:1px solid var(--raid-border);padding-block:10px}
@@ -46,3 +46,15 @@
 
 .raid .raid-combo summary:before{content:"▸"}.raid .raid-combo[open] summary:before{content:"▾"}.raid-results,.raid-grid{scroll-margin-top:100px}
 .raid-jump{margin:8px 0}.raid-room{scroll-margin-top:100px}
+
+.raid-pickers{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));align-items:end;gap:14px}
+.raid-pickers label{min-width:0}
+.raid-pickers select,.raid-fuse input{min-height:42px}
+.raid-grid>.raid-structure:last-child:nth-child(even){grid-column:1/-1}
+.raid-structure{display:flex;flex-direction:column}
+.raid-structure .raid-controls{margin-top:auto;padding-top:12px}
+.raid-total{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.raid-total .raid-metrics>div{padding:10px;background:#0b182c66;border-radius:8px}
+.raid-results>.panel:has(.raid-scroll){display:flex;flex-direction:column}
+.raid-scroll{flex:1}
+.raid-fuse input{text-align:center}
