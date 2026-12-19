@@ -23,6 +23,18 @@ export function startJobs(state,jobs,stations,now,materials=null){
  }
  return started;
 }
+export function restartTimer(state,timer,now){
+ if(!timer||!Number.isFinite(timer.duration)||timer.duration<1||now+timer.duration>=8.64e15)return false;
+ if(timer.station&&state.timers.some(other=>other!==timer&&other.station===timer.station&&remaining(other,now)>0))return false;
+ // Una ripetizione completata non riapre il vecchio piano e le sue scorte.
+ if(timer.batch&&!remaining(timer,now)){
+   timer.batch=crypto.randomUUID();
+   timer.available=null;
+ }
+ timer.end=now+timer.duration;
+ delete timer.remaining;
+ return true;
+}
 export function togglePause(timer,now){
  const left=remaining(timer,now);
  if(!(left>0))return false;

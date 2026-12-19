@@ -31,6 +31,7 @@ try{
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   await send('Page.addScriptToEvaluateOnNewDocument',{source:`
     window.errors=[];window.confirm=()=>true;
+    addEventListener('securitypolicyviolation',e=>errors.push(e.violatedDirective));
     addEventListener('error',e=>errors.push(e.message));
     addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
     window.notes=[];
@@ -121,6 +122,18 @@ try{
   await wait('!window.old&&!!document.querySelector("[data-alert=sound]")');
   assert.deepEqual(await evaluate('[document.querySelector("[data-alert=sound]").checked,document.querySelector("[data-alert=tone]").value,document.querySelector("[data-alert=volume]").value,notes.length]'),[true,'double','36',0]);
   await screenshot('timer');
+  assert.equal(await evaluate('document.querySelector("[data-alert=tone]").options.length'),6);
+  await change('[data-alert=tone]','melody');
+  await click('[data-preview-alert]');
+  await wait('notes.length===6');
+  assert.ok(await evaluate('notes.at(-1).delay>2'));
+  await click('[data-alert=sound]');
+  await change('[data-field=minutes]',.01);
+  await click('[data-start=manual]');
+  await wait('!document.querySelector("[data-pause]")&&!!document.querySelector("[data-restart-timer]")');
+  await click('[data-restart-timer]');
+  assert.ok(await evaluate('document.querySelectorAll(".timer").length===1&&!!document.querySelector("[data-pause]")'));
+  await click('[data-remove-timer]');
   await evaluate('location.hash="/mappa/city"');
   await wait('!!document.querySelector("[data-pin=poi-looty-bay-bank]")');
   await evaluate('document.querySelector(".geo-stage").scrollIntoView({block:"center"})');
@@ -207,7 +220,16 @@ try{
   await screenshot('raid');
   assert.ok(await evaluate('document.querySelector(".raid-structure").offsetWidth===document.querySelector(".raid-grid").offsetWidth'));
   assert.deepEqual(await evaluate('errors'),[]);
-  console.log('Home, audio, scadenze, mappa e raid verificati.');
+  assert.ok(await evaluate('Array.from(document.querySelectorAll(".sponsor")).every(el=>el.offsetHeight===0)'));
+  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/?adPreview=1#/timers'});
+  await wait('document.querySelectorAll(".sponsor-preview").length===2&&!!document.querySelector(".timer-controls")');
+  for(const width of [1440,820,360]){
+    await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+    await screenshot('ads-'+width);
+    assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth&&Array.from(document.querySelectorAll(".sponsor-unit")).every(el=>el.offsetWidth>0&&el.getBoundingClientRect().right<=innerWidth)'));
+  }
+  assert.deepEqual(await evaluate('errors'),[]);
+  console.log('Home, audio, riavvio, mappa, raid e anteprime AdSense verificati.');
 }finally{
   await close();
   server.close();

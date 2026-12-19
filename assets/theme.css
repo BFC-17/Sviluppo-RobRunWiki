@@ -319,3 +319,13 @@ main :is(input,select):focus-visible{outline:2px solid var(--sky);outline-offset
  .hero .eyebrow{min-height:30px}
  main :is(select,input:not([type=checkbox],[type=radio],[type=range])){font-size:16px}
 }
+
+/* Spazi in flusso normale, senza sovrapposizioni ai controlli. */
+.sponsor[hidden]{display:none}
+.sponsor{container-type:inline-size;margin:24px auto;padding-inline:16px;max-width:1540px;text-align:center;color:var(--soft)}
+.sponsor small{display:block;margin-bottom:6px;letter-spacing:.06em;font-size:11px}
+.sponsor-unit{width:100%;max-width:970px;margin:auto;min-height:90px}
+.sponsor-preview .sponsor-unit{display:grid;place-items:center;border:1px dashed var(--line);border-radius:8px;background:#172332;font:12px var(--mono)}
+@container (max-width:969px){.sponsor-unit{max-width:728px}}
+@container (max-width:727px){.sponsor-unit{max-width:468px;min-height:60px}}
+@container (max-width:467px){.sponsor-unit{max-width:320px;min-height:100px}}

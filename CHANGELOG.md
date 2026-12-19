@@ -1,5 +1,11 @@
 # Cronologia
 
+## 19 dicembre 2026 · Timer, protezioni e spazi pubblicitari
+
+- Riavvio dei timer con durata originale e controllo delle postazioni occupate. Aggiunti Carillon, Richiamo e Melodia.
+- Server locale limitato ai file previsti e intestazioni di sicurezza condivise con la build pubblica.
+- Due spazi responsive per AdSense, visibili solo nell’anteprima locale.
+
 ## 19 dicembre 2026 · Mappe, timer e interfaccia
 
 - La mappa collega le chiavi alle guide. Le 28 strutture mostrano «Casse e Cargo nell’edificio», separata da bottino e Collection collegate.

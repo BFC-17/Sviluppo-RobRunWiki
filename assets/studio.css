@@ -71,6 +71,11 @@
 .product-row{margin-top:12px}
 
 .timer{flex-wrap:wrap;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .timer>div:first-child{flex-basis:100%}
+ .timer time{width:100%}
+ .timer button{flex:1 1 auto;min-height:44px}
+}
 .timer>div{flex:1 1 190px;min-width:0}
 .timer-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:stretch}
 .timer-setup>.panel{min-width:0;margin:0}

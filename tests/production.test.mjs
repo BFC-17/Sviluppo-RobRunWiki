@@ -33,7 +33,7 @@ test('Cicli eterogenei, disponibilità e tempi residui, mai somma dei paralleli'
  assert.equal(schedule([{...rows[0],wait:null}],4).finish,null);
  assert.equal(schedule([rows[1],rows[1]],6).cycles,1);
 });
-import {makeTimer,togglePause,startCycleTimers} from '../src/timer-model.js';
+import {makeTimer,togglePause,startCycleTimers,restartTimer} from '../src/timer-model.js';
 import {remaining} from '../src/production-model.js';
 test('Timer assoluto, pausa persistita, ripresa dopo sospensione e scadenza',()=>{
  const timer=makeTimer('a',10000,5000);
@@ -74,4 +74,23 @@ test('Durata dal singolo risultato e capacità indipendente per tutte le nove co
    'Quality Refrigerant':'on','Improved Evaporator':'on','laboratory-scales-uncommon':'on',powderYield:2});
  assert.deepEqual(full.phases.map(p=>p.ms),[2156800,3981600,32000]);
  assert.equal(full.units,16);
+});
+
+test('Riavvio della stessa postazione, durata originale, pause e conflitti',()=>{
+ const timer=makeTimer('Tavolo A',1200,0,'a',12);
+ const state={timers:[timer]};
+ const id=timer.id;
+ assert.ok(restartTimer(state,timer,2000));
+ assert.deepEqual(timer,{id,name:'Tavolo A',units:12,station:'a',duration:1200,end:3200});
+ togglePause(timer,2100);
+ assert.ok(restartTimer(state,timer,2400));
+ assert.equal(timer.end,3600);
+ assert.equal(timer.remaining,undefined);
+ const next=makeTimer('Tavolo A',800,4000,'a',4);
+ state.timers.push(next);
+ assert.equal(restartTimer(state,timer,4050),false);
+ togglePause(next,4100);
+ assert.equal(restartTimer(state,timer,4200),false);
+ assert.equal(timer.end,3600);
+ assert.equal(restartTimer(state,{end:15},5000),false);
 });

@@ -68,7 +68,25 @@ try{
  assert.deepEqual((await state()).timers,snapshots);
  await route('timers');await click('[data-pause]');await checkErrors();await reload();
  assert.equal((await state()).timers[0].end,null);await click('[data-pause]');
- assert.ok((await state()).timers[0].end>0);
+ const running=(await state()).timers[0];
+ assert.ok(running.end>0);
+ await e('window.confirm=()=>false');
+ await click('[data-restart-timer]');
+ assert.deepEqual((await state()).timers[0],running);
+ // Simula un tavolo scaduto mentre la wiki era chiusa.
+ const saved=await state();
+ saved.timers[0].end=Date.now()-10000;
+ await e('localStorage.setItem("'+key+'",'+JSON.stringify(JSON.stringify(saved))+')');
+ await reload();
+ await e('window.confirm=()=>false');
+ const beforeRestart=Date.now();
+ await click('[data-restart-timer]');
+ const restarted=await state();
+ assert.equal(restarted.timers.length,4);
+ assert.ok(restarted.timers[0].end>=beforeRestart+running.duration);
+ assert.deepEqual({...restarted.timers[0],end:running.end},running);
+ assert.deepEqual(restarted.stations,saved.stations);
+ await e('window.confirm=()=>true');
  await click('[data-remove-timer]');assert.equal((await state()).timers.length,3);
  await fill('[data-field=mode]','stations');await click('[data-start=stations]');
  assert.equal((await state()).timers.length,4);

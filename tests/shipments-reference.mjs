@@ -96,10 +96,12 @@ async function measure(source,ids,shifted){
 }
 
 export async function verifyTreeCapture(evaluate){
- assert.equal(createHash('sha256').update(read(capture.source)).digest('hex'),capture.sha256);
+ // La cattura di riferimento resta disponibile solo al processo di test.
+ const png=read(capture.source);
+ assert.equal(createHash('sha256').update(png).digest('hex'),capture.sha256);
  assert.equal(new Set(ids).size,172);
  const shifted=shipments.filter(n=>[91,92,93,94,95,130,131,132,133,134,135].includes(n.metaIndex)).map(n=>n.id);
- const result=await evaluate('('+measure.toString()+')('+JSON.stringify(capture.source)+','+JSON.stringify(ids)+','+JSON.stringify(shifted)+')');
+ const result=await evaluate('('+measure.toString()+')('+JSON.stringify('data:image/png;base64,'+png.toString('base64'))+','+JSON.stringify(ids)+','+JSON.stringify(shifted)+')');
  const {rims,centers,hubs,portrait,sections,off}=result;
  assert.equal(rims.length,172);
  assert.deepEqual(Object.values(Object.groupBy(rims,r=>r.y)).map(row=>row.length),rows.map(row=>row.length));

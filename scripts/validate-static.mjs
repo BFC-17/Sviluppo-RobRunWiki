@@ -1,5 +1,6 @@
 // Verifica e preparazione locale dell'app statica senza transpilation.
-import {readFileSync,readdirSync,existsSync,mkdtempSync,cpSync} from 'node:fs';
+import {headers,publicFile} from './public-files.mjs';
+import {writeFileSync,readFileSync,readdirSync,existsSync,mkdtempSync,cpSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {tmpdir} from 'node:os';
 import {join,resolve,relative} from 'node:path';
@@ -43,16 +44,22 @@ function source(url){
 const entry=source(pathToFileURL(resolve(root,'src/app.js')));
 await entry.link((path,from)=>source(new URL(path,from.identifier)));
 console.log(code.length,'script validi,',modules.size,'moduli collegati,',styles.length,'CSS,',data.length,'JSON,',docs.length,'documenti.');
-if(process.argv[2]==='build'){
+const publish=process.argv[2]==='public';
+if(publish||process.argv[2]==='build'){
  const output=mkdtempSync(join(tmpdir(),'rob-run-local-'));
  // La cattura dell'utente serve solo alle prove di geometria.
  const reference=JSON.parse(read('data/shipment-layout.json')).capture.source;
- const entries=['index.html',...docs,...files('src'),...files('assets').filter(f=>f!==reference),...data];
+ const entries=['index.html',...(publish?[]:docs),...files('src'),...files('assets').filter(f=>f!==reference),...data];
+ if(publish){
+   for(const file of entries)assert.ok(publicFile(file),'File non pubblico · '+file);
+   const rules=Object.entries(headers).map(([name,value])=>'  '+name+': '+value);
+   writeFileSync(join(output,'_headers'),['/*',...rules,''].join('\n'));
+ }
  for(const f of entries){
    cpSync(join(root,f),join(output,f),{errorOnExist:true,force:false});
    assert.ok(readFileSync(join(output,f)).equals(readFileSync(join(root,f))),f);
  }
- for(const file of docLinks)assert.ok(existsSync(join(output,file)),'Collegamento assente nella build · '+file);
+ if(!publish)for(const file of docLinks)assert.ok(existsSync(join(output,file)),'Collegamento assente nella build · '+file);
  assert.ok(!existsSync(join(output,reference)),'La cattura è riservata ai test locali');
- console.log('Build locale verificata,',entries.length,'file in',output);
+ console.log(publish?'Build pubblica verificata,':'Build locale verificata,',entries.length,'file in',output);
 }

@@ -193,6 +193,14 @@ const compactSearch=matchMedia('(max-width:1030px)');
 function sizeSearch(){search.placeholder=t(compactSearch.matches?'Cerca…':'Cerca oggetti, luoghi, Collection…')}
 compactSearch.addEventListener('change',sizeSearch);
 translateShell();
+// Solo anteprima locale di impaginazione, senza script o richieste pubblicitarie.
+if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('adPreview')==='1'){
+ for(const slot of document.querySelectorAll('[data-adsense-position]')){
+   slot.hidden=false;
+   slot.classList.add('sponsor-preview');
+   slot.querySelector('.sponsor-unit').textContent='AdSense · '+slot.dataset.adsensePosition;
+ }
+}
 function suggestions(){const term=search.value.trim().toLowerCase();if(!term){suggest.replaceChildren();return}
  const a=db.all.filter(r=>label(r).toLowerCase().includes(term)).sort((a,b)=>Number(b.name.toLowerCase().startsWith(term))-Number(a.name.toLowerCase().startsWith(term))).slice(0,8);
  const views=Object.entries(titles).filter(([,n])=>t(n).toLowerCase().includes(term)).slice(0,3);
@@ -268,10 +276,11 @@ main.addEventListener('click',e=>{
  else if(d.freight){(state.forms.freight??={}).cargo=d.freight;save();location.hash='/calcolatore';return}
  else if(d.advanced){compareFromRecord(d.advanced);return}
  else if(d.compare){state.forms.compare={type:group(byId.get(d.compare)),a:d.compare};save();location.hash='/confronta';return}
- else if(d.start||d.pause||d.removeTimer||t.hasAttribute('data-pick-all')){
+ else if(d.start||d.pause||d.restartTimer||d.removeTimer||t.hasAttribute('data-pick-all')){
    if(timerAction(t)){
      if(d.start==='eviction'){location.hash='/timers';return}
-     render();if(d.pause)main.querySelector('[data-pause="'+d.pause+'"]')?.focus({preventScroll:true})}
+     render();
+     if(d.pause||d.restartTimer)main.querySelector('[data-pause="'+(d.pause||d.restartTimer)+'"]')?.focus({preventScroll:true})}
    return;
  }
  else return;update();

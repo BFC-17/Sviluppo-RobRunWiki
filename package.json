@@ -6,6 +6,7 @@
   "scripts": {
     "lint": "node --experimental-vm-modules scripts/validate-static.mjs",
     "typecheck": "node --test tests/content.test.mjs",
+    "build:public": "node --experimental-vm-modules scripts/validate-static.mjs public",
     "build": "node --experimental-vm-modules scripts/validate-static.mjs build",
     "start": "node scripts/server.mjs",
     "test": "node --test tests/*.test.mjs",

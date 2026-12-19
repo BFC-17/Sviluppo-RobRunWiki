@@ -1,6 +1,6 @@
 import {db,state,engine,esc,form,field,heading,section,image,save,notify} from './ui.js';
 import {planStations,stationCycle,remaining} from './production-model.js';
-import {makeTimer,startCycleTimers,togglePause} from './timer-model.js';
+import {makeTimer,startCycleTimers,togglePause,restartTimer} from './timer-model.js';
 import {t,clockTime} from './i18n.js';
 import {alertControls} from './timer-audio.js';
 import {duration} from './stations.js';
@@ -30,6 +30,7 @@ export function timerList(){
      (timer.duration?'<progress aria-label="Timer" max="'+timer.duration+'" value="'+(timer.duration-left)+'" data-progress="'+timer.id+'"></progress>':'')+
      '</div><time data-until="'+(paused?'':timer.end)+'" '+(paused?'data-paused="'+left+'"':'')+'></time>'+
      (left?'<button data-pause="'+timer.id+'">'+(paused?'Riprendi':'Pausa')+'</button>':'')+
+     (timer.duration?'<button data-restart-timer="'+timer.id+'" title="'+esc(t('timer.repeatHint',{time:duration(timer.duration)}))+'">↻ '+esc(t('timer.repeat'))+'</button>':'')+
      '<button class="danger" data-remove-timer="'+timer.id+'">'+(left?'Annulla':'Rimuovi')+'</button></div>';
  }).join('');
  return heading('Timer di produzione','Le scadenze sono salvate su questo dispositivo e proseguono anche a pagina chiusa.')+
@@ -68,7 +69,13 @@ export function timerAction(button){
    for(const el of document.querySelectorAll('[data-time-choice]:enabled'))el.checked=true;
    return;
  }
- if(d.pause){
+ if(d.restartTimer){
+   const timer=state.timers.find(t=>t.id===d.restartTimer);
+   if(!timer)return;
+   if(remaining(timer,Date.now())>0&&!confirm(t('timer.resetConfirm')))return;
+   if(!restartTimer(state,timer,Date.now())){notify('timer.busy');return}
+   notify('timer.restarted');
+ }else if(d.pause){
    const timer=state.timers.find(t=>t.id===d.pause);
    if(timer)togglePause(timer,Date.now());
  }else if(d.removeTimer){

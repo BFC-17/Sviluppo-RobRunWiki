@@ -1,3 +1,9 @@
+# Riavvio, sicurezza e banner · 2026-12-19 20:20 Europe/Rome · 100%
+
+Riavvio 100% ██████████ · Segnali 100% ██████████ · Anteprima 100% ██████████ · Protezioni 100% ██████████ · Verifiche 100% ██████████
+
+Due spazi verificati a 360, 820 e 1440 px, sei segnali e ripetizione del ciclo. Superati 94 test, controlli visivi e decodifica di 581 immagini. Il test immagini ora usa l’origine della wiki. La CSP consente i file blob locali per esportare i piani. Superati `npm.cmd run test:all`, `npm.cmd run test:visual`, lint, typecheck e le due build. Verificati riavvio di una postazione dopo la riapertura, annullamento della conferma e prova con due Harvest Bag e un Hard Crystals. `npm.cmd run build:public` include 691 file applicativi e _headers. Pubblicità reale disattivata. Verificare le intestazioni sull’hosting al momento della pubblicazione.
+
 # Mappe, timer e interfaccia · 2026-12-19 17:19 Europe/Rome · 100%
 
 Interfaccia e raid 100% ██████████ · Audio 100% ██████████ · Mappe e spedizioni 100% ██████████ · Chiavi e bottino 100% ██████████ · Verifiche finali 100% ██████████

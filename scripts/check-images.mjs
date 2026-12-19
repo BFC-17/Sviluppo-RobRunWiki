@@ -31,9 +31,15 @@ for(const path of archived){
 }
 const paths=[...icons,'assets/rob-run.png','assets/looty-bay.jpg'];
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
-const client=await browser();
+const base='http://127.0.0.1:'+server.address().port+'/';
+const client=await browser(base);
 try{
- const base='http://127.0.0.1:'+server.address().port+'/';
+ // Il server permette l'uso delle immagini solo dalla stessa origine della wiki.
+ for(let i=0;i<80;i++){
+   if(await client.evaluate('location.href==='+JSON.stringify(base)+'&&document.readyState==="complete"').catch(()=>false))break;
+   await new Promise(resolve=>setTimeout(resolve,75));
+ }
+ assert.equal(await client.evaluate('location.href'),base);
  const results=await client.evaluate(`(async()=>{
    const paths=${JSON.stringify(paths)},errors=[],sizes={};
    for(let i=0;i<paths.length;i+=12)await Promise.all(paths.slice(i,i+12).map(async p=>{

@@ -12,6 +12,20 @@ npm.cmd start
 
 Aprire **http://127.0.0.1:4173/**. Su altri sistemi è disponibile `npm start`. Il server ascolta sull’indirizzo locale. La variabile PORT permette di scegliere un’altra porta. Usare lo stesso indirizzo e la stessa porta per ritrovare i dati personali del browser.
 
+## Timer e notifiche
+
+Il pulsante Riavvia ripete la durata e la quantità del ciclo salvato, anche se la configurazione del tavolo è cambiata. Serve conferma per azzerare un ciclo attivo o in pausa. A scadenza basta un clic. Se un altro ciclo occupa il tavolo occorre terminarlo o annullarlo prima. I vecchi timer privi di durata conservano le altre azioni.
+
+Gli avvisi sono facoltativi. Scegli un suono e il volume, poi usa Prova suono. Lascia aperta la wiki e consenti l’audio nel browser. Più scadenze nello stesso istante producono un unico segnale.
+
+## Anteprima AdSense e pubblicazione
+
+Aprire `http://127.0.0.1:4173/?adPreview=1#/timers` per vedere i due spazi sopra e sotto il contenuto. I contenitori `[data-adsense-position]` in `index.html` restano stabili durante la navigazione. Le dimensioni di anteprima dipendono dalla larghezza disponibile dopo la barra laterale. Senza anteprima gli spazi sono nascosti. Nessun identificativo, richiesta pubblicitaria o script di Google è incluso.
+
+Per integrare le [unità responsive di AdSense](https://support.google.com/adsense/answer/9183362) serviranno ID editore e unità, configurazione del consenso e revisione delle direttive CSP sia nella pagina sia sul server. L'anteprima locale non attiva la pubblicità.
+
+`npm.cmd run build:public` prepara una cartella temporanea con la sola applicazione e il file `_headers`. Per gli hosting che non interpretano questo file, riportare le intestazioni di `scripts/public-files.mjs` nella configurazione HTTP e verificarle sul dominio. La protezione [frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors) richiede l’intestazione HTTP. La build locale completa include anche documentazione di progetto e serve alle verifiche interne.
+
 ## Funzioni BFC
 
 Scegliere ITA, ENG o RU dal menu accanto al timer. Al primo accesso la lingua è quella del browser se supportata, altrimenti inglese. La stella salva la scheda o la pagina in [Preferiti](http://127.0.0.1:4173/#/favorites). Il percorso precedente #/preferiti resta valido.
