@@ -1,7 +1,7 @@
 import {cargoTypes} from './raid.js';
 import {cameraMotion,interpolateCamera,scrollBehavior} from './motion.js';
 import {locale,t} from './i18n.js';
-import {tradeCards} from './exchanges.js';
+import {tradeCards,placeCollections} from './exchanges.js';
 import {db,byId,state,save,notify,form,fmt,field,metrics,pct,table,cell,cash,href,link,section,source,heading,esc,kindName} from './ui.js';
 import {typesIT} from './catalog.js';
 import {icon} from './visuals.js';
@@ -146,12 +146,17 @@ export function placeCargo(place){
  const matches=standard.find(a=>a.id==='city').points.filter(p=>p.buildings.some(b=>b.id===place.id));
  return matches.length===1?cargoAt(matches[0]):'';
 }
+function placeIcon(p){
+ const {icons,points}=db['map-icons'];
+ const sprite=icons[points[p.id]];
+ return sprite?'<img class="place-icon" src="'+esc(sprite.path)+'" alt="" draggable="false">':'';
+}
 function pinDetail(map,p){
  const buildings=p.buildings;
  const vendor=db.vendors.find(v=>v.places.includes(p.name));
  const offers=vendor?[...db.items,...db.cargo].flatMap(r=>(r.offers||[]).filter(o=>o.vendorId===vendor.id).map(o=>[cell(r.name,link(r)),cell(r.rarity),cash(o.price)])):[];
  const district=db.districts.districts.find(d=>map.id==='world'&&(d.name===p.name||db.settlements.districts.find(c=>c.id===p.district)?.name===d.name));
- let body='<h3>'+esc(p.name)+'</h3><span class="muted">'+esc(txt(p.layer))+' · X '+fmt(p.position[0])+' / Z '+fmt(p.position[1])+'</span>';
+ let body='<h3>'+placeIcon(p)+esc(p.name)+'</h3><span class="muted">'+esc(txt(p.layer))+' · X '+fmt(p.position[0])+' / Z '+fmt(p.position[1])+'</span>';
  if(['poi-krankenhaus','poi-polizeiwache','poi-grand-hotel','poi-kunstgalerie','poi-looty-bay-bank'].includes(p.id))body+='<p><a class="link" href="#/christmas/decor">'+esc(t('holiday.decor'))+' ↗</a></p>';
  if(p.uses.length)body+='<div class="key-uses"><strong>'+(map.id==='lair'?'Scambi con oggetti completi':'Chiavi e accessi')+'</strong>'+p.uses.map(k=>accessRow(k,p.use===k)).join('')+'</div>';
  if(p.id==='hub-hubbar')body+='<details><summary>Barter · Suspicious Door ('+db.barter.length+')</summary><p>Al Motel, vicino al bancone. Porta gli strumenti completi.</p>'+tradeCards(db.barter)+'</details>';
@@ -163,7 +168,7 @@ function pinDetail(map,p){
  if(buildings.length)body+='<p>'+(buildings.length>1?'Schede omonime. La corrispondenza con questo punto è da verificare. ':'Bottino elencato nella scheda del luogo. ')+buildings.map(l=>link(l)).join(' · ')+'</p>';
  body+=cargoAt(p);
  if(p.loot.length)body+='<details open><summary>Bottino segnalato · '+p.loot.length+'</summary><div class="geo-list geo-loot">'+p.loot.map(link).join('')+'</div></details>';
- if(p.sets.length)body+='<details><summary>Collection collegate · '+p.sets.length+'</summary><div class="geo-list geo-sets">'+p.sets.map(link).join('')+'</div></details>';
+ body+=placeCollections(p.sets);
  if(destination[p.id])body+='<p>'+goMap(destination[p.id])+'</p>';
  if(p.layer==='Heists')body+='<p>'+esc(t('map.heistNotice'))+'</p>';
  if(vendor?.id==='fence')body+='<p>Qui puoi vendere gli oggetti al Fence. Il ricavo usa il moltiplicatore del tuo livello di Notoriety.</p><a class="btn" href="#/notoriety">Calcola il Sell Price</a>';
@@ -188,7 +193,7 @@ function marker(p,selected){
  const small=p.layer==='Settlement';
  const number=small?p.number:p.layer==='Land plots'?p.name.split(' ')[1]:null;
  const label=p.layer==='Destinations'||p.layer==='Districts';
- return `<button class="pin ${small?'geo-cell':''} ${label?'geo-cap':''} ${p.groups?.length===0?'unused-plot':''}" data-kind="${esc(p.layer)}" data-pin="${esc(p.id)}" style="--ink:${colors[p.layer]||'#e3f0ef'};left:${100*p.u}%;top:${100*p.v}%" aria-label="${esc(p.name)}" aria-pressed="${p===selected}" title="${esc(p.name)}">${number||icon(icons[p.layer]||'build')}${label?'<span>'+esc(p.name)+'</span>':''}</button>`;
+ return `<button class="pin ${small?'geo-cell':''} ${label?'geo-cap':''} ${p.groups?.length===0?'unused-plot':''}" data-kind="${esc(p.layer)}" data-pin="${esc(p.id)}" style="--ink:${colors[p.layer]||'#e3f0ef'};left:${100*p.u}%;top:${100*p.v}%" aria-label="${esc(p.name)}" aria-pressed="${p===selected}" title="${esc(p.name)}">${number||placeIcon(p)||icon(icons[p.layer]||'build')}${label?'<span>'+esc(p.name)+'</span>':''}</button>`;
 }
 function territory(area){
  if(area.id!=='world')return '';

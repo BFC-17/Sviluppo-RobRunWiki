@@ -27,6 +27,9 @@ export function useMarker(area,p,id){
  const [u,v]=project(area.bounds,position);
  return {...p,use,position,u,v};
 }
+export function relatedCollections(db,drops){
+ return drops.size?db.collections.filter(c=>c.requirements.some(r=>[r.item,...r.alternatives||[]].some(k=>drops.has(k)))):[];
+}
 export function mapAreas(db,realm='v0'){
  const districts=realm==='v1'?db.settlements.alternate:db.settlements.districts;
  const uses=new Map();
@@ -62,7 +65,7 @@ export function mapAreas(db,realm='v0'){
      const place=p.buildings.length===1?p.buildings[0]:null;
      const drops=new Set([...(place?.items||[]),...(place?.collectionDrops||[]).map(d=>d.id),...p.itemIds||[]]);
      p.loot=[...drops].map(k=>db.byId.get(k)).filter(Boolean);
-     p.sets=drops.size?db.collections.filter(c=>c.requirements.some(r=>[r.item,...r.alternatives||[]].some(k=>drops.has(k)))):[];
+     p.sets=relatedCollections(db,drops);
      p.index=fold([p.name,p.layer,...p.buildings.map(r=>r.name),...p.uses.map(k=>[db.byId.get(k.id)?.name,db.byId.get(k.id)?.variant,k.target].join(" ")),...p.loot.map(r=>r.name),...p.sets.map(r=>r.name),...p.near||[]].join(' '));
    }
    return {id,...cfg,name:names[id],points,layers:[...new Set(points.map(p=>p.layer))]};

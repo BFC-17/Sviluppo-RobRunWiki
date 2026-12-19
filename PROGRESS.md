@@ -1,3 +1,59 @@
+# Icone mappa · 2026-12-19 20:59:38 Europe/Rome · 100%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 100% ██████████ · Collection collegate 100% ██████████
+
+31 PNG del client verificati, 92 punti su sette mappe, 37/37 a Looty Bay. Verificati 21 punti con Collection, 28 schede dei luoghi e schermate desktop/mobile. Superato test:all. Ripetuti test:doke, test:images (612 file) e 94 test unitari dopo gli aggiornamenti. Lint, typecheck 8/8, images:report, build locale 747 file e pubblica 723 superati. Riferimenti e limiti in SOURCES.md e MISSING_DATA.md. Nessuna pubblicazione.
+
+Prossima operazione — Alla prossima build controllare gli ID in data/map-icons.json e ripetere l’esportazione --map e node tests/map-icons.mjs.
+
+# Icone mappa · 2026-12-19 20:56:53 Europe/Rome · 93%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 75% ███████░░░ · Collection collegate 95% █████████░
+
+Controllati in Chromium i 21 punti di Looty Bay con Collection, tre icone per riga, quantità, immagini, link e gradienti CSS. Controllate le 17 Collection di Reef Hotel anche dalla scheda del luogo e ispezionate le schermate a 360 e 1440 px. Correzione del registro precedente — i 14 set con materiale comune sono 7 Basic e 7 Additional.
+
+Prossima operazione — Verificare le 28 schede dei luoghi, aggiornare i documenti e completare i test.
+
+# Icone mappa · 2026-12-19 20:55:57 Europe/Rome · 81%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 60% ██████░░░░ · Collection collegate 65% ██████░░░░
+
+Quarto criterio aggiunto al conteggio. Le viste in src/maps.js e src/records.js condividono relatedCollections e placeCollections. Tutte le 34 Collection hanno tre requisiti non comuni. Le 14 Basic hanno anche un materiale comune ×10 indicato a parte. Restano da controllare gli ingombri e i gradienti.
+
+Prossima operazione — Eseguire node tests/map-icons.mjs e ispezionare le schede.
+
+# Icone mappa · 2026-12-19 20:54:49 Europe/Rome · 88%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 65% ██████░░░░
+
+Confermata la build 27506826 dal manifesto Steam. Verificati 31 sprite e 92 marker su sette mappe. Le chiavi di localizzazione collegano Fence a ShoppingVan e Smuggler’s Van a Collections. Verificati esportatore e test Chromium aggiornati. Nuovo requisito per le tre icone delle Collection collegate.
+
+Prossima operazione — Integrare le tre icone dei requisiti nelle viste dei luoghi e controllare i gradienti.
+
+# Icone mappa · 2026-12-19 20:53:13 Europe/Rome · 85%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 55% █████░░░░░
+
+Aggiunto Marker_Mail per i due punti postali, raggiunti 30 sprite e 92 punti. Verificata la decodifica e la corrispondenza dei percorsi nel browser sulle sette mappe con tests/map-icons.mjs. Controllato lo screenshot a 390 px dopo la modifica delle dimensioni. In corso test:all.
+
+Prossima operazione — Aggiornare i registri delle fonti, eseguire immagini, lint, typecheck e build. Verificare test:all.
+
+# Icone mappa · 2026-12-19 20:52:04 Europe/Rome · 68%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 90% █████████░ · Verifiche 15% █░░░░░░░░░
+
+Integrati 90 riferimenti in src/catalog.js e src/maps.js, con PNG nel marker e nel titolo dei dettagli. assets/maps.css conserva evidenza del punto selezionato e colore del livello. Controllo immagini esteso in scripts/check-images.mjs. Sintassi di src/maps.js valida.
+
+Prossima operazione — Provare i sette percorsi da #/mappa in Chromium, i test di regressione e la build.
+
+# Icone mappa · 2026-12-19 20:51:15 Europe/Rome · 37%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 0% ░░░░░░░░░░ · Verifiche 10% █░░░░░░░░░
+
+Censiti e importati localmente 29 sprite dell’atlante Steam 27506826 per 90 punti, inclusi i 37 punti di Looty Bay. Ispezionata la tavola delle icone. data/map-icons.json e scripts/export-icons.mjs verificano tabella, ID e variante. Diritti di pubblicazione da verificare.
+
+Prossima operazione — Integrare i PNG nei marker e verificare la resa in Chromium.
+
 # Riavvio, sicurezza e banner · 2026-12-19 20:20 Europe/Rome · 100%
 
 Riavvio 100% ██████████ · Segnali 100% ██████████ · Anteprima 100% ██████████ · Protezioni 100% ██████████ · Verifiche 100% ██████████

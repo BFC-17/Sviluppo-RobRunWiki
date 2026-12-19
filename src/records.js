@@ -4,11 +4,11 @@ import {features,visibleStat} from './features.js';
 import {t,locale,count} from './i18n.js';
 import {keyMap,placeCargo} from './maps.js';
 import {moduleEffects} from './module-effects.js';
-import {barterSections,collectionPreview} from './exchanges.js';
+import {barterSections,collectionPreview,placeCollections} from './exchanges.js';
 import {falloff} from './falloff.js';
 import {characteristics} from './characteristics.js';
 import {garage,motor} from './garage.js';
-import {placeLink} from './map-model.js';
+import {placeLink,relatedCollections} from './map-model.js';
 import {workbench} from './workbench.js';
 import {carriesCargo,vehicleMetric,vehicleSummary,formatVehicleStat} from './vehicle-model.js';
 import {db,byId,engine,state,view,form,fmt,field,metrics,money,pct,tone,table,cell,cash,profit,link,section,source,heading,esc,option,label,kindName,image,salePanel,saleLink,breakdown,summary,href,gradeClass} from './ui.js';
@@ -67,6 +67,7 @@ function researchInfo(r){
  (n.tier?' · Distretto '+n.tier:'')+(n.jail?' · Jail Time '+fmt(n.jail):'')+(n.available?'':' · Sospesa')+'</p>';
 }
 function placeProfile(r){
+ const sets=relatedCollections(db,new Set([...r.items,...r.collectionDrops.map(d=>d.id)]));
  const loot=r.items.map(id=>'<span class="pill">'+link(byId.get(id))+'</span>').join('');
  const rows=r.collectionDrops.map(({id,count})=>{
    const item=byId.get(id);
@@ -77,7 +78,7 @@ function placeProfile(r){
    table('place-'+r.id,['Oggetto','Rarità','Punti possibili'],rows,{initial:[2,-1]}):'';
  return '<p class="intro">Edificio di Looty Bay. La scheda di gioco segnala '+r.items.length+' varianti di bottino.</p>'+
    metrics([['Punti loot',fmt(r.nodes)],['Contenitori',fmt(r.containers)]])+(loot?section('Bottino segnalato')+loot:'')+
-   '<a class="btn" href="'+placeLink(db,r)+'">Apri mappa</a>'+placeCargo(r)+report+source(r.provenance.sources,'',r);
+   '<a class="btn" href="'+placeLink(db,r)+'">Apri mappa</a>'+placeCargo(r)+placeCollections(sets)+report+source(r.provenance.sources,'',r);
 }
 function copyLine(lang,text,value){
  return '<p lang="'+lang+'"><span aria-hidden="true">'+lang.toUpperCase()+'</span><span>'+esc(text)+'</span>'+

@@ -1,5 +1,7 @@
 import {mkdir,readFile,writeFile,stat} from 'node:fs/promises';
-import {readAtlas} from './atlas.mjs';
+import {readBundle} from './unity-bundle.mjs';
+import {join} from 'node:path';
+import {readAtlas,objects} from './atlas.mjs';
 import {initialize} from './texture.mjs';
 import {browser} from './chromium.mjs';
 const catalog = JSON.parse(await readFile(new URL('../data/image-sources.json',import.meta.url)));
@@ -43,6 +45,36 @@ if(buildOnly){
   if(!jobs.size)throw Error('Nessuna immagine per la build indicata');
   console.log(jobs.size,'icone selezionate per la build',build);
 }
+const mapOnly=process.argv[3]==='--map';
+if(mapOnly){
+  jobs.clear();
+  spriteIds.clear();
+  const map=JSON.parse(await readFile(new URL('data/map-icons.json',root)));
+  const file=join(process.argv[2],'scriptableobjects_assets_all.bundle');
+  const data=readBundle(file,Number(readBundle(file,64).readBigUInt64BE(24)));
+  const shared=readBundle(join(process.argv[2],'localization-assets-shared_assets_all.bundle'));
+  const tables=new Map();
+  for(const o of objects(data)){
+    if(o.type!==114||o.data.length<32)continue;
+    const length=o.data.readUInt32LE(28);
+    if(length>0&&length<80)tables.set(o.data.toString('utf8',32,32+length),o.data);
+  }
+  for(const [name,r] of Object.entries(map.icons)){
+    const table=tables.get(r.table);
+    if(!/^[a-zA-Z_0-9]+$/.test(name)||r.path!=='assets/maps/markers/'+name+'.png'||table?.readBigInt64LE(r.offset)!==BigInt(r.spriteId)||
+      (r.marker!=null&&table.readInt32LE(r.offset-8)!==r.marker))throw Error('Marker inatteso '+name);
+    // The displayed title can differ from the sprite's internal name.
+    if(r.titleKey){
+      const key=shared.indexOf(r.titleKey);
+      if(key<12||shared.readUInt32LE(key-4)!==r.titleKey.length||
+        !table.subarray(r.offset,r.offset+208).includes(shared.subarray(key-12,key-4))){
+        throw Error('Titolo del marker inatteso '+name);
+      }
+    }
+    jobs.set(r.path,r.sprite);
+    spriteIds.set(r.path,r.spriteId);
+  }
+}
 const client=await browser();
 try{
   await client.evaluate('('+initialize.toString()+')()');
@@ -70,7 +102,8 @@ try{
     }
   }
   if(jobs.size)throw Error('Associazioni mancanti '+[...jobs.keys()].join(', '));
-  if(buildOnly)console.log('Estrazione completata');
+  if(mapOnly)console.log(spriteIds.size,'icone mappa');
+  else if(buildOnly)console.log('Estrazione completata');
   else if(itemOnly)console.log(process.argv[4],manifest[process.argv[4]]);
   else if(branchesOnly)console.log('Otto illustrazioni di categoria · Shipments');
   else if(vendorOnly)console.log('Larry · Vendor 1003589238975575578');

@@ -14,6 +14,22 @@ export function collectionPreview(set,rows,currentId){
  return '<div class="collection-preview">'+link(set)+
    '<span class="tile-row" role="group" aria-label="Oggetti richiesti">'+tiles+'</span></div>';
 }
+export function placeCollections(sets){
+ if(!sets.length)return '';
+ const cards=sets.map(set=>{
+   // Basic sets also require a stack of common materials, sometimes in the first slot.
+   const tiles=[],materials=[];
+   for(const {item,quantity} of set.requirements){
+     const record=byId.get(item);
+     if(record.rarity==='Common')materials.push('<a class="link" href="'+href(record)+'">+ '+fmt(quantity)+' × '+esc(record.name)+'</a>');
+     else tiles.push(itemTile(item,quantity));
+   }
+   return '<div class="place-set"><div>'+link(set)+materials.join('')+'</div>'+
+     '<span class="tile-row" role="group" aria-label="'+esc(t('Oggetti richiesti'))+'">'+tiles.join('')+'</span></div>';
+ });
+ return '<details open><summary>'+esc(t('Collection collegate'))+' · '+sets.length+'</summary>'+
+   '<div class="geo-list geo-sets">'+cards.join('')+'</div></details>';
+}
 export function tradeCards(trades,id){
  const tile=p=>itemTile(p.item,p.quantity,{current:p.item===id,barter:true});
  return '<div class="trade-list">'+trades.map(({give,receive,gameKey})=>

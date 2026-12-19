@@ -162,3 +162,8 @@ Recuperata la scheda storica di Electronic Fuse Exotic e verificata l’apertura
 ## 19 dicembre 2026 · Raid
 
 Aggiunti Raid Calculator, filtri Decoder, preferiti, ripristino e salvataggio del plot. Le schede di 19 chiavi e del Drill includono strumenti, bottino, slot e veicoli per squadre di uno, due o tre giocatori. Aggiunti test di calcolo, controlli scena e prove Chromium in tre lingue. Vedi il [report](RAID-REPORT.md).
+
+
+## 19 dicembre 2026 · Mappa e luoghi
+
+Importati 31 simboli del client, visualizzati su 92 punti e nei relativi dettagli. Le Collection collegate sulla mappa e nelle schede dei luoghi mostrano tre oggetti cliccabili con rarità e quantità. L’eventuale materiale comune aggiuntivo è indicato sotto il nome del set.

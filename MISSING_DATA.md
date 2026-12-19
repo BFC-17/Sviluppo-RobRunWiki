@@ -112,3 +112,8 @@ Il punto interrogativo nella checklist distingue un limite delle prove da un’a
 ## Raid · 19 dicembre 2026
 
 Restano aperte le distribuzioni del loot lato server, il totale Cargo di Cottage 05, Strip Club, Gallery, primo accesso alla polizia e caveau interno e le quantità esatte di Cottage 03 e banca. Per la polizia va verificata la posizione delle tre casseforti. Mancano conferme in partita di installabilità per Mansion e Crypto Farm e di un pannello per Car Lift, Helipad e Farm Fence. Consultare il [registro per stanza](RAID-REPORT.md) prima di rinnovare le conferme.
+
+
+## Mappa · 19 dicembre 2026
+
+Sono associati 92 punti a 31 icone del client. Restano i numeri per lotti e insediamenti, i simboli della wiki per distretti, edifici della griglia e punti secondari senza una corrispondenza certa, tra cui bancone, contanti, cassonetti, telefono e letto. La corrispondenza dei marker con una sessione dal vivo e la visibilità condizionata dallo stato del personaggio non sono verificate.

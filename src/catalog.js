@@ -1,6 +1,6 @@
 import {t} from './i18n.js';
 import {barterIndex} from './barter-model.js';
-const tableNames=['raid','christmas','items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
+const tableNames=['map-icons','raid','christmas','items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
 function recordSources(r){
   if(r.kind==='set')return ['sets','cargo','payout','levels'];
   if(r.kind==='place')return ['places','city'];

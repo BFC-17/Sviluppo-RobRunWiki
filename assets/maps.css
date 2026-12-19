@@ -98,3 +98,24 @@
 .pin-info strong{color:white}
 .pin-info::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--sky)}
 .geo-detail{scroll-margin-top:calc(var(--bar-height,80px) + 18px)}
+
+/* Il contorno del livello resta visibile anche con gli sprite monocromatici. */
+.geo-stage .pin:has(.place-icon){width:34px;height:34px;grid-template:100% / 100%}
+.geo-stage .pin .place-icon{width:88%;height:88%;object-fit:contain;pointer-events:none}
+.geo-stage .geo-layer:not(.detailed) .pin:has(.place-icon):not([aria-pressed=true]){width:24px;height:24px}
+.geo-stage .pin:has(.place-icon):is(:hover,:focus-visible,[aria-pressed=true]){
+ background:#23301d;color:var(--lime);outline:2px solid var(--lime);box-shadow:0 0 0 4px #101511c9
+}
+.geo-detail h3 .place-icon{width:34px;height:34px;object-fit:contain;vertical-align:middle;margin-right:9px}
+
+.geo-list.geo-sets{grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr));max-height:360px;gap:8px;padding:4px}
+.place-set{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px;border-radius:9px;background:var(--panel);border:1px solid #ffffff20;container-type:inline-size}
+.place-set .object-link{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.place-set .link{display:block;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.place-set .tile-row{flex-wrap:nowrap;gap:6px}
+.place-set .item-tile{--tile:clamp(44px,15cqi,54px)}
+@container (max-width:305px){
+ .place-set .object-link{font-size:13px;gap:4px}
+ .place-set .object-link .pic{width:24px;height:24px}
+ .place-set .tile-row{gap:4px}
+}

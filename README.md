@@ -114,3 +114,8 @@ Per riprodurre il confronto in `qa-christmas/comparison.json` eseguire `node scr
 ## Raid Calculator
 
 Aprire `#/raid` dagli strumenti oppure una scheda di accesso e scegliere la guida al raid. Il [report](RAID-REPORT.md) elenca copertura, fonti e limiti. Eseguire `npm.cmd run test:raid` per il controllo in Chromium delle tre lingue. Le catture finiscono nella cartella temporanea `rob-run-raid-qa`. Con il client installato usare `node scripts/verify-raid.mjs "<percorso a StandaloneWindows64>"` per confrontare la scena city.
+
+
+## Icone dei luoghi
+
+Con la build Steam indicata in data/map-icons.json, eseguire `node scripts/export-icons.mjs "<percorso a StandaloneWindows64>" --map`. A ogni cambio di build verificare i riferimenti prima di rigenerare i PNG. `node tests/map-icons.mjs` controlla marker e Collection collegate in Chromium ed è incluso in test:doke.

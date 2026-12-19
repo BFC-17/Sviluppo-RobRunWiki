@@ -1,0 +1,346 @@
+{
+  "build": "27506826",
+  "atlas": "_FullSpriteAtlas_4K",
+  "rights": "© Kefir · uso locale, redistribuzione da verificare",
+  "icons": {
+    "Cafe": {
+      "sprite": "Cafe",
+      "spriteId": "2273010060088999983",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 4656,
+      "marker": 36,
+      "path": "assets/maps/markers/Cafe.png"
+    },
+    "PoliceOffice": {
+      "sprite": "PoliceOffice",
+      "spriteId": "2403252510509006420",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 5072,
+      "marker": 38,
+      "path": "assets/maps/markers/PoliceOffice.png"
+    },
+    "Hospital": {
+      "sprite": "Hospital",
+      "spriteId": "4539719420000651416",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 5280,
+      "marker": 39,
+      "path": "assets/maps/markers/Hospital.png"
+    },
+    "Hotel": {
+      "sprite": "Hotel",
+      "spriteId": "7558572185022622446",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 5488,
+      "marker": 40,
+      "path": "assets/maps/markers/Hotel.png"
+    },
+    "GunShop": {
+      "sprite": "GunShop",
+      "spriteId": "-4554986550053075848",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 5696,
+      "marker": 41,
+      "path": "assets/maps/markers/GunShop.png"
+    },
+    "AmmunitionShop": {
+      "sprite": "AmmunitionShop",
+      "spriteId": "-6330529681445616232",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 5904,
+      "marker": 42,
+      "path": "assets/maps/markers/AmmunitionShop.png"
+    },
+    "Market": {
+      "sprite": "Market",
+      "spriteId": "8308634458163661059",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 6112,
+      "marker": 43,
+      "path": "assets/maps/markers/Market.png"
+    },
+    "Jewelery": {
+      "sprite": "Jewelery",
+      "spriteId": "7734165417296054426",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 6320,
+      "marker": 44,
+      "path": "assets/maps/markers/Jewelery.png"
+    },
+    "StripClub": {
+      "sprite": "StripClub",
+      "spriteId": "-1301930264445254862",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 6528,
+      "marker": 45,
+      "path": "assets/maps/markers/StripClub.png"
+    },
+    "GasStation": {
+      "sprite": "GasStation",
+      "spriteId": "5423770679110002084",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 6736,
+      "marker": 46,
+      "path": "assets/maps/markers/GasStation.png"
+    },
+    "Pharmacy": {
+      "sprite": "Pharmacy",
+      "spriteId": "5572185691491796768",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 6944,
+      "marker": 47,
+      "path": "assets/maps/markers/Pharmacy.png"
+    },
+    "House": {
+      "sprite": "House",
+      "spriteId": "-7339143351492295914",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 7152,
+      "marker": 48,
+      "path": "assets/maps/markers/House.png"
+    },
+    "Museum": {
+      "sprite": "Museum",
+      "spriteId": "-8689582344643884830",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 7360,
+      "marker": 49,
+      "path": "assets/maps/markers/Museum.png"
+    },
+    "Bank": {
+      "sprite": "Bank",
+      "spriteId": "-9185803458016307055",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 7568,
+      "marker": 50,
+      "path": "assets/maps/markers/Bank.png"
+    },
+    "Electronics": {
+      "sprite": "Electronics",
+      "spriteId": "-4304581086327087780",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 7776,
+      "marker": 51,
+      "path": "assets/maps/markers/Electronics.png"
+    },
+    "Collections": {
+      "sprite": "Collections",
+      "spriteId": "4985427921797958890",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 8608,
+      "marker": 60,
+      "path": "assets/maps/markers/Collections.png",
+      "titleKey": "marker_cargo_exchanger_title"
+    },
+    "ShoppingVan": {
+      "sprite": "ShoppingVan",
+      "spriteId": "2622721831344694730",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 8896,
+      "marker": 118,
+      "path": "assets/maps/markers/ShoppingVan.png",
+      "titleKey": "marker_cash_loot_title"
+    },
+    "HotelMini": {
+      "sprite": "HotelMini",
+      "spriteId": "-2505859426139259306",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 10016,
+      "marker": 58,
+      "path": "assets/maps/markers/HotelMini.png"
+    },
+    "BuyCargo": {
+      "sprite": "BuyCargo",
+      "spriteId": "6192462591070093474",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 11056,
+      "marker": 75,
+      "path": "assets/maps/markers/BuyCargo.png",
+      "titleKey": "marker_buy_cargo_title"
+    },
+    "Tax_collection": {
+      "sprite": "Tax_collection",
+      "spriteId": "7906478249121156591",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 13216,
+      "marker": 86,
+      "path": "assets/maps/markers/Tax_collection.png"
+    },
+    "Hangar": {
+      "sprite": "Hangar",
+      "spriteId": "4562058106149141317",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 13632,
+      "marker": 103,
+      "path": "assets/maps/markers/Hangar.png"
+    },
+    "Hub": {
+      "sprite": "Hub",
+      "spriteId": "7733304046852228913",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 15296,
+      "marker": 117,
+      "path": "assets/maps/markers/Hub.png"
+    },
+    "Trader": {
+      "sprite": "Trader",
+      "spriteId": "7587034271102919182",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 16000,
+      "marker": 125,
+      "path": "assets/maps/markers/Trader.png"
+    },
+    "Cottage": {
+      "sprite": "Cottage",
+      "spriteId": "-6220203709783250388",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 14048,
+      "marker": 105,
+      "path": "assets/maps/markers/Cottage.png"
+    },
+    "Car_Getting_mini": {
+      "sprite": "Car_Getting_mini",
+      "spriteId": "-184866075265847656",
+      "table": "MapMarkerViewDescriptions",
+      "offset": 1536,
+      "marker": 6,
+      "path": "assets/maps/markers/Car_Getting_mini.png"
+    },
+    "Exit": {
+      "sprite": "Exit",
+      "spriteId": "5821738530105056691",
+      "table": "MarkerViewDescriptions",
+      "offset": 76,
+      "path": "assets/maps/markers/Exit.png"
+    },
+    "Lootie_Bay": {
+      "sprite": "Lootie_Bay",
+      "spriteId": "-1368885416640071179",
+      "table": "LocationNameViewDescriptions",
+      "offset": 672,
+      "path": "assets/maps/markers/Lootie_Bay.png"
+    },
+    "Prison": {
+      "sprite": "Prison",
+      "spriteId": "-7962395690126832302",
+      "table": "LocationNameViewDescriptions",
+      "offset": 1516,
+      "path": "assets/maps/markers/Prison.png"
+    },
+    "WorldHub": {
+      "sprite": "Hub",
+      "spriteId": "6793236612610657429",
+      "table": "LocationNameViewDescriptions",
+      "offset": 1808,
+      "path": "assets/maps/markers/WorldHub.png"
+    },
+    "Marker_Mail": {
+      "sprite": "Marker_Mail",
+      "spriteId": "2925839850954216237",
+      "table": "Marker3DViewDescriptions",
+      "offset": 4776,
+      "path": "assets/maps/markers/Marker_Mail.png"
+    },
+    "TattooUnlockPoint": {
+      "sprite": "TattooUnlockPoint",
+      "spriteId": "3832812162635813902",
+      "table": "Marker3DViewDescriptions",
+      "offset": 2424,
+      "path": "assets/maps/markers/TattooUnlockPoint.png"
+    }
+  },
+  "points": {
+    "poi-ocean-breeze-cafe": "Cafe",
+    "poi-rusty-burgers-cafe": "Cafe",
+    "poi-polizeiwache": "PoliceOffice",
+    "poi-krankenhaus": "Hospital",
+    "poi-grand-hotel": "Hotel",
+    "poi-waffen-sunny-beach": "GunShop",
+    "poi-waffen-downtown": "GunShop",
+    "poi-ausruestung-sunny-beach": "AmmunitionShop",
+    "poi-ausruestung-downtown": "AmmunitionShop",
+    "poi-convenience-store-sunny-beach": "Market",
+    "poi-convenience-store-downtown-north": "Market",
+    "poi-convenience-store-downtown-middle": "Market",
+    "poi-juwelier-sunny-beach": "Jewelery",
+    "poi-juwelier-downtown": "Jewelery",
+    "poi-strip-club": "StripClub",
+    "poi-tankstelle-downtown": "GasStation",
+    "poi-apotheke-sunny-beach": "Pharmacy",
+    "poi-apotheke-downtown": "Pharmacy",
+    "poi-aristocrats-mansion": "House",
+    "poi-kunstgalerie": "Museum",
+    "poi-looty-bay-bank": "Bank",
+    "poi-elektronik-sunny-beach": "Electronics",
+    "poi-elektronik-downtown": "Electronics",
+    "poi-schmuggler-sunny-beach": "Collections",
+    "poi-schmuggler-downtown": "Collections",
+    "poi-hehler-loraine-hills": "ShoppingVan",
+    "poi-hehler-sunny-beach": "ShoppingVan",
+    "poi-hehler-downtown-nord": "ShoppingVan",
+    "poi-hehler-downtown-sued": "ShoppingVan",
+    "poi-reef-hotel": "HotelMini",
+    "poi-seasons-hotel": "HotelMini",
+    "hub-cargo-seller": "BuyCargo",
+    "sc-cargo-seller": "BuyCargo",
+    "settlement-tax-point": "Tax_collection",
+    "settlement2-tax-point": "Tax_collection",
+    "sectorcenter-settlementhangar": "Hangar",
+    "hub-hubbar": "Hub",
+    "sc-buyer": "Trader",
+    "poi-cottage-no-2": "Cottage",
+    "poi-cottage-no-3": "Cottage",
+    "poi-cottage-no-4": "Cottage",
+    "poi-cottage-no-5": "Cottage",
+    "hub-parking-1": "Car_Getting_mini",
+    "hub-parking-2": "Car_Getting_mini",
+    "hub-parking-3": "Car_Getting_mini",
+    "sc-parking-1": "Car_Getting_mini",
+    "sc-parking-2": "Car_Getting_mini",
+    "sc-parking-3": "Car_Getting_mini",
+    "sc-parking-4": "Car_Getting_mini",
+    "settlement-parking-1": "Car_Getting_mini",
+    "settlement-parking-2": "Car_Getting_mini",
+    "settlement-parking-3": "Car_Getting_mini",
+    "settlement2-parking-1": "Car_Getting_mini",
+    "settlement2-parking-2": "Car_Getting_mini",
+    "settlement2-parking-3": "Car_Getting_mini",
+    "parking-hangar": "Car_Getting_mini",
+    "poi-exit-west": "Exit",
+    "poi-exit-east": "Exit",
+    "hub-exit-1": "Exit",
+    "hub-exit-2": "Exit",
+    "sc-exit-1": "Exit",
+    "sc-exit-2": "Exit",
+    "sc-exit-3": "Exit",
+    "sc-exit-4": "Exit",
+    "sc-exit-5": "Exit",
+    "sc-exit-6": "Exit",
+    "sc-exit-7": "Exit",
+    "sc-exit-8": "Exit",
+    "settlement-exit-1": "Exit",
+    "settlement-exit-2": "Exit",
+    "settlement-exit-3": "Exit",
+    "settlement-exit-4": "Exit",
+    "settlement-exit-5": "Exit",
+    "settlement-exit-6": "Exit",
+    "settlement-exit-7": "Exit",
+    "settlement-exit-8": "Exit",
+    "hub-leave-e": "Exit",
+    "hub-leave-w": "Exit",
+    "alt-exit-0": "Exit",
+    "alt-exit-1": "Exit",
+    "alt-exit-2": "Exit",
+    "alt-exit-3": "Exit",
+    "alt-exit-4": "Exit",
+    "alt-exit-5": "Exit",
+    "alt-exit-6": "Exit",
+    "alt-exit-7": "Exit",
+    "world-city": "Lootie_Bay",
+    "world-prison": "Prison",
+    "world-hub": "WorldHub",
+    "prison-post": "Marker_Mail",
+    "hub-mailbox": "Marker_Mail",
+    "prison-contact": "TattooUnlockPoint"
+  }
+}

@@ -29,7 +29,8 @@ for(const path of archived){
  const row=meta.items[path.split('/').pop().split('.')[0]];
  assert.ok(row&&(row.previousPath===path||row.before==='wrong'||(['Car keys','Helicopter keys'].includes(row.type)&&row.path.startsWith('assets/icons/vehicles/'))),path);
 }
-const paths=[...icons,'assets/rob-run.png','assets/looty-bay.jpg'];
+const markers=Object.values(get('map-icons').icons).map(r=>r.path);
+const paths=[...icons,...markers,'assets/rob-run.png','assets/looty-bay.jpg'];
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
 const base='http://127.0.0.1:'+server.address().port+'/';
 const client=await browser(base);

@@ -198,3 +198,10 @@ La lacuna storica di Electronic Fuse Exotic è colmata. Il client risolve defens
 Le posizioni USB, Cargo e contanti sono confrontate con la scena city tramite `scripts/verify-raid.mjs`. Le descrizioni del client, i suggerimenti da loading_tip_pro_57 a loading_tip_pro_61 e gli effetti dei moduli distinguono pannelli e consumabili. Per basi, capienze e bonus si vedano [Wikily](https://wikily.gg/rob-run/base-defense), [Companion](https://robruncompanion.com/raid-calculator/), [Base Building](https://robrunmap.wiki/systems/base-building/) e [ROB RUN Database](https://robrundb.com/coming-soon).
 
 Le quantità nelle stanze derivano dalle [guide per chiave](https://pro-robrun.ru/en/guides/keys/), con slug per variante in `data/raid.json`. Altri riscontri riguardano [USB](https://pro-robrun.ru/en/guides/usb-hacking-tool/), [punti e denaro](https://robrunstatus.com/guides/keys), [armadietti](https://robrunwiki.com/en/guides/keys/), [Growing Bushes](https://robrun.pro/en/guides/ref-bushes) e [mappa](https://robrunstatus.com/map). Il [report raid](RAID-REPORT.md) distingue collocazioni e probabilità.
+
+
+## Icone dei luoghi · 19 dicembre 2026
+
+Il manifesto Steam di ROB RUN indica la build 27506826. Le immagini in `assets/maps/markers/` sono estratte dall’atlante locale _FullSpriteAtlas_4K. Il registro `data/map-icons.json` conserva identificativo dello sprite, tabella e posizione del riferimento in scriptableobjects_assets_all.bundle. Le icone dei luoghi provengono da MapMarkerViewDescriptions, le destinazioni da LocationNameViewDescriptions, l’uscita da MarkerViewDescriptions, la posta e il tatuaggio da Marker3DViewDescriptions. La cartografia sottostante conserva la propria versione.
+
+I riferimenti di localizzazione marker_cash_loot_title e marker_cargo_exchanger_title identificano rispettivamente il dollaro ShoppingVan del Fence e il pacco Collections dello Smuggler’s Van. I negozi sono stati confrontati con ClanConquestObjectTypeViewDescriptions. L’associazione dei restanti simboli ai punti della wiki è per funzione e tipo di edificio. © Kefir e rispettivi titolari. Uso locale, diritti di redistribuzione da verificare.
