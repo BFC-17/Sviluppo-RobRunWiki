@@ -1,3 +1,35 @@
+# Revisione wiki · 2026-12-20 15:54:18 Europe/Rome · 95%
+
+Copyright 100% ██████████ · Guide raid 100% ██████████ · Altre voci 75% ███████░░░ · Banner dimostrativi 100% ██████████ · Verifiche e documentazione 100% ██████████
+
+Test browser completato su 638 schede. Superati i controlli grafici, le suite applicative, lint, test dei tipi e le due build. Ricontrollati i timer dopo aver reso indipendente il markup dell’anno. La versione locale risponde sulla porta 4173. I dettagli stagionali e di gioco che richiedono dati server o prove controllate sono elencati in MISSING_DATA.md.
+
+Prossima operazione — Alla prossima pubblicazione dei dati del gioco confrontare i campi residui con lo snapshot e ripetere i test.
+
+# Revisione wiki · 2026-12-20 15:51:36 Europe/Rome · 93%
+
+Copyright 100% ██████████ · Guide raid 100% ██████████ · Altre voci 75% ███████░░░ · Banner dimostrativi 100% ██████████ · Verifiche e documentazione 90% █████████░
+
+Aggiornati quattro abbinamenti dei Cottage. Controllati 24 punti con Collection, 28 schede dei luoghi e 20 guide in tre lingue a tre larghezze. Verificati copyright, cambio anno, tre formati del banner, inclusione su home/catalogo/strumenti ed esclusione dalle impostazioni. Build pubblica e locale, lint, test tipi, immagini e test visivi superati. Il test browser ha rilevato il titolo degli aggiornamenti prima del titolo principale dei documenti. Ripristinata la gerarchia e riavviati i test interessati. Per le voci stagionali restano prive di dati le interazioni con armatura, condizioni e combinazioni per variante.
+
+Prossima operazione — Concludere il controllo browser, BFC, Natale e raid dopo la correzione dei documenti.
+
+# Revisione wiki · 2026-12-20 12:23:05 Europe/Rome · 46%
+
+Copyright 95% █████████░ · Guide raid 90% █████████░ · Altre voci 10% █░░░░░░░░░ · Banner dimostrativi 10% █░░░░░░░░░ · Verifiche e documentazione 25% ██░░░░░░░░
+
+Ricalcolati gli accessi di sette guide in cinque edifici con le planimetrie. Confermati 17 terminali, 32 casseforti, 12 pile di contanti, 7 pile d’oro e 8 posizioni Cargo fisse con la scena city. Sala VIP 0–6, Garage non necessario a carico zero. Completati 6 test unitari raid, lint e 180 combinazioni di guida, lingua e larghezza in test:raid. Ispezionati Strip Club a 360 e 1366 px, nessuna anomalia. Resta casuale il contenuto effettivo e vanno documentate le fonti della revisione.
+
+Prossima operazione — Censire i record con nomi uguali e i dati tecnici e stagionali, mantenendo distinte le fonti.
+
+# Revisione wiki · 2026-12-20 12:11:29 Europe/Rome · 26%
+
+Copyright 95% █████████░ · Guide raid 10% █░░░░░░░░░ · Altre voci 5% ░░░░░░░░░░ · Banner dimostrativi 10% █░░░░░░░░░ · Verifiche e documentazione 10% █░░░░░░░░░
+
+Merge locale di features/BFC fino a bc8dfc0. Test completi della base superati. Introdotta una barra globale per ROB RUN Wiki, BFC e Doke, con anno locale, crediti del gioco e link alle fonti. Superato test:doke con cambio di anno simulato. Controllate tre larghezze in Chromium, da rivedere il ritorno a capo mobile dopo il bilanciamento. In corso il controllo delle 20 guide con la build 27506826 e delle altre voci incerte. Censiti due spazi pubblicitari precedentemente nascosti. Nessun invio remoto.
+
+Prossima operazione — Confrontare le posizioni Cargo con la scena city e le fonti pubbliche, poi aggiornare i test.
+
 # Icone mappa · 2026-12-19 20:59:38 Europe/Rome · 100%
 
 Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 100% ██████████ · Collection collegate 100% ██████████

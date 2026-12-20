@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-19",
+  "snapshot": "2026-12-20",
   "build": "27506826",
   "sources": {
     "structures": "https://wikily.gg/rob-run/base-defense",
@@ -13,7 +13,14 @@
     "armory": "https://timesaver.gg/blog/rob-run-police-station",
     "upcoming": "https://robrundb.com/coming-soon",
     "spots": "https://unofficialrobrun.com/odds/cargo",
-    "reef": "https://rr-wiki.com/en/guides/oteli-reef-i-seasons"
+    "reef": "https://rr-wiki.com/en/guides/oteli-reef-i-seasons",
+    "floorPlans": "https://unofficialrobrun.com/map/looty-bay?building=",
+    "cashPiles": "https://unofficialrobrun.com/wiki/spot/bank-cash-pile",
+    "bank": "https://unofficialrobrun.com/wiki/building/looty-bay-bank",
+    "police": "https://unofficialrobrun.com/wiki/building/police-station",
+    "club": "https://unofficialrobrun.com/wiki/building/strip-club",
+    "cottage": "https://unofficialrobrun.com/wiki/building/cottage-loraine-hills-north",
+    "grand": "https://unofficialrobrun.com/wiki/building/grand-hotel"
   },
   "bunker": 3,
   "usbCapacity": 5,
@@ -121,7 +128,8 @@
         "cargo-equipment-crate-epic"
       ],
       "guide": "loot-equipment-store-west",
-      "computers": 1
+      "computers": 1,
+      "cash": 0
     },
     "room-key-epic-2": {
       "scene": "WeaponShop_01",
@@ -139,7 +147,8 @@
         "cargo-weapon-parts-box-epic"
       ],
       "note": "guns",
-      "computers": 1
+      "computers": 1,
+      "cash": 0
     },
     "room-key-epic-3": {
       "scene": "EquipShop_02",
@@ -156,19 +165,25 @@
         "cargo-equipment-crate-uncommon",
         "cargo-equipment-crate-epic"
       ],
-      "computers": 1
+      "computers": 1,
+      "cash": 0
     },
     "room-key-epic-4": {
       "scene": "Cottage_05",
       "usb": 2,
       "safes": 1,
       "cabinets": 3,
-      "cargo": null,
+      "cargo": [
+        0,
+        3
+      ],
       "guide": "loot-cottage-west",
       "loot": [
         "powder-epic"
       ],
-      "computers": 1
+      "computers": 1,
+      "plan": 4,
+      "cash": 0
     },
     "room-key-epic-5": {
       "scene": "MiniMarket_02",
@@ -180,7 +195,8 @@
         1
       ],
       "guide": "loot-minimarket-1",
-      "computers": 1
+      "computers": 1,
+      "cash": 0
     },
     "room-key-epic-6": {
       "scene": "Hotel_02",
@@ -198,7 +214,8 @@
           2
         ]
       ],
-      "computers": 1
+      "computers": 1,
+      "cash": 0
     },
     "room-key-epic-7": {
       "scene": "Pharmacy_02",
@@ -210,7 +227,8 @@
         2
       ],
       "guide": "loot-pharmacy-1",
-      "computers": 1
+      "computers": 1,
+      "cash": 0
     },
     "room-key-epic-8": {
       "scene": "Pharmacy_01",
@@ -222,7 +240,8 @@
         2
       ],
       "guide": "loot-pharmacy-2",
-      "computers": 1
+      "computers": 1,
+      "cash": 0
     },
     "room-key-epic-9": {
       "scene": "WeaponShop_02",
@@ -240,7 +259,8 @@
         "cargo-weapon-parts-box-epic"
       ],
       "note": "guns",
-      "computers": 1
+      "computers": 1,
+      "cash": 0
     },
     "room-key-epic-10": {
       "scene": "GasStation",
@@ -256,7 +276,8 @@
         "brick-common"
       ],
       "note": "left",
-      "computers": 1
+      "computers": 1,
+      "cash": 0
     },
     "room-key-epic-11": {
       "scene": "MiniMarket_01",
@@ -268,21 +289,33 @@
         1
       ],
       "guide": "loot-minimarket-3",
-      "computers": 1
+      "computers": 1,
+      "cash": 0
     },
     "room-key-legendary": {
       "scene": "StripClub_01",
       "usb": 2,
       "safes": 2,
       "cabinets": 3,
-      "cargo": null,
+      "cargo": [
+        0,
+        6
+      ],
       "guide": "loot-strip-club",
       "cash": 1,
       "loot": [
         "powder-epic",
         "dp-9-mk2-uncommon"
       ],
-      "computers": 1
+      "computers": 1,
+      "plan": 28,
+      "note": "vip",
+      "cashRanges": [
+        [
+          40000,
+          80000
+        ]
+      ]
     },
     "room-key-legendary-2": {
       "scene": "GasStation",
@@ -308,8 +341,11 @@
       "scene": "Gallery",
       "usb": 2,
       "safes": 2,
-      "cabinets": null,
-      "cargo": null,
+      "cabinets": 0,
+      "cargo": [
+        0,
+        8
+      ],
       "guide": "steal-big-egg",
       "random": [
         "cargo-golden-statue-legendary"
@@ -320,19 +356,31 @@
         "cheap-antiques-common"
       ],
       "note": "gallery",
-      "computers": 1
+      "computers": 1,
+      "plan": 0,
+      "cash": 0
     },
     "keycard-legendary-2": {
       "scene": "PoliceStation",
-      "usb": null,
-      "safes": null,
-      "cabinets": null,
-      "cargo": null,
+      "usb": 2,
+      "safes": 3,
+      "cabinets": 1,
+      "cargo": [
+        0,
+        10
+      ],
       "guide": "raid-police-station",
       "note": "police",
       "next": "id-card-exotic",
-      "siteSafes": 3,
-      "computers": null
+      "computers": 1,
+      "plan": 24,
+      "cash": 1,
+      "cashRanges": [
+        [
+          40000,
+          80000
+        ]
+      ]
     },
     "keycard-legendary-3": {
       "scene": "Cottage_03",
@@ -352,7 +400,14 @@
         "cargo-growing-bush-epic",
         "cargo-growing-bush-legendary"
       ],
-      "computers": 1
+      "computers": 1,
+      "floorSpots": 10,
+      "cashRanges": [
+        [
+          40000,
+          80000
+        ]
+      ]
     },
     "keycard-legendary-4": {
       "scene": "GrandHotel",
@@ -372,14 +427,23 @@
       "random": [
         "cargo-bank-money-bag-legendary"
       ],
-      "rareBush": true,
-      "computers": 1
+      "computers": 1,
+      "bushes": [
+        "cargo-growing-bush-epic",
+        "cargo-growing-bush-legendary"
+      ],
+      "cashRanges": [
+        [
+          40000,
+          80000
+        ]
+      ]
     },
     "id-card-exotic": {
       "scene": "PoliceStation",
-      "usb": 2,
-      "safes": null,
-      "cabinets": null,
+      "usb": null,
+      "safes": 0,
+      "cabinets": 0,
       "cargo": [
         3,
         3
@@ -397,42 +461,47 @@
           3
         ]
       ],
-      "cash": 2,
-      "siteSafes": 3,
+      "cash": 1,
       "cashRanges": [
-        [
-          40000,
-          80000
-        ],
         [
           70000,
           120000
         ]
       ],
-      "computers": 1
+      "computers": 0,
+      "plan": 24
     },
     "id-card-exotic-2": {
       "scene": "Bank",
       "usb": null,
       "safes": 0,
-      "cabinets": null,
-      "cargo": null,
+      "cabinets": 0,
+      "cargo": [
+        0,
+        0
+      ],
       "guide": "rob-luti-bay-bank",
       "requires": "drill-legendary",
       "loot": [
         "gold-bar-legendary"
       ],
       "note": "gold",
-      "computers": null
+      "computers": 0,
+      "plan": 19,
+      "goldPiles": 7,
+      "barsPerPile": 9,
+      "cash": 0
     },
     "drill-legendary": {
       "scene": "Bank",
       "usb": null,
       "safes": 3,
-      "cabinets": null,
-      "cargo": null,
+      "cabinets": 0,
+      "cargo": [
+        5,
+        14
+      ],
       "guide": "rob-luti-bay-bank",
-      "estimate": 5,
       "reported": [
         [
           "cargo-bank-money-bag-legendary",
@@ -448,7 +517,14 @@
       "tools": [
         "deposit-box-keys-legendary-2"
       ],
-      "computers": null
+      "computers": 0,
+      "plan": 19,
+      "cashRanges": [
+        [
+          70000,
+          120000
+        ]
+      ]
     }
   },
   "safeSeconds": 60,

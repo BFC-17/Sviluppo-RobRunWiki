@@ -40,7 +40,7 @@ function buildEffects(){
  for(const [id,who] of Object.entries(m.alerts))put(id,'Avvisi della base','Avviso · '+who,'All’inizio di un’intrusione nel gioco avvisa '+who+'.','Richiede lo slot Special Module del Security System. Cambiano i destinatari dell’avviso.');
  // Parametri di catalogo distinti dalla disponibilità effettiva nella partita.
  const {station,slots,speed,cooling,cards}=m.crypto;
- const limits='Record tecnico della build '+db.rules.build+'. Disponibilità in partita e rendimento per ora da verificare.';
+ const limits=t('crypto.release',{build:db.rules.build});
  put(speed.id,'Crypto Workbench','Velocità · '+pct(speed.speedupModifier*100),
    t('Il banco prevede {n} slot per aumentare la velocità. La durata effettiva del ciclo è N/A.',{n:slots.speed}),limits,[station]);
  put(cooling.id,'Crypto Workbench','Consumo risorsa · ×'+fmt(cooling.resourceDecreaseModifier),

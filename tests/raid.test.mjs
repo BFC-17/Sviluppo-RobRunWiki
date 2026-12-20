@@ -52,7 +52,23 @@ test('Guide · chiavi, attrezzi, punti, varianti e capacità',()=>{
  assert.equal(Object.values(rooms).filter(r=>r.usb).length,17);
  for(const [id,r] of Object.entries(rooms)){
    for(const key of [id,r.next,r.requires,...r.loot||[],...r.random||[],...r.variants||[],...(r.reported||[]).map(([k])=>k)].filter(Boolean))assert.ok(db.byId.has(key),key);
-   if(r.cargo)assert.equal(cargoDemand(db,r,r.cargo[1]),r.cargo[1]);
+   for(const k of ['computers','safes','cash','cabinets'])assert.ok(Number.isInteger(r[k])&&r[k]>=0,id+' '+k);
+   assert.equal(Boolean(r.usb),r.computers>0);
+   const [min,max]=r.cargo??[r.estimate,r.estimate];
+   assert.ok(Number.isInteger(min)&&min>=0&&max>=min,id);
+   assert.equal(cargoDemand(db,r,max),max);
+   if(r.plan!=null){
+     const pin=db.cartography.keyUses[id]?.pin??'poi-looty-bay-bank';
+     assert.ok(max-min<=db.raid.randomSpots[pin]);
+     assert.equal(min,(r.reported??[]).reduce((sum,[,n])=>sum+n,0));
+   }
+   for(const bush of r.bushes||[])assert.ok(db.byId.has(bush));
+ }
+ for(const [id,range] of Object.entries({
+   'room-key-legendary':[0,6],'room-key-epic-4':[0,3],'keycard-legendary':[0,8],
+   'keycard-legendary-2':[0,10],'id-card-exotic':[3,3],'id-card-exotic-2':[0,0],'drill-legendary':[5,14]
+ })){
+   assert.deepEqual(rooms[id].cargo,range,id);
  }
 });
 test('Solo Duo Trio · viaggi, posti, costi e compatibilità tramite il garage',()=>{

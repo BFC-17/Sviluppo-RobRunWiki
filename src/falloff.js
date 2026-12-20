@@ -1,3 +1,4 @@
+import {t} from './i18n.js';
 import {db,section,fmt,pct,link} from './ui.js';
 import {family,mark,shot,distanceScale,plotSegments} from './compare-model.js';
 import {rules,pointOptions,selectMode,thresholdsFor} from './chart-ui.js';
@@ -55,7 +56,7 @@ export function mountFalloff(record){
    const milestones=new Map(variants.map(r=>[r,new Map(thresholdsFor(r).map(([label,m])=>[m,label]))]));
    const main=shot(record,1,rules);
    $('[data-curve-note]').textContent=enabled.some(r=>!rules.curves?.[r.id]||!rules.plateaus?.[r.id])?
-     'Dati parziali. I tratti mancanti non sono documentati.':'Build 4055 · Punti documentati e segmenti calcolati. Versione del server da verificare.';
+     'Dati parziali. I tratti mancanti non sono documentati.':t('curve.provenance');
    const firstMin=[...milestones.get(record)].find(([,label])=>label==='Danno minimo');
    $('[data-fall-min]').textContent=fmt(main.minimum)+' pt '+(firstMin?'da '+fmt(firstMin[0]):'a '+fmt(main.end))+' m';
    switches.forEach(t=>t.disabled=enabled.length===1&&t.checked);

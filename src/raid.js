@@ -85,8 +85,10 @@ function fleetView(room,form){
  const players=[1,2,3].includes(form.players)?form.players:1;
  const order=fleetOrders.includes(form.sortFleet)?form.sortFleet:'vehicles';
  const [min,max]=room.cargo||[];
- const count=Number.isSafeInteger(form.load)&&form.load>0&&form.load<=9999?form.load:max??room.estimate;
- const demand=count?cargoDemand(db,room,count):null;
+ if(max===0)return `<section class="panel raid-inventory"><h3>${tr('fleetTitle')}</h3>
+ ${note('emptyLoad')}<a class="btn" href="#/scheda/${room.requires}/guida">${tr('fromVault')} →</a></section>`;
+ const count=Number.isSafeInteger(form.load)&&form.load>=0&&form.load<=9999?form.load:max??room.estimate;
+ const demand=cargoDemand(db,room,count);
  transport??=transportOptions(motor);
  const sorted=fleets(transport,players,demand,order);
  const first=sorted[0];
@@ -97,13 +99,14 @@ function fleetView(room,form){
  const button=(key,value,label,on)=>`<button type="button" data-act="${key}${value}" aria-pressed="${on}">${label}</button>`;
  return `<section class="panel"><h3>${tr('fleetTitle')}</h3>
  <div class="raid-controls">${['solo','duo','trio'].map((k,i)=>button('team',i+1,tr(k),players===i+1)).join('')}</div>
- <div class="raid-controls">${min&&min!==max?button('load',min,tr('min')+' '+min,count===min)+button('load',max,tr('max')+' '+max,count===max):''}
- <label>${tr('custom')}<input data-r="load" type="number" min="1" max="9999" value="${count??''}"></label>
+ <div class="raid-controls">${min!=null&&min!==max?button('load',min,tr('min')+' '+min,count===min)+button('load',max,tr('max')+' '+max,count===max):''}
+ <label>${tr('custom')}<input data-r="load" type="number" min="0" max="9999" value="${count??''}"></label>
  ${select('sortFleet',fleetOrders,order)}</div>
+ ${note('manual')}
  ${first?`<div class="raid-line raid-demand"><strong>${tr('required')} · ${fmt(demand)}</strong><b>${tr('trips',{n:first.trips})}</b></div>
  ${first.trips>1?note('multiple'):''}
  ${choices.slice(0,3).map(recommendation).join('')}
- ${choices.length>3?`<details><summary>${tr('more')}</summary>${choices.slice(3,10).map(recommendation).join('')}</details>`:''}`:note(count?'noMatches':'enter')}
+ ${choices.length>3?`<details><summary>${tr('more')}</summary>${choices.slice(3,10).map(recommendation).join('')}</details>`:''}`:note(count?'noMatches':'emptyLoad')}
  ${note('vehicleNote')}</section>`;
 }
 export function cargoTypes(room){
@@ -112,23 +115,34 @@ export function cargoTypes(room){
  ${room.reported?`<p>${tr('reported')}</p><div class="raid-links">${room.reported.map(([id,n])=>link(id,n)).join('')}</div>`:''}
  ${room.random?`<p>${tr('possible')}</p>${room.random.map(id=>link(id)).join('')}`:''}`;
 }
+export function cargoAmount(room){
+ if(!room.cargo)return '≈ '+room.estimate;
+ const [min,max]=room.cargo;
+ return min===max?String(min):min+'–'+max;
+}
 function loot(room){
  const [min,max]=room.cargo||[];
  const slots=x=>cargoDemand(db,room,x);
- const unknown=tr('unknown');
- const amount=max?min===max?min:min+'–'+max:room.estimate?'≈ '+room.estimate:unknown;
+ const mapped=room.plan!=null;
+ const variable=mapped&&min<max;
+ const required=variable?'occupied':room.estimate?'estimate':'recommended';
+ const capacity=room.estimate?'≈ '+slots(room.estimate):slots(max);
  return `<h3>${tr('loot')}</h3>
- ${line(tr('cargo'),amount)}
- <div class="raid-demand"><strong>${tr('required')}</strong>
- ${max?`<div class="raid-metrics">${metric('min',slots(min))}${metric('max',slots(max))}${metric('recommended',slots(max))}</div>`:line(tr('estimate'),amount===unknown?unknown:'≈ '+slots(room.estimate))}</div>
+ ${line(tr(mapped?'cargo':'observed'),cargoAmount(room))}
+ ${variable&&min?line(tr('fixed'),min):''}
+ ${variable||room.floorSpots?line(tr('randomSpots'),room.floorSpots??max-min):''}
+ ${max===0?'':`<div class="raid-demand"><strong>${tr('required')}</strong>
+ ${min>0&&min!==max?`<div class="raid-metrics">${metric('min',slots(min))}${metric('max',slots(max))}${metric('recommended',slots(max))}</div>`:line(tr(required),capacity)}</div>`}
  ${cargoTypes(room)}
- ${note('random')}
+ ${variable||!mapped?note('random'):''}
+ ${mapped?`<a class="raid-plan" href="${esc(db.raid.sources.floorPlans+room.plan)}" target="_blank" rel="noopener noreferrer">${tr('plan')} ↗</a>`:''}
  <h3>${tr('additional')}</h3>
  ${room.note?note(room.note):''}
- ${room.cabinets?line(tr('cabinets'),room.cabinets):''}
- ${room.cash?line(link('cash-uncommon')+' '+tr(room.note==='vault'?'siteCash':'cash'),room.cash):line(tr('cash'),unknown)}
+ ${line(tr('cabinets'),room.cabinets)}
+ ${line((room.cash?link('cash-uncommon')+' ':'')+tr('cash'),room.cash)}
  ${room.cashRanges?line(tr('range'),room.cashRanges.map(range=>range.map(money).join(' – ')).join(' / ')):''}
- ${room.bushes?`<p>${tr('bushPossible')}</p><div class="raid-links">${room.bushes.map(id=>link(id)).join('')}</div>`:room.rareBush?note('rare'):line(tr('bushes'),unknown)}
+ ${room.goldPiles?line(tr('goldCount'),room.goldPiles+' × '+room.barsPerPile+' = '+(room.goldPiles*room.barsPerPile)):''}
+ ${room.bushes?`<p>${tr('bushPossible')}</p><div class="raid-links">${room.bushes.map(id=>link(id)).join('')}</div>`:''}
  ${room.loot?`<p>${tr('possible')}</p><div class="raid-links">${room.loot.map(id=>link(id)).join('')}</div>`:''}
  ${room.next?line(tr('next'),link(room.next)):''}`;
 }
@@ -140,13 +154,13 @@ export function roomGuide(record){
  const computers=room.computers;
  return `<section class="raid raid-room" data-raid="${record.id}"><h2>${tr('room')}</h2>
  <p>${esc(pin?.name||record.name)} · ${tr('scope')}</p>
- <div class="raid-results"><section class="panel"><h3>${tr('equipment')}</h3>
+ <div class="raid-results${room.cargo?.[1]===0?' raid-no-cargo':''}"><section class="panel"><h3>${tr('equipment')}</h3>
  <div class="raid-links">${room.requires?link(room.requires,1):''}${link(record.id,1)}</div>
- ${room.siteSafes?note('safesConflict')+line(tr('site'),link('mini-drill-epic',room.siteSafes)):line(tr('safes'),room.safes)}
+ ${line(tr('safes'),room.safes)}
  ${room.tools?line(tr('boxTool'),room.tools.map(id=>link(id)).join('')):''}
  ${room.safes?`${line(link('mini-drill-epic',room.safes),tr('uses',{n:room.safes}))}${note('singleDrill')}<small>${tr('safeTime',{n:db.raid.safeSeconds})}</small>
  ${line(link('code-tablet-epic-2'),tr('tablet',{n:room.safes,max:db.raid.tabletCapacity}))}`:''}
- ${line(tr('computers'),computers??tr('unknown'))}
+ ${line(tr('computers'),computers)}
  ${computers?`${line(link('usb-hacking-tool-legendary-2',1),tr('uses',{n:computers}))}
  ${line(tr('points'),computers+' × '+room.usb+' = '+(computers*room.usb))}
  <p class="muted">${tr('usb',{max:db.raid.usbCapacity})}</p>`:''}

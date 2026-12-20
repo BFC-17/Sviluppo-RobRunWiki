@@ -36,6 +36,7 @@ function translateShell(){
 bindLanguage(lang=>{
  state.language=lang;selectLocale(lang);translateShell();update();suggestions();
 });
+const showAdExamples=['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('adPreview')!=='0';
 let page,key,record,previous='';
 function route(){
  try{return decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean)}
@@ -158,6 +159,17 @@ function render(){
  else if(page.startsWith('confronta-'))releaseView=mountComparison(page==='confronta-armature');
  main.insertAdjacentHTML('beforeend',contextPrices());
  mountPrices();
+ if(showAdExamples&&page!=='settings'&&page!=='favorites'&&page!=='fonti'&&(page!=='scheda'||record)){
+   const sponsor=document.createElement('aside');
+   sponsor.className='sponsor sponsor-preview';
+   sponsor.dataset.adsensePosition=page==='home'?'home':Object.hasOwn(titles,page)&&main.querySelector('.filters')?'catalog':'end';
+   sponsor.setAttribute('aria-label',t('ads.label'));
+   sponsor.innerHTML='<small>'+esc(t('ads.example'))+'</small><div class="sponsor-unit"><strong translate="no">SONARA H7</strong><span>'+esc(t('ads.headphones'))+'</span></div>';
+   const anchor=page==='home'?main.querySelector('.hero'):null;
+   if(anchor)anchor.after(sponsor);
+   else if(sponsor.dataset.adsensePosition==='catalog')main.querySelector('.filters').before(sponsor);
+   else main.append(sponsor);
+ }
  activeIds=runningTimers();
  syncAlerts();
  document.title=(record?.name||t(titles[page]||'Scheda'))+' · ROB RUN Wiki';tick();
@@ -193,14 +205,6 @@ const compactSearch=matchMedia('(max-width:1030px)');
 function sizeSearch(){search.placeholder=t(compactSearch.matches?'Cerca…':'Cerca oggetti, luoghi, Collection…')}
 compactSearch.addEventListener('change',sizeSearch);
 translateShell();
-// Solo anteprima locale di impaginazione, senza script o richieste pubblicitarie.
-if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('adPreview')==='1'){
- for(const slot of document.querySelectorAll('[data-adsense-position]')){
-   slot.hidden=false;
-   slot.classList.add('sponsor-preview');
-   slot.querySelector('.sponsor-unit').textContent='AdSense · '+slot.dataset.adsensePosition;
- }
-}
 function suggestions(){const term=search.value.trim().toLowerCase();if(!term){suggest.replaceChildren();return}
  const a=db.all.filter(r=>label(r).toLowerCase().includes(term)).sort((a,b)=>Number(b.name.toLowerCase().startsWith(term))-Number(a.name.toLowerCase().startsWith(term))).slice(0,8);
  const views=Object.entries(titles).filter(([,n])=>t(n).toLowerCase().includes(term)).slice(0,3);
@@ -285,10 +289,17 @@ main.addEventListener('click',e=>{
  }
  else return;update();
 });
+const copyright=$('#copyright-year');
+function updateCopyright(){
+ const year=String(new Date().getFullYear());
+ if(copyright.textContent!==year)copyright.textContent=year;
+}
+updateCopyright();
 let activeIds=runningTimers();
 render();
 function runningTimers(){return state.timers.filter(t=>t.end>Date.now()).map(t=>t.id).join(',')}
 function refreshTimers(){
+ updateCopyright();
  syncAlerts();
  const active=runningTimers();
  if(active!==activeIds&&['plants','production','timers'].includes(page)){

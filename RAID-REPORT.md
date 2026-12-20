@@ -40,7 +40,7 @@ Tutte le 19 schede di Room Key, Keycard e ID Card hanno la guida. Il Drill aggiu
 | room-key-epic | [Equipment Store West](https://pro-robrun.ru/en/guides/loot-equipment-store-west/) | 1 × 1 | 2 | 2–4 |
 | room-key-epic-2 | [Gun Shop West](https://pro-robrun.ru/en/guides/loot-weapon-store-west/) | 1 × 1 | 2 | 2–4 |
 | room-key-epic-3 | [Equipment Store East](https://pro-robrun.ru/en/guides/loot-equipment-store-east/) | 1 × 1 | 2 | 2–4 |
-| room-key-epic-4 | [Cottage 05](https://pro-robrun.ru/en/guides/loot-cottage-west/) | 1 × 2 | 1 | ? |
+| room-key-epic-4 | [Cottage 05](https://pro-robrun.ru/en/guides/loot-cottage-west/) | 1 × 2 | 1 | 0–3 |
 | room-key-epic-5 | [Convenience Store Downtown](https://pro-robrun.ru/en/guides/loot-minimarket-1/) | 1 × 1 | 1 | 1 |
 | room-key-epic-6 | [Reef Hotel](https://pro-robrun.ru/en/guides/loot-reef-hotel/) | 1 × 1 | 2 | 4 |
 | room-key-epic-7 | [Pharmacy Downtown](https://pro-robrun.ru/en/guides/loot-pharmacy-1/) | 1 × 1 | 1 | 2 |
@@ -48,19 +48,19 @@ Tutte le 19 schede di Room Key, Keycard e ID Card hanno la guida. Il Drill aggiu
 | room-key-epic-9 | [Gun Shop East](https://pro-robrun.ru/en/guides/loot-weapon-store-east/) | 1 × 1 | 2 | 2–4 |
 | room-key-epic-10 | [Gas Station sinistra](https://pro-robrun.ru/en/guides/loot-gas-station/) | 1 × 1 | 1 | 4 |
 | room-key-epic-11 | [Convenience Store Sunny Beach](https://pro-robrun.ru/en/guides/loot-minimarket-3/) | 1 × 1 | 1 | 1 |
-| room-key-legendary | [Strip Club VIP](https://pro-robrun.ru/en/guides/loot-strip-club/) | 1 × 2 | 2 | ? |
+| room-key-legendary | [Strip Club VIP](https://pro-robrun.ru/en/guides/loot-strip-club/) | 1 × 2 | 2 | 0–6 |
 | room-key-legendary-2 | [Gas Station destra](https://pro-robrun.ru/en/guides/loot-gas-station/) | 1 × 1 | 2 | 7 |
-| keycard-legendary | [Gallery](https://pro-robrun.ru/en/guides/steal-big-egg/) | 1 × 2 | 2 | ? |
-| keycard-legendary-2 | [Police Station, primo accesso](https://pro-robrun.ru/en/guides/raid-police-station/) | ? | 3 edificio | ? |
+| keycard-legendary | [Gallery](https://pro-robrun.ru/en/guides/steal-big-egg/) | 1 × 2 | 2 | 0–8 |
+| keycard-legendary-2 | [Police Station, primo accesso](https://pro-robrun.ru/en/guides/raid-police-station/) | 1 × 2 | 3 | 0–10 |
 | keycard-legendary-3 | [Cottage 03](https://pro-robrun.ru/en/guides/loot-cottage-north/) | 1 × 1 | 2 | ≈ 8 |
 | keycard-legendary-4 | [Grand Hotel](https://pro-robrun.ru/en/guides/steal-buletti-soltempra/) | 1 × 2 | 2 | 8 |
-| id-card-exotic | [Police Station, armeria](https://pro-robrun.ru/en/guides/raid-police-station/) | 1 × 2 | 3 edificio | 3 |
-| id-card-exotic-2 | [Bank, deposito oro](https://pro-robrun.ru/en/guides/rob-luti-bay-bank/) | ? | 0 | ? |
-| drill-legendary | [Bank, caveau principale](https://pro-robrun.ru/en/guides/rob-luti-bay-bank/) | ? | 3 | ≈ 5 |
+| id-card-exotic | [Police Station, armeria](https://pro-robrun.ru/en/guides/raid-police-station/) | 0 | 0 | 3 |
+| id-card-exotic-2 | [Bank, deposito oro](https://pro-robrun.ru/en/guides/rob-luti-bay-bank/) | 0 | 0 | 0 |
+| drill-legendary | [Bank, caveau principale](https://pro-robrun.ru/en/guides/rob-luti-bay-bank/) | 0 | 3 | 5–14 |
 
 - Nella scena city sono stati riscontrati 17 computer in 16 edifici, punti contanti in sei edifici e otto posizioni Cargo. I tipi di interazione sono confrontati con [ROB RUN Status](https://robrunstatus.com/guides/keys). La guida distingue utilizzi e strumenti, la [capacità USB](https://pro-robrun.ru/en/guides/usb-hacking-tool/) di cinque punti e la capacità del Code Tablet di quattro. È previsto un Mini Drill per cassaforte grande.
 - Nei quattro negozi di armi e attrezzatura le guide riportano due casse garantite in totale, Uncommon o Epic, più fino a due Cargo casuali. Le probabilità delle singole varianti restano ignote. I [Growing Bushes](https://robrun.pro/en/guides/ref-bushes) sono possibili a Cottage 03 e Grand Hotel.
-- Le indicazioni di [Timesaver](https://timesaver.gg/blog/rob-run-police-station) e [Pro ROB RUN](https://pro-robrun.ru/en/guides/raid-police-station/) divergono sulle casseforti della polizia. Il conteggio vale per l’edificio. Alla [banca](https://pro-robrun.ru/en/guides/rob-luti-bay-bank/) la guida esterna riporta dieci borse e una cassaforte trasportabile. Per pianificare si parte dalle cinque posizioni nel client. Le posizioni fisiche non garantiscono uno spawn. Rimangono da campionare probabilità, quantità per variante e contenuto dinamico delle stanze.
+- Le planimetrie e la scena city collocano tre casseforti prima della porta dell’armeria. Nel caveau principale della banca sono presenti cinque borse fisse e nove punti casuali. La sala interna contiene sette pile di lingotti.
 
 ## Trasporto
 

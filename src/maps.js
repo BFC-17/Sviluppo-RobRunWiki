@@ -1,4 +1,4 @@
-import {cargoTypes} from './raid.js';
+import {cargoAmount,cargoTypes} from './raid.js';
 import {cameraMotion,interpolateCamera,scrollBehavior} from './motion.js';
 import {locale,t} from './i18n.js';
 import {tradeCards,placeCollections} from './exchanges.js';
@@ -132,12 +132,12 @@ function cargoAt(p){
    const types=cargoTypes(room).trim();
    if(!types&&!room.cargo&&!room.estimate)continue;
    const target=p.uses.find(k=>k.id===id)?.target;
-   const [min,max]=room.cargo||[];
-   const count=max?(min===max?min:min+'–'+max):room.estimate?'≈ '+room.estimate:'';
-   const label=id===fixed?t('map.fixedCargo'):target;
+   const count=cargoAmount(room);
+   const label=room.note==='vault'?t('map.vault'):target||t('map.fixedCargo');
    rows.push(`<div class="geo-room"><strong>${esc(label)}${count?' · '+count+' Cargo':''}</strong>
     <a class="link" href="${href(byId.get(id))}/guida">${esc(byId.get(id).name)} ↗</a>
-    ${types||'<small>'+esc(t('map.unknownCargo'))+'</small>'}</div>`);
+    ${types}${room.cargo?.[1]===0?'<small>'+esc(t('raid.gold'))+'</small>':
+      !types?'<small>'+esc(t('map.randomCargo'))+'</small>':''}</div>`);
  }
  return `<details class="geo-cargo" open><summary>${esc(t('map.cargo'))}</summary>
    ${rows.join('')}<small>${esc(t('map.spots',{n:spots}))}</small></details>`;
@@ -165,7 +165,7 @@ function pinDetail(map,p){
    body+=!p.groups.length?'<p>Posizione censita, inutilizzata nei gruppi documentati.</p>':
      fixed?'<p>Uno dei dieci lotti fissi del layout B.</p>':'<p>Gruppi che includono questo lotto · '+p.groups.join(', ')+'</p>';
  }
- if(buildings.length)body+='<p>'+(buildings.length>1?'Schede omonime. La corrispondenza con questo punto è da verificare. ':'Bottino elencato nella scheda del luogo. ')+buildings.map(l=>link(l)).join(' · ')+'</p>';
+ if(buildings.length)body+='<p>'+(buildings.length>1?''+esc(t('map.twins'))+' ':'Bottino elencato nella scheda del luogo. ')+buildings.map(l=>link(l)).join(' · ')+'</p>';
  body+=cargoAt(p);
  if(p.loot.length)body+='<details open><summary>Bottino segnalato · '+p.loot.length+'</summary><div class="geo-list geo-loot">'+p.loot.map(link).join('')+'</div></details>';
  body+=placeCollections(p.sets);

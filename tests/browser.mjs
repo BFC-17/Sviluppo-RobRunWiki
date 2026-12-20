@@ -46,8 +46,8 @@ try{
  assert.deepEqual(farmLevels.map(r=>r[3]),[19000,21000,23000,26000,29000]);
  assert.deepEqual(farmLevels[4].slice(7,13),[5,4000,50,6000,10000,3000]);
  await change('[data-field=extraBags]',0);
- await route('timers','Timer di produzione');await waitFor('document.querySelector("time")?.textContent.includes("m")');
- await client.send('Page.reload',{ignoreCache:true});await waitFor('document.querySelector("time")');assert.equal(await evaluate('document.querySelector("#level").value'),'5');
+ await route('timers','Timer di produzione');await waitFor('document.querySelector("main .timer time")?.textContent.includes("m")');
+ await client.send('Page.reload',{ignoreCache:true});await waitFor('document.querySelector("main .timer time")');assert.equal(await evaluate('document.querySelector("#level").value'),'5');
  await route('preferiti','Preferiti');assert.ok(await evaluate('document.querySelector("a[href*=set-1]")'));
  await route('scheda/set-1','Basic 1');assert.equal(await evaluate('document.querySelector("[data-owned]").value'),'1');
  await route('confronta','Comparatori');await change('[data-field="type"]','armor');assert.ok((await evaluate('document.querySelector("main").textContent')).includes('Protezione (punti)'));

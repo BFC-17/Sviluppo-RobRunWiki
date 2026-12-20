@@ -58,6 +58,10 @@
     },
     "city": {
       "places": {
+        "poi-cottage-no-4": ["place-cottage-1"],
+        "poi-cottage-no-5": ["place-cottage-2"],
+        "poi-cottage-no-3": ["place-cottage-3"],
+        "poi-cottage-no-2": ["place-elite-cottage-4"],
         "poi-aristocrats-mansion": ["place-noble-s-mansion-5"],
         "poi-apotheke-sunny-beach": ["place-pharmacy-27"],
         "poi-apotheke-downtown": ["place-pharmacy-26"],

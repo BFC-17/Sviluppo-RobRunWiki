@@ -1,5 +1,9 @@
 # Economia di gioco
 
+## Revisione del 20 dicembre 2026
+
+Il piano Cargo della sala VIP dello Strip Club usa fino a 6 slot. Il calcolo dei veicoli accetta anche zero e usa il carico modificato dal giocatore.
+
 Le tabelle espongono valuta virtuale. Il selettore conserva il livello 1–5 in LocalStorage. La fonte centrale dei moltiplicatori e delle soglie è data/rules.json.
 
 ## Vendita individuale

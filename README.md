@@ -20,7 +20,7 @@ Gli avvisi sono facoltativi. Scegli un suono e il volume, poi usa Prova suono. L
 
 ## Anteprima AdSense e pubblicazione
 
-Aprire `http://127.0.0.1:4173/?adPreview=1#/timers` per vedere i due spazi sopra e sotto il contenuto. I contenitori `[data-adsense-position]` in `index.html` restano stabili durante la navigazione. Le dimensioni di anteprima dipendono dalla larghezza disponibile dopo la barra laterale. Senza anteprima gli spazi sono nascosti. Nessun identificativo, richiesta pubblicitaria o script di Google è incluso.
+Su localhost compare un esempio responsive per pagina. La home lo ospita dopo la copertina, i cataloghi sopra i filtri e gli strumenti dopo i risultati. Impostazioni, preferiti e crediti sono privi di banner. Per nascondere gli esempi usare `?adPreview=0`. Gli attributi `data-adsense-position` identificano home, catalog ed end.
 
 Per integrare le [unità responsive di AdSense](https://support.google.com/adsense/answer/9183362) serviranno ID editore e unità, configurazione del consenso e revisione delle direttive CSP sia nella pagina sia sul server. L'anteprima locale non attiva la pubblicità.
 

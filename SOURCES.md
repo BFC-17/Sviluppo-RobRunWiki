@@ -1,5 +1,13 @@
 # Registro delle fonti
 
+## Revisione del 20 dicembre 2026
+
+La [scheda sulla disponibilità della Crypto Farm](https://games.gg/rob-run/guides/rob-run-crypto-farm-release-status-how-it-works/) e i [contenuti in preparazione](https://robrun.city/datamining) documentano i record presenti nel client. La patch natalizia non pubblica un tasso di produzione del banco.
+
+I quattro Cottage sono associati attraverso la Room Key 7 e il profilo 3 nodi/10 contenitori di [house6](https://robrunwikijp.com/en/city/cottage-house6/), il profilo 2/7 e la Safe Key di [house8](https://robrunwikijp.com/en/city/cottage-house8/), la piantagione a nord e l’Elite Cottage rimanente. Le due schede dei minimarket con 7 nodi e 8 contenitori hanno lo stesso elenco di oggetti.
+
+I conteggi del 20 dicembre derivano dalle planimetrie pubbliche della [sala VIP](https://unofficialrobrun.com/map/looty-bay?building=28), del [Cottage](https://unofficialrobrun.com/map/looty-bay?building=4), della [galleria](https://unofficialrobrun.com/map/looty-bay?building=0), della [banca](https://unofficialrobrun.com/map/looty-bay?building=19) e della [polizia](https://unofficialrobrun.com/map/looty-bay?building=24). Il confronto ripetibile con la build Steam 27506826 è in scripts/verify-raid.mjs.
+
 ## Mappa e Collection · 19 dicembre 2026
 
 Il [censimento dei punti Cargo](https://unofficialrobrun.com/odds/cargo) distingue 170 punti casuali in 28 edifici e 8 posizioni fisse, 5 in banca e 3 in armeria. In `data/raid.json`, `randomSpots` è indicizzato per punto sulla mappa e `fixedRooms` rimanda alle stanze verificate. Per i cottage si confrontano le serrature della [Keycard a nord](https://unofficialrobrun.com/wiki/item/vip_key_3), della [Room Key centrale](https://unofficialrobrun.com/wiki/item/room_key_7) e della [Safe Key a sud](https://unofficialrobrun.com/wiki/item/safe_key_14). Il quarto cottage corrisponde per esclusione all’Elite Cottage. La seconda sede Downtown del Convenience Store è indicata come sud dalla fonte e come centrale nella mappa. Le schede omonime senza associazione univoca rimandano alla mappa.

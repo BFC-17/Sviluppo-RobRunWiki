@@ -35,9 +35,15 @@ try{
    const result=await e(`(async()=>{
      const r=document.querySelector('[data-raid]');
      const {byId}=await import('./src/ui.js');
-     const bad=[...r.querySelectorAll('a')].filter(a=>!byId.has(a.dataset.item)||a.hash!=='#/scheda/'+a.dataset.item);
+     const {db}=await import('./src/ui.js');
+     const room=db.raid.rooms[r.dataset.raid];
+     const bad=[...r.querySelectorAll('a')].filter(a=>{
+       if(a.matches('.raid-plan'))return room?.plan==null||a.href!==db.raid.sources.floorPlans+room.plan||!a.relList.contains('noopener');
+       if(a.matches('.raid-inventory a'))return a.hash!=='#/scheda/'+room.requires+'/guida';
+       return !byId.has(a.dataset.item)||a.hash!=='#/scheda/'+a.dataset.item;
+     });
      await Promise.all([...r.querySelectorAll('img')].map(img=>{img.loading='eager';return img.decode()}));
-     const text=r.textContent.match(/raid[.][a-zA-Z]+|undefined|NaN|\\[object Object\\]/g);
+     const text=r.textContent.match(/raid[.][a-zA-Z]+|undefined|NaN|Da verificare|Не подтверждено|To be verified|\\[object Object\\]/g);
      const overflow=document.documentElement.scrollWidth-document.documentElement.clientWidth;
      return [bad.length,text,overflow,window.errors];
    })()`);
@@ -81,6 +87,14 @@ try{
        await e('location.hash='+JSON.stringify('/scheda/'+id));
        await wait(`!!document.querySelector('[data-raid="${id}"]')`);
        assert.equal(await e('document.querySelectorAll("button.raid-jump").length'),1,id);
+       if(id==='room-key-legendary'){
+         assert.equal(await e('document.querySelector("[data-r=load]").value'),'6');
+         await click('[data-act=load0]');
+         assert.equal(await e('document.querySelectorAll(".raid-fleet").length'),0);
+         await click('[data-act=load6]');
+         assert.ok(await e('!!document.querySelector(".raid-fleet")'));
+       }
+       if(id==='id-card-exotic-2')assert.equal(await e('document.querySelectorAll(".raid-fleet").length'),0);
        if(id==='room-key-epic'){
          await click('button.raid-jump');
          assert.ok(await e('document.activeElement.matches(".raid-room")'));

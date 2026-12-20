@@ -45,6 +45,9 @@
 @container(max-width:460px){.raid .panel,.raid .raid-fleet,.raid details{padding:11px}.raid-fuse{grid-template-columns:1fr 55px auto}.raid-fuse>div{grid-column:1/-1}.raid-car{grid-template-columns:1fr}.raid-controls button{flex-grow:1}.raid-links{gap:6px}.raid .raid-line{font-size:13px}.raid .object-name{white-space:normal}}
 
 .raid .raid-combo summary:before{content:"▸"}.raid .raid-combo[open] summary:before{content:"▾"}.raid-results,.raid-grid{scroll-margin-top:100px}
+.raid-no-cargo{grid-template-columns:minmax(0,1fr)}
+.raid-room .raid-demand .raid-line:last-child{border-bottom:0}
+.raid-room .raid-plan{display:inline-block;margin:8px 0 0;font-size:13px}
 .raid-jump{margin:8px 0}.raid-room{scroll-margin-top:100px}
 
 .raid-pickers{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));align-items:end;gap:14px}

@@ -64,6 +64,21 @@ try{
       return star.top-box.top<20&&box.right-star.right<20;
     })()`));
   }
+  assert.ok(await evaluate(`(()=>{
+    const footer=document.querySelector('footer');
+    const year=footer.querySelector('#copyright-year'),now=new Date().getFullYear();
+    if(year.textContent!==String(now)||!footer.innerText.includes('BFC & Doke')||
+       !footer.innerText.includes('Kefir')||!footer.querySelector('a[href="#/fonti"]'))return false;
+    const original=Date.prototype.getFullYear;
+    try{
+      Date.prototype.getFullYear=()=>now+1;
+      document.dispatchEvent(new Event('visibilitychange'));
+      return year.textContent===String(now+1);
+    }finally{
+      Date.prototype.getFullYear=original;
+      document.dispatchEvent(new Event('visibilitychange'));
+    }
+  })()`));
   await click('.hero .star');
   assert.equal(await evaluate('document.querySelector(".hero .star").ariaPressed'),'true');
   await evaluate('location.hash="/timers"');
@@ -182,7 +197,7 @@ try{
     }
     return [seen.size,places,buildings];
   })()`);
-  assert.deepEqual(coverage,[17,21,28]);
+  assert.deepEqual(coverage,[17,24,28]);
   await click('[data-pin=poi-reef-hotel]');
   await click('.pin-info');
   await delay(700);
@@ -220,9 +235,9 @@ try{
   await screenshot('raid');
   assert.ok(await evaluate('document.querySelector(".raid-structure").offsetWidth===document.querySelector(".raid-grid").offsetWidth'));
   assert.deepEqual(await evaluate('errors'),[]);
-  assert.ok(await evaluate('Array.from(document.querySelectorAll(".sponsor")).every(el=>el.offsetHeight===0)'));
+  assert.ok(await evaluate('document.querySelectorAll(".sponsor").length===1&&document.querySelector("main").lastElementChild.matches(".sponsor")'));
   await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/?adPreview=1#/timers'});
-  await wait('document.querySelectorAll(".sponsor-preview").length===2&&!!document.querySelector(".timer-controls")');
+  await wait('document.querySelectorAll(".sponsor-preview").length===1&&!!document.querySelector(".timer-controls")');
   for(const width of [1440,820,360]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     await screenshot('ads-'+width);

@@ -1,5 +1,9 @@
 # Copertura e informazioni aperte
 
+## Revisione del 20 dicembre 2026
+
+Per i punti casuali rimangono aperte frequenze di occupazione e distribuzioni per tipo. Consultare RAID-REPORT.md per i conteggi verificati per singola stanza. Restano aperti la resa oraria Crypto, la corrispondenza di alcuni edifici omonimi, la versione delle curve sul server e i dettagli stagionali indicati nelle schede.
+
 ## Casse e Cargo · 19 dicembre 2026
 
 I 170 punti casuali dei 28 edifici possono cambiare contenuto. Per questi punti mancano distribuzioni per tipo, frequenze e probabilità di trovarli vuoti. Le indicazioni delle guide riguardano le singole stanze. Per Reef Hotel restano da identificare due dei quattro Cargo segnalati nella stanza. La sezione Collection collegate indica ricette compatibili con gli oggetti segnalati nel luogo.

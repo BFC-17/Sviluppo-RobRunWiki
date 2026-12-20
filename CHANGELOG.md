@@ -1,5 +1,9 @@
 # Cronologia
 
+## Revisione del 20 dicembre 2026
+
+Aggiunti copyright con anno automatico, esempi pubblicitari locali responsive e conteggi per accesso nelle guide raid.
+
 ## 19 dicembre 2026 · Timer, protezioni e spazi pubblicitari
 
 - Riavvio dei timer con durata originale e controllo delle postazioni occupate. Aggiunti Carillon, Richiamo e Melodia.
