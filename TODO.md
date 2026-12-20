@@ -21,3 +21,7 @@ PROGRESS.md registra le prove effettuate e lo stato di ciascuna funzionalità. R
 ## Dopo il Christmas Update
 
 Ripartire dal [registro per criterio](MISSING_DATA.md#verifiche-residue-per-criterio). Alla prossima build confrontare il registro delle statistiche prima di rinnovare le conferme. Conservare separatamente dati di presentazione del client, osservazioni in partita e listini della community.
+
+## Nuove patch
+
+Aggiungere in src/patches.js una voce con ID stabile, titolo localizzato e data ISO verificata. Collegare la vista in src/app.js e aggiornare le tre lingue, le fonti e le prove di navigazione. Conservare tutte le rotte e le sottosezioni precedenti. Il menu ordina automaticamente dalla data più recente. Prima della distribuzione seguire [la guida](PUBLICATION.md).

@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-18",
+  "reviewed": "2026-12-20",
   "sources": {
     "manual": {
       "date": "2026-12-12",
@@ -257,7 +257,7 @@
     "crystalline-powder-uncommon": {"name":"Crystalline Powder","rarity":"Uncommon","type":"Loot to sell","key":"lab_crystal_1","sprite":"drugs_crystals_1","path":"assets/icons/items/crystalline-powder-uncommon.png","source":"steam-4k","before":"absent","meta":[3,108]},
     "harvest-bag-uncommon": {"name":"Harvest Bag","rarity":"Uncommon","type":"Loot to sell","key":"bush_drugs_1","sprite":"bush_drugs_1","path":"assets/icons/items/harvest-bag-uncommon.webp","source":"steam-hd","before":"valid","meta":[5,186]},
     "action-camera-uncommon": {"name":"Action Camera","rarity":"Uncommon","type":"Loot to sell","key":"action_camera_1_full","sprite":"action_camera_1_full","path":"assets/icons/items/action-camera-uncommon.webp","source":"steam-hd","before":"valid","meta":[1,3]},
-    "cargo-sheet-uncommon": {"name":"Cargo Sheet","rarity":"Uncommon","type":"Loot to sell","key":"cargo_manifest_1_full","sprite":"cargo_manifest_1_full","path":"assets/icons/cargo/cargo-sheet-uncommon.webp","source":"steam-hd","before":"valid","meta":[2,69]},
+    "cargo-sheet-uncommon": {"name":"Cargo Sheet","rarity":"Uncommon","type":"Loot to sell","key":"cargo_manifest_1_full","sprite":"cargo_manifest_1_full","path":"assets/icons/cargo/cargo-sheet-legendary.webp","source":"steam-hd","before":"valid","meta":[2,69]},
     "crystalline-powder-epic": {"name":"Crystalline Powder","rarity":"Epic","type":"Loot to sell","key":"lab_crystal_2","sprite":"drugs_crystals_2","path":"assets/icons/items/crystalline-powder-epic.png","source":"steam-4k","before":"absent","meta":[3,109]},
     "racer-keychain-epic": {"name":"Racer Keychain","rarity":"Epic","type":"Loot to sell","key":"car_trinket_4","sprite":"car_trinket_4","path":"assets/icons/items/racer-keychain-epic.webp","source":"steam-hd","before":"valid","meta":[9,343]},
     "infinity-perfume-epic": {"name":"INFINITY Perfume","rarity":"Epic","type":"Loot to sell","key":"perfume_1","sprite":"Perfume_1","path":"assets/icons/items/infinity-perfume-epic.webp","source":"steam-hd","before":"valid","meta":[6,208]},
@@ -408,7 +408,7 @@
     "big-egg-53-exotic": {"name":"BIG EGG #53","rarity":"Exotic","type":"Loot to sell","key":"egg_faberge_1","sprite":"Faberge","path":"assets/icons/items/big-egg-53-exotic.png","source":"steam-4k","before":"absent","meta":[2,41]},
     "yacht-key-exotic": {"name":"Yacht Key","rarity":"Exotic","type":"Loot to sell","key":"yacht_key_1","sprite":"yacht_key_1","path":"assets/icons/items/yacht-key-exotic.webp","source":"steam-hd","before":"valid","meta":[12,480]},
     "action-camera-uncommon-2": {"name":"Action Camera","rarity":"Uncommon","type":"Chargeable item","key":"action_camera_1_cumulative","sprite":"action_camera_1_cumulative","path":"assets/icons/items/action-camera-uncommon-2.webp","source":"steam-hd","before":"valid","meta":[1,2]},
-    "cargo-sheet-uncommon-2": {"name":"Cargo Sheet","rarity":"Uncommon","type":"Chargeable item","key":"cargo_manifest_1_cumulative","sprite":"cargo_manifest_1_cumulative","path":"assets/icons/cargo/cargo-sheet-uncommon-2.webp","source":"steam-hd","before":"valid","meta":[2,68]},
+    "cargo-sheet-uncommon-2": {"name":"Cargo Sheet","rarity":"Uncommon","type":"Chargeable item","key":"cargo_manifest_1_cumulative","sprite":"cargo_manifest_1_cumulative","path":"assets/icons/cargo/cargo-sheet-legendary-2.webp","source":"steam-hd","before":"valid","meta":[2,68]},
     "code-tablet-epic-2": {"name":"Code Tablet","rarity":"Epic","type":"Chargeable item","key":"tablet_1_cumulative","sprite":"tablet_1_cumulative","path":"assets/icons/items/code-tablet-epic-2.webp","source":"steam-hd","before":"valid","meta":[3,92]},
     "action-camera-epic-2": {"name":"Action Camera","rarity":"Epic","type":"Chargeable item","key":"action_camera_2_cumulative","sprite":"action_camera_2_cumulative","path":"assets/icons/items/action-camera-epic-2.webp","source":"steam-hd","before":"valid","meta":[1,4]},
     "cargo-sheet-epic-2": {"name":"Cargo Sheet","rarity":"Epic","type":"Chargeable item","key":"cargo_manifest_2_cumulative","sprite":"cargo_manifest_2_cumulative","path":"assets/icons/cargo/cargo-sheet-epic-2.webp","source":"steam-hd","before":"valid","meta":[2,70]},
@@ -551,7 +551,7 @@
     "cargo-bank-money-bag-legendary": {"name":"Bank Money Bag","rarity":"Legendary","type":"Protected","key":"bank_cash_bag","sprite":"Cargo_CashBag_01","path":"assets/icons/cargo/cargo-bank-money-bag-legendary.png","source":"steam-4k","before":"absent"},
     "cargo-portable-safe-legendary": {"name":"Portable Safe","rarity":"Legendary","type":"Protected","key":"cargo_safe","sprite":"Cargo_Safe_01","path":"assets/icons/cargo/cargo-portable-safe-legendary.png","source":"steam-4k","before":"absent"},
     "cargo-expensive-safe-exotic": {"name":"Expensive Safe","rarity":"Exotic","type":"Protected","key":"cargo_safe_legendary","sprite":"Cargo_Safe_Legendary_01","path":"assets/icons/cargo/cargo-expensive-safe-exotic.png","source":"steam-4k","before":"absent"},
-    "cargo-golden-statue-legendary": {"name":"Golden Statue","rarity":"Legendary","type":"Value","key":"cargo_statue","sprite":"kangaroo","path":"assets/icons/cargo/gold-statue-kangaroo-legendary.jpg","source":"manual","before":"absent"},
+    "cargo-golden-statue-legendary": {"name":"Golden Statue","rarity":"Legendary","type":"Value","key":"cargo_statue_1","sprite":"Cargo_Statue_01","path":"assets/icons/cargo/golden-statue-legendary.png","source":"steam-4k","before":"absent","spriteId":"-7069116742664799876","acquisition":{"date":"2026-12-20","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
     "cargo-weapon-parts-box-uncommon": {"name":"Weapon Parts Box","rarity":"Uncommon","type":"Contraband","key":"cargo_ammo_common","sprite":"Gun_Box","path":"assets/icons/cargo/cargo-weapon-parts-box-uncommon.png","source":"steam-4k","before":"absent"},
     "cargo-weapon-parts-box-epic": {"name":"Weapon Parts Box","rarity":"Epic","type":"Contraband","key":"cargo_ammo","sprite":"Gun_Box","path":"assets/icons/cargo/cargo-weapon-parts-box-uncommon.png","source":"steam-4k","before":"absent"},
     "cargo-weapon-parts-box-legendary": {"name":"Weapon Parts Box","rarity":"Legendary","type":"Contraband","key":"weapon_box_1","sprite":"Gun_Box","path":"assets/icons/cargo/cargo-weapon-parts-box-uncommon.png","source":"steam-4k","before":"absent"},
@@ -637,6 +637,12 @@
       "build": "27506826",
       "path": "assets/icons/holiday/keychain-53-paint-1.png"
     },
+    "keychain_50_paint_1": {
+      "spriteId": "-7851290262204072283",
+      "file": "252a7fe20121ab36484e81848f85be3f",
+      "build": "27506826",
+      "path": "assets/icons/holiday/keychain-50-paint-1.png"
+    },
     "kl_545_s_16": {
       "spriteId": "6471699202819966662",
       "file": "021b82117d38a747114f7a8c54fcdd0b",
@@ -666,6 +672,18 @@
       "file": "021b82117d38a747114f7a8c54fcdd0b",
       "build": "27506826",
       "path": "assets/icons/holiday/lbr-44-s-4.png"
+    },
+    "dp_9_s_11": {
+      "spriteId": "-6038229189050386118",
+      "file": "021b82117d38a747114f7a8c54fcdd0b",
+      "build": "27506826",
+      "path": "assets/icons/holiday/dp-9-s-11.png"
+    },
+    "vulture_50_s_3": {
+      "spriteId": "5452752944851861879",
+      "file": "021b82117d38a747114f7a8c54fcdd0b",
+      "build": "27506826",
+      "path": "assets/icons/holiday/vulture-50-s-3.png"
     },
     "mask_54_type_1_paint_1": {
       "spriteId": "-7455537790583994797",

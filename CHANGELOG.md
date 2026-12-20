@@ -1,5 +1,16 @@
 # Cronologia
 
+## 20 dicembre 2026 · Note sulla patch e controllo del catalogo
+
+- Menu cronologico espandibile, data del 18 dicembre e collegamenti natalizi invariati. Tre cosmetici singoli con immagini locali. Ricerca e testi aggiornati nelle tre lingue.
+- Controllo di 638 schede, 14 limiti di pila e due listini integrati. Tempi di posa delle combinazioni Raid indicati come stime della community. Golden Statue Legendary usa il PNG trasparente del client, con verifica automatica dello sprite.
+- Build statica limitata alle risorse dell'app, controllo dei segreti e delle intestazioni. Procedura e permessi da verificare in [PUBLICATION.md](PUBLICATION.md).
+- Rimosse 21 immagini superate, otto copie e due doppioni di Cargo Sheet, oltre al JPEG sostituito della statua. Totale lordo di 167.384 byte. La cronologia conserva i file precedenti. Restano gli originali di confronto usati dalle prove e gli allegati di progetto.
+
+File rimossi da assets/icons/cargo — cargo-sheet-uncommon-2.webp, cargo-sheet-uncommon.webp, gold-statue-kangaroo-legendary.jpg.
+
+File rimossi da assets/icons/items — assault-body-armor-epic.webp, chemical-laboratory-epic.webp, chemical-reactor-epic.webp, chemical-reactor-legendary.webp, chemical-reactor-uncommon.webp, electronic-fuse-epic.webp, electronic-fuse-legendary.webp, fukurou-tensa-uncommon.webp, grow-table-uncommon.webp, gyroscope-uncommon.webp, heavy-body-armor-legendary.webp, industrial-freezer-uncommon.webp, keycard-legendary-2.webp, keycard-legendary-3.webp, lab-table-uncommon.webp, light-body-armor-common.webp, longhorn-titan-epic.webp, longhorn-van-uncommon.webp, longhorn-wild-legendary.webp, medium-body-armor-uncommon.webp, romanov-r8-exotic.webp, room-key-epic-4.webp, room-key-epic-6.webp, room-key-legendary.webp, royal-e-epic.webp, royal-j-legendary.webp, settlement-title-uncommon.webp, sports-bag-uncommon.webp, tactical-sensor-uncommon.webp.
+
 ## 19 dicembre 2026 · Timer, protezioni e spazi pubblicitari
 
 - Riavvio dei timer con durata originale e controllo delle postazioni occupate. Aggiunti Carillon, Richiamo e Melodia.

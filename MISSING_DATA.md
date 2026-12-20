@@ -88,7 +88,7 @@ Il nuovo controllo sul client Steam 27322087 distingue i riscontri di presentazi
 
 ## Christmas Update · build 27506826
 
-Il client identifica 11 oggetti apribili, 2 moduli e 4 carichi aggiunti alla Wiki. Il proprietario conferma le due rarità dei moduli. Le altre 15 rarità provengono dal resoconto della community riportato in SOURCES.md. Per i moduli Jail Time rimane null. Non è documentato un vincolo di detenzione. Restano da verificare le pile massime, i punti di spawn, le probabilità e le quantità. Una fonte secondaria indica 30 minuti per ciascuno dei quattro Cargo. Mancano le tabelle di apertura. Nessuna relazione di drop specifica è confermata. Restano aperti le scadenze dei pacchetti, i requisiti e la compatibilità per Mk, i modificatori delle granate, il cumulo, la quantità, le eccezioni al Raid Block e l’effetto dell’armatura sul danno del filo. I tempi dello sfratto e le velocità pubblicate provengono dalla community.
+Il client identifica 11 oggetti apribili, 2 moduli e 4 carichi aggiunti alla Wiki. Il proprietario conferma le due rarità dei moduli. Le altre 15 rarità provengono dal resoconto della community riportato in SOURCES.md. Per i moduli Jail Time rimane null. Non è documentato un vincolo di detenzione. I 14 limiti di pila integrati il 20 dicembre provengono dalla community. Restano da verificare sul server i punti di spawn, le probabilità e le quantità. Una fonte secondaria indica 30 minuti per ciascuno dei quattro Cargo. Mancano le tabelle di apertura. Nessuna relazione di drop specifica è confermata. Restano aperti le scadenze dei pacchetti, i requisiti e la compatibilità per Mk, i modificatori delle granate, il cumulo, la quantità, le eccezioni al Raid Block e l’effetto dell’armatura sul danno del filo. I tempi dello sfratto e le velocità pubblicate provengono dalla community.
 
 ### Verifiche residue per criterio
 
@@ -117,3 +117,9 @@ Restano aperte le distribuzioni del loot lato server, il totale Cargo di Cottage
 ## Mappa · 19 dicembre 2026
 
 Sono associati 92 punti a 31 icone del client. Restano i numeri per lotti e insediamenti, i simboli della wiki per distretti, edifici della griglia e punti secondari senza una corrispondenza certa, tra cui bancone, contanti, cassonetti, telefono e letto. La corrispondenza dei marker con una sessione dal vivo e la visibilità condizionata dallo stato del personaggio non sono verificate.
+
+## Verifiche del 20 dicembre 2026
+
+Lo snapshot conta 10.807 campi. I 7.251 riscontri classificati come non verificati includono valori secondari e storici. Restano 76 dati non disponibili, due sospesi e una voce storica obsoleta. Gli sprite tecnici Crypto rimangono segnaposto. Non si deducono probabilità di apertura né disponibilità commerciale dalle sole stringhe del client. Restano da misurare in partita i tempi Raid, incluse le eccezioni al blocco.
+
+Per Steel Plate divergono [tabella di combattimento](https://robrunwikijp.com/en/mechanics/combat/) e [scheda equipaggiamento](https://robrun-wiki.com/en/wiki/equipment/steel-plate/). Per ORDR-12 Mk1 [ROB RUN City](https://robrun.city/weapons) indica 205 anziché 206. Restano da accertare unità, arrotondamento e versione prima di sostituire i valori correnti.

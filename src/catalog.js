@@ -1,6 +1,7 @@
+import {patchEntries} from './patches.js';
 import {t} from './i18n.js';
 import {barterIndex} from './barter-model.js';
-const tableNames=['map-icons','raid','christmas','items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
+export const tableNames=['map-icons','raid','christmas','items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
 function recordSources(r){
   if(r.kind==='set')return ['sets','cargo','payout','levels'];
   if(r.kind==='place')return ['places','city'];
@@ -89,7 +90,7 @@ export async function database(){
   return data;
 }
 export const sections=[
-  ['Esplora',[['home','⌂','Panoramica'],['christmas','','Christmas Update'],['economia','↗','Economy Dashboard'],['mappa','⌖','Mappa e luoghi']]],
+  ['Esplora',[['home','⌂','Panoramica'],...patchEntries,['economia','↗','Economy Dashboard'],['mappa','⌖','Mappa e luoghi']]],
   ['Database',[['items','▦','Oggetti'],['collections','▤','Collection'],['cargo','▣','Cargo'],['shipments','','Shipments'],['tables','⊞','Tavoli e postazioni'],['vehicles','◇','Veicoli'],['upgrades','⇧','Potenziamenti'],['weapons','⊕','Armi'],['armor','⬡','Armature'],['equipment','▥','Dotazioni'],['plants','♧','Coltivazione'],['production','◈','Laboratorio']]],
   ['Strumenti',[['notoriety','◒','Notoriety'],['calcolatore','∑','Cargo Calculator'],['raid','','Raid Calculator'],['confronta','⇄','Comparatori'],['confronta-armi','','Confronta armi'],['confronta-armature','','Confronta armature'],['confronta-veicoli','','Compare Vehicles'],['timers','◷','Timer'],['favorites','☆','Preferiti'],['settings','⚙','Impostazioni'],['fonti','≡','Fonti e crediti']]]
 ];

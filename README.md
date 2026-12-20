@@ -89,10 +89,12 @@ Il frontend usa moduli JavaScript nativi e JSON. La wiki funziona come sito stat
 ## Verifica
 
 ```powershell
+npm.cmd run audit:security
 npm.cmd run lint
 npm.cmd run typecheck
 npm.cmd run test:all
 npm.cmd run build
+npm.cmd run build:public
 npm.cmd run test:visual
 node scripts/audit-stats.mjs --check
 ```
@@ -103,6 +105,10 @@ La prova `npm.cmd run test:visual` produce 180 catture nella sottocartella rob-r
 
 I progressi verificati, gli interventi aperti e il metodo di calcolo delle percentuali sono in [PROGRESS.md](PROGRESS.md). [ECONOMY.md](ECONOMY.md) contiene le convenzioni di calcolo. [SOURCES.md](SOURCES.md) e [MISSING_DATA.md](MISSING_DATA.md) documentano fonti e limiti. Per la manutenzione consultare [AGENTS.md](AGENTS.md) e [TODO.md](TODO.md).
 
+
+## Note sulla patch
+
+Il menu espandibile raccoglie le versioni per data. La voce Christmas Update conserva la rotta #/christmas e i collegamenti alle sottosezioni. Per aggiungere una voce seguire [la procedura](TODO.md).
 
 ## Christmas Update
 
@@ -119,3 +125,5 @@ Aprire `#/raid` dagli strumenti oppure una scheda di accesso e scegliere la guid
 ## Icone dei luoghi
 
 Con la build Steam indicata in data/map-icons.json, eseguire `node scripts/export-icons.mjs "<percorso a StandaloneWindows64>" --map`. A ogni cambio di build verificare i riferimenti prima di rigenerare i PNG. `node tests/map-icons.mjs` controlla marker e Collection collegate in Chromium ed è incluso in test:doke.
+
+Per la configurazione HTTPS, gli header e i limiti relativi alle licenze consultare [Preparazione alla pubblicazione](PUBLICATION.md).

@@ -1,5 +1,6 @@
 // Paths originali su griglia 24x24, con tratto comune per menu e controlli.
 const paths={
+ patches:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',
  raid:'M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6zM9 10V9a3 3 0 0 1 6 0v1M8 10h8v6H8zM12 12v2',
  christmas:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C2 9 5 0 9 4l3 5 3-5c4-4 7 5-3 5',
  home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',
@@ -36,10 +37,21 @@ paths['confronta-armature']=paths.armor;
 export const icon=id=>'<svg width="20" height="20" aria-hidden="true" class="outline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[id]||paths.items)+'"/></svg>';
 export const rarities=['Common','Uncommon','Epic','Legendary','Exotic'];
 export function rarityClass(grade){return rarities.includes(grade)?grade:'ungraded'}
-import {t} from './i18n.js';
+import {t,locale} from './i18n.js';
 export function navigation(groups,active,closed){
+ const row=([id,,name,date])=>{
+   const label=date?t(name)+' <span data-release="'+date+'">('+new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(date))+')</span>':t(name);
+   return '<a data-category="'+id+'" class="nav-link '+(active===id?'active':'')+'" '+(active===id?'aria-current="page"':'')+' href="#/'+(id==='home'?'':id)+'">'+icon(id)+'<span>'+label+'</span></a>';
+ };
  return groups.map(([title,entries],i)=>{
+   const notes=entries.filter(entry=>entry[3]);
+   const links=entries.map(entry=>{
+     if(!entry[3])return row(entry);
+     if(entry!==notes[0])return '';
+     return '<button class="patch-toggle" type="button" data-nav="patches" aria-controls="nav-patches" aria-expanded="'+!closed.patches+'">'+icon('patches')+t('patches.title')+icon('chevron')+'</button>'+
+       '<div id="nav-patches" '+(closed.patches?'hidden':'')+'>'+notes.map(row).join('')+'</div>';
+   }).join('');
    return '<div class="nav-section"><button class="nav-group" data-nav="'+i+'" aria-controls="nav-'+i+'" aria-expanded="'+!closed[i]+'">'+t(title)+icon('chevron')+'</button>'+
-     '<div id="nav-'+i+'" '+(closed[i]?'hidden':'')+'>'+entries.map(([id,,name])=>'<a data-category="'+id+'" class="nav-link '+(active===id?'active':'')+'" '+(active===id?'aria-current="page"':'')+' href="#/'+(id==='home'?'':id)+'">'+icon(id)+'<span>'+t(name)+'</span></a>').join('')+'</div></div>';
+     '<div id="nav-'+i+'" '+(closed[i]?'hidden':'')+'>'+links+'</div></div>';
  }).join('');
 }

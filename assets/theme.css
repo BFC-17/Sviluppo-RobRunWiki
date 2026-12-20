@@ -329,3 +329,11 @@ main :is(input,select):focus-visible{outline:2px solid var(--sky);outline-offset
 @container (max-width:969px){.sponsor-unit{max-width:728px}}
 @container (max-width:727px){.sponsor-unit{max-width:468px;min-height:60px}}
 @container (max-width:467px){.sponsor-unit{max-width:320px;min-height:100px}}
+
+.nav-section .patch-toggle{display:flex;align-items:center;text-align:left;gap:9px;width:calc(100% - 18px);margin:1px 9px;border:none;background:transparent;color:#d7e2f1;padding:9px 11px;font-size:13.5px}
+.patch-toggle .outline-icon{width:18px;height:18px;flex:none;color:var(--sky)}
+.patch-toggle .outline-icon:last-child{margin-left:auto;width:14px}
+.patch-toggle[aria-expanded=false] .outline-icon:last-child{transform:rotate(-90deg)}
+.nav-section .patch-toggle:is(:focus-visible,:hover){background:#202f43;color:var(--ink)}
+#nav-patches{margin-left:19px;border-left:1px solid #ffffff24}
+#nav-patches [data-release]{display:block;font-size:12px;margin-top:3px;color:inherit}

@@ -18,8 +18,8 @@ mkdirSync(root,{recursive:true});
 const packs=[
  ['Bodies','613ac5857efbc07f2e077820a606856a','e66b34ab133bece88c954d5bddb759bb',['body_53_type_1_paint_1']],
  ['FBodies','9c9d74dd980f9eb40eab7690a29c0e65','cf09334235d41880b0a2c552613df2e9',['f_body_53_type_1_paint_1']],
- ['Keychains','252a7fe20121ab36484e81848f85be3f','73a70e83b761515832be1089fd2025e5',['keychain_53_paint_1']],
- ['Weapons','021b82117d38a747114f7a8c54fcdd0b',null,['kl_545_s_16','mc_10_s_12','dp_9_s_14','rc_556_s_9','lbr_44_s_4']],
+ ['Keychains','252a7fe20121ab36484e81848f85be3f','73a70e83b761515832be1089fd2025e5',['keychain_53_paint_1','keychain_50_paint_1']],
+ ['Weapons','021b82117d38a747114f7a8c54fcdd0b',null,['kl_545_s_16','mc_10_s_12','dp_9_s_14','rc_556_s_9','lbr_44_s_4','dp_9_s_11','vulture_50_s_3']],
  ['Masks','c5dba4e4ec752c37e06702e77eb12cd3','a7765ce7fcde8ca36d22294c62f79a3e',["mask_54_type_1_paint_1","mask_24_type_1_paint_1","mask_24_type_1_paint_2"]],
  ['FMasks','e58f958e49f57f1a16acde6068fc80a6','8438c0cc9f66db5bf08bf2abb523334b',["f_mask_54_type_1_paint_1","f_mask_24_type_1_paint_1","f_mask_24_type_1_paint_2"]],
  ['Bags','14f9bc3f3a18d232232854304387fd99','5ce4a9bf2d3ed86d9dfe2d0d9fcb6b56',["bag_34_type_1_paint_1","bag_17_type_1_paint_1","bag_17_type_1_paint_2"]],

@@ -57,6 +57,12 @@ steam('Christmas Update','decorazioni città',db.christmas.decorations,'verify-k
 steam('Christmas Update','effetti zona',db.christmas.effects,'verify-descriptions / DamageZoneEffectViewDescriptions');
 for(const field of ['eviction','movement','raid','decorativeVehicles'])add('Christmas Update',field,db.christmas[field],patch,unknown,db.christmas.snapshot);
 add(db.christmas.revaluation.id,'valori precedenti',db.christmas.revaluation,'items / snapshot 27322087',unknown,snapshot);
+for(const skin of db.christmas.singles){
+ steam(skin.id,'nomi cosmetici',[skin.keys,skin.name],'verify-descriptions');
+ add(skin.id,'prezzo in monete',skin.price,'https://robfun.ru/en/updates/holiday-2026/',unknown,'2026-12-20');
+}
+const {timing}=read('raid');
+for(const k of ['decoderSeconds','blockMinutes','extendMinutes','repairSeconds'])add('Raid',k,timing[k],timing.sources.join(' / '),unknown,timing.reviewed);
 for(const pack of db.christmas.packs){
  steam(pack.id,'nomi cosmetici',[pack.key,pack.name],'verify-descriptions');
  add(pack.id,'prezzo in monete',pack.price,patch,unknown,db.christmas.snapshot);
@@ -88,7 +94,10 @@ for(const table of tables){
    }
    for(const key of ['type','rarity','list','base','stack','size','price','unlock','unlockTotal','capacity','maxCapacity','serviceCapacity','prerequisite','tier','rental','seizure','openTime','slot','requirements','crate','sourceTotal','nodes','containers','items','loot','advantage','limitation']){
      if(!Object.hasOwn(r,key))continue;
-     if(r.id==='electronic-fuse-exotic')add(r.id,key,r[key],'https://robrun.info/en/items/defense_module_4/ / https://robrun.pro/en/items/defense_module_4',undefined,r.reviewed);
+     if((key==='stack'&&(r.steamBuild||r.id==='electronic-fuse-exotic'))||(key==='list'&&wireIds.includes(r.id))){
+       add(r.id,key,r[key],'https://robrun.kulink.app/wiki/items/'+r.gameKey+'/',unknown,'2026-12-20');
+     }
+     else if(r.id==='electronic-fuse-exotic')add(r.id,key,r[key],'https://robrun.info/en/items/defense_module_4/ / https://robrun.pro/en/items/defense_module_4',undefined,r.reviewed);
      else if(r.id===db.christmas.revaluation.id&&['list','base'].includes(key))add(r.id,key,r[key],key==='list'?patch:'https://robrunstash.pages.dev/',unknown,db.christmas.snapshot);
      else if(r.steamBuild&&key==="rarity")add(r.id,key,r[key],wireIds.includes(r.id)?"proprietario / Shipments 0.7.4.4084":patch,wireIds.includes(r.id)?confirmed:unknown,"2026-12-18");
      else if(r.steamBuild&&table==='items'&&(key==='base'||key==='size')){
@@ -113,7 +122,7 @@ for(const table of tables){
    const image=db['image-sources'].items[r.id];
    if(image){
      if(image.source==='unverified')add(r.id,'sprite',null,'image-sources / verify-sprites',absent,client);
-     else if(image.key==='cargo_statue'||image.source==='metaforge')add(r.id,'sprite',image.sprite,'image-sources / '+image.source,unknown,reviewed(db['image-sources'].reviewed));
+     else if(image.source==='metaforge')add(r.id,'sprite',image.sprite,'image-sources / '+image.source,unknown,reviewed(db['image-sources'].reviewed));
      else steam(r.id,'sprite',[image.key,image.sprite],'image-sources / verify-sprites');
    }
  }

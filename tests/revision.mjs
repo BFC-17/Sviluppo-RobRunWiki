@@ -62,7 +62,7 @@ try{
  await click('#suggest '+titleLink);
  await waitFor('document.querySelector("h1.Uncommon")');
  await checkTitle('main');
- for(const [id,title,path] of [['vehicle-buletti-soltempra','Buletti Soltempra','vehicle-buletti-soltempra.webp'],['buletti-soltempra-exotic','Buletti Soltempra','vehicle-buletti-soltempra.webp'],['cargo-golden-statue-legendary','Golden Statue','gold-statue-kangaroo-legendary.jpg'],['cargo-sheet-legendary','Cargo Sheet','cargo-sheet-legendary.webp'],['cargo-sheet-legendary-2','Cargo Sheet','cargo-sheet-legendary-2.webp']]){
+ for(const [id,title,path] of [['vehicle-buletti-soltempra','Buletti Soltempra','vehicle-buletti-soltempra.webp'],['buletti-soltempra-exotic','Buletti Soltempra','vehicle-buletti-soltempra.webp'],['cargo-golden-statue-legendary','Golden Statue','golden-statue-legendary.png'],['cargo-sheet-legendary','Cargo Sheet','cargo-sheet-legendary.webp'],['cargo-sheet-legendary-2','Cargo Sheet','cargo-sheet-legendary-2.webp']]){
    await route('scheda/'+id,title);await waitFor('document.querySelector(".pic.lg img")?.src.endsWith('+JSON.stringify(path)+')&&document.querySelector(".pic.lg img").naturalWidth>0');
  }
  const audit=await evaluate(`(async()=>{

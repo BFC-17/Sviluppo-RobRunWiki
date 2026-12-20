@@ -208,9 +208,10 @@ test('Skin · identità, varianti, collegamenti e archivio delle immagini',()=>{
  const packs=db.christmas.packs,meta=JSON.parse(readFileSync('data/image-sources.json')).holiday;
  assert.deepEqual(packs.map(p=>[p.name,p.price,p.skins.length]),[['Merry Christmas',1049,6],['Veteran',3299,7]]);
  const paths=packs.flatMap(p=>[p.cover,p.icon,...p.skins.flatMap(s=>s.images)]);
- assert.equal(new Set(paths).size,24);
+ paths.push(...db.christmas.singles.flatMap(s=>s.images));
+ assert.equal(new Set(paths).size,27);
  assert.deepEqual(paths.sort(),Object.values(meta).map(r=>r.path).sort());
- for(const s of packs.flatMap(p=>p.skins)){
+ for(const s of [...packs.flatMap(p=>p.skins),...db.christmas.singles]){
    assert.equal(s.images[0],meta[s.id].path);
    if(s.images.length===2)assert.equal(s.images[1],meta['f_'+s.id].path);
    if(s.family)assert.ok(db.items.some(r=>r.name===s.family+' Mk1'));

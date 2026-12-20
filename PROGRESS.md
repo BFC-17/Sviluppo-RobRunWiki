@@ -1,3 +1,59 @@
+# Revisione del 20 dicembre · 2026-12-20 15:13:13 Europe/Rome · 96%
+
+Patch 100% ██████████ · Database 100% ██████████ · Pulizia 100% ██████████ · Sicurezza 100% ██████████ · Lingue e UX 100% ██████████ · Test 100% ██████████ · Git e report 75% ███████░░░
+
+Suite test:all superata. Verificati 638 dettagli, timer e riavvio, 17 schede natalizie in 12 configurazioni, 20 guide Raid in 9 configurazioni, RealmGrid, immagini, collegamenti, console e stime per combinazione. Superati anche lint, typecheck, test:visual, build, build:public, audit:security, audit dei dati e immagini. Zero riferimenti attivi ai 32 file rimossi. Registro di fonti e limiti in SOURCES.md e MISSING_DATA.md. Verificato origin/features/BFC su bc8dfc0. Nessun deploy.
+
+Prossima operazione — Registrare le modifiche su features/BFC escludendo Unsnooze e confrontare git rev-parse HEAD con git ls-remote --heads origin refs/heads/features/BFC. Per la prossima patch seguire TODO.md.
+
+# Revisione del 20 dicembre · 2026-12-20 15:10:20 Europe/Rome · 84%
+
+Patch 98% █████████░ · Database 100% ██████████ · Pulizia 100% ██████████ · Sicurezza 100% ██████████ · Lingue e UX 98% █████████░ · Test 85% ████████░░ · Git e report 10% █░░░░░░░░░
+
+Verificati 94 test unitari, 8 controlli del modello, lint, audit immagini e sicurezza. Build interna di 721 file e distribuzione di 689 più _headers. Chromium ha aperto le 27 voci in IT, EN e RU dalla distribuzione isolata senza errori, violazioni CSP o file mancanti. test:visual superato, controllati campioni desktop e mobile, inclusa la statua. Aggiunti PUBLICATION.md e aggiornamenti a README, fonti, limiti, economia, cronologia e TODO. Restano da verificare i diritti prima della pubblicazione.
+
+Prossima operazione — Concludere test:all e verificare diff, staging selettivo e allineamento remoto.
+
+# Revisione del 20 dicembre · 2026-12-20 15:06:44 Europe/Rome · 71%
+
+Patch 90% █████████░ · Database 96% █████████░ · Pulizia 98% █████████░ · Sicurezza 90% █████████░ · Lingue e UX 85% ████████░░ · Test 40% ████░░░░░░ · Git e report 0% ░░░░░░░░░░
+
+Aggiunto al perimetro il controllo Golden Statue Legendary. Verificati 4 riferimenti Cargo del client. Lo sprite Cargo_Statue_01 sostituisce il JPEG da 6.818 byte. 569 sprite, 3.477 campi confermati, 7.251 secondari, 76 ignoti, 2 sospesi, 1 storico obsoleto. Registro e test audit 2/2. Le prove dei timer hanno trovato un elemento time in più nella navigazione. Data resa con data-release e riaperte le due suite.
+
+Prossima operazione — Controllare la scheda della statua, le tre lingue e i timer, completare documentazione e build.
+
+# Revisione del 20 dicembre · 2026-12-20 15:03:18 Europe/Rome · 67%
+
+Patch 90% █████████░ · Database 90% █████████░ · Pulizia 95% █████████░ · Sicurezza 85% ████████░░ · Lingue e UX 80% ████████░░ · Test 30% ███░░░░░░░ · Git e report 0% ░░░░░░░░░░
+
+Distribuzione limitata a 689 file e intestazioni, senza dipendenze npm. Scansione offline di 821 file locali, 1.078 blob e 11 commit senza corrispondenze dopo la correzione di un falso positivo nello scanner. Il CSV non aggiornato dopo la deduplicazione ha fermato la prima suite. Rigenerato dal client, 10.807 campi ricontrollati. Suite completa e visuale in corso.
+
+Prossima operazione — Ispezionare schermate, verificare gli esiti e documentare provider, licenze e fonti.
+
+# Revisione del 20 dicembre · 2026-12-20 14:57:12 Europe/Rome · 49%
+
+Patch 90% █████████░ · Database 90% █████████░ · Pulizia 95% █████████░ · Sicurezza 0% ░░░░░░░░░░ · Lingue e UX 55% █████░░░░░ · Test 10% █░░░░░░░░░ · Git e report 0% ░░░░░░░░░░
+
+850 file censiti senza .git. Rimossi 21 WebP di vecchie associazioni errate, 8 copie identiche e 2 duplicati Cargo Sheet dopo la condivisione degli asset, 160.566 byte. Conservati due originali di confronto, documenti richiamati e Unsnooze. Aggiunto .gitignore. Riferimenti e copertura da riverificare.
+
+Prossima operazione — Controllare storico e file pubblici, predisporre distribuzione e verifiche difensive.
+
+# Revisione del 20 dicembre · 2026-12-20 14:55:30 Europe/Rome · 35%
+
+Patch 90% █████████░ · Database 90% █████████░ · Pulizia 0% ░░░░░░░░░░ · Sicurezza 0% ░░░░░░░░░░ · Lingue e UX 55% █████░░░░░ · Test 10% █░░░░░░░░░ · Git e report 0% ░░░░░░░░░░
+
+638 schede e 10.807 campi in qa-bfc/statistiche.csv. Client 27506826, 513 chiavi inventario, 85 configurazioni Cargo, 58 finiture, 34 casse. Aggiornati items, raid, christmas e relativi manifesti. 14 pile, 2 listini, 3 cosmetici, 4 parametri raid da fonti secondarie. 76 campi ancora assenti. Verifiche client e raid superate, verifiche grafiche riaperte.
+
+Prossima operazione — Censire file ed equivalenze, separare materiale operativo e distribuzione.
+
+# Revisione del 20 dicembre · 2026-12-20 14:48:53 Europe/Rome · 16%
+
+Patch 90% █████████░ · Database 0% ░░░░░░░░░░ · Pulizia 0% ░░░░░░░░░░ · Sicurezza 0% ░░░░░░░░░░ · Lingue e UX 20% ██░░░░░░░░ · Test 0% ░░░░░░░░░░ · Git e report 0% ░░░░░░░░░░
+
+Branch features/BFC e remoto bc8dfc0. Conservare la modifica preesistente Unsnooze. src/patches.js, menu, tre YAML, CSS e test di navigazione aggiornati. Steam conferma 18 dicembre 2026. Collegamenti natalizi invariati. Verifiche Chromium ancora da eseguire.
+
+Prossima operazione — Confrontare il client locale con i registri e gli annunci degli sviluppatori.
+
 # Icone mappa · 2026-12-19 20:59:38 Europe/Rome · 100%
 
 Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 100% ██████████ · Collection collegate 100% ██████████

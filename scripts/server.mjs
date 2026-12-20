@@ -7,17 +7,19 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const types={'.yaml':'application/yaml','.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.md':'text/plain'};
 const rootPath=await realpath(root);
 const localDocs=new Set(['CHANGELOG.md','ECONOMY.md','IMAGE_COVERAGE.md','MISSING_DATA.md','PROGRESS.md','SOURCES.md','TERZO_GOAL.md']);
-const allowed=name=>localDocs.has(name)||publicFile(name);
+const fixtures=new Set(['assets/rob-run.png','assets/icons/items/parcel-uncommon.webp','assets/icons/items/buletti-soltempra-exotic.webp']);
+const allowed=name=>localDocs.has(name)||fixtures.has(name)||publicFile(name);
 export const server=http.createServer(async(req,res)=>{
   for(const [name,value] of Object.entries(headers))res.setHeader(name,value);
   try{
     if(!/^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(req.headers.host||'')){res.writeHead(403).end();return}
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'}).end();return}
-    const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    const pathname=req.url.split('?',1)[0];
+    if(!/^\/(?:[\w.-]+\/)*[\w.-]*$/.test(pathname)||pathname.includes('..')){res.writeHead(404).end();return}
     const name=pathname==='/'?'index.html':pathname.slice(1);
     if(!allowed(name)){res.writeHead(404).end();return}
     const path=await realpath(resolve(rootPath,name));
-    if(!path.startsWith(rootPath+sep)||!allowed(path.slice(rootPath.length+1).split(sep).join('/'))){res.writeHead(404).end();return}
+    if(!path.startsWith(rootPath+sep)||path!==resolve(rootPath,name)){res.writeHead(404).end();return}
     const body=await readFile(path);
     res.writeHead(200,{'Content-Type':types[extname(path)]+'; charset=utf-8'});
     res.end(req.method==='HEAD'?undefined:body);

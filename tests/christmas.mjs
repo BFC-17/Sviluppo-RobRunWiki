@@ -47,7 +47,14 @@ try{
      await e('document.querySelector("#language summary").click()');
      await e('document.querySelector("[data-lang='+code+']").click()');
      await wait('document.documentElement.lang==='+JSON.stringify(code));
-     await e('location.hash="/christmas"');
+     assert.equal(await e('document.querySelector(".patch-toggle").textContent'),{it:'Note sulla patch',en:'Patch Notes',ru:'Описание обновлений'}[code]);
+     assert.equal(await e('document.querySelector("#nav-patches a [data-release]").dataset.release'),'2026-12-18');
+     for(const open of [false,true]){
+       await e('document.querySelector(".patch-toggle").click()');
+       assert.equal(await e('document.querySelector(".patch-toggle").ariaExpanded'),String(open));
+       assert.equal(await e('document.querySelector("#nav-patches").hidden'),!open);
+     }
+     await e('document.querySelector("#nav-patches a").click()');
      await wait('document.querySelectorAll("[data-holiday]").length===13');
      const preview=await e(`(async()=>{
        const main=document.querySelector('main');
@@ -66,7 +73,8 @@ try{
      const packs=await e('Array.from(document.querySelectorAll("[data-pack]"),p=>[p.dataset.pack,p.querySelectorAll("[data-skin]").length,p.querySelectorAll("img[src*=holiday]").length])');
      assert.deepEqual(packs,[['christmas',6,10],['veteran',7,14]]);
      const gallery=await e('(()=>{const box=document.querySelector("[data-holiday=pack]");box.querySelectorAll("details").forEach(d=>d.open=true);return {links:box.querySelectorAll("[data-item]").length,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth}})()');
-     assert.deepEqual(gallery,{links:13,overflow:0});
+     assert.deepEqual(gallery,{links:17,overflow:0});
+     assert.equal(await e('document.querySelectorAll(".single-skins [data-skin]").length'),3);
      await e('document.querySelector("[data-skin=dp_9_s_14] a").click()');
      await wait('document.querySelector(".skin-related")?.textContent.includes("Fireworks Paint")');
      await e('document.querySelector(".skin-related").click()');

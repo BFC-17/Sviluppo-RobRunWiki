@@ -85,3 +85,7 @@ I tre New Year’s Gift valgono 40.000 (dorato) e 25.000 (verde o blu) a Notorie
 ## Pianificazione dei raid
 
 Il costo opportunità dei Decoder somma la rivendita al Fence calcolata per ciascun pezzo alla Notoriety attuale. Serve a confrontare il ricavo sacrificato. I prezzi di acquisto dei Decoder restano da accertare. Per i veicoli si usa l’investimento del garage, comprensivo dei Cargo Rack installati. La ricerca è esclusa. Le configurazioni prive di un prezzo completo non ricevono il primato economico. Il numero di viaggi non moltiplica il costo di acquisto.
+
+## Listini del 20 dicembre 2026
+
+I listini di [Barbed Wire](https://robrun.kulink.app/wiki/items/barbed_wire_1/) e [Electrified Barbed Wire](https://robrunguide.app/en-US/items/barbed_wire_electric_1) sono 40.000 e 80.000. Coincidono con le offerte registrate ma rimangono campi distinti. Le basi di vendita restano 16.000 e 32.000. I prezzi dei cosmetici in B-Coins non entrano nei calcoli in dollari.
