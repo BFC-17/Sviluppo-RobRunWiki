@@ -29,6 +29,12 @@
     "build": "27506826",
     "path": "assets/icons/holiday/keychain-53-paint-1.png"
   },
+  "keychain_50_paint_1": {
+    "spriteId": "-7851290262204072283",
+    "file": "252a7fe20121ab36484e81848f85be3f",
+    "build": "27506826",
+    "path": "assets/icons/holiday/keychain-50-paint-1.png"
+  },
   "kl_545_s_16": {
     "spriteId": "6471699202819966662",
     "file": "021b82117d38a747114f7a8c54fcdd0b",
@@ -58,6 +64,18 @@
     "file": "021b82117d38a747114f7a8c54fcdd0b",
     "build": "27506826",
     "path": "assets/icons/holiday/lbr-44-s-4.png"
+  },
+  "dp_9_s_11": {
+    "spriteId": "-6038229189050386118",
+    "file": "021b82117d38a747114f7a8c54fcdd0b",
+    "build": "27506826",
+    "path": "assets/icons/holiday/dp-9-s-11.png"
+  },
+  "vulture_50_s_3": {
+    "spriteId": "5452752944851861879",
+    "file": "021b82117d38a747114f7a8c54fcdd0b",
+    "build": "27506826",
+    "path": "assets/icons/holiday/vulture-50-s-3.png"
   },
   "mask_54_type_1_paint_1": {
     "spriteId": "-7455537790583994797",

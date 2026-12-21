@@ -3,6 +3,47 @@
   "snapshot": "2026-12-18",
   "secondary": "https://robrunstatus.com/patch-notes/update-2026-12-18",
   "revaluation": {"id":"grenade-launcher-shell-legendary","previousList":260000,"previousSale":104000},
+  "singles": [
+    {
+      "id": "dp_9_s_11",
+      "name": "Miami Paint",
+      "kind": "weapon",
+      "keys": [
+        "skin_center_weapon_skin_dp_9_s_11"
+      ],
+      "family": "DP-9",
+      "price": 499,
+      "images": [
+        "assets/icons/holiday/dp-9-s-11.png"
+      ]
+    },
+    {
+      "id": "vulture_50_s_3",
+      "name": "Laguna Paint",
+      "kind": "weapon",
+      "keys": [
+        "skin_center_weapon_skin_vulture_50_s_3"
+      ],
+      "family": "Vulture 50",
+      "price": 499,
+      "images": [
+        "assets/icons/holiday/vulture-50-s-3.png"
+      ]
+    },
+    {
+      "id": "keychain_50_paint_1",
+      "name": "Caliper",
+      "kind": "keychain",
+      "keys": [
+        "skin_center_character_skin_keychain_50_c1"
+      ],
+      "family": null,
+      "price": 5,
+      "images": [
+        "assets/icons/holiday/keychain-50-paint-1.png"
+      ]
+    }
+  ],
   "packs": [
     {
       "id": "christmas",

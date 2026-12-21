@@ -41,6 +41,7 @@ function combinationCard(row,parts,types){
  <span>${row.best.map(tag).join('')}${!row.waste?tag('exact'):''}</span></summary>
  <div class="raid-links">${list(row.qty)}</div>
  ${line(tr('power')+' · '+tr('waste'),fmt(row.power)+' · +'+fmt(row.waste))}
+ ${line(tr('placement'),tr('elapsed',{n:fmt(row.count*db.raid.timing.decoderSeconds)}))}
  ${Number.isFinite(row.cost)?line(tr('cost'),money(row.cost)):''}
  <div class="raid-steps">${row.steps.map(s=>`<div><small>${name(parts[s.i])} · ${s.power}/${parts[s.i].total}</small><div class="raid-links">${list(s.qty)}</div></div>`).join('')}</div></details>`;
 }
@@ -56,7 +57,7 @@ function results(parts,form){
  ${parts.filter(p=>p.id).map(p=>line(name(p)+' · '+esc(byId.get(p.id).name),p.base+' + '+p.added+' + '+p.bonus+' = '+p.total)).join('')}
  ${note('independent')}
  <div class="raid-links">${types.map(d=>link(d.id)+'<b>−'+d.power+'</b>').join('')}</div>
- ${note('economy')}</section>
+ ${note('economy')}<p class="muted">${tr('timing',db.raid.timing)}</p></section>
  <section class="panel"><h2>${tr('combos')}</h2><div class="raid-controls">${select('order',orders,form.order)}${select('filter',filters,form.filter)}</div>
  <div class="raid-scroll">${rows.length?rows.map((r,i)=>combinationCard(r,parts,types).replace('<details ',i?'<details ':'<details open ')).join(''):note(requirement?'noMatches':'start')}</div></section></div>`;
 }

@@ -80,6 +80,15 @@ try{
      await e('location.hash="/raid"');await wait('!!document.querySelector("[data-requirement]")');
      await click('#language summary');await click('[data-lang='+lang+']');
      await inspect(key);assert.equal(await score(),'48');
+     const times=await e(`(async()=>{
+       const {db}=await import('./src/ui.js'),{t}=await import('./src/i18n.js');
+       const rows=[...document.querySelectorAll('.raid-combo')];
+       return rows.length>0&&rows.every(row=>{
+         const count=parseInt(row.querySelector('summary').textContent,10);
+         return row.textContent.includes(t('raid.elapsed',{n:count*db.raid.timing.decoderSeconds}));
+       });
+     })()`);
+     assert.ok(times,key);
      await snap(key+'-plot','.raid-results');
      await snap(key+'-fuses','[data-part="0"]');
      for(const id of rooms){

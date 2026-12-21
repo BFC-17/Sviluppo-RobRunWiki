@@ -1,4 +1,5 @@
 import {raidPage,roomGuide,mountRaid} from './raid.js';
+import {patches} from './patches.js';
 import {holidayPage,holidayNote,holidayRecord} from './christmas.js';
 import {count,t as translate} from './i18n.js';
 import {settings,resetDomain} from './settings.js';
@@ -107,7 +108,11 @@ function render(){
  main.before(prices);
  quickLinks();
  const closed=state.navClosed??={};
- if(view.navPage!==active){delete closed[sections.findIndex(([,entries])=>entries.some(([id])=>id===active))];view.navPage=active}
+ if(view.navPage!==active){
+   delete closed[sections.findIndex(([,entries])=>entries.some(([id])=>id===active))];
+   if(patches.some(p=>p.id===active))delete closed.patches;
+   view.navPage=active;
+ }
  $('#nav').innerHTML=navigation(sections,active,closed);
  let body;
  if(page==='home')body=home();
@@ -205,10 +210,10 @@ const compactSearch=matchMedia('(max-width:1030px)');
 function sizeSearch(){search.placeholder=t(compactSearch.matches?'Cerca…':'Cerca oggetti, luoghi, Collection…')}
 compactSearch.addEventListener('change',sizeSearch);
 translateShell();
-function suggestions(){const term=search.value.trim().toLowerCase();if(!term){suggest.replaceChildren();return}
+function suggestions(){const term=search.value.slice(0,200).trim().toLowerCase();if(!term){suggest.replaceChildren();return}
  const a=db.all.filter(r=>label(r).toLowerCase().includes(term)).sort((a,b)=>Number(b.name.toLowerCase().startsWith(term))-Number(a.name.toLowerCase().startsWith(term))).slice(0,8);
  const views=Object.entries(titles).filter(([,n])=>t(n).toLowerCase().includes(term)).slice(0,3);
- suggest.innerHTML=a.map(r=>objectLink(r,'sm','<small>'+esc([r.rarity,titles[group(r)]].filter(Boolean).join(' · '))+'</small>')+(r.kind==='place'?'<a href="'+placeLink(db,r)+'">⌖ '+esc(r.name)+' sulla mappa</a>':'')).join('')+views.map(([k,n])=>'<a href="#/'+k+'">'+esc(n)+'</a>').join('')+mapSuggestions(term)||'<p class="panel">Nessun risultato.</p>';
+ suggest.innerHTML=a.map(r=>objectLink(r,'sm','<small>'+esc([r.rarity,titles[group(r)]&&t(titles[group(r)])].filter(Boolean).join(' · '))+'</small>')+(r.kind==='place'?'<a href="'+placeLink(db,r)+'">⌖ '+esc(r.name)+' '+esc(t('sulla mappa'))+'</a>':'')).join('')+views.map(([k,n])=>'<a href="#/'+k+'">'+esc(t(n))+'</a>').join('')+mapSuggestions(term)||'<p class="panel">'+esc(t('Nessun risultato.'))+'</p>';
 }
 search.addEventListener('input',suggestions);search.addEventListener('focus',suggestions);
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))suggest.replaceChildren()});
@@ -229,10 +234,11 @@ main.addEventListener('input',e=>{
 main.addEventListener('change',e=>{
  const t=e.target,d=t.dataset;
  view.openPrices=!!t.closest('[data-prices]');
+ if(t.type==='number'&&t.value!==''&&!Number.isSafeInteger(Math.trunc(t.valueAsNumber)))return;
  if(!t.checkValidity()) {t.reportValidity();return}
  if(d.alert){changeAlert(t);return}
  if(t.hasAttribute('data-density')){state.compact=t.checked;save();document.body.classList.toggle('compact',state.compact);return}
- if(d.filter){(view.filters[key]??={})[d.filter]=t.value;view.page[key]=0;view.page['set-ranking']=0;update();return}
+ if(d.filter){(view.filters[key]??={})[d.filter]=t.value.slice(0,256);view.page[key]=0;view.page['set-ranking']=0;update();return}
  if(d.bench){(state.forms.workbench??={})[d.bench]=t.checked?'on':'off';update();main.querySelector('[data-bench="'+d.bench+'"]')?.focus({preventScroll:true});return}
  if(d.owned){state.owned[d.owned]=t.value===''?0:Number(t.value)}
  else if(d.stock){state.owned[d.stock]=t.checked?Math.max(state.owned[d.stock]||0,Number(d.threshold)):Number(d.previous)}

@@ -22,6 +22,15 @@
     "cottage": "https://unofficialrobrun.com/wiki/building/cottage-loraine-hills-north",
     "grand": "https://unofficialrobrun.com/wiki/building/grand-hotel"
   },
+  "timing": {
+    "reviewed": "2026-12-20",
+    "status": "Community Reported",
+    "sources": ["https://wikily.gg/rob-run/base-defense", "https://robrun.city/raid"],
+    "decoderSeconds": 12,
+    "blockMinutes": 7,
+    "extendMinutes": 3,
+    "repairSeconds": 7
+  },
   "bunker": 3,
   "usbCapacity": 5,
   "tabletCapacity": 4,

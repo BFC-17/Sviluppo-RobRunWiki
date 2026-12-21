@@ -69,7 +69,7 @@ for(const [id,r] of Object.entries(catalog)){
    assert.deepEqual([ref?.sprite,ref?.name],[p.sprite,p.name],'Riesaminare lo sprite di '+id);
    placeholders++;continue;
  }
- if(r.source==='metaforge'||r.key==='cargo_statue')continue;
+ if(r.source==='metaforge')continue;
  const record=refs.get(r.key);
  assert.equal(record?.sprite,r.sprite,id);
  if(r.spriteId)assert.equal(record.spriteId,r.spriteId,id);
@@ -80,4 +80,4 @@ for(const set of get('collections')){
  const match=Object.values(extras).find(r=>r.sets.includes(set.id))||catalog[set.crate];
  assert.equal(match.sprite,refs.get('collection_reward_cargo_'+(Number(set.id.slice(4))-1))?.sprite,set.id);
 }
-console.log('34 casse delle Collection,',valid,'sprite corrispondenti e',placeholders,'segnaposto tecnici confermati. La statua è scelta manualmente.');
+console.log('34 casse delle Collection,',valid,'sprite corrispondenti e',placeholders,'segnaposto tecnici confermati.');

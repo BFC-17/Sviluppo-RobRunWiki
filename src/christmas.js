@@ -29,9 +29,7 @@ const topics=[
 const badge=steam=>'<small class="eyebrow">'+esc(t(steam?'holiday.steam':'holiday.patch'))+(steam?' · '+db.descriptions.build:'')+'</small>';
 const paragraph=key=>'<p>'+esc(t(key))+'</p>';
 const relatedModels=skin=>skin.family?db.items.filter(r=>r.name.split(' Mk')[0]===skin.family):[];
-function skinGallery(){
- return db.christmas.packs.map(pack=>{
-   const skins=pack.skins.map(skin=>{
+function skinTile(skin){
      const photos=skin.images.map((src,i)=>{
        const label=skin.images.length>1?t(i?'holiday.female':'holiday.male'):'';
        return '<img src="'+esc(src)+'" alt="'+esc([skin.name,label].filter(Boolean).join(' · '))+'" loading="lazy">';
@@ -39,14 +37,19 @@ function skinGallery(){
      const models=relatedModels(skin);
      return '<li data-skin="'+esc(skin.id)+'"><div class="skin-photos">'+photos+'</div>'+
        '<small>'+esc(skin.family||t('holiday.'+skin.kind))+'</small><strong>'+esc(skin.name)+'</strong>'+
+       (skin.price?'<b>'+esc(t('holiday.coins',{price:fmt(skin.price)}))+'</b>':'')+
        (models.length?'<details><summary>'+esc(t('holiday.models'))+'</summary>'+models.map(r=>objectLink(r)).join('')+'</details>':'')+'</li>';
-   }).join('');
+}
+function skinGallery(){
+ return db.christmas.packs.map(pack=>{
+   const skins=pack.skins.map(skinTile).join('');
    return '<article class="skin-pack" data-pack="'+pack.id+'"><div class="skin-cover">'+
      '<img src="'+pack.cover+'" alt="'+esc(pack.name)+'" loading="lazy"><div><img src="'+pack.icon+'" alt="" loading="lazy">'+
      '<h3>'+esc(pack.name)+'</h3></div><b>'+esc(t('holiday.coins',{price:fmt(pack.price)}))+'</b>'+
      '<p>'+esc(t('holiday.shop'))+'</p><small>'+esc(t(pack.id==='christmas'?'holiday.patch':'holiday.unannounced'))+'</small></div>'+
      '<ul class="skin-list">'+skins+'</ul></article>';
- }).join('');
+ }).join('')+'<h3>'+esc(t('holiday.singles'))+'</h3>'+paragraph('holiday.singleInfo')+
+   '<ul class="skin-list single-skins">'+db.christmas.singles.map(skinTile).join('')+'</ul>';
 }
 function eventComparison(ids){
  const variants=ids.map(id=>byId.get(id));
@@ -85,7 +88,7 @@ function movement(id){
    (groups.some(g=>!g.sprint)?paragraph('holiday.grenadesUnknown'):'')+
    (id?'':cards(groups.flatMap(g=>g.items)))+'</div>';
 }
-const raidInfo=()=>paragraph('holiday.restrict')+badge(true)+paragraph('holiday.raidClient')+
+const raidInfo=()=>paragraph('holiday.restrict')+badge(true)+paragraph('holiday.raidClient')+'<p>'+esc(t('raid.timing',db.raid.timing))+'</p>'+
  '<small class="eyebrow">'+esc(t('holiday.evidence'))+'</small>'+paragraph('holiday.raidList');
 function priceChange(){
  const {id,previousList,previousSale}=db.christmas.revaluation;
@@ -99,7 +102,7 @@ export function holidayPage(){
     '<h2>'+esc(t(title))+'</h2>'+(id==='eviction'?evictionTimer():paragraph(copy))+
     (extra?badge(true)+paragraph(extra):'')+
     (id==='raid'?raidInfo():id==='speed'?movement():'')+
-    (id==='additional'?paragraph('holiday.extraRules')+priceChange():id==='decor'?decorLinks():id==='pack'?skinGallery():id==='cars'?parked():id==='wire'?badge(true)+paragraph('holiday.effects')+'<small class="eyebrow">'+esc(t('holiday.evidence'))+'</small>'+paragraph('holiday.wireLimits')+cards(db['module-effects'].wireFences):'')+
+    (id==='additional'?paragraph('holiday.extraRules')+paragraph('holiday.settings')+priceChange():id==='decor'?decorLinks():id==='pack'?skinGallery():id==='cars'?parked():id==='wire'?badge(true)+paragraph('holiday.effects')+'<small class="eyebrow">'+esc(t('holiday.evidence'))+'</small>'+paragraph('holiday.wireLimits')+cards(db['module-effects'].wireFences):'')+
     (id==='eviction'?tradeCards([eviction]):items.length?cards(items):'')+(id==='event'?eventComparison(items):'')+'</section>').join('')+'</div>'+paragraph('holiday.other');
 }
 export function holidayNote(topic,exclude){
@@ -118,13 +121,16 @@ export function holidayRecord(r){
  if(r.offers?.length||r.shipmentId){
    extra+='<details class="holiday-payment"><summary>'+esc(t('holiday.pay'))+'</summary>'+holidayNote('payment')+'</details>';
  }
+ if(db['module-effects'].breaching[r.id]||db['module-effects'].defense[r.id])extra+='<p>'+esc(t('raid.timing',db.raid.timing))+'</p>';
  return relatedUpdate(r)+extra;
 }
 function relatedUpdate(r){
- if(r.kind==='item')for(const pack of db.christmas.packs){
-   const skin=pack.skins.find(s=>relatedModels(s).includes(r));
-   if(skin)return '<a class="skin-related panel" href="#/christmas/pack"><img src="'+skin.images[0]+'" alt=""><span>'+
-     esc(pack.name)+' · '+esc(skin.name)+'<br>'+esc(t('holiday.models'))+' · '+esc(skin.family)+' ↗</span></a>';
+ if(r.kind==='item'){
+   const links=[...db.christmas.packs,{name:t('holiday.singles'),skins:db.christmas.singles}].flatMap(pack=>
+     pack.skins.filter(s=>relatedModels(s).includes(r)).map(skin=>
+       '<a class="skin-related panel" href="#/christmas/pack"><img src="'+skin.images[0]+'" alt=""><span>'+
+     esc(pack.name)+' · '+esc(skin.name)+'<br>'+esc(t('holiday.models'))+' · '+esc(skin.family)+' ↗</span></a>'));
+   if(links.length)return links.join('');
  }
  if(topics.find(row=>row[0]==='event')[3].includes(r.id))return holidayNote('event',r.id);
  if(r.id===db.christmas.revaluation.id)return '<aside class="panel holiday-note"><a class="link" href="#/christmas/additional">'+esc(t('holiday.evidence'))+' ↗</a>'+priceChange()+'</aside>';

@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "audit:security": "node scripts/security-audit.mjs",
     "lint": "node --experimental-vm-modules scripts/validate-static.mjs",
     "typecheck": "node --test tests/content.test.mjs",
     "build:public": "node --experimental-vm-modules scripts/validate-static.mjs public",

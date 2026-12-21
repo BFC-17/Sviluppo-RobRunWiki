@@ -53,6 +53,9 @@ function offset(buf,id){
    if(at>=4&&at%4===0&&buf.readUInt32LE(at-4)===bytes.length)return at+Math.ceil(bytes.length/4)*4;
  }
 }
+for(const skin of get('christmas').singles)assert.equal(dict[skin.keys[0]],skin.name);
+for(const key of ['clan_rank_collect_taxes','dead_by_fire_description','settings_other_limit_fps_in_background_tooltip','repost_reason_exploiting','ban_reason_exploiting','chat_user_not_in_region_error'])assert.ok(dict[key],key);
+assert.match(dict.settings_other_limit_fps_in_background_tooltip,/15 FPS/);
 for(const pack of get('christmas').packs){
  assert.equal(dict[pack.key],pack.name.toUpperCase());
  for(const skin of pack.skins)for(const key of skin.keys)assert.equal(dict[key],skin.name,key);
