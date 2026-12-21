@@ -1,3 +1,11 @@
+# Integrazione di features/Doke in features/BFC · 2026-12-21 11:43:04 Europe/Rome · 90%
+
+Merge 100% ██████████ · Verifiche 100% ██████████ · Documentazione 100% ██████████ · Push 60% ██████░░░░
+
+Integrati tre commit fino a 2100d18 in fast-forward, 26 file aggiornati senza conflitti. Superati 94 test unitari su features/BFC. Il remoto features/Doke contiene già 2100d18. La nota precedente sul push di Doke è superata. Unsnooze escluso.
+
+Prossima operazione — pubblicare il riepilogo su origin/features/BFC e confrontare il riferimento remoto con HEAD.
+
 # Merge features/BFC · 2026-12-21 11:33:58 Europe/Rome · 95%
 
 Merge 100% ██████████ · Verifiche 100% ██████████ · Push 0% ░░░░░░░░░░

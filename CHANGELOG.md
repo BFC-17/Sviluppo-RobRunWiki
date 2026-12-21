@@ -1,5 +1,12 @@
 # Cronologia
 
+## 21 dicembre 2026 · Integrazione di features/Doke in features/BFC
+
+- Le guide raid distinguono i Cargo fissi dai punti casuali per ciascun accesso. Le planimetrie e i conteggi separano seminterrato e armeria della polizia, caveau principale e sala dei lingotti.
+- Il calcolo del trasporto permette di adattare il carico al bottino raccolto e di includere il caveau principale nel percorso verso i lingotti.
+- Aggiornati i testi in italiano, inglese e russo, le anteprime pubblicitarie locali responsive e il copyright con anno automatico.
+- Estese le verifiche di mappe, guide raid e banner. Allineati i test di integrazione alle indicazioni sui moduli Crypto.
+
 ## Revisione del 20 dicembre 2026
 
 Aggiunti copyright con anno automatico, esempi pubblicitari locali responsive e conteggi per accesso nelle guide raid.
