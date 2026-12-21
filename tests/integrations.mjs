@@ -203,7 +203,7 @@ try{
        if(technical[id]){
          await check('document.querySelector("[data-module] strong").textContent.includes('+JSON.stringify(technical[id])+')');
          await check('document.querySelector("[data-module] a[data-item=crypto-workbench-1-uncommon]")');
-         await check('document.querySelector("[data-module]").textContent.includes("Record tecnico")');
+         await check('document.querySelector("[data-module]").textContent.includes("Anteprima del client")&&document.querySelector("[data-module]").textContent.includes("Il rendimento orario attende un valore pubblicato")');
        }
        if(id==='fan-uncommon')await check('document.querySelector("[data-module]").textContent.includes("12%")');
      }

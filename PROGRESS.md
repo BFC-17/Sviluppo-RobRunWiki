@@ -1,3 +1,9 @@
+# Merge features/BFC · 2026-12-21 11:33:58 Europe/Rome · 95%
+
+Merge 100% ██████████ · Verifiche 100% ██████████ · Push 0% ░░░░░░░░░░
+
+Integrato 5c5c40f in features/Doke. Corretto il controllo del testo dei moduli Crypto. Superate tutte le suite di test:all, ripetute da test:integrations dopo la correzione, inclusi 94 test unitari, 638 schede, 180 combinazioni delle guide raid, build pubblica (689 file) e audit:security. Connessione GitHub in uscita non disponibile. Prossima operazione — git push origin features/Doke.
+
 # Revisione wiki · 2026-12-20 15:54:18 Europe/Rome · 95%
 
 Copyright 100% ██████████ · Guide raid 100% ██████████ · Altre voci 75% ███████░░░ · Banner dimostrativi 100% ██████████ · Verifiche e documentazione 100% ██████████
