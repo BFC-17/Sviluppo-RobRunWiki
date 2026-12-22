@@ -11,7 +11,7 @@ async function launch(start,locale,profile){
     ['--headless=new','--lang='+locale,'--remote-debugging-port=0','--disable-background-networking','--disable-extensions','--no-first-run','--disable-sync','--enable-unsafe-swiftshader',...(process.env.RR_TEST_SINGLE_PROCESS==='1'?['--no-sandbox','--single-process','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1']:[]),'--user-data-dir='+profile,start],
     {windowsHide:true,stdio:'ignore'});
   let port, socket,seq=0;
-  const pending=new Map();
+  const pending=new Map(),events=new Set();
   async function close(){
     socket?.close();child.kill();
     for(let i=0;i<15;i++){try{await rm(profile,{recursive:true,force:true});break}catch{await delay(200)}}
@@ -22,7 +22,7 @@ async function launch(start,locale,profile){
     const pages=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
     socket=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);
     await new Promise((ok,no)=>{socket.onopen=ok;socket.onerror=no});
-    socket.onmessage=({data})=>{const m=JSON.parse(data),p=pending.get(m.id);if(p){pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result)}};
+    socket.onmessage=({data})=>{const m=JSON.parse(data),p=pending.get(m.id);if(m.method)for(const listener of events)listener(m.method,m.params);if(p){pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result)}};
     function send(method,params={}){return new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}))})}
     async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
     await send('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'language',{configurable:true,value:"+JSON.stringify(locale)+"})"});
@@ -35,7 +35,7 @@ async function launch(start,locale,profile){
       await rm(join(profile,'DevToolsActivePort'),{force:true});
       return launch('about:blank',locale,profile);
     }
-    return {send,evaluate,close,restart};
+    return {send,evaluate,close,restart,onEvent:fn=>events.add(fn)};
   }catch(e){await close();throw e}
 }
 

@@ -24,7 +24,9 @@
     "test:christmas": "node tests/christmas.mjs && node tests/realm.mjs",
     "test:raid": "node tests/raid-browser.mjs",
     "test:doke": "node tests/doke.mjs && node tests/map-icons.mjs",
-    "test:all": "npm run test:doke && npm run test && npm run test:images && npm run test:revision && npm run test:expansion && npm run test:integrations && npm run test:identity && npm run test:browser && npm run test:bfc && npm run test:christmas && npm run test:raid"
+    "test:reader": "node tests/privacy-reader.mjs",
+    "test:privacy": "node tests/privacy-browser.mjs",
+    "test:all": "npm run test:privacy && npm run test:doke && npm run test && npm run test:images && npm run test:revision && npm run test:expansion && npm run test:integrations && npm run test:identity && npm run test:browser && npm run test:bfc && npm run test:christmas && npm run test:raid"
   },
   "engines": {
     "node": ">=22"

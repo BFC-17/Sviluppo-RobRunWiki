@@ -1,4 +1,5 @@
-import {readFileSync,realpathSync} from 'node:fs';
+import {generateLegal} from './legal-pages.mjs';
+import {existsSync,readFileSync,realpathSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {tableNames} from '../src/catalog.js';
 
@@ -39,4 +40,13 @@ for(const key of tableNames){
  for(const [,image] of read(file).matchAll(/"(assets\/(?:icons|shipments|maps)\/(?:[\w-]+\/)*[\w-]+\.(?:png|webp|jpg|svg))"/g)){
    if(image!=='assets/shipments/shipment_tree.png')publicFiles.add(image);
  }
+}
+
+export const generatedFiles=generateLegal(read);
+for(const file of generatedFiles.keys())publicFiles.add(file);
+// Il file viene predisposto dal titolare soltanto dopo autorizzazione.
+if(existsSync(new URL('ads.txt',root))){
+ const ads=read('ads.txt');
+ if(!/^google\.com,\s*pub-\d{16},\s*DIRECT,\s*f08c47fec0942fa0\s*$/i.test(ads))throw Error('Verificare ads.txt');
+ publicFiles.add('ads.txt');
 }

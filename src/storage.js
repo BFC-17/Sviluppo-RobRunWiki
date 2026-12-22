@@ -109,7 +109,16 @@ export function replaceState(state,next){
  for(const k of Object.keys(state))delete state[k];
  Object.assign(state,next);
 }
-export function createStorage(db,access=()=>localStorage,onError=()=>{}){
+// Il testo digitato resta utilizzabile nella scheda anche quando non viene scritto su disco.
+function withoutSearches(value){
+ if(!object(value))return value;
+ const copy=structuredClone(value);
+ for(const fields of [...Object.values(copy.filters||{}),copy.forms?.map,copy.shipmentView]){
+   if(object(fields)){delete fields.q;delete fields.query}
+ }
+ return copy;
+}
+export function createStorage(db,access=()=>localStorage,onError=()=>{},rememberSearches=()=>false){
  let previous=null,protectedSchema=false;
  const state=fresh();
  function load(){
@@ -119,7 +128,7 @@ export function createStorage(db,access=()=>localStorage,onError=()=>{}){
      const original=previous??storage.getItem(legacyKey);
      const raw=original?JSON.parse(original):null;
      protectedSchema=raw?.version>2;
-     replaceState(state,normalize(raw,db));
+     replaceState(state,normalize(rememberSearches()?raw:withoutSearches(raw),db));
      if(previous===null&&raw&&object(raw)&&save())storage.removeItem(legacyKey);
    }catch{replaceState(state,fresh());onError()}
  }
@@ -129,7 +138,7 @@ export function createStorage(db,access=()=>localStorage,onError=()=>{}){
      if(protectedSchema)throw RangeError('Schema');
      // Una modifica più recente in un'altra scheda ha precedenza su una vista obsoleta.
      if(storage.getItem(storageKey)!==previous){load();onError();return false}
-     const next=JSON.stringify(state);
+     const next=JSON.stringify(rememberSearches()?state:withoutSearches(state));
      if(next!==previous)storage.setItem(storageKey,next);
      previous=next;
      return true;
@@ -143,7 +152,21 @@ export function createStorage(db,access=()=>localStorage,onError=()=>{}){
    }catch{onError();return false}
  }
  load();
- return {state,save,clear,load,refresh(){
+ function eraseSearches(){
+   try{
+     const storage=access();
+     for(const key of [storageKey,legacyKey]){
+       const saved=storage.getItem(key);
+       if(!saved)continue;
+       const raw=JSON.parse(saved);
+       if(raw?.version>2)continue;
+       const next=JSON.stringify(withoutSearches(raw));
+       if(next!==saved)storage.setItem(key,next);
+       if(key===storageKey&&previous===saved)previous=next;
+     }
+   }catch{onError()}
+ }
+ return {state,save,clear,load,eraseSearches,refresh(){
    try{if(access().getItem(storageKey)!==previous)load()}catch{onError()}
  },sync(event){
    if(event.key!==storageKey&&event.key!==null)return false;

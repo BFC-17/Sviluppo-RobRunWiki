@@ -1,0 +1,65 @@
+import {languages,parseLocale} from '../src/i18n.js';
+import {storageKey,legacyKey} from '../src/storage.js';
+import {privacyKey,policyVersion} from '../src/consent.js';
+import {pages} from '../src/privacy.js';
+
+const sections={
+ privacy:['who','device','hosting','mail','basis','recipients','rights','safety','future'],
+ cookies:['storage','progress','future'],
+ terms:['usage','accuracy','limits','rightsGame','support'],
+ disclaimer:['independent','accuracy','limits','removal'],
+ credits:['independent','rightsGame','origins','removal'],
+ contact:['support','requests','removal','mail']
+};
+const external={
+ hosting:[['Cloudflare','https://www.cloudflare.com/privacypolicy/']],
+ rights:[['Garante','https://www.garanteprivacy.it/']],
+ mail:[['Gmail','https://policies.google.com/privacy']],
+ future:[['partners','https://www.google.com/policies/privacy/partners/']],
+ rightsGame:[['gameTerms','https://store.steampowered.com/eula/4262460_eula_0']],
+ origins:[['Steam','https://store.steampowered.com/app/4262460/ROB_RUN/'],['Kefir','https://kefirgames.com/games/rob-run'],['ROB RUN City','https://robrun.city/'],['MetaForge','https://metaforge.app/rob-run/']]
+};
+const email='robrunwiki@gmail.com';
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function inventory(t){
+ const rows=[
+  [storageKey,'functional','gameUse','gameTime','gameConsent','deleteGame'],
+  [legacyKey,'functional','legacyUse','legacyTime','no','deleteGame'],
+  [privacyKey,'necessary','noticeUse','noticeTime','no','deleteNotice']
+ ];
+ return rows.map(([key,...fields])=>{
+   const values=['localStorage','RobRunWiki · robrunwiki.pages.dev',...fields.map(t)];
+   return '<table><caption><code>'+key+'</code></caption><tbody>'+
+    ['tech','provider','category','purpose','duration','consent','delete'].map((k,i)=>'<tr><th scope="row">'+t(k)+'</th><td>'+values[i]+'</td></tr>').join('')+'</tbody></table>';
+ }).join('');
+}
+export function generateLegal(read){
+ const files=new Map();
+ for(const lang of languages){
+   const yaml=parseLocale(read('src/locales/'+lang+'.yaml'));
+   const t=k=>{
+     const text=yaml['legal.'+k];
+     if(!text)throw Error(lang+' · legal.'+k);
+     return esc(text);
+   };
+   const mail='<a href="mailto:'+email+'">'+email+'</a>';
+   const link=(code,id,label,current)=>'<a href="/'+code+'/'+id+'/" hreflang="'+code+'"'+(current?' aria-current="page"':'')+'>'+label+'</a>';
+   for(const id of pages){
+     const body=sections[id].map(k=>{
+       const refs=(external[k]||[]).map(([name,url])=>'<a rel="noreferrer" href="'+url+'">'+(yaml['legal.'+name]?t(name):name)+'</a>');
+       if(['support','requests','removal'].includes(k))refs.push(mail);
+       return '<section><h2>'+t(k)+'</h2><p>'+t(k+'Text')+'</p>'+refs.join(' · ')+(k==='progress'?inventory(t):'')+'</section>';
+     }).join('');
+     const html='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+       '<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>'+t(id)+' · ROB RUN Wiki</title>'+
+       '<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/privacy.css"></head><body class="legal-page"><main>'+
+       '<a class="brand" href="/"><img src="/assets/rob-run-wiki.svg" alt="ROB RUN Wiki by BFC &amp; Doke">← '+t('back')+'</a>'+
+       '<nav aria-label="'+t('lang')+'">'+languages.map(code=>link(code,id,{it:'Italiano',en:'English',ru:'Русский'}[code],lang===code)).join('')+'</nav>'+
+       '<h1>'+t(id)+'</h1><p class="draft">'+t('draft')+' '+policyVersion+'</p>'+
+       '<p>'+t('owner')+' · RobRunWiki · '+mail+'</p><nav aria-label="'+t('data')+'"><a href="/#/settings/privacy">'+t('manage')+'</a><a href="/#/settings">'+t('reset')+'</a></nav>'+
+       body+'<footer><nav aria-label="ROB RUN Wiki">'+pages.map(p=>link(lang,p,t(p),id===p)).join('')+'<a href="/#/fonti">'+t('source')+'</a><a href="/#/settings/privacy">'+t('manage')+'</a></nav></footer></main></body></html>';
+     files.set(lang+'/'+id+'/index.html',html);
+   }
+ }
+ return files;
+}

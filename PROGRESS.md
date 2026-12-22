@@ -1,3 +1,83 @@
+# Privacy · 2026-12-22 22:19:09 Europe/Rome · 100%
+
+Audit 100% ██████████ · Scelte 100% ██████████ · Pagine 100% ██████████ · Integrazione 100% ██████████ · Test 100% ██████████ · Documenti 100% ██████████
+
+Conclusa la preparazione locale per revisione. Prova test:reader riproducibile in README, esito e limiti in PRIVACY-AUDIT.md. 18 HTML percorsi nelle tre lingue e stato immediato verificato nell’albero nativo. Ripetuti 98/98 unitari, lint e audit. 711 file inclusi gli header identici byte per byte alla build testata. Nessun lettore virtuale incluso nella distribuzione. Dominio disattivato, nessun invio al remoto.
+
+Prossima operazione — Ottenere revisione dei gestori e permessi sugli asset prima di autorizzare la pubblicazione. Verificare configurazioni effettive e tecnologie assistive reali alla riattivazione.
+
+# Privacy · 2026-12-22 22:18:14 Europe/Rome · 99%
+
+Audit 100% ██████████ · Scelte 100% ██████████ · Pagine 100% ██████████ · Integrazione 100% ██████████ · Test 100% ██████████ · Documenti 95% █████████░
+
+Aggiunto ed eseguito il test opzionale con Guidepup Virtual Screen Reader 0.33.0 isolato in Chromium. Verificati titoli e contatti di 18 pagine, nomi delle tre chiavi, descrizione, pulsanti e stato salvato del dialogo IT/EN/RU. Per lo stato dinamico controllato direttamente l’albero Chromium. Nessuna installazione nel progetto o modifica al sito.
+
+Prossima operazione — Documentare la riproduzione, verificare lint, audit ed esclusione dello strumento dalla distribuzione.
+
+# Privacy · 2026-12-22 22:15:38 Europe/Rome · 100%
+
+Audit 100% ██████████ · Scelte 100% ██████████ · Pagine 100% ██████████ · Integrazione 100% ██████████ · Test 100% ██████████ · Documenti 100% ██████████
+
+Preparazione locale alla revisione completata. test:all e test:visual superati, 638 schede, 17 schede natalizie in 12 combinazioni e 20 guide in 9 combinazioni. Suite unitaria rieseguita dopo l’ultima aggiunta, 98/98. Verifica delle tecnologie assistive limitata all’albero di accessibilità, senza lettore vocale fisico. Dominio disattivato per conferma del proprietario, audit live rinviato. Approvazione legale e diritti aperti in PRIVACY-AUDIT.md. Nessun servizio Google, commit, push o deploy.
+
+Prossima operazione — Revisione dei gestori prima di qualsiasi pubblicazione. Al momento della riattivazione autorizzata ripetere i controlli Cloudflare indicati in PRIVACY-AUDIT.md.
+
+# Privacy · 2026-12-22 22:11:19 Europe/Rome · 98%
+
+Audit 100% ██████████ · Scelte 100% ██████████ · Pagine 100% ██████████ · Integrazione 100% ██████████ · Test 90% █████████░ · Documenti 100% ██████████
+
+Il dominio è disattivato. Verifica online esclusa fino a riattivazione autorizzata. Ispezionati i risultati di 98 test unitari e 8 controlli del modello. Controlli di accessibilità in Chromium su nome e descrizione della casella funzionale superati. Controllo privacy passato anche nell’output pubblico isolato di 710 file e _headers. Confermato che la revoca preserva garage, timer e preferiti anche con la chiave v1. Lint e audit di sicurezza superati. Restano in esecuzione test:all e test:visual.
+
+Prossima operazione — Controllare l’esito finale delle suite in esecuzione e il diff di features/BFC.
+
+# Privacy · 2026-12-22 22:07:38 Europe/Rome · 88%
+
+Audit 95% █████████░ · Scelte 95% █████████░ · Pagine 95% █████████░ · Integrazione 95% █████████░ · Test 60% ██████░░░░ · Documenti 90% █████████░
+
+Dominio disattivato per conferma del proprietario. Risposta DNS NXDOMAIN anche da resolver pubblico. Verifica online rinviata alla riattivazione. Aggiunta preferenza funzionale per i termini di ricerca, disattivata di default. Sette test mirati superati. Riaperti browser, regressioni e build.
+
+Prossima operazione — Verificare il consenso locale nelle tre lingue e la rimozione selettiva dopo refresh, aggiornare i documenti.
+
+# Privacy · 2026-12-22 22:04:56 Europe/Rome · 98%
+
+Audit 90% █████████░ · Scelte 100% ██████████ · Pagine 100% ██████████ · Integrazione 100% ██████████ · Test 95% █████████░ · Documenti 100% ██████████
+
+Lavoro locale per revisione. Superati test:all, test:privacy separato e sulla build isolata, test:visual, 97 unitari, 8 typecheck, lint, audit:security e controlli immagini. 638 schede, 20 guide × 9 configurazioni. Build 743 file interna, 710 pubblici più _headers. Aggiunto PRIVACY-AUDIT.md. Confermato errore DNS anche al secondo controllo esterno. NVDA assente. Diritti, dati del titolare, basi, conservazione, Cloudflare e approvazione ancora aperti. Nessun commit, push o deploy.
+
+Prossima operazione — Confermare il dominio Pages e ripetere l’audit sul sito raggiungibile. Completare le verifiche di PRIVACY-AUDIT.md prima di rimuovere bozza e noindex.
+
+# Privacy · 2026-12-22 21:49:41 Europe/Rome · 79%
+
+Audit 90% █████████░ · Scelte 100% ██████████ · Pagine 95% █████████░ · Integrazione 95% █████████░ · Test 65% ██████░░░░ · Documenti 30% ███░░░░░░░
+
+97 test unitari attesi dopo l’estensione. Le verifiche privacy in Chromium sono passate dopo aver corretto il confronto dei percorsi nel test. 18 HTML × 2 dimensioni, 124 percorsi locali, nessuna richiesta esterna o cookie, test di chiusura, revoca e servizi simulati. Verificato focus e albero accessibilità. Nessun lettore vocale reale. Intestazioni mobili corrette e ricontrollate.
+
+Prossima operazione — Documentare inventario e procedura, eseguire le build e concludere suite grafiche e di regressione.
+
+# Privacy · 2026-12-22 21:46:30 Europe/Rome · 66%
+
+Audit 85% ████████░░ · Scelte 90% █████████░ · Pagine 90% █████████░ · Integrazione 90% █████████░ · Test 20% ██░░░░░░░░ · Documenti 20% ██░░░░░░░░
+
+Generate 18 pagine statiche, tre tabelle per lingua, contatto autorizzato per quattro scopi. Verifiche iniziali 8/8 del modello e 3/3 privacy. Diritti di riproduzione non documentati. Nessun ads.txt reale. Suite generale avviata.
+
+Prossima operazione — Provare con Chromium consenso simulato, rete, storage, tastiera, accessibilità e documenti diretti.
+
+# Privacy · 2026-12-22 21:42:11 Europe/Rome · 40%
+
+Audit 85% ████████░░ · Scelte 80% ████████░░ · Pagine 10% █░░░░░░░░░ · Integrazione 50% █████░░░░░ · Test 0% ░░░░░░░░░░ · Documenti 15% █░░░░░░░░░
+
+Gestione separata delle scelte con categorie disattivate, avviso nel footer e impostazioni. Aggiunto contatto autorizzato RobRunWiki. Nessun servizio terzo collegato. Test ancora aperti.
+
+Prossima operazione — Generare le sei pagine per lingua con percorsi reali e verificare la build.
+
+# Privacy · 2026-12-22 21:40:38 Europe/Rome · 15%
+
+Audit 80% ████████░░ · Scelte 0% ░░░░░░░░░░ · Pagine 0% ░░░░░░░░░░ · Integrazione 0% ░░░░░░░░░░ · Test 0% ░░░░░░░░░░ · Documenti 10% █░░░░░░░░░
+
+Allineamento diretto su 5589731, albero invariato. Due chiavi locali, due scambi JSON manuali, nessun tag Google. Chrome e curl non risolvono robrunwiki.pages.dev. Dashboard, diritti e dati del titolare da confermare.
+
+Prossima operazione — Separare le scelte dai salvataggi e predisporre i controlli locali.
+
 # Integrazione di features/Doke in features/BFC · 2026-12-21 11:43:04 Europe/Rome · 90%
 
 Merge 100% ██████████ · Verifiche 100% ██████████ · Documentazione 100% ██████████ · Push 60% ██████░░░░

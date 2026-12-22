@@ -1,7 +1,7 @@
 // Verifica e preparazione locale dell'app statica senza transpilation.
 import {checkSecrets} from './security-audit.mjs';
-import {headers,publicFiles,publicFile} from './public-files.mjs';
-import {realpathSync,writeFileSync,readFileSync,readdirSync,existsSync,mkdtempSync,cpSync} from 'node:fs';
+import {headers,publicFiles,publicFile,generatedFiles} from './public-files.mjs';
+import {mkdirSync,realpathSync,writeFileSync,readFileSync,readdirSync,existsSync,mkdtempSync,cpSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {tmpdir} from 'node:os';
 import {join,resolve,relative} from 'node:path';
@@ -50,17 +50,25 @@ if(publish||process.argv[2]==='build'){
  const output=mkdtempSync(join(tmpdir(),'rob-run-local-'));
  // La cattura dell'utente serve solo alle prove di geometria.
  const reference=JSON.parse(read('data/shipment-layout.json')).capture.source;
- const entries=publish?[...publicFiles]:['index.html',...docs,...files('src'),...files('assets').filter(f=>f!==reference),...data];
+ const entries=publish?[...publicFiles]:['index.html',...docs,...generatedFiles.keys(),...files('src'),...files('assets').filter(f=>f!==reference),...data];
  if(publish){
    for(const url of modules.keys())assert.ok(publicFile(relative(root,fileURLToPath(url)).replaceAll('\\','/')),url);
    for(const file of entries){
-     assert.equal(realpathSync(join(root,file)),resolve(root,file),file);
+     if(!generatedFiles.has(file))assert.equal(realpathSync(join(root,file)),resolve(root,file),file);
      assert.ok(!file.includes('..')&&!file.startsWith('/'),file);
    }
    const rules=Object.entries({...headers,'Strict-Transport-Security':'max-age=86400'}).map(([name,value])=>'  '+name+': '+value);
    writeFileSync(join(output,'_headers'),['/*',...rules,''].join('\n'));
  }
  for(const f of entries){
+   if(generatedFiles.has(f)){
+     const html=generatedFiles.get(f);
+     checkSecrets(Buffer.from(html),f);
+     mkdirSync(resolve(output,f,'..'),{recursive:true});
+     writeFileSync(join(output,f),html,{flag:'wx'});
+     assert.equal(readFileSync(join(output,f),'utf8'),html);
+     continue;
+   }
    if(publish)checkSecrets(readFileSync(join(root,f)),f);
    cpSync(join(root,f),join(output,f),{errorOnExist:true,force:false});
    assert.ok(readFileSync(join(output,f)).equals(readFileSync(join(root,f))),f);

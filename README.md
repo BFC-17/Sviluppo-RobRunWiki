@@ -12,6 +12,23 @@ npm.cmd start
 
 Aprire **http://127.0.0.1:4173/**. Su altri sistemi è disponibile `npm start`. Il server ascolta sull’indirizzo locale. La variabile PORT permette di scegliere un’altra porta. Usare lo stesso indirizzo e la stessa porta per ritrovare i dati personali del browser.
 
+## Privacy e pagine statiche
+
+Consultare [audit privacy](PRIVACY-AUDIT.md) e [Cloudflare Pages](PUBLICATION.md). Con il server locale aprire /it/privacy/, /en/cookies/ o /ru/terms/. Il comando npm.cmd run test:privacy prova pagine, storage, rete e scelte con un profilo temporaneo. Le pagine sono in revisione. Il dominio pubblico è disattivato. Per conservare il testo dei filtri tra visite, aprire Impostazioni privacy e abilitare la preferenza funzionale. Nessun servizio Google è abilitato.
+
+### Lettore di schermo virtuale facoltativo
+
+La prova locale usa il bundle browser originale di @guidepup/virtual-screen-reader 0.33.0 (MIT), senza dipendenze nell’app. In PowerShell, con il browser di test disponibile, eseguire dalla radice del progetto.
+
+```powershell
+$reader = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ('rr-reader-' + [guid]::NewGuid()))
+npm.cmd pack @guidepup/virtual-screen-reader@0.33.0 --ignore-scripts --pack-destination $reader.FullName
+tar -xf (Join-Path $reader.FullName 'guidepup-virtual-screen-reader-0.33.0.tgz') -C $reader.FullName package/lib/esm/index.browser.js
+npm.cmd run test:reader -- (Join-Path $reader.FullName 'package/lib/esm/index.browser.js')
+```
+
+Il test accetta soltanto l’impronta del bundle verificato e lo valuta in un contesto separato di Chromium su loopback. Non richiede modifiche alla CSP. È separato da test:all per mantenere la suite ordinaria eseguibile offline senza pacchetti aggiuntivi.
+
 ## Timer e notifiche
 
 Il pulsante Riavvia ripete la durata e la quantità del ciclo salvato, anche se la configurazione del tavolo è cambiata. Serve conferma per azzerare un ciclo attivo o in pausa. A scadenza basta un clic. Se un altro ciclo occupa il tavolo occorre terminarlo o annullarlo prima. I vecchi timer privi di durata conservano le altre azioni.

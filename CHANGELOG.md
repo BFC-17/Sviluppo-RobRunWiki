@@ -1,5 +1,11 @@
 # Cronologia
 
+## 22 dicembre 2026 · Privacy e gestione dei dati
+
+- Sei pagine HTML in tre lingue con collegamenti nel footer e nelle impostazioni. Inventario dello storage, contatti e attribuzioni in bozza.
+- Avviso tecnico non bloccante. I termini di ricerca dei filtri rimangono nella scheda salvo richiesta esplicita di memorizzarli. Reset privacy indipendente dai salvataggi. Nessun tag Google. Predisposizione CMP e ads.txt.
+- Test di rete, accessibilità e comportamento delle scelte. Prova separata con lettore di schermo virtuale nelle tre lingue. Verifiche sul provider e autorizzazioni per i materiali di gioco ancora aperte.
+
 ## 21 dicembre 2026 · Integrazione di features/Doke in features/BFC
 
 - Le guide raid distinguono i Cargo fissi dai punti casuali per ciascun accesso. Le planimetrie e i conteggi separano seminterrato e armeria della polizia, caveau principale e sala dei lingotti.

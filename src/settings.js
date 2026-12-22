@@ -1,3 +1,4 @@
+import {privacySection} from './privacy.js';
 import {state,store,save,notify,heading,section,esc} from './ui.js';
 import {resetShipmentPlan} from './shipments.js';
 import {resetData} from './storage.js';
@@ -13,7 +14,7 @@ const actions={
  all:['Ripristina tutto','Elimina tutti i dati locali della Wiki, inclusi lingua, preferiti e grafica.']
 };
 export function settings(){
- return heading('Impostazioni')+section('Dati e preferenze')+
+ return heading('Impostazioni')+privacySection()+section('Dati e preferenze')+
  '<label class="panel preference"><input type="checkbox" data-density '+(state.compact?'checked':'')+'> Vista compatta</label>'+
  '<div class="reset-list">'+Object.entries(actions).map(([id,[label,body]])=>
  '<div class="panel reset-row"><div><h3>'+esc(label)+'</h3><small>'+esc(body)+'</small></div><button data-reset="'+id+'" class="'+(id==='server'?'primary':'danger')+'">'+

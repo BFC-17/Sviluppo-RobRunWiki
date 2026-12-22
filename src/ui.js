@@ -4,7 +4,21 @@ import {database,group,hints,titles,typesIT} from './catalog.js';
 import {economy,known} from './economy.js';
 export const db=await database(),engine=economy(db.rules),byId=db.byId;
 import {createStorage} from './storage.js';
-export const store=createStorage(db,undefined,()=>notify('Salvataggio locale non disponibile in questo browser.'));
+import {consentManager} from './consent.js';
+export let store;
+let rememberSearches=false;
+export const privacyManager=consentManager({services:[{
+ purpose:'functional',
+ start(){
+   rememberSearches=true;
+   if(store){
+     const {filters,forms,shipmentView}=store.state;
+     if([...Object.values(filters),forms.map,shipmentView].some(f=>f?.q||f?.query))store.save();
+   }
+ },
+ stop(){rememberSearches=false;store.eraseSearches()}
+}]});
+store=createStorage(db,undefined,()=>notify('Salvataggio locale non disponibile in questo browser.'),()=>rememberSearches);
 export const {state,save}=store;
 export const view={get sort(){return state.sort},get filters(){return state.filters},page:{},expanded:null};
 export function notify(msg){const n=document.querySelector('#notice');n.textContent=t(msg);clearTimeout(notify.timeout);notify.timeout=setTimeout(()=>n.textContent='',2600)}

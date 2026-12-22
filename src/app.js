@@ -1,3 +1,4 @@
+import {mountPrivacy,creditsLink} from './privacy.js';
 import {raidPage,roomGuide,mountRaid} from './raid.js';
 import {patches} from './patches.js';
 import {holidayPage,holidayNote,holidayRecord} from './christmas.js';
@@ -15,7 +16,7 @@ import {placeLink} from './map-model.js';
 import {comparison,mountComparison,compareFromRecord} from './comparisons.js';
 import {shipments,mountShipments,resetShipmentPlan} from './shipments.js';
 import {navigation,icon} from './visuals.js';
-import {db,byId,engine,state,store,view,save,notify,form,fmt,money,pct,tone,section,source,heading,esc,option,label,image,link,href,crumb,field,salePanel,objectLink} from './ui.js';
+import {db,byId,engine,state,store,privacyManager,view,save,notify,form,fmt,money,pct,tone,section,source,heading,esc,option,label,image,link,href,crumb,field,salePanel,objectLink} from './ui.js';
 import {group,titles,sections} from './catalog.js';
 import {rankSets,analyze} from './collections.js';
 import {syncAlerts,enableAudio,changeAlert,previewAlert} from './timer-audio.js';
@@ -27,7 +28,9 @@ const $=s=>document.querySelector(s),main=$('#content');
 await initialize(state.language,db);
 watchViews();
 if($('#notice').textContent)$('#notice').textContent=t($('#notice').textContent);
+let drawPrivacy;
 function translateShell(){
+ drawPrivacy?.();
  for(const el of document.querySelectorAll('[data-text]'))el.textContent=t(el.dataset.text);
  for(const el of document.querySelectorAll('[data-label]'))el.setAttribute('aria-label',t(el.dataset.label));
  $('#mode').title=t('Alterna il riepilogo personale e la vista di tutti i livelli');
@@ -90,7 +93,7 @@ function sourcesPage(){
  '<section class="panel copy"><h2>Immagini e diritti</h2><p>Le immagini di gioco provengono dal client Steam di ROB RUN e dai file forniti dal proprietario. Marchi, immagini e contenuti di gioco appartengono ai rispettivi titolari.</p>'+
  '<h2>Dati e metodo</h2><p>Catalogo economico · Build 4055 · 27/11/2026</p>'+
  '<p>Prezzi e statistiche possono variare con gli aggiornamenti e il server. Le schede distinguono dati della community, stime e valori non verificati.</p>'+
- '<p>Le durate e le rese personalizzate sono stime di pianificazione. I dati della sessione restano su questo dispositivo.</p></section>';
+ '<p>Le durate e le rese personalizzate sono stime di pianificazione. I dati della sessione restano su questo dispositivo.</p></section>'+creditsLink();
 }
 let releaseView;
 function render(){
@@ -303,6 +306,7 @@ function updateCopyright(){
 updateCopyright();
 let activeIds=runningTimers();
 render();
+drawPrivacy=mountPrivacy(privacyManager);
 function runningTimers(){return state.timers.filter(t=>t.end>Date.now()).map(t=>t.id).join(',')}
 function refreshTimers(){
  updateCopyright();
