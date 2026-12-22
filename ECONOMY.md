@@ -1,5 +1,9 @@
 # Economia di gioco
 
+## Revisione del 20 dicembre 2026
+
+Il piano Cargo della sala VIP dello Strip Club usa fino a 6 slot. Il calcolo dei veicoli accetta anche zero e usa il carico modificato dal giocatore.
+
 Le tabelle espongono valuta virtuale. Il selettore conserva il livello 1–5 in LocalStorage. La fonte centrale dei moltiplicatori e delle soglie è data/rules.json.
 
 ## Vendita individuale
@@ -64,3 +68,28 @@ Il pannello facoltativo viene proposto negli elenchi di vendita pertinenti quand
 
 I contanti consegnati al Motel sono importi nominali dello scambio, indipendenti dalla Notoriety. Non vengono conteggiati come profitto. Le due offerte per Decoder Epic sono alternative e non si sommano.
 
+## Pianificazione BFC
+
+Le durate sono calcolate in millisecondi per fase e sommate per ciclo. Le [tabelle di produzione della build 4055](https://robrunwikijp.com/en/production/) e le [adiacenze](https://robrunwikijp.com/en/guides/settlement-benefits/) documentano le grandezze usate da data/rules.json. data/recipes.json contiene le compatibilità. data/module-effects.json riporta lo slot aggiuntivo della bilancia.
+
+- Crescita in minuti = 60 × (1 − somma delle riduzioni installate) + 5 × cespugli / 60. Fan, Water Pump e UV Lamp riducono la crescita del 12%, 14% e 24%. Il limite è sei cespugli. La raccolta sequenziale e il medesimo esito extra applicato a tutti sono ipotesi di pianificazione. La resa impostata è di 2–4 sacchi per cespuglio più l’eventuale extra indicato.
+- Un canister alimenta un ciclo. I [tempi unitari del reattore](https://robrunwikijp.com/en/data/tables/cargoProductionWorkbenchDescriptions/) sono rispettivamente 900.000, 530.000 e 337.000 ms. Moltiplicati per 4, 6 e 8 risultati danno 60 min, 53 min e 44 min 56 s. Il freezer segue il livello del reattore salvo scelta esplicita. Le [capacità documentate](https://robrunwikijp.com/en/data/tables/cargoChargeWorkbenches/) sono 4, 6 e 8. Il pianificatore attende tutti i risultati del reattore, poi usa un numero di lotti pari al rapporto tra risultati e capacità arrotondato per eccesso. Ciascun lotto richiede 60 × (1 − riduzioni del freezer − bonus territoriale) minuti. Questa sequenza rappresenta uno scenario senza sovrapposizione delle fasi. I due moduli valgono 11,7% e 13%. Il bonus Laboratory del 20% riduce anche la durata del reattore e del tavolo finale. Per la polvere si aggiungono 10 secondi per gruppo di cristalli lavorato dal Lab Table, in gruppi da uno oppure due con la bilancia. La resa rimane ignota finché il giocatore non indica una stima. I moduli qualitativi non alterano la durata.
+- Per una richiesta esplicita, il pianificatore cerca il minimo istante T in cui i cicli terminati coprono la quantità. Per ogni postazione si contano i cicli interi in max(0, T − attesa) e si moltiplicano per la resa. L’ordine delle card risolve le parità. Una postazione in pausa è esclusa, una già impegnata aggiunge il proprio residuo alla previsione. I cicli di una postazione sono consecutivi. Le altre lavorano in parallelo. La durata del piano è il massimo delle durate individuali. L’avvio non accoda lavori alle postazioni impegnate.
+- Mancanti = max(0, necessari − disponibili). Le disponibilità non inserite rimangono ignote. Una scorta dichiarata insufficiente blocca l’avvio del piano. I timer di un singolo ciclo restano strumenti manuali. Le scorte non vengono sottratte automaticamente. I ricavi e il ROI del calcolatore economico si riferiscono al ciclo configurato separatamente.
+
+## Christmas Update
+
+Per acquisti e Connections la scelta fra contanti, conto e pagamento misto non introduce una variazione documentata del listino. Le stime per il banco Cargo richiedono un tempo di base. Se manca, il modello restituisce null. Per i contenitori senza distribuzione del bottino manca il valore atteso. Per Eviction Right il [riscontro del 18 dicembre](https://robrun.info/en/updates/patch-2026-12-18/) indica 50 Decoder Epic e 5 Legendary. Il confronto usa il ricavo al Fence per quantità e livello. Al livello 1 si rinuncia a 50 × $ 5.000 + 5 × $ 40.000 = $ 450.000. Rivendere il titolo vale $ 4.000, con una differenza di −$ 446.000. I beni eventualmente acquisiti con lo sfratto sono esclusi.
+
+Il 18 dicembre 2026 si aggiungono Barbed Wire ed Electrified Barbed Wire. La ricerca costa rispettivamente 60.000 e 180.000, per un totale di 240.000. Le offerte del Black Market di 40.000 e 80.000 sono acquisti separati. Fonte secondaria in SOURCES.md.
+
+I tre New Year’s Gift valgono 40.000 (dorato) e 25.000 (verde o blu) a Notoriety 1. Valuable Cargo Exotic vale 400.000 e il sequestro 100.000. Il confronto usa i cinque moltiplicatori Smuggler di rules.json, lasciando separato il sequestro. I 30 minuti di apertura sono la durata prima degli attrezzi. I valori di inventario dei regali sono di listino. I ricavi al Fence sono documentati per ID, senza dedurli automaticamente dal listino. Le casse Uncommon valgono 6.250 al sequestro, quella Epic 10.000. Per Grenade Launcher Shell il listino aggiornato è 500.000 e il ricavo a Notoriety 1 è 200.000.
+
+
+## Pianificazione dei raid
+
+Il costo opportunità dei Decoder somma la rivendita al Fence calcolata per ciascun pezzo alla Notoriety attuale. Serve a confrontare il ricavo sacrificato. I prezzi di acquisto dei Decoder restano da accertare. Per i veicoli si usa l’investimento del garage, comprensivo dei Cargo Rack installati. La ricerca è esclusa. Le configurazioni prive di un prezzo completo non ricevono il primato economico. Il numero di viaggi non moltiplica il costo di acquisto.
+
+## Listini del 20 dicembre 2026
+
+I listini di [Barbed Wire](https://robrun.kulink.app/wiki/items/barbed_wire_1/) e [Electrified Barbed Wire](https://robrunguide.app/en-US/items/barbed_wire_electric_1) sono 40.000 e 80.000. Coincidono con le offerte registrate ma rimangono campi distinti. Le basi di vendita restano 16.000 e 32.000. I prezzi dei cosmetici in B-Coins non entrano nei calcoli in dollari.

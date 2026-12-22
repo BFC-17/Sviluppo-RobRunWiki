@@ -1,14 +1,15 @@
-// Controllo in sola lettura della scena city nella build Steam 27283535.
+// Controllo in sola lettura della scena city nelle build Steam storica e natalizia.
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import {bundleFiles,readBundle} from './unity-bundle.mjs';
 import {objects} from './atlas.mjs';
 const dir=process.argv[2];
 if(!dir)throw Error('Indicare la cartella StandaloneWindows64 di ROB RUN.');
 const get=f=>JSON.parse(readFileSync(new URL('../data/'+f+'.json',import.meta.url)));
 const {records}=get('descriptions'),{keyUses,maps}=get('cartography');
-const file=join(dir,'location-city-standalone_scenes_city_standalone.unity.bundle');
+const current=join(dir,'4d3749dc5bee93a06ec48849cb9ebc1b.bundle');
+const file=existsSync(current)?current:join(dir,'location-city-standalone_scenes_city_standalone.unity.bundle');
 const {start,length}=bundleFiles(file)[maps.city.scene[1]];
 const scene=objects(readBundle(file,start+length,start).subarray(0,length));
 const index=new Map(scene.map(o=>[o.id,o]));
@@ -51,3 +52,40 @@ for(const [id,{pin,lock}] of Object.entries(keyUses)){
 }
 assert.equal(verified,28);
 console.log(verified,'punti di utilizzo verificati nella scena city.');
+
+const decorations=[];
+for(const {type,data} of scene){
+ if(type!==1)continue;
+ const at=data.readUInt32LE(0)*12+8;
+ const name=data.toString('utf8',at+4,at+4+data.readUInt32LE(at)).replace(/ \(\d+\)$/,'');
+ if(!/^(?:NewYearChristmasTree_01|NewYearSurfTree_01|NewYearGarlandGreen_04|(?:Hospital|PoliceStation|CityEntrance)PalmGarland_\d+|NewYearBow_\d+(?:_\w+)?|NewYear_GiftBox_\d+_\w+)$/.test(name)||name.includes('LOD'))continue;
+ decorations.push([name,...position(point(data,8)).map(n=>Number(n.toFixed(3)))]);
+}
+decorations.sort(([a,x,z],[b,u,v])=>a<b?-1:a>b?1:x-u||z-v);
+if(file===current){
+ assert.deepEqual(decorations,get('christmas').decorations);
+ console.log(decorations.length,'decorazioni in posizione nella scena city');
+}
+
+function objectName(data){
+ const offset=data.readUInt32LE(0)*12+8;
+ return data.toString('utf8',offset+4,offset+4+data.readUInt32LE(offset));
+}
+export function cityObjects(pattern){
+ const result=[];
+ for(const {data,type} of scene){
+   if(type!==1)continue;
+   const name=objectName(data);
+   if(!pattern.test(name))continue;
+   const transform=point(data,8);
+   let root=name;
+   for(let node=transform;node;){
+     const d=node.data;
+     root=objectName(point(d,4).data);
+     node=point(d,60+d.readUInt32LE(52)*12);
+   }
+   result.push({name,transform,root});
+ }
+ return result;
+}
+export const scenePoint=o=>position(o.transform);

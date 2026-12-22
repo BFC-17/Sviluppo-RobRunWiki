@@ -1,5 +1,7 @@
 // Verifica e preparazione locale dell'app statica senza transpilation.
-import {readFileSync,readdirSync,existsSync,mkdtempSync,cpSync} from 'node:fs';
+import {checkSecrets} from './security-audit.mjs';
+import {headers,publicFiles,publicFile} from './public-files.mjs';
+import {realpathSync,writeFileSync,readFileSync,readdirSync,existsSync,mkdtempSync,cpSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {tmpdir} from 'node:os';
 import {join,resolve,relative} from 'node:path';
@@ -16,6 +18,7 @@ const data=files('data').filter(f=>f.endsWith('.json'));
 const styles=files('assets').filter(f=>f.endsWith('.css'));
 const docs=readdirSync(root).filter(f=>f.endsWith('.md'));
 const index=read('index.html');
+const docLinks=docs.flatMap(f=>Array.from(read(f).matchAll(/\]\(([^):?#]+)\)/g),m=>m[1]));
 const check=f=>assert.ok(existsSync(join(root,f)),f);
 for(const path of code){
  execFileSync(process.execPath,['--check',join(root,path)]);
@@ -24,7 +27,7 @@ for(const path of code){
  if(path.startsWith('src/'))assert.doesNotMatch(source,/\bdebugger\s*;|\beval\s*\(/,path);
 }
 for(const f of data)JSON.parse(read(f));
-for(const f of docs)for(const match of read(f).matchAll(/\]\(([^):?#]+)\)/g))check(match[1]);
+docLinks.forEach(check);
 for(const [,f] of index.matchAll(/(?:src|href)="([^"#]+)"/g))if(!f.startsWith('https://'))check(f);
 for(const f of styles){
  assert.ok(index.includes('href="'+f+'"'),f);
@@ -42,14 +45,27 @@ function source(url){
 const entry=source(pathToFileURL(resolve(root,'src/app.js')));
 await entry.link((path,from)=>source(new URL(path,from.identifier)));
 console.log(code.length,'script validi,',modules.size,'moduli collegati,',styles.length,'CSS,',data.length,'JSON,',docs.length,'documenti.');
-if(process.argv[2]==='build'){
+const publish=process.argv[2]==='public';
+if(publish||process.argv[2]==='build'){
  const output=mkdtempSync(join(tmpdir(),'rob-run-local-'));
  // La cattura dell'utente serve solo alle prove di geometria.
  const reference=JSON.parse(read('data/shipment-layout.json')).capture.source;
- const entries=['index.html',...docs,...files('src'),...files('assets').filter(f=>f!==reference),...data];
+ const entries=publish?[...publicFiles]:['index.html',...docs,...files('src'),...files('assets').filter(f=>f!==reference),...data];
+ if(publish){
+   for(const url of modules.keys())assert.ok(publicFile(relative(root,fileURLToPath(url)).replaceAll('\\','/')),url);
+   for(const file of entries){
+     assert.equal(realpathSync(join(root,file)),resolve(root,file),file);
+     assert.ok(!file.includes('..')&&!file.startsWith('/'),file);
+   }
+   const rules=Object.entries({...headers,'Strict-Transport-Security':'max-age=86400'}).map(([name,value])=>'  '+name+': '+value);
+   writeFileSync(join(output,'_headers'),['/*',...rules,''].join('\n'));
+ }
  for(const f of entries){
+   if(publish)checkSecrets(readFileSync(join(root,f)),f);
    cpSync(join(root,f),join(output,f),{errorOnExist:true,force:false});
    assert.ok(readFileSync(join(output,f)).equals(readFileSync(join(root,f))),f);
  }
- console.log('Build locale verificata,',entries.length,'file in',output);
+ if(!publish)for(const file of docLinks)assert.ok(existsSync(join(output,file)),'Collegamento assente nella build · '+file);
+ assert.ok(!existsSync(join(output,reference)),'La cattura è riservata ai test locali');
+ console.log(publish?'Build pubblica verificata,':'Build locale verificata,',entries.length,'file in',output);
 }

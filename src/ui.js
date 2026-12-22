@@ -1,28 +1,19 @@
+import {number,locale,t,count} from './i18n.js';
 import {icon,rarityClass} from './visuals.js';
 import {database,group,hints,titles,typesIT} from './catalog.js';
 import {economy,known} from './economy.js';
 export const db=await database(),engine=economy(db.rules),byId=db.byId;
-const storageKey='rob-run-atlante.v1';
-export const defaults={level:1,all:false,owned:{},favorites:{},timers:[],forms:{},choices:{},plans:{}};
-function restore(){
-  let v={};try{v=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
-  const state={...defaults,...v};
-  if(!db.rules.levels.includes(state.level))state.level=1;
-  for(const k of ['forms','choices','plans','owned','favorites'])if(!state[k]||typeof state[k]!=='object'||Array.isArray(state[k]))state[k]={};
-  if(!Array.isArray(state.timers))state.timers=[];
-  return state;
-}
-export const state=restore();
-export const view={sort:{},page:{},filters:{},expanded:null};
-export function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{notify('Salvataggio locale non disponibile in questo browser.')}}
-export function notify(msg){const n=document.querySelector('#notice');n.textContent=msg;clearTimeout(notify.timeout);notify.timeout=setTimeout(()=>n.textContent='',2600)}
+import {createStorage} from './storage.js';
+export const store=createStorage(db,undefined,()=>notify('Salvataggio locale non disponibile in questo browser.'));
+export const {state,save}=store;
+export const view={get sort(){return state.sort},get filters(){return state.filters},page:{},expanded:null};
+export function notify(msg){const n=document.querySelector('#notice');n.textContent=t(msg);clearTimeout(notify.timeout);notify.timeout=setTimeout(()=>n.textContent='',2600)}
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const numbers=new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
-export const fmt=n=>known(n)?numbers.format(n):'N/A';
+export const fmt=n=>known(n)?number(n):'N/A';
 export const money=n=>known(n)?'$ '+fmt(n):'N/A';
 export const pct=n=>known(n)?fmt(n)+'%':'N/A';
 export const tone=n=>!known(n)?'unknown':n>0?'pos':n<0?'neg':'neutral';
-export const tip=(s)=>hints[s]?'<span class="tip" title="'+esc(hints[s])+'">'+esc(s)+'</span>':esc(s);
+export const tip=(s)=>hints[s]?'<span class="tip" title="'+esc(t(hints[s]))+'">'+esc(t(s))+'</span>':esc(t(s));
 export const kindName=r=>typesIT[r.type]||r.type||titles[group(r)];
 export const href=r=>'#/scheda/'+r.id;
 export const gradeOf=r=>r.kind==='set'?byId.get(r.crate)?.rarity:r.rarity;
@@ -39,14 +30,14 @@ export const link=r=>objectLink(r);
 export function lootReport(item){
   const report=item.lootReport;
   if(!report)return '';
-  const {spots,buildings,reviewed,url}=report;
+  const {spots,buildings,reviewed}=report;
   const title=spots?spots+' punti possibili · '+buildings.length+' edifici':'Contenitori e Cargo casuali';
   const rows=buildings.map(({name,count,placeId})=>{
     return '<li>'+(placeId?link(byId.get(placeId)):esc(name))+' <b>'+count+'</b></li>';
   });
   const body=spots?'<ul>'+rows.join('')+'</ul>Punti dove il bottino può comparire. La probabilità per visita è sconosciuta.':'La fonte non indica punti di ritrovamento precisi. Il contenuto varia a ogni apertura.';
   return '<details class="loot-report" data-loot="'+esc(item.id)+'"><summary><span>'+esc(item.name)+'</span>'+title+'</summary>'+body+
-    '<div class="source"><a href="'+esc(url)+'" target="_blank" rel="noreferrer">ROB RUN Database</a> · Community Reported · '+esc(reviewed)+'</div></details>';
+    '<div class="source"><a href="#/fonti">Fonti e crediti</a> · Community Reported · '+esc(reviewed)+'</div></details>';
 }
 export const label=r=>[r.name,gradeOf(r),r.variant].filter(Boolean).join(' · ');
 export function image(r,size=''){
@@ -58,21 +49,20 @@ export function image(r,size=''){
   if(!src)return '<span class="'+cls+' missing" title="Immagine autentica mancante">Foto<br>N/A</span>';
   return '<span class="'+cls+'"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(r.name)+'" title="'+esc(label(r))+'"></span>';
 }
-export const heading=(t,s='')=>'<h1>'+esc(t)+'</h1>'+(s?'<p class="intro">'+esc(s)+'</p>':'');
+export const heading=(title,s='')=>'<h1>'+esc(t(title))+'</h1>'+(s?'<p class="intro">'+esc(t(s))+'</p>':'');
 export const section=(t,url='',action='Apri →')=>'<div class="section-title"><h2>'+esc(t)+'</h2>'+(url?'<a href="'+esc(url)+'">'+esc(action)+'</a>':'')+'</div>';
 export const crumb=(items=[])=>'<div class="crumb"><a href="#/">Atlante</a>'+items.map(x=>' <span>/</span> '+(Array.isArray(x)?'<a href="#/'+x[0]+'">'+esc(x[1])+'</a>':esc(x))).join('')+'</div>';
 export const metric=(t,h)=>'<div class="metric"><small>'+tip(t)+'</small><b>'+h+'</b></div>';
 export const metrics=a=>'<div class="metrics">'+a.map(([t,h])=>metric(t,h)).join('')+'</div>';
 export function source(keys,extra='',record=null){
   const meta=record?.provenance,version=db.versions.get(meta?.versionId)||db.rules;
-  const links=keys.map(k=>db.sources.get(k)).filter(Boolean).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noreferrer">'+esc(new URL(s.url).hostname+' / '+s.id)+'</a>');
-  return (extra?'<p class="source">'+esc(extra)+'</p>':'')+'<details class="credit" '+(meta?'data-provenance="'+esc(meta.status)+'"':'')+'><summary>Fonti e versione · '+esc(meta?.status||'Community Reported')+'</summary><div>'+esc(version.version)+' · build '+esc(version.build)+' · '+esc(version.snapshot)+' · ultima verifica '+esc(meta?.reviewed||db.rules.reviewed)+'<br>'+links.join(' · ')+' · <a href="#/fonti">Fonti e crediti</a></div></details>';
+  return (extra?'<p class="source">'+esc(extra)+'</p>':'')+'<details class="credit" '+(meta?'data-provenance="'+esc(meta.status)+'"':'')+'><summary>Fonti e versione · '+esc(meta?.status||'Community Reported')+'</summary><div>'+esc(version.version)+' · build '+esc(version.build)+' · '+esc(version.snapshot)+' · ultima verifica '+esc(meta?.reviewed||db.rules.reviewed)+'<br><a href="#/fonti">Fonti e crediti</a></div></details>';
 }
 export const option=(value,text,selected)=>'<option value="'+esc(value)+'"'+(String(value)===String(selected)?' selected':'')+'>'+esc(text)+'</option>';
 export function field(scope,key,title,value,opts={}){
   const attrs=' data-scope="'+esc(scope)+'" data-field="'+esc(key)+'"';
   const options=opts.options;
-  return '<label>'+tip(title)+(options?'<select'+attrs+'>'+options.map(([id,n])=>option(id,n,value)).join('')+'</select>':'<input type="number" min="'+(opts.min??0)+'" step="'+(opts.step??'any')+'" '+(opts.max!=null?'max="'+opts.max+'"':'')+' value="'+esc(value)+'" placeholder="N/A"'+attrs+'>')+'</label>';
+  return '<label>'+tip(title)+(options?'<select'+attrs+'>'+options.map(([id,n])=>option(id,n,value)).join('')+'</select>':'<input type="number" min="'+(opts.min??0)+'" step="'+(opts.step??'any')+'" '+(opts.max!=null?'max="'+opts.max+'"':'')+' value="'+esc(value)+'" inputmode="'+(opts.step===1?'numeric':'decimal')+'"'+attrs+'>')+'</label>';
 }
 export const form=key=>state.forms[key]||{};
 export function textval(value, fallback){return value===undefined?fallback:value}
@@ -103,9 +93,9 @@ export function batchPrices(key,product,calculate){
 }
 export function table(key,columns,rows,{pageSize=40,initial=null,stack=false}={}){
   const sorted=[...rows], sort=view.sort[key]||initial;
-  if(sort){const [col,dir]=sort;sorted.sort((a,b)=>{const x=a[col].v,y=b[col].v;if(x==null)return y==null?0:1;if(y==null)return -1;return dir*(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'it',{numeric:true}))})}
+  if(sort&&columns[sort[0]]){const [col,dir]=sort;sorted.sort((a,b)=>{const x=a[col].v,y=b[col].v;if(x==null)return y==null?0:1;if(y==null)return -1;return dir*(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),locale,{numeric:true}))})}
   const pages=Math.max(1,Math.ceil(sorted.length/pageSize));const page=Math.min(view.page[key]||0,pages-1);
-  const pager=pages>1?'<div class="pager"><button data-page="'+key+'" data-to="'+(page-1)+'" '+(!page?'disabled':'')+'>←</button><small>Pagina '+(page+1)+' di '+pages+' · '+rows.length+' voci</small><button data-page="'+key+'" data-to="'+(page+1)+'" '+(page+1===pages?'disabled':'')+'>→</button></div>':'';
+  const pager=pages>1?'<div class="pager"><button aria-label="Pagina precedente" data-page="'+key+'" data-to="'+(page-1)+'" '+(!page?'disabled':'')+'>←</button><small>'+t('Pagina {page} di {pages}',{page:page+1,pages})+' · '+count(rows.length,'{n} voce','{n} voci','{n} elementi')+'</small><button aria-label="Pagina successiva" data-page="'+key+'" data-to="'+(page+1)+'" '+(page+1===pages?'disabled':'')+'>→</button></div>':'';
   const byLevel=columns.includes('Notoriety')||columns.some(c=>c.startsWith('Sell Price · '));
   return '<div class="tablebox'+(stack?' stack-rows':'')+'"'+(byLevel?' data-price-levels':'')+'><table><thead><tr>'+columns.map((c,i)=>'<th scope="col"'+(sort?.[0]===i?' aria-sort="'+(sort[1]>0?'ascending':'descending')+'"':'')+'><button data-sort="'+key+'" data-col="'+i+'">'+tip(c)+' '+(sort?.[0]===i?(sort[1]>0?'↑':'↓'):'↕')+'</button></th>').join('')+'</tr></thead><tbody>'+sorted.slice(page*pageSize,(page+1)*pageSize).map(row=>'<tr'+(row.active?' class="selected"':'')+'>'+row.map((c,i)=>'<td'+(stack?' data-column="'+esc(columns[i])+'"':'')+'>'+c.h+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(rows.length?'':'<p class="panel">Nessun risultato per questi filtri.</p>')+'</div>'+pager;
 }

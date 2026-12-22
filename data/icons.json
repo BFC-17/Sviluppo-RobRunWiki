@@ -1,4 +1,5 @@
 {
+  "electronic-fuse-exotic": "defense_module_4",
   "kl-545-mk1-uncommon": "kl545_m1",
   "kl-545-mk2-uncommon": "kl545_m2",
   "kl-545-mk3-uncommon": "kl545_m3",
@@ -382,5 +383,22 @@
   "vehicle-longhorn-van": "longhorn_van",
   "vehicle-royal-e": "royal_e",
   "vehicle-royal-j": "royal_j",
-  "vehicle-romanov-r8": "romanov_r8"
+  "vehicle-romanov-r8": "romanov_r8",
+  "small-gift": "gift_1",
+  "medium-gift": "gift_2",
+  "large-gift": "gift_3",
+  "u-pax-parcel": "package_2",
+  "jewelry-box": "trinketbox_1",
+  "sheriff-matryoshka": "doll_1",
+  "robber-matryoshka": "doll_2",
+  "crime-boss-matryoshka": "doll_3",
+  "skull-matryoshka": "doll_4",
+  "police-case": "police_case_1",
+  "poker-case": "poker_case_1",
+  "barbed-wire": "barbed_wire_1",
+  "electrified-barbed-wire": "barbed_wire_electric_1",
+  "cargo-newyear-1": "cargo_newyear_1",
+  "cargo-newyear-common-1": "cargo_newyear_common_1",
+  "cargo-newyear-common-2": "cargo_newyear_common_2",
+  "cargo-valuable-2": "valuable_cargo_2"
 }

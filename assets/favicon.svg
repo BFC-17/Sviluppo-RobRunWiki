@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 168">
+  <title>ROB RUN Wiki</title>
+  <defs>
+    <linearGradient id="ember" x2="0" y2="1">
+      <stop stop-color="#fff5a2"/>
+      <stop offset=".5" stop-color="#ffbf27"/>
+      <stop offset="1" stop-color="#ff550d"/>
+    </linearGradient>
+  </defs>
+  <rect width="168" height="168" rx="36" fill="#101721"/>
+  <path fill="#ed3b11" d="M17 141Q1 95 52 33L48 62Q78 38 84 8Q98 25 95 49L139 15L128 49L158 38L107 143Z"/>
+  <path fill="#ff9e14" d="M34 80L75 35L69 63L119 30L113 48L140 48L91 107Z"/>
+  <path transform="translate(20 55) rotate(-4)" d="M-9 0H30L26 48 52 6H78L79 48 104 0H139L124 12 82 92H51L49 54 24 92H-8L0 11Z" stroke="#39141a" stroke-linejoin="round" stroke-width="9" paint-order="stroke" fill="url(#ember)"/>
+</svg>

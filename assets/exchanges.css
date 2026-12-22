@@ -61,3 +61,8 @@
  .stack-rows .collection-preview .tile-row{gap:9px}
  .stack-rows .collection-preview .item-tile{--tile:clamp(44px,14vw,58px)}
 }
+
+.eviction-summary{margin:12px 0 20px;line-height:1.55;overflow-wrap:anywhere}
+.eviction-summary strong{color:var(--lime)}
+.eviction-values{max-width:100%;overflow:auto}
+.eviction-values th{white-space:normal}

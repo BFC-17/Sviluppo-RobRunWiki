@@ -1,0 +1,224 @@
+git status --short --branch --untracked-files=all
+## features/BFC...origin/features/BFC
+ M CHANGELOG.md
+ M CHRISTMAS-CHECKLIST.md
+ M ECONOMY.md
+ M IMAGE_COVERAGE.md
+ M MISSING_DATA.md
+ M PROGRESS.md
+ M README.md
+ M SOURCES.md
+ M TODO.md
+ M assets/exchanges.css
+ M assets/maps.css
+ M assets/studio.css
+ M assets/theme.css
+ M data/art.json
+ M data/barter.json
+ M data/cargo.json
+ M data/cartography.json
+ M data/descriptions.json
+ M data/icons.json
+ M data/image-sources.json
+ M data/items.json
+ M data/module-effects.json
+ M data/revision-sources.json
+ M data/settlements.json
+ M data/shipment-layout.json
+ M data/shipments.json
+ M data/vehicles.json
+ M data/workbench.json
+ M package.json
+ M qa-bfc/statistiche.csv
+ M scripts/atlas.mjs
+ M scripts/audit-stats.mjs
+ M scripts/check-images.mjs
+ M scripts/export-icons.mjs
+ M scripts/export-settlements.mjs
+ M scripts/image-coverage.mjs
+ M scripts/verify-client.mjs
+ M scripts/verify-descriptions.mjs
+ M scripts/verify-key-map.mjs
+ M scripts/verify-sprites.mjs
+ M scripts/verify-world.mjs
+ M src/activities.js
+ M src/app.js
+ M src/availability.js
+ M src/catalog.js
+ M src/exchanges.js
+ M src/locales/en.yaml
+ M src/locales/it.yaml
+ M src/locales/ru.yaml
+ M src/map-model.js
+ M src/maps.js
+ M src/module-effects.js
+ M src/records.js
+ M src/settlements.js
+ M src/shipments-model.js
+ M src/shipments.js
+ M src/storage.js
+ M src/timers.js
+ M src/visuals.js
+ M src/workbench-model.js
+ M src/workbench.js
+ M tests/audit.test.mjs
+ M tests/browser.mjs
+ M tests/cartography.test.mjs
+ M tests/content.test.mjs
+ M tests/economy.test.mjs
+ M tests/expansion.mjs
+ M tests/identity.mjs
+ M tests/integrations.mjs
+ M tests/progress.test.mjs
+ M tests/revision.mjs
+ M tests/shipments-reference.mjs
+ M tests/shipments.test.mjs
+ M tests/vehicles.test.mjs
+ M tests/workbench.test.mjs
+?? CHRISTMAS-REPORT.md
+?? assets/icons/cargo/cargo-newyear-1.png
+?? assets/icons/cargo/cargo-newyear-common-1.png
+?? assets/icons/cargo/cargo-newyear-common-2.png
+?? assets/icons/cargo/cargo-valuable-2.png
+?? assets/icons/holiday/bag-17-type-1-paint-1.png
+?? assets/icons/holiday/bag-17-type-1-paint-2.png
+?? assets/icons/holiday/bag-34-type-1-paint-1.png
+?? assets/icons/holiday/body-53-type-1-paint-1.png
+?? assets/icons/holiday/dp-9-s-14.png
+?? assets/icons/holiday/f-bag-17-type-1-paint-1.png
+?? assets/icons/holiday/f-bag-17-type-1-paint-2.png
+?? assets/icons/holiday/f-bag-34-type-1-paint-1.png
+?? assets/icons/holiday/f-body-53-type-1-paint-1.png
+?? assets/icons/holiday/f-mask-24-type-1-paint-1.png
+?? assets/icons/holiday/f-mask-24-type-1-paint-2.png
+?? assets/icons/holiday/f-mask-54-type-1-paint-1.png
+?? assets/icons/holiday/keychain-53-paint-1.png
+?? assets/icons/holiday/kl-545-s-16.png
+?? assets/icons/holiday/lbr-44-s-4.png
+?? assets/icons/holiday/mask-24-type-1-paint-1.png
+?? assets/icons/holiday/mask-24-type-1-paint-2.png
+?? assets/icons/holiday/mask-54-type-1-paint-1.png
+?? assets/icons/holiday/mc-10-s-12.png
+?? assets/icons/holiday/rc-556-s-9.png
+?? assets/icons/holiday/shoppack-christmas-big.webp
+?? assets/icons/holiday/shoppack-christmas-small.png
+?? assets/icons/holiday/shoppack-veteran-big.webp
+?? assets/icons/holiday/shoppack-veteran-small.png
+?? assets/icons/items/barbed-wire.png
+?? assets/icons/items/crime-boss-matryoshka.png
+?? assets/icons/items/electrified-barbed-wire.png
+?? assets/icons/items/jewelry-box.png
+?? assets/icons/items/large-gift.png
+?? assets/icons/items/medium-gift.png
+?? assets/icons/items/parcel-uncommon.png
+?? assets/icons/items/poker-case.png
+?? assets/icons/items/police-case.png
+?? assets/icons/items/robber-matryoshka.png
+?? assets/icons/items/sheriff-matryoshka.png
+?? assets/icons/items/skull-matryoshka.png
+?? assets/icons/items/small-gift.png
+?? assets/icons/items/u-pax-parcel.png
+?? assets/shipments/barbed_wire.png
+?? data/christmas.json
+?? qa-bfc/atlas-27506826.json
+?? qa-bfc/riscontri-27506826.json
+?? qa-bfc/steam-27322087.json
+?? qa-christmas/comparison.json
+?? qa-christmas/construction-plan.jpg
+?? qa-christmas/construction.jpg
+?? qa-christmas/en-1366-eviction-right-exotic.jpg
+?? qa-christmas/git-status.txt
+?? qa-christmas/it-1920-overview.jpg
+?? qa-christmas/it-360-cargo-newyear-1.jpg
+?? qa-christmas/it-360-decoder-epic.jpg
+?? qa-christmas/it-360-electrified-barbed-wire.jpg
+?? qa-christmas/it-360-eviction-right-exotic.jpg
+?? qa-christmas/it-360-small-gift.jpg
+?? qa-christmas/ru-820-decoder-epic.jpg
+?? qa-christmas/skin-packs-1600.jpg
+?? qa-christmas/skin-packs-360.jpg
+?? qa-christmas/skin-sources.json
+?? scripts/christmas-diff.mjs
+?? scripts/export-holiday.mjs
+?? scripts/texture.mjs
+?? src/christmas.js
+?? tests/christmas.mjs
+?? tests/realm.mjs
+
+git diff --stat
+ CHANGELOG.md                    |   26 +
+ CHRISTMAS-CHECKLIST.md          |  875 +++---
+ ECONOMY.md                      |    8 +
+ IMAGE_COVERAGE.md               |   24 +-
+ MISSING_DATA.md                 |   24 +-
+ PROGRESS.md                     |  185 +-
+ README.md                       |    6 +
+ SOURCES.md                      |   48 +
+ TODO.md                         |    4 +
+ assets/exchanges.css            |    5 +
+ assets/maps.css                 |    5 +
+ assets/studio.css               |   36 +
+ assets/theme.css                |    1 +
+ data/art.json                   |   22 +-
+ data/barter.json                |   20 +
+ data/cargo.json                 |    6 +-
+ data/cartography.json           |    3 +-
+ data/descriptions.json          |   92 +-
+ data/icons.json                 |   20 +-
+ data/image-sources.json         |  168 +-
+ data/items.json                 |   20 +-
+ data/module-effects.json        |    8 +-
+ data/revision-sources.json      |   10 +-
+ data/settlements.json           |   13 +-
+ data/shipment-layout.json       |   32 +-
+ data/shipments.json             |    4 +-
+ data/vehicles.json              |    2 +-
+ data/workbench.json             |    4 +
+ package.json                    |    3 +-
+ qa-bfc/statistiche.csv          | 6320 ++++++++++++++++++++++-----------------
+ scripts/atlas.mjs               |   19 +-
+ scripts/audit-stats.mjs         |   94 +-
+ scripts/check-images.mjs        |    6 +-
+ scripts/export-icons.mjs        |   42 +-
+ scripts/export-settlements.mjs  |   58 +-
+ scripts/image-coverage.mjs      |    1 +
+ scripts/verify-client.mjs       |   52 +-
+ scripts/verify-descriptions.mjs |   56 +-
+ scripts/verify-key-map.mjs      |   21 +-
+ scripts/verify-sprites.mjs      |    9 +-
+ scripts/verify-world.mjs        |   27 +-
+ src/activities.js               |    4 +-
+ src/app.js                      |   14 +-
+ src/availability.js             |    4 +
+ src/catalog.js                  |   17 +-
+ src/exchanges.js                |   30 +-
+ src/locales/en.yaml             |  103 +-
+ src/locales/it.yaml             |  103 +-
+ src/locales/ru.yaml             |  103 +-
+ src/map-model.js                |   18 +-
+ src/maps.js                     |   86 +-
+ src/module-effects.js           |    4 +
+ src/records.js                  |   18 +-
+ src/settlements.js              |    4 +-
+ src/shipments-model.js          |    8 +-
+ src/shipments.js                |    6 +-
+ src/storage.js                  |    1 +
+ src/timers.js                   |    6 +
+ src/visuals.js                  |    1 +
+ src/workbench-model.js          |    2 +-
+ src/workbench.js                |    2 +
+ tests/audit.test.mjs            |   13 +-
+ tests/browser.mjs               |    4 +-
+ tests/cartography.test.mjs      |   28 +
+ tests/content.test.mjs          |   38 +-
+ tests/economy.test.mjs          |   41 +-
+ tests/expansion.mjs             |   39 +-
+ tests/identity.mjs              |    2 +-
+ tests/integrations.mjs          |   10 +-
+ tests/progress.test.mjs         |   16 +-
+ tests/revision.mjs              |    8 +-
+ tests/shipments-reference.mjs   |   19 +-
+ tests/shipments.test.mjs        |   38 +-
+ tests/vehicles.test.mjs         |   11 +
+ tests/workbench.test.mjs        |   12 +-
+ 75 files changed, 5709 insertions(+), 3483 deletions(-)

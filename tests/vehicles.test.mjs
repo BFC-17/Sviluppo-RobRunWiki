@@ -7,7 +7,7 @@ const original=globalThis.fetch;
 globalThis.fetch=async path=>({ok:true,json:()=>get(path)});
 const db=await database();
 globalThis.fetch=original;
-import {vehicleEngine,combinedStat,vehicleSummary,families,difference,percentage,direction} from '../src/vehicle-model.js';
+import {vehicleEngine,stockChanges,combinedStat,steeringDifference,vehicleSummary,families,difference,percentage,direction} from '../src/vehicle-model.js';
 const m=vehicleEngine(db),id='vehicle-fukurou-tensa',guard='vehicle-longhorn-guard';
 const parts={Intercooler0:'intercooler-epic',Turbo0:'turbo-kit-epic',ECU0:'improved-ecu-epic'};
 const c={vehicle:id,slots:parts};
@@ -31,6 +31,40 @@ test('Fukurou Tensa Epic identica da tre schede, configuratore e link',()=>{
  assert.throws(()=>m.serialize([c,c,c,c,c]));
  assert.throws(()=>m.serialize([c,{vehicle:id,slots:{ECU0:parts.Turbo0}}]));
  assert.equal(m.plan(m.preset(guard,'max')).slots.length,0);
+});
+test('Velocità di serie e geometria dipendono dal profilo specifico della finitura',()=>{
+ const exact={
+   'vehicle-longhorn-guard':100.98,'vehicle-longhorn-wild-guard':115.2,
+   'vehicle-longhorn-outrider':102.6,'vehicle-fukurou-spark':75.6
+ };
+ for(const {car,profile:p} of m.models.values()){
+   if(!p)continue;
+   const stats=vehicleSummary(db,car);
+   assert.equal(Math.round(stats['Velocità (km/h)']),car.stats['Velocità (km/h)']);
+   assert.ok(p.track>0&&p.track<p.wheelbase);
+   assert.equal(stats['Carreggiata (m)'],p.track);
+   if(exact[car.id]){
+     assert.equal(stats['Velocità (km/h)'],exact[car.id]);
+     assert.equal(stats['Velocità potenziata (km/h)'],null);
+   }
+ }
+ const spark=m.plan(m.stock('vehicle-fukurou-spark'));
+ assert.equal(spark.profile.view,'fukurou_spark_6');
+ assert.equal(spark.profile.handlingKey,'fukurou_spark_1');
+ assert.equal(spark.profile.wheelsKey,'fukurou_spark_2');
+ assert.equal(spark.values['Passo (m)'],2.63639);
+ assert.equal(spark.values['Carreggiata (m)'],1.38106);
+});
+test('Romanov R8, il limite lineare resta distinto dalla velocità orizzontale',()=>{
+ const aircraft=m.plan(m.stock('vehicle-romanov-r8')),v=aircraft.values;
+ assert.equal(v['Velocità (km/h)'],null);
+ assert.equal(v['Limite di velocità lineare (m/s)'],35);
+ assert.equal(v['Inclinazione massima (°)'],50);
+ assert.equal(v['Avviamento (ms)'],7000);
+ assert.equal(v['Arresto motore (ms)'],7000);
+ assert.equal(v['Massa (kg)'],780);
+ assert.equal(aircraft.slots.length,0);
+ assert.equal(direction('Carreggiata (m)'),0);
 });
 test('12 profili, 17 componenti, tutti i livelli e vincoli per slot',()=>{
  assert.equal(m.models.size,12);assert.equal(m.parts.size,17);
@@ -111,7 +145,7 @@ test('11 modelli di serie, indici, trasmissione e dati delle 41 marce',()=>{
  }
  const v=m.plan(c).values;
  assert.equal(v['Massa (kg)'],1350);assert.equal(v['Cambio marcia (ms)'],100);
- assert.equal(v['Aderenza in curva · anteriore'],null);
+ assert.equal(v['Aderenza in curva · anteriore'],2.34);
  assert.equal(v['Maneggevolezza · indice'],30);
 });
 test('Un prezzo mancante lascia il subtotale verificabile',()=>{
@@ -177,6 +211,7 @@ test('Aderenza per asse, 63 combinazioni, nessuna somma fra coefficienti diversi
    if(!profile)continue;
    assert.equal(profile.blocked.length,2);
    assert.ok(profile.blocked.every(Number.isFinite));
+   assert.deepEqual(families.Sterzo.map(k=>m.plan(m.stock(car.id)).values[k]),profile.tires);
    if(!tuning)continue;
    const opts=family=>[null,...slots.find(s=>s.family===family).options];
    for(const rack of opts('Sterzo'))for(const rotor of opts('Freni')){
@@ -187,7 +222,8 @@ test('Aderenza per asse, 63 combinazioni, nessuna somma fra coefficienti diversi
        const gain=rotor?rotor.delta[i]:0;
        const total=(Math.round(1e5*profile.blocked[i])+Math.round(1e5*gain))/1e5;
        assert.equal(p.values[block],total);
-       assert.equal(p.values[lateral],null);
+       const grip=(Math.round(1e5*profile.tires[i])+Math.round(1e5*(rack?rack.delta[i]:0)))/1e5;
+       assert.equal(p.values[lateral],grip);
        assert.equal(p.gains[lateral],rack?.delta[i]);
        assert.equal(p.gains[block],rotor?.delta[i]);
      }
@@ -203,4 +239,83 @@ test('Aderenza per asse, 63 combinazioni, nessuna somma fra coefficienti diversi
  const van=m.plan(m.stock('vehicle-longhorn-van',{Freni0:'brake-rotor-uncommon',Sterzo0:'steering-rack-epic'}));
  assert.equal(van.values[families.Freni[1]],1.76125);
  assert.equal(van.gains[families.Sterzo[0]],.0525);
+});
+
+test('Aderenza laterale, differenze esatte tra i livelli su entrambi gli assi',()=>{
+ let comparisons=0;
+ for(const {car,tuning} of m.models.values()){
+   if(!tuning)continue;
+   const {runs}=m.levels(m.stock(car.id),'steering-rack-epic');
+   for(const a of runs)for(const b of runs)for(const k of families.Sterzo){
+     const x=a.picks.length?a.gains[k]:0,y=b.picks.length?b.gains[k]:0;
+     assert.equal(difference(a.values[k],b.values[k]),difference(x,y));
+     assert.equal(steeringDifference(a,b,k),difference(x,y));
+     comparisons++;
+   }
+ }
+ assert.equal(comparisons,126);
+ const [base,a,b]=m.levels(m.stock(id),'steering-rack-epic').runs;
+ const key=families.Sterzo[0];
+ assert.equal(steeringDifference(b,a,key),.0525);
+ assert.equal(steeringDifference(a,b,key),-.0525);
+ assert.equal(steeringDifference(a,m.plan(m.stock('vehicle-longhorn-van')),key),null);
+ assert.equal(steeringDifference(a,base,families.Freni[0]),null);
+ a.gains[key]=null;
+ assert.equal(steeringDifference(b,a,key),null);
+ a.gains[key]=.0525;
+ a.contributions[key][0].kind='percent';
+ assert.equal(steeringDifference(b,a,key),null);
+});
+test('Differenze Stock, unità distinte e sezioni di ciascun incremento',()=>{
+ const stock=m.plan(m.stock(id)),tensa=m.plan(c);
+ const rows=stockChanges([m.plan(m.stock(guard)),tensa]);
+ assert.equal(rows.length,2);
+ const speed=rows.find(r=>r.key==='Velocità (km/h)');
+ assert.equal(speed.cells[1].gain,6.12);
+ const drive=rows.find(r=>r.key==='Accelerazione (indice)');
+ assert.equal(drive.cells[0].gain,0);
+ assert.equal(drive.cells[1].gain,1);
+ assert.equal(drive.cells[1].percent,percentage(9.2,8.2));
+ assert.equal(drive.cells[1].combined,true);
+ assert.deepEqual(drive.cells[1].segments,[{part:parts.Intercooler0,amount:.5},{part:parts.Turbo0,amount:.5}]);
+ const rack=m.plan(m.stock(id,{Sterzo0:'steering-rack-epic'}));
+ const [front,rear]=stockChanges([stock,rack,m.plan(m.stock(guard))]);
+ assert.deepEqual(front.cells.map(c=>c.gain),[0,.0525,0]);
+ assert.deepEqual(rear.cells.map(c=>c.gain),[0,.15,0]);
+ assert.deepEqual([front.cells[1].bonusOnly,front.cells[1].percent],[false,percentage(2.3925,2.34)]);
+ assert.equal(rear.cells[1].percent,percentage(2.61,2.46));
+ assert.deepEqual(stockChanges([stock,m.plan(m.stock(id,{Radio0:'police-radio-legendary'}))]),[]);
+ const missing=vehicleEngine(db);
+ missing.models.get(id).slots.find(s=>s.family==='Intercooler').options[0].delta[0]=null;
+ const gap=stockChanges([stock,missing.plan(c)]).find(r=>r.key==='Accelerazione (indice)').cells[1];
+ assert.deepEqual([gap.gain,gap.percent,gap.combined,gap.segments],[null,null,false,[]]);
+});
+test('Una base laterale ignota resta distinta dalla base a ruote bloccate',()=>{
+ const conf=m.stock(id,{Sterzo0:'steering-rack-epic'});
+ const ref=structuredClone(db['vehicle-reference']),p=ref.driving[id];
+ const engine=vehicleEngine({...db,'vehicle-reference':ref});
+ const [front,rear]=families.Sterzo;
+ p.tires=[null,'2,46'];
+ let plan=engine.plan(conf);
+ assert.equal(plan.values[front],null);
+ assert.equal(plan.values[rear],2.61);
+ assert.equal(steeringDifference(plan,engine.plan(m.stock(id)),front),.0525);
+ assert.equal(plan.values[families.Freni[0]],2.34);
+ const gap=stockChanges([plan])[0].cells[0];
+ assert.deepEqual([gap.gain,gap.percent,gap.bonusOnly],[.0525,null,true]);
+ p.tireKey='profilo-non-censito';
+ plan=engine.plan(conf);
+ assert.equal(plan.values[rear],null);
+ assert.equal(plan.gains[rear],.15);
+});
+
+test('Christmas Update · posti della vettura standard e varianti di servizio',()=>{
+ const police=db.vehicles.filter(v=>v.type==='Police car');
+ assert.deepEqual(Object.fromEntries(police.map(v=>[v.id,v.stats.Posti])),{
+   'vehicle-longhorn-guard':2,'vehicle-longhorn-wild-guard':2,'vehicle-longhorn-outrider':4
+ });
+ for(const v of police){
+   assert.equal(v.capacity,0);
+   assert.equal(v.maxCapacity,0);
+ }
 });

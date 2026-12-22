@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-12",
+  "reviewed": "2026-12-20",
   "sources": {
     "manual": {
       "date": "2026-12-12",
@@ -110,7 +110,7 @@
     "lottery-ticket-uncommon": {"name":"Lottery Ticket","rarity":"Uncommon","type":"Consumable","key":"lottery_ticket_1","sprite":"lottery_ticket_1","path":"assets/icons/items/lottery-ticket-uncommon.webp","source":"steam-hd","before":"valid"},
     "lost-wallet-uncommon": {"name":"Lost Wallet","rarity":"Uncommon","type":"Consumable","key":"wallet_1","sprite":"wallet","path":"assets/icons/items/lost-wallet-uncommon.webp","source":"steam-hd","before":"valid","meta":[7,260]},
     "fragile-figurine-uncommon": {"name":"Fragile Figurine","rarity":"Uncommon","type":"Consumable","key":"figurine_1","sprite":"porcelain_figurine","path":"assets/icons/items/fragile-figurine-uncommon.png","source":"steam-4k","before":"absent","meta":[4,159]},
-    "parcel-uncommon": {"name":"Parcel","rarity":"Uncommon","type":"Consumable","key":"package_1","sprite":"package","path":"assets/icons/items/parcel-uncommon.webp","source":"steam-hd","before":"valid"},
+    "parcel-uncommon": {"name":"Parcel","rarity":"Uncommon","type":"Consumable","key":"package_1","sprite":"Package_1","path":"assets/icons/items/parcel-uncommon.png","source":"steam-4k","before":"valid","spriteId":"2369157138962060992","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."},"previousPath":"assets/icons/items/parcel-uncommon.webp"},
     "lockpick-uncommon": {"name":"Lockpick","rarity":"Uncommon","type":"Lockpick","key":"lockpick_1","sprite":"lockpick_1","path":"assets/icons/items/lockpick-uncommon.webp","source":"steam-hd","before":"valid","meta":[7,254]},
     "master-key-epic": {"name":"Master Key","rarity":"Epic","type":"Lockpick","key":"storage_lockpick_1","sprite":"storage_lockpick_1","path":"assets/icons/items/master-key-epic.webp","source":"steam-hd","before":"valid","meta":[7,268]},
     "bolt-cutter-uncommon": {"name":"Bolt Cutter","rarity":"Uncommon","type":"Bolt cutter","key":"bolt_cutter","sprite":"bolt_cutter_1","path":"assets/icons/items/bolt-cutter-uncommon.png","source":"steam-4k","before":"absent","meta":[2,45]},
@@ -257,7 +257,7 @@
     "crystalline-powder-uncommon": {"name":"Crystalline Powder","rarity":"Uncommon","type":"Loot to sell","key":"lab_crystal_1","sprite":"drugs_crystals_1","path":"assets/icons/items/crystalline-powder-uncommon.png","source":"steam-4k","before":"absent","meta":[3,108]},
     "harvest-bag-uncommon": {"name":"Harvest Bag","rarity":"Uncommon","type":"Loot to sell","key":"bush_drugs_1","sprite":"bush_drugs_1","path":"assets/icons/items/harvest-bag-uncommon.webp","source":"steam-hd","before":"valid","meta":[5,186]},
     "action-camera-uncommon": {"name":"Action Camera","rarity":"Uncommon","type":"Loot to sell","key":"action_camera_1_full","sprite":"action_camera_1_full","path":"assets/icons/items/action-camera-uncommon.webp","source":"steam-hd","before":"valid","meta":[1,3]},
-    "cargo-sheet-uncommon": {"name":"Cargo Sheet","rarity":"Uncommon","type":"Loot to sell","key":"cargo_manifest_1_full","sprite":"cargo_manifest_1_full","path":"assets/icons/cargo/cargo-sheet-uncommon.webp","source":"steam-hd","before":"valid","meta":[2,69]},
+    "cargo-sheet-uncommon": {"name":"Cargo Sheet","rarity":"Uncommon","type":"Loot to sell","key":"cargo_manifest_1_full","sprite":"cargo_manifest_1_full","path":"assets/icons/cargo/cargo-sheet-legendary.webp","source":"steam-hd","before":"valid","meta":[2,69]},
     "crystalline-powder-epic": {"name":"Crystalline Powder","rarity":"Epic","type":"Loot to sell","key":"lab_crystal_2","sprite":"drugs_crystals_2","path":"assets/icons/items/crystalline-powder-epic.png","source":"steam-4k","before":"absent","meta":[3,109]},
     "racer-keychain-epic": {"name":"Racer Keychain","rarity":"Epic","type":"Loot to sell","key":"car_trinket_4","sprite":"car_trinket_4","path":"assets/icons/items/racer-keychain-epic.webp","source":"steam-hd","before":"valid","meta":[9,343]},
     "infinity-perfume-epic": {"name":"INFINITY Perfume","rarity":"Epic","type":"Loot to sell","key":"perfume_1","sprite":"Perfume_1","path":"assets/icons/items/infinity-perfume-epic.webp","source":"steam-hd","before":"valid","meta":[6,208]},
@@ -408,7 +408,7 @@
     "big-egg-53-exotic": {"name":"BIG EGG #53","rarity":"Exotic","type":"Loot to sell","key":"egg_faberge_1","sprite":"Faberge","path":"assets/icons/items/big-egg-53-exotic.png","source":"steam-4k","before":"absent","meta":[2,41]},
     "yacht-key-exotic": {"name":"Yacht Key","rarity":"Exotic","type":"Loot to sell","key":"yacht_key_1","sprite":"yacht_key_1","path":"assets/icons/items/yacht-key-exotic.webp","source":"steam-hd","before":"valid","meta":[12,480]},
     "action-camera-uncommon-2": {"name":"Action Camera","rarity":"Uncommon","type":"Chargeable item","key":"action_camera_1_cumulative","sprite":"action_camera_1_cumulative","path":"assets/icons/items/action-camera-uncommon-2.webp","source":"steam-hd","before":"valid","meta":[1,2]},
-    "cargo-sheet-uncommon-2": {"name":"Cargo Sheet","rarity":"Uncommon","type":"Chargeable item","key":"cargo_manifest_1_cumulative","sprite":"cargo_manifest_1_cumulative","path":"assets/icons/cargo/cargo-sheet-uncommon-2.webp","source":"steam-hd","before":"valid","meta":[2,68]},
+    "cargo-sheet-uncommon-2": {"name":"Cargo Sheet","rarity":"Uncommon","type":"Chargeable item","key":"cargo_manifest_1_cumulative","sprite":"cargo_manifest_1_cumulative","path":"assets/icons/cargo/cargo-sheet-legendary-2.webp","source":"steam-hd","before":"valid","meta":[2,68]},
     "code-tablet-epic-2": {"name":"Code Tablet","rarity":"Epic","type":"Chargeable item","key":"tablet_1_cumulative","sprite":"tablet_1_cumulative","path":"assets/icons/items/code-tablet-epic-2.webp","source":"steam-hd","before":"valid","meta":[3,92]},
     "action-camera-epic-2": {"name":"Action Camera","rarity":"Epic","type":"Chargeable item","key":"action_camera_2_cumulative","sprite":"action_camera_2_cumulative","path":"assets/icons/items/action-camera-epic-2.webp","source":"steam-hd","before":"valid","meta":[1,4]},
     "cargo-sheet-epic-2": {"name":"Cargo Sheet","rarity":"Epic","type":"Chargeable item","key":"cargo_manifest_2_cumulative","sprite":"cargo_manifest_2_cumulative","path":"assets/icons/cargo/cargo-sheet-epic-2.webp","source":"steam-hd","before":"valid","meta":[2,70]},
@@ -443,7 +443,7 @@
     "high-performance-ecu-legendary": {"name":"High-performance ECU","rarity":"Legendary","type":"Car upgrade","key":"car_ecu_3","sprite":"car_ecu_1","path":"assets/icons/items/ecu-uncommon.webp","source":"steam-hd","before":"absent","meta":[5,193]},
     "reinforced-cargo-rack-legendary": {"name":"Reinforced Cargo Rack","rarity":"Legendary","type":"Car upgrade","key":"car_cargo_2","sprite":"car_cargo_1","path":"assets/icons/cargo/cargo-rack-epic.webp","source":"steam-hd","before":"absent","meta":[9,352]},
     "land-plot-title-uncommon": {"name":"Land Plot Title","rarity":"Uncommon","type":"Title deed","key":"plot_sale_1","sprite":"plot_sale_1","path":"assets/icons/items/land-plot-title-uncommon.webp","source":"steam-hd","before":"valid","meta":[6,238]},
-    "settlement-title-uncommon": {"name":"Settlement Title","rarity":"Uncommon","type":"Title deed","key":"settlement_sale_1","sprite":"settlement_sale_1","path":"assets/icons/items/settlement-title-uncommon.webp","source":"steam-hd","before":"valid","meta":[10,389]},
+    "settlement-title-uncommon": {"name":"Settlement Title","rarity":"Uncommon","type":"Title deed","key":"settlement_sale_1","sprite":"settlement_sale_1","spriteId":"5049513860864210185","path":"assets/icons/items/settlement-title-uncommon.png","source":"steam-4k","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27322087","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."},"before":"wrong","previous":"settlement_sale_1 (3106610376606777871, 36 × 39 px)","meta":[10,389]},
     "land-plot-title-epic": {"name":"Land Plot Title","rarity":"Epic","type":"Title deed","key":"plot_sale_2","sprite":"plot_sale_2","path":"assets/icons/items/land-plot-title-epic.webp","source":"steam-hd","before":"valid","meta":[6,239]},
     "settlement-title-epic": {"name":"Settlement Title","rarity":"Epic","type":"Title deed","key":"settlement_sale_2","sprite":"settlement_sale_2","path":"assets/icons/items/settlement-title-epic.png","source":"steam-4k","before":"absent","meta":[10,390]},
     "land-plot-title-legendary": {"name":"Land Plot Title","rarity":"Legendary","type":"Title deed","key":"plot_sale_3","sprite":"plot_sale_3","path":"assets/icons/items/land-plot-title-legendary.webp","source":"steam-hd","before":"valid","meta":[6,240]},
@@ -466,6 +466,7 @@
     "electronic-fuse-uncommon": {"name":"Electronic Fuse","rarity":"Uncommon","type":"Defense module","key":"defense_module_1","sprite":"defense_module_1","path":"assets/icons/items/electronic-fuse-uncommon.webp","source":"steam-hd","before":"valid","meta":[4,138]},
     "electronic-fuse-epic": {"name":"Electronic Fuse","rarity":"Epic","type":"Defense module","key":"defense_module_2","sprite":"defense_module_1","path":"assets/icons/items/electronic-fuse-uncommon.webp","source":"steam-hd","before":"wrong","previous":"defense_module_2","meta":[4,141]},
     "electronic-fuse-legendary": {"name":"Electronic Fuse","rarity":"Legendary","type":"Defense module","key":"defense_module_3","sprite":"defense_module_1","path":"assets/icons/items/electronic-fuse-uncommon.webp","source":"steam-hd","before":"wrong","previous":"defense_module_3","meta":[4,139]},
+    "electronic-fuse-exotic": {"name":"Electronic Fuse","rarity":"Exotic","type":"Defense module","key":"defense_module_4","sprite":"defense_module_1","spriteId":"3439534143544580201","path":"assets/icons/items/electronic-fuse-uncommon.webp","source":"steam-hd","before":"absent"},
     "alarm-system-uncommon": {"name":"Alarm System","rarity":"Uncommon","type":"Special module","key":"location_alarm_1","sprite":"location_alarm_1","path":"assets/icons/items/alarm-system-uncommon.webp","source":"steam-hd","before":"valid","meta":[1,15]},
     "alarm-system-epic": {"name":"Alarm System","rarity":"Epic","type":"Special module","key":"personal_alarm_1","sprite":"personal_alarm_1","path":"assets/icons/items/alarm-system-epic.webp","source":"steam-hd","before":"valid","meta":[1,16]},
     "alarm-system-legendary": {"name":"Alarm System","rarity":"Legendary","type":"Special module","key":"clan_alarm_1","sprite":"clan_alarm_1","path":"assets/icons/items/alarm-system-legendary.webp","source":"steam-hd","before":"valid","meta":[1,17]},
@@ -550,7 +551,7 @@
     "cargo-bank-money-bag-legendary": {"name":"Bank Money Bag","rarity":"Legendary","type":"Protected","key":"bank_cash_bag","sprite":"Cargo_CashBag_01","path":"assets/icons/cargo/cargo-bank-money-bag-legendary.png","source":"steam-4k","before":"absent"},
     "cargo-portable-safe-legendary": {"name":"Portable Safe","rarity":"Legendary","type":"Protected","key":"cargo_safe","sprite":"Cargo_Safe_01","path":"assets/icons/cargo/cargo-portable-safe-legendary.png","source":"steam-4k","before":"absent"},
     "cargo-expensive-safe-exotic": {"name":"Expensive Safe","rarity":"Exotic","type":"Protected","key":"cargo_safe_legendary","sprite":"Cargo_Safe_Legendary_01","path":"assets/icons/cargo/cargo-expensive-safe-exotic.png","source":"steam-4k","before":"absent"},
-    "cargo-golden-statue-legendary": {"name":"Golden Statue","rarity":"Legendary","type":"Value","key":"cargo_statue","sprite":"kangaroo","path":"assets/icons/cargo/gold-statue-kangaroo-legendary.jpg","source":"manual","before":"absent"},
+    "cargo-golden-statue-legendary": {"name":"Golden Statue","rarity":"Legendary","type":"Value","key":"cargo_statue_1","sprite":"Cargo_Statue_01","path":"assets/icons/cargo/golden-statue-legendary.png","source":"steam-4k","before":"absent","spriteId":"-7069116742664799876","acquisition":{"date":"2026-12-20","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
     "cargo-weapon-parts-box-uncommon": {"name":"Weapon Parts Box","rarity":"Uncommon","type":"Contraband","key":"cargo_ammo_common","sprite":"Gun_Box","path":"assets/icons/cargo/cargo-weapon-parts-box-uncommon.png","source":"steam-4k","before":"absent"},
     "cargo-weapon-parts-box-epic": {"name":"Weapon Parts Box","rarity":"Epic","type":"Contraband","key":"cargo_ammo","sprite":"Gun_Box","path":"assets/icons/cargo/cargo-weapon-parts-box-uncommon.png","source":"steam-4k","before":"absent"},
     "cargo-weapon-parts-box-legendary": {"name":"Weapon Parts Box","rarity":"Legendary","type":"Contraband","key":"weapon_box_1","sprite":"Gun_Box","path":"assets/icons/cargo/cargo-weapon-parts-box-uncommon.png","source":"steam-4k","before":"absent"},
@@ -586,6 +587,187 @@
     "vehicle-royal-e": {"name":"Royal E","rarity":null,"type":"Car","key":"royal_e","sprite":"royal_e","path":"assets/icons/vehicles/vehicle-royal-e.webp","source":"steam-hd","before":"valid"},
     "vehicle-royal-j": {"name":"Royal J","rarity":null,"type":"Car","key":"royal_j","sprite":"royal_j","path":"assets/icons/vehicles/vehicle-royal-j.webp","source":"steam-hd","before":"valid"},
     "vehicle-buletti-soltempra": {"name":"Buletti Soltempra","rarity":null,"type":"Car","key":"buletti_soltempra","sprite":"buletti_soltempra","path":"assets/icons/vehicles/vehicle-buletti-soltempra.webp","source":"manual","before":"absent"},
-    "vehicle-romanov-r8": {"name":"Romanov R8","rarity":null,"type":"Helicopter","key":"romanov_r8","sprite":"romanov_r8","path":"assets/icons/vehicles/vehicle-romanov-r8.webp","source":"steam-hd","before":"valid"}
+    "vehicle-romanov-r8": {"name":"Romanov R8","rarity":null,"type":"Helicopter","key":"romanov_r8","sprite":"romanov_r8","path":"assets/icons/vehicles/vehicle-romanov-r8.webp","source":"steam-hd","before":"valid"},
+    "small-gift": {"name":"Small Gift","rarity":"Uncommon","type":"Consumable","key":"gift_1","sprite":"Gift_NewYear_01","spriteId":"-4775213167550928002","path":"assets/icons/items/small-gift.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "medium-gift": {"name":"Medium Gift","rarity":"Epic","type":"Consumable","key":"gift_2","sprite":"Gift_NewYear_02","spriteId":"-3426309836714291980","path":"assets/icons/items/medium-gift.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "large-gift": {"name":"Large Gift","rarity":"Epic","type":"Consumable","key":"gift_3","sprite":"Gift_NewYear_03","spriteId":"1499453324059055886","path":"assets/icons/items/large-gift.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "u-pax-parcel": {"name":"U-Pax Parcel","rarity":"Uncommon","type":"Consumable","key":"package_2","sprite":"Package_2","spriteId":"3069112519990782515","path":"assets/icons/items/u-pax-parcel.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "jewelry-box": {"name":"Jewelry Box","rarity":"Epic","type":"Consumable","key":"trinketbox_1","sprite":"Jewellry_giftbox_01","spriteId":"4824929911656487199","path":"assets/icons/items/jewelry-box.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "sheriff-matryoshka": {"name":"Sheriff Matryoshka","rarity":"Common","type":"Consumable","key":"doll_1","sprite":"Matryoshka_04","spriteId":"3057485069363153954","path":"assets/icons/items/sheriff-matryoshka.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "robber-matryoshka": {"name":"Robber Matryoshka","rarity":"Uncommon","type":"Consumable","key":"doll_2","sprite":"Matryoshka_03","spriteId":"-7972859588396729493","path":"assets/icons/items/robber-matryoshka.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "crime-boss-matryoshka": {"name":"Crime Boss Matryoshka","rarity":"Epic","type":"Consumable","key":"doll_3","sprite":"Matryoshka_02","spriteId":"7370363721255983290","path":"assets/icons/items/crime-boss-matryoshka.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "skull-matryoshka": {"name":"Skull Matryoshka","rarity":"Legendary","type":"Consumable","key":"doll_4","sprite":"Matryoshka_01","spriteId":"-1018830154816661553","path":"assets/icons/items/skull-matryoshka.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "police-case": {"name":"Police Case","rarity":"Epic","type":"Consumable","key":"police_case_1","sprite":"PoliceBriefcase_01","spriteId":"6629279361858112876","path":"assets/icons/items/police-case.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "poker-case": {"name":"Poker Case","rarity":"Epic","type":"Consumable","key":"poker_case_1","sprite":"PockerCase_01","spriteId":"8056203680406969533","path":"assets/icons/items/poker-case.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "barbed-wire": {"name":"Barbed Wire","rarity":"Uncommon","type":"Defense module","key":"barbed_wire_1","sprite":"module_barbed_wire","spriteId":"3478078433713211682","path":"assets/icons/items/barbed-wire.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "electrified-barbed-wire": {"name":"Electrified Barbed Wire","rarity":"Epic","type":"Defense module","key":"barbed_wire_electric_1","sprite":"module_barbed_wire_electro","spriteId":"7863136478835568257","path":"assets/icons/items/electrified-barbed-wire.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "cargo-newyear-1": {"name":"New Year's Gift","rarity":"Epic","type":"Contraband","key":"cargo_newyear_1","sprite":"Cargo_NewYear_3","spriteId":"-1992697746005355189","path":"assets/icons/cargo/cargo-newyear-1.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "cargo-newyear-common-1": {"name":"New Year's Gift","rarity":"Uncommon","type":"Contraband","key":"cargo_newyear_common_1","sprite":"Cargo_NewYear_1","spriteId":"-3036853952965774342","path":"assets/icons/cargo/cargo-newyear-common-1.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "cargo-newyear-common-2": {"name":"New Year's Gift","rarity":"Uncommon","type":"Contraband","key":"cargo_newyear_common_2","sprite":"Cargo_NewYear_2","spriteId":"-1119522225188999847","path":"assets/icons/cargo/cargo-newyear-common-2.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}},
+    "cargo-valuable-2": {"name":"Valuable Cargo","rarity":"Exotic","type":"Contraband","key":"valuable_cargo_2","sprite":"CargoWeaponCase_01_Elite","spriteId":"6962379559799921802","path":"assets/icons/cargo/cargo-valuable-2.png","source":"steam-4k","before":"absent","acquisition":{"date":"2026-12-18","url":"https://store.steampowered.com/app/4262460/ROB_RUN/","build":"27506826","conditions":"Client del proprietario, uso locale. © Kefir. Pubblicazione da autorizzare."}}
+  },
+  "holiday": {
+    "ShopPack_Christmas_Big": {
+      "spriteId": "-8021679809683066615",
+      "file": "d8949b3d976e170ea7f80f6631404c07",
+      "build": "27506826",
+      "path": "assets/icons/holiday/shoppack-christmas-big.webp"
+    },
+    "ShopPack_Veteran_Big": {
+      "spriteId": "6138808509870166988",
+      "file": "d8949b3d976e170ea7f80f6631404c07",
+      "build": "27506826",
+      "path": "assets/icons/holiday/shoppack-veteran-big.webp"
+    },
+    "body_53_type_1_paint_1": {
+      "spriteId": "-3029634103979709249",
+      "file": "613ac5857efbc07f2e077820a606856a",
+      "build": "27506826",
+      "path": "assets/icons/holiday/body-53-type-1-paint-1.png"
+    },
+    "f_body_53_type_1_paint_1": {
+      "spriteId": "5382999815126915851",
+      "file": "9c9d74dd980f9eb40eab7690a29c0e65",
+      "build": "27506826",
+      "path": "assets/icons/holiday/f-body-53-type-1-paint-1.png"
+    },
+    "keychain_53_paint_1": {
+      "spriteId": "5439466246128587445",
+      "file": "252a7fe20121ab36484e81848f85be3f",
+      "build": "27506826",
+      "path": "assets/icons/holiday/keychain-53-paint-1.png"
+    },
+    "keychain_50_paint_1": {
+      "spriteId": "-7851290262204072283",
+      "file": "252a7fe20121ab36484e81848f85be3f",
+      "build": "27506826",
+      "path": "assets/icons/holiday/keychain-50-paint-1.png"
+    },
+    "kl_545_s_16": {
+      "spriteId": "6471699202819966662",
+      "file": "021b82117d38a747114f7a8c54fcdd0b",
+      "build": "27506826",
+      "path": "assets/icons/holiday/kl-545-s-16.png"
+    },
+    "mc_10_s_12": {
+      "spriteId": "-8375949803761028846",
+      "file": "021b82117d38a747114f7a8c54fcdd0b",
+      "build": "27506826",
+      "path": "assets/icons/holiday/mc-10-s-12.png"
+    },
+    "dp_9_s_14": {
+      "spriteId": "-7356318612799424928",
+      "file": "021b82117d38a747114f7a8c54fcdd0b",
+      "build": "27506826",
+      "path": "assets/icons/holiday/dp-9-s-14.png"
+    },
+    "rc_556_s_9": {
+      "spriteId": "5138614504767603078",
+      "file": "021b82117d38a747114f7a8c54fcdd0b",
+      "build": "27506826",
+      "path": "assets/icons/holiday/rc-556-s-9.png"
+    },
+    "lbr_44_s_4": {
+      "spriteId": "-1168465251844599351",
+      "file": "021b82117d38a747114f7a8c54fcdd0b",
+      "build": "27506826",
+      "path": "assets/icons/holiday/lbr-44-s-4.png"
+    },
+    "dp_9_s_11": {
+      "spriteId": "-6038229189050386118",
+      "file": "021b82117d38a747114f7a8c54fcdd0b",
+      "build": "27506826",
+      "path": "assets/icons/holiday/dp-9-s-11.png"
+    },
+    "vulture_50_s_3": {
+      "spriteId": "5452752944851861879",
+      "file": "021b82117d38a747114f7a8c54fcdd0b",
+      "build": "27506826",
+      "path": "assets/icons/holiday/vulture-50-s-3.png"
+    },
+    "mask_54_type_1_paint_1": {
+      "spriteId": "-7455537790583994797",
+      "file": "c5dba4e4ec752c37e06702e77eb12cd3",
+      "build": "27506826",
+      "path": "assets/icons/holiday/mask-54-type-1-paint-1.png"
+    },
+    "mask_24_type_1_paint_1": {
+      "spriteId": "-7530317659901273972",
+      "file": "c5dba4e4ec752c37e06702e77eb12cd3",
+      "build": "27506826",
+      "path": "assets/icons/holiday/mask-24-type-1-paint-1.png"
+    },
+    "mask_24_type_1_paint_2": {
+      "spriteId": "-350359463266956980",
+      "file": "c5dba4e4ec752c37e06702e77eb12cd3",
+      "build": "27506826",
+      "path": "assets/icons/holiday/mask-24-type-1-paint-2.png"
+    },
+    "f_mask_54_type_1_paint_1": {
+      "spriteId": "-3691777941939868883",
+      "file": "e58f958e49f57f1a16acde6068fc80a6",
+      "build": "27506826",
+      "path": "assets/icons/holiday/f-mask-54-type-1-paint-1.png"
+    },
+    "f_mask_24_type_1_paint_1": {
+      "spriteId": "-5394812534386395142",
+      "file": "e58f958e49f57f1a16acde6068fc80a6",
+      "build": "27506826",
+      "path": "assets/icons/holiday/f-mask-24-type-1-paint-1.png"
+    },
+    "f_mask_24_type_1_paint_2": {
+      "spriteId": "-5955885531247058961",
+      "file": "e58f958e49f57f1a16acde6068fc80a6",
+      "build": "27506826",
+      "path": "assets/icons/holiday/f-mask-24-type-1-paint-2.png"
+    },
+    "bag_34_type_1_paint_1": {
+      "spriteId": "8184660260506848771",
+      "file": "14f9bc3f3a18d232232854304387fd99",
+      "build": "27506826",
+      "path": "assets/icons/holiday/bag-34-type-1-paint-1.png"
+    },
+    "bag_17_type_1_paint_1": {
+      "spriteId": "-2358754748863312071",
+      "file": "14f9bc3f3a18d232232854304387fd99",
+      "build": "27506826",
+      "path": "assets/icons/holiday/bag-17-type-1-paint-1.png"
+    },
+    "bag_17_type_1_paint_2": {
+      "spriteId": "-3397842861151077312",
+      "file": "14f9bc3f3a18d232232854304387fd99",
+      "build": "27506826",
+      "path": "assets/icons/holiday/bag-17-type-1-paint-2.png"
+    },
+    "f_bag_34_type_1_paint_1": {
+      "spriteId": "1009645259754016783",
+      "file": "1d251c74e00f055b6affef692a7eb20f",
+      "build": "27506826",
+      "path": "assets/icons/holiday/f-bag-34-type-1-paint-1.png"
+    },
+    "f_bag_17_type_1_paint_1": {
+      "spriteId": "-2406740242671212992",
+      "file": "1d251c74e00f055b6affef692a7eb20f",
+      "build": "27506826",
+      "path": "assets/icons/holiday/f-bag-17-type-1-paint-1.png"
+    },
+    "f_bag_17_type_1_paint_2": {
+      "spriteId": "4323645226076532054",
+      "file": "1d251c74e00f055b6affef692a7eb20f",
+      "build": "27506826",
+      "path": "assets/icons/holiday/f-bag-17-type-1-paint-2.png"
+    },
+    "ShopPack_Christmas_Small": {
+      "spriteId": "1022918244888348228",
+      "file": "97e36dca12071f199e4e20e77dd02689",
+      "build": "27506826",
+      "path": "assets/icons/holiday/shoppack-christmas-small.png"
+    },
+    "ShopPack_Veteran_Small": {
+      "spriteId": "-5096341136975202513",
+      "file": "97e36dca12071f199e4e20e77dd02689",
+      "build": "27506826",
+      "path": "assets/icons/holiday/shoppack-veteran-small.png"
+    }
   }
 }

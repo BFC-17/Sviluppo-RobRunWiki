@@ -1,3 +1,5 @@
+import {cameraMotion,interpolateCamera,scrollBehavior} from './motion.js';
+import {t} from './i18n.js';
 import {db,byId,state,save,esc,fmt,money,pct,option,link,heading,source,notify} from './ui.js';
 import {icon,rarities} from './visuals.js';
 import {shipmentGraph,layout,computePlan,importPlan,exportPlan,togglePlan,availability,categories} from './shipments-model.js';
@@ -14,18 +16,40 @@ const profiles=Object.entries(categories).map(([name,symbol])=>{
 const offered=all.filter(n=>n.enabled);
 const initial=()=>({q:'',rarity:'',max:'',min:'',status:'',requirement:'',plan:''});
 const view={category:'All Shipments',list:false,zoom:1,focus:null,...initial()};
-let currentRoute;
+let currentRoute,revision=0;
+export function resetShipmentPlan(keepProfile=false){
+ revision++;
+ const {tier,jail}=plan().state;
+ delete state.shipmentPlan;
+ delete state.shipmentView;
+ delete state.shipmentProfile;
+ if(keepProfile&&(tier||jail))state.shipmentProfile={tier,jail};
+ currentRoute='root';
+ Object.assign(view,initial(),{category:'All Shipments',list:false,focus:null,zoom:1});
+ if(location.hash.startsWith('#/shipments/'))history.replaceState(null,'','#/shipments');
+}
 function plan(){
- try{return computePlan(graph,state.shipmentPlan)}
+ try{return computePlan(graph,state.shipmentPlan??state.shipmentProfile)}
  catch{return computePlan(graph,{})}
 }
-const prefs=()=>{state.shipmentView={category:view.category,zoom:view.zoom,list:view.list};save()};
+function prefs(){
+ state.shipmentView={category:view.category,zoom:view.zoom,list:view.list};
+ for(const k of Object.keys(initial()))state.shipmentView[k]=view[k];
+ save();
+}
+function restoreView(){
+ const stored=state.shipmentView||{};
+ Object.assign(view,initial(),{category:'All Shipments',list:stored.list===true,focus:null,zoom:1});
+ if(Object.hasOwn(categories,stored.category))view.category=stored.category;
+ if(Number.isFinite(stored.zoom)&&stored.zoom>=.016&&stored.zoom<=1.6)view.zoom=stored.zoom;
+ for(const k of Object.keys(initial()))if(typeof stored[k]==='string')view[k]=stored[k];
+}
 const action=(key,title,text,extra='')=>'<button type="button" data-ship="'+key+'" title="'+esc(title)+'" aria-label="'+esc(title)+'" '+extra+'>'+text+'</button>';
 function nodeCard(n,p,path,matched){
  const r=byId.get(n.id),status=availability(n,p),selected=p.goals.has(n.id),done=p.owned.has(n.id);
  const parent=n.parent?byId.get(n.parent):null;
  const notes=[!n.enabled?'Sospeso nella versione di riferimento':'Ricerca cumulativa '+money(n.total),parent?'Richiede '+parent.name+' · '+parent.rarity:n.enabled?'Nodo iniziale':'Fuori dal piano',
-   'Settlement '+tier(n.tier),'Jail Time '+fmt(n.jail)].join(' · ');
+   'Settlement '+tier(n.tier),'Jail Time '+(n.jail===null?'—':fmt(n.jail))].join(' · ');
  return '<article data-node="'+n.id+'" class="ship-node '+status+(selected?' goal':p.ids.has(n.id)?' prerequisite':'')+(path.has(n.id)?' path':'')+(matched?'':' context')+'" title="'+esc(notes)+'">'+
    '<div class="node-id">'+link(r)+'<button class="path-button" data-ship="path" aria-label="Mostra percorso di '+esc(r.name)+'" title="Evidenzia i prerequisiti">↖</button></div>'+
    '<div class="node-price"><b>'+money(n.cost)+'</b><span>'+statusNames[status]+'</span></div>'+
@@ -89,6 +113,8 @@ function board(p){
  return header+route+result;
 }
 function planner(p){
+ const unknownJail=p.order.some(id=>graph.get(id).jail===null);
+ const jailLabel=unknownJail?(p.jail?'≥ '+fmt(p.jail):'—'):fmt(p.jail);
  const lines=p.order.map(id=>{
    const n=graph.get(id),goal=p.goals.has(id),done=p.owned.has(id);
    return '<li data-node="'+id+'" class="'+(done?'complete':'')+'">'+link(byId.get(id))+
@@ -102,7 +128,7 @@ function planner(p){
    '<div class="plan-total"><small>Costo residuo</small><strong data-left="'+p.left+'">'+money(p.left)+'</strong></div>'+
    '<div class="plan-row">Costo ricerche <b>'+money(p.cost)+'</b></div>'+
    '<div class="plan-row">Sblocchi <b>'+p.done+' / '+p.ids.size+'</b></div><div class="plan-row">Obiettivi <b>'+p.goals.size+'</b></div>'+
-   '<div class="plan-row">Settlement <b>'+tier(p.tier)+'</b></div><div class="plan-row">Jail Time <b>'+fmt(p.jail)+'</b></div>'+
+   '<div class="plan-row">Settlement <b>'+tier(p.tier)+'</b></div><div class="plan-row">Jail Time <b>'+jailLabel+'</b></div>'+
    (rows?'<h3>Residuo / totale</h3>'+rows:'<p class="muted">Seleziona + Piano su un nodo per includere tutta la catena. I requisiti condivisi contano una volta.</p>')+
    (db['shipment-layout'].isBlockedUnderRaid?'<p class="source" data-raid-limit>Durante un raid alla base l’albero di ricerca è bloccato in gioco. Puoi continuare a modificare il piano qui.</p>':'')+
    '<h3>Il mio profilo</h3><div class="profile-fields"><label>Settlement<select data-profile="tier">'+[0,1,2,3].map(n=>option(n,tier(n),p.state.tier)).join('')+'</select></label>'+
@@ -113,7 +139,7 @@ function planner(p){
    (lines?'<h3>Ordine di ricerca</h3><ol class="plan-order">'+lines+'</ol>':'');
 }
 export function shipments(id){
- if(!id&&(!currentRoute||currentRoute!=='root'||!document.querySelector('#shipments')))Object.assign(view,initial(),{category:'All Shipments',list:false,focus:null,zoom:1});
+ if(!id&&(currentRoute!=='root'||!document.querySelector('#shipments')))restoreView();
  if(graph.has(id)&&(currentRoute!==id||!document.querySelector('#shipments')))Object.assign(view,initial(),{category:graph.get(id).category,focus:id,zoom:1});
  currentRoute=id||'root';
  return heading('Shipments','Pianifica le ricerche della base. Confronta i costi e segui i rami di sblocco di Larry.')+
@@ -126,13 +152,36 @@ export function shipments(id){
 export function mountShipments(){
  const el=document.querySelector('#shipments'),find=q=>el.querySelector(q);
  const viewport=()=>find('.tree-viewport');
- function center(){
+ const motion=cameraMotion();
+ function camera(){
+   const box=viewport(),stage=find('.tree-stage');
+   if(!box||!stage)return null;
+   const bounds=box.getBoundingClientRect(),rect=stage.getBoundingClientRect();
+   const scale=rect.width/stage.offsetWidth;
+   return [(bounds.left+bounds.width/2-rect.left)/scale,
+     (bounds.top+bounds.height/2-rect.top)/scale,scale];
+ }
+ function center(from=null){
    const target=graph.has(view.focus)?find('.board [data-node="'+view.focus+'"]'):null;
    const box=viewport();
-   if(!box){if(target)target.scrollIntoView({block:'nearest'});return}
-   const node=target?.parentElement;
-   box.scrollLeft=((node?node.offsetLeft+122:find('.tree-stage').offsetWidth/2)*view.zoom-box.clientWidth/2);
-   box.scrollTop=((node?node.offsetTop+94:find('.tree-stage').offsetHeight/2)*view.zoom-box.clientHeight/2);
+   if(!box){if(target)target.scrollIntoView({block:'nearest',behavior:scrollBehavior()});return}
+   const node=target?.parentElement,stage=find('.tree-stage'),space=find('.tree-space');
+   const width=stage.offsetWidth,height=stage.offsetHeight;
+   const x=node?node.offsetLeft+122:width/2,y=node?node.offsetTop+94:height/2;
+   const endZoom=view.zoom;
+   function place(cx,cy,scale){
+     view.zoom=scale;
+     stage.style.transform='scale('+scale+')';
+     space.style.width=width*scale+'px';
+     space.style.height=height*scale+'px';
+     styleZoom();
+     box.scrollLeft=cx*scale-box.clientWidth/2;
+     box.scrollTop=cy*scale-box.clientHeight/2;
+     find('[data-zoom]').textContent=Math.round(100*scale)+'%';
+   }
+   if(!from){place(x,y,endZoom);return}
+   const destination=[x,y,endZoom];
+   motion.start(progress=>place(...interpolateCamera(from,destination,progress)));
  }
  function styleZoom(){
    const stage=find('.tree-stage');if(!stage)return;
@@ -144,9 +193,10 @@ export function mountShipments(){
  // della finestra. Per lo zoom conta la posizione effettiva del piano.
  let fitEnabled=false,gesture,wheelOrigin;
  const resize=new ResizeObserver(([entry])=>{
-   if(fitEnabled&&entry.target===viewport()&&el.isConnected)zoom(0);
+   if(fitEnabled&&!motion.active&&entry.target===viewport()&&el.isConnected)zoom(0);
  });
  function zoom(multiplier,anchor,target=anchor){
+   motion.cancel();
    const box=viewport(),stage=find('.tree-stage'),space=find('.tree-space');
    if(!box||!box.clientWidth||!box.clientHeight)return;
    fitEnabled=multiplier===0;
@@ -172,7 +222,9 @@ export function mountShipments(){
    wheelOrigin=anchor?.wheel?{x,y,screenX:point.x,screenY:point.y,left:box.scrollLeft,top:box.scrollTop}:null;
    find('[data-zoom]').textContent=Math.round(100*view.zoom)+'%';
  }
- function draw(reset=false,focus=false){
+ function draw(reset=false,focus=false,anchor=null){
+   motion.cancel();
+   const from=(focus&&!reset)||anchor?camera():null;
    const p=plan(),x=viewport()?.scrollLeft||0,y=viewport()?.scrollTop||0;
    find('.branches').innerHTML='<button data-all-ships aria-pressed="'+(view.category==='All Shipments'&&!view.q)+'">'+icon('shipments')+'<span>All Shipments<small>'+all.length+' · '+money(total(all))+'</small></span></button>'+profiles.map(b=>'<button data-branch="'+b.name+'" aria-pressed="'+(view.category===b.name&&!view.q)+'">'+icon(b.symbol)+'<span>'+b.name+'<small>'+b.count+' · '+money(b.cost)+'</small>'+(b.active<b.count?'<small>'+b.active+' attivi · '+money(b.availableCost)+'</small>':'')+'</span></button>').join('');
    resize.disconnect();gesture=null;wheelOrigin=null;
@@ -185,22 +237,32 @@ export function mountShipments(){
    syncFullscreen();
    if(focus)fitEnabled=false;
    if(reset&&viewport()&&!focus)zoom(0);
-   if(focus||reset)center();
+   if(anchor&&from){
+     const next=find(anchor.selector);
+     if(next){
+       from[0]+=next.offsetLeft-anchor.x;
+       from[1]+=next.offsetTop-anchor.y;
+     }
+   }
+   if(focus||reset)center(from);
  }
  function branch(name,id=null){
+   const selector='[data-hub="'+CSS.escape(name)+'"]';
+   const hub=find(selector);
+   const anchor=hub?{selector,x:hub.offsetLeft,y:hub.offsetTop}:null;
    Object.assign(view,initial(),{category:name,focus:id,zoom:1});
    for(const input of el.querySelectorAll('[data-sf]'))input.value='';
-   prefs();draw(true,!!id);
+   prefs();draw(true,!!id,anchor);
  }
  function update(data){
-   state.shipmentPlan=data;save();draw();
+   revision++;delete state.shipmentProfile;state.shipmentPlan=data;save();draw();
  }
  const boardEl=find('.board');
  function syncFullscreen(){
    if(!viewport())return;
    const expanded=document.fullscreenElement===boardEl||boardEl.classList.contains('expanded-tree');
    const control=find('[data-ship=fullscreen]');
-   control.title=expanded?'Esci da schermo intero':'Schermo intero';
+   control.title=t(expanded?'Esci da schermo intero':'Schermo intero');
    control.setAttribute('aria-label',control.title);
    control.setAttribute('aria-pressed',String(expanded));
  }
@@ -223,7 +285,7 @@ export function mountShipments(){
    if(card&&view.zoom<.52&&!e.target.closest('button')){
      e.preventDefault();e.stopPropagation();view.focus=card.dataset.node;view.zoom=1;draw(false,true);return;
    }
-   if(card&&!e.target.closest('button,a')){view.focus=card.dataset.node;draw();return}
+   if(card&&!e.target.closest('button,a')){view.focus=card.dataset.node;draw(false,true);return}
    const btn=e.target.closest('button');
    if(!btn)return;
    e.stopPropagation();
@@ -236,15 +298,23 @@ export function mountShipments(){
    if(key==='list')boardEl.classList.remove('expanded-tree');
    if(key==='tree'||key==='list'){view.list=key==='list';prefs();draw(true,!!view.focus)}
    if(key==='plus'||key==='minus'||key==='fit'){zoom(({plus:1.2,minus:1/1.2,fit:0})[key]);prefs()}
-   if(key==='center')center();
+   if(key==='center')center(camera());
    if(key==='fullscreen')fullscreen();
    if(key==='path'||key==='jump'){
-     if(key==='path'&&!view.q){view.focus=id;draw(false,true)}else branch(graph.get(id).category,id);
-     if(key==='jump')find('.board').scrollIntoView({block:'nearest'});
+     if(!view.q&&find('.board [data-node="'+id+'"]')){
+       view.focus=id;
+       if(key==='jump')view.zoom=1;
+       draw(false,true);
+     }else branch(graph.get(id).category,id);
+     if(key==='jump')find('.board').scrollIntoView({block:'nearest',behavior:scrollBehavior()});
    }
    if(key==='clearPath'){view.focus=null;draw()}
    if(key==='goal'||key==='owned'){view.focus=id;update(togglePlan(graph,plan().state,key==='goal'?'goals':'owned',id))}
-   if(key==='reset'&&confirm('Azzerare gli obiettivi e gli sblocchi del piano?'))update({...plan().state,goals:[],owned:[]});
+   if(key==='reset'&&confirm(t('Azzerare obiettivi, sblocchi e percorso? Il profilo resta salvato.'))){
+     resetShipmentPlan(true);
+     for(const input of el.querySelectorAll('[data-sf]'))input.value='';
+     save();draw(true);find('[data-ship=reset]').focus({preventScroll:true});
+   }
    if(key==='import')find('[data-plan-file]').click();
    if(key==='export'){
      const a=document.createElement('a');
@@ -258,7 +328,7 @@ export function mountShipments(){
      view[key]=e.target.value;view.focus=null;
      const p=plan(),found=view.q?all.filter(n=>matches(n,p)):[];
      if(found.length===1){view.focus=found[0].id;view.zoom=1}
-     draw(true,!!view.focus);
+     prefs();draw(true,!!view.focus);
    }
  });
  el.addEventListener('change',async e=>{
@@ -273,11 +343,14 @@ export function mountShipments(){
      update({...plan().state,[target.dataset.profile]:n});
    }
    if(target.hasAttribute('data-plan-file')&&target.files?.[0]){
+     const token=++revision;
      try{
        const file=target.files[0];if(file.size>100000)throw Error('File troppo grande');
-       const data=importPlan(graph,await file.text());
+       const contents=await file.text();
+       if(token!==revision||!el.isConnected)return;
+       const data=importPlan(graph,contents);
        update(data);notify('Piano importato.');
-     }catch{notify('Piano non valido. I dati precedenti sono rimasti intatti.')}
+     }catch{if(token===revision)notify('Piano non valido. I dati precedenti sono rimasti intatti.')}
      target.value='';
    }
  });
@@ -318,6 +391,7 @@ export function mountShipments(){
  });
  el.addEventListener('pointerdown',e=>{
    const box=e.target.closest('.tree-viewport');
+   if(box)motion.cancel();
    if(!box||e.target.closest('a,button,.node-cell')||e.button!==0||e.pointerType==='touch')return;
    box.setPointerCapture(e.pointerId);box.classList.add('dragging');
    drag={box,x:e.clientX+box.scrollLeft,y:e.clientY+box.scrollTop};
@@ -326,6 +400,6 @@ export function mountShipments(){
    if(drag){drag.box.scrollLeft=drag.x-e.clientX;drag.box.scrollTop=drag.y-e.clientY}
  });
  el.addEventListener('lostpointercapture',()=>{drag?.box.classList.remove('dragging');drag=null});
- draw(true,!!view.focus);
- return ()=>resize.disconnect();
+ draw(true,!!view.focus||!!state.shipmentView?.zoom);
+ return ()=>{motion.cancel();revision++;resize.disconnect()};
 }

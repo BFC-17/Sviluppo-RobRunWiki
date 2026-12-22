@@ -45,5 +45,9 @@
 {"id":"cargo-hard-crystals-legendary","name":"Hard Crystals","type":"Reagents","rarity":"Legendary","base":75000,"seizure":18750,"openTime":"10s"},
 {"id":"cargo-collection-crate-uncommon","name":"Collection Crate","type":"Collection","rarity":"Uncommon","base":50000,"seizure":12500,"openTime":"15 min"},
 {"id":"cargo-rare-collection-crate-epic","name":"Rare Collection Crate","type":"Collection","rarity":"Epic","base":150000,"seizure":60000,"openTime":"15 min"},
-{"id":"cargo-unique-collection-crate-legendary","name":"Unique Collection Crate","type":"Collection","rarity":"Legendary","base":500000,"seizure":125000,"openTime":"15 min"}
+{"id":"cargo-unique-collection-crate-legendary","name":"Unique Collection Crate","type":"Collection","rarity":"Legendary","base":500000,"seizure":125000,"openTime":"15 min"},
+{"id":"cargo-newyear-1","name":"New Year's Gift","type":"Contraband","rarity":"Epic","base":40000,"seizure":10000,"openTime":"30 min","gameKey":"cargo_newyear_1","steamBuild":"27506826","reviewed":"2026-12-18","openAt":"cargo-workbench-uncommon"},
+{"id":"cargo-newyear-common-1","name":"New Year's Gift","type":"Contraband","rarity":"Uncommon","base":25000,"seizure":6250,"openTime":"30 min","gameKey":"cargo_newyear_common_1","steamBuild":"27506826","reviewed":"2026-12-18","openAt":"cargo-workbench-uncommon"},
+{"id":"cargo-newyear-common-2","name":"New Year's Gift","type":"Contraband","rarity":"Uncommon","base":25000,"seizure":6250,"openTime":"30 min","gameKey":"cargo_newyear_common_2","steamBuild":"27506826","reviewed":"2026-12-18","openAt":"cargo-workbench-uncommon"},
+{"id":"cargo-valuable-2","name":"Valuable Cargo","type":"Contraband","rarity":"Exotic","base":400000,"seizure":100000,"openTime":"30 min","gameKey":"valuable_cargo_2","steamBuild":"27506826","reviewed":"2026-12-18","openAt":"cargo-workbench-uncommon"}
 ]

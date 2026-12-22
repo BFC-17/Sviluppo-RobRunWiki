@@ -36,7 +36,7 @@ try{
    const exchange=db.items.filter(i=>db.barter.some(t=>t.receive.item===i.id||t.give.some(g=>g.item===i.id)));
    return {modules:modules.map(i=>i.id),barter:exchange.map(i=>i.id),prices:db.all.filter(engine.variesByLevel).length}
  })()`);
- assert.equal(snapshot.modules.length,50);assert.equal(snapshot.barter.length,16);assert.equal(snapshot.prices,542);
+ assert.equal(snapshot.modules.length,53);assert.equal(snapshot.barter.length,18);assert.equal(snapshot.prices,560);
  const open=async key=>{
    await evaluate('location.hash='+JSON.stringify('/'+key));
    await waitFor('location.hash==='+JSON.stringify('#/'+key)+' && document.querySelector("main h1")');
@@ -85,7 +85,7 @@ try{
    await waitFor('document.querySelector("[data-sort=set-1-stock]")');
    await check('!document.querySelector("[data-prices]")');
    const related=await evaluate(`(async()=>{
-    const check=${tileAudit}, {money}=await import('./src/ui.js'),{analyze}=await import('./src/collections.js');
+    const check=${tileAudit}, {t}=await import('./src/i18n.js'), {money}=await import('./src/ui.js'),{analyze}=await import('./src/collections.js');
     const ids=new Set(catalog.collections.flatMap(s=>[s.crate,...s.requirements.map(q=>q.item)]));
     let rows=0,tiles=0;
     for(const id of ids){
@@ -102,7 +102,7 @@ try{
         const name=row.querySelector('.collection-preview .object-link'),s=sets.find(x=>x.id===name.dataset.item);
         if(!s||name.hash!=='#/scheda/'+s.id||name.textContent!==s.name)throw Error('Set '+id);
         const req=s.requirements.find(q=>q.item===id),a=analyze(s);
-        if(row.cells[1].textContent!==String(req?.quantity??1)||row.cells[2].textContent!==money(a.profit)||row.cells[3].textContent!==a.action)throw Error('Valori '+id);
+        if(row.cells[1].textContent!==String(req?.quantity??1)||row.cells[2].textContent!==money(a.profit)||row.cells[3].textContent!==t(a.action))throw Error('Valori '+id);
         const tags=[...row.querySelectorAll('.item-tile')];
         if(tags.length!==s.requirements.length||tags.some(n=>(n.getAttribute('aria-current')==='page')!==(n.dataset.item===id)||
            n.getBoundingClientRect().right>row.cells[0].getBoundingClientRect().right+1))throw Error('Icone '+id);
@@ -155,8 +155,8 @@ try{
        }
        return [list.length,n];
      })()`);
-     assert.deepEqual(mobile,[118,442]);
-     console.log('360 · 118 riquadri delle caratteristiche e 442 righe EN/IT verificati');
+     assert.deepEqual(mobile,[126,271]);
+     console.log('360 · 126 schede con caratteristiche e 271 righe monolingua verificati');
    }
    if(w===820)continue;
    const keyStats=await evaluate(`(async()=>{
@@ -203,7 +203,7 @@ try{
        if(technical[id]){
          await check('document.querySelector("[data-module] strong").textContent.includes('+JSON.stringify(technical[id])+')');
          await check('document.querySelector("[data-module] a[data-item=crypto-workbench-1-uncommon]")');
-         await check('document.querySelector("[data-module]").textContent.includes("Record tecnico")');
+         await check('document.querySelector("[data-module]").textContent.includes("Anteprima del client")&&document.querySelector("[data-module]").textContent.includes("Il rendimento orario attende un valore pubblicato")');
        }
        if(id==='fan-uncommon')await check('document.querySelector("[data-module]").textContent.includes("12%")');
      }
@@ -228,9 +228,9 @@ try{
    await waitFor('document.querySelector("[data-barter=used]")');
    await click('[data-barter=used] [data-item=drill-legendary]');
    await waitFor('document.querySelector("[data-fav]")?.dataset.fav==="drill-legendary"');
-   console.log(w,'· 34 Collection, 116 requisiti, 16 schede di scambio, 50 schede moduli');
+   console.log(w,'· 34 Collection, 116 requisiti, 18 schede di scambio, 53 schede moduli');
  }
- await open('mappa/lair/hub-hubbar');await waitFor('document.querySelectorAll(".geo-detail .trade-card").length===8');
+ await open('mappa/lair/hub-hubbar');await waitFor('document.querySelectorAll(".geo-detail .trade-card").length===9');
  await click('.geo-detail details:has(.trade-card) summary');
  await check('document.querySelectorAll(".geo-detail .trade-variant").length===7');
  await check('Array.from(document.querySelectorAll(".geo-detail .trade-variant"),n=>n.textContent).filter(v=>v==="Completo").length===5');

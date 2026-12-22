@@ -1,589 +1,407 @@
-# ROB RUN Wiki · Terzo Goal e integrazioni · Cargo, configuratori, cartografia, Collections e Barter
+# Integrazione di features/Doke in features/BFC · 2026-12-21 11:43:04 Europe/Rome · 90%
 
-Ultimo aggiornamento **2026-12-14 02:03:58 +01:00 (Europe/Rome)**
+Merge 100% ██████████ · Verifiche 100% ██████████ · Documentazione 100% ██████████ · Push 60% ██████░░░░
 
-**Completamento complessivo 96%** `█████████░` · 122 verifiche soddisfatte su 127. Ogni criterio verificato vale un punto. Le aree 1–29 coprono il terzo Goal, 30–32 la revisione mirata, 33–34 Barter ed effetti. L’area 35 verifica le integrazioni. L’area 36 verifica le anteprime delle Collection collegate. L’area 37 verifica le mappe delle chiavi. L’area 38 copre le descrizioni di gioco bilingui. L’area 39 copre i riquadri delle caratteristiche. Le aree 40–43 coprono navigazione, logo e restyling. Le integrazioni aggiungono 45 prove alle 82 iniziali.
+Integrati tre commit fino a 2100d18 in fast-forward, 26 file aggiornati senza conflitti. Superati 94 test unitari su features/BFC. Il remoto features/Doke contiene già 2100d18. La nota precedente sul push di Doke è superata. Unsnooze escluso.
 
-[Goal originale](GOAL.md) · [Avanzamento originale](PROGRESS_ORIGINALE.md) · 109/109 superate, 100%. [Secondo Goal](PROGRESS_REVISIONE.md) · 63/63 superate, 100%.
+Prossima operazione — pubblicare il riepilogo su origin/features/BFC e confrontare il riferimento remoto con HEAD.
 
-**Prossimo passo** — Documentare la cattura e la differenza di versione. Ripetere le prove del piano e la suite di regressione, quindi la build offline.
+# Merge features/BFC · 2026-12-21 11:33:58 Europe/Rome · 95%
 
-| Macroarea | Stato | Avanzamento | Verifiche superate | Requisiti aperti |
+Merge 100% ██████████ · Verifiche 100% ██████████ · Push 0% ░░░░░░░░░░
+
+Integrato 5c5c40f in features/Doke. Corretto il controllo del testo dei moduli Crypto. Superate tutte le suite di test:all, ripetute da test:integrations dopo la correzione, inclusi 94 test unitari, 638 schede, 180 combinazioni delle guide raid, build pubblica (689 file) e audit:security. Connessione GitHub in uscita non disponibile. Prossima operazione — git push origin features/Doke.
+
+# Revisione wiki · 2026-12-20 15:54:18 Europe/Rome · 95%
+
+Copyright 100% ██████████ · Guide raid 100% ██████████ · Altre voci 75% ███████░░░ · Banner dimostrativi 100% ██████████ · Verifiche e documentazione 100% ██████████
+
+Test browser completato su 638 schede. Superati i controlli grafici, le suite applicative, lint, test dei tipi e le due build. Ricontrollati i timer dopo aver reso indipendente il markup dell’anno. La versione locale risponde sulla porta 4173. I dettagli stagionali e di gioco che richiedono dati server o prove controllate sono elencati in MISSING_DATA.md.
+
+Prossima operazione — Alla prossima pubblicazione dei dati del gioco confrontare i campi residui con lo snapshot e ripetere i test.
+
+# Revisione wiki · 2026-12-20 15:51:36 Europe/Rome · 93%
+
+Copyright 100% ██████████ · Guide raid 100% ██████████ · Altre voci 75% ███████░░░ · Banner dimostrativi 100% ██████████ · Verifiche e documentazione 90% █████████░
+
+Aggiornati quattro abbinamenti dei Cottage. Controllati 24 punti con Collection, 28 schede dei luoghi e 20 guide in tre lingue a tre larghezze. Verificati copyright, cambio anno, tre formati del banner, inclusione su home/catalogo/strumenti ed esclusione dalle impostazioni. Build pubblica e locale, lint, test tipi, immagini e test visivi superati. Il test browser ha rilevato il titolo degli aggiornamenti prima del titolo principale dei documenti. Ripristinata la gerarchia e riavviati i test interessati. Per le voci stagionali restano prive di dati le interazioni con armatura, condizioni e combinazioni per variante.
+
+Prossima operazione — Concludere il controllo browser, BFC, Natale e raid dopo la correzione dei documenti.
+
+# Revisione wiki · 2026-12-20 12:23:05 Europe/Rome · 46%
+
+Copyright 95% █████████░ · Guide raid 90% █████████░ · Altre voci 10% █░░░░░░░░░ · Banner dimostrativi 10% █░░░░░░░░░ · Verifiche e documentazione 25% ██░░░░░░░░
+
+Ricalcolati gli accessi di sette guide in cinque edifici con le planimetrie. Confermati 17 terminali, 32 casseforti, 12 pile di contanti, 7 pile d’oro e 8 posizioni Cargo fisse con la scena city. Sala VIP 0–6, Garage non necessario a carico zero. Completati 6 test unitari raid, lint e 180 combinazioni di guida, lingua e larghezza in test:raid. Ispezionati Strip Club a 360 e 1366 px, nessuna anomalia. Resta casuale il contenuto effettivo e vanno documentate le fonti della revisione.
+
+Prossima operazione — Censire i record con nomi uguali e i dati tecnici e stagionali, mantenendo distinte le fonti.
+
+# Revisione wiki · 2026-12-20 12:11:29 Europe/Rome · 26%
+
+Copyright 95% █████████░ · Guide raid 10% █░░░░░░░░░ · Altre voci 5% ░░░░░░░░░░ · Banner dimostrativi 10% █░░░░░░░░░ · Verifiche e documentazione 10% █░░░░░░░░░
+
+Merge locale di features/BFC fino a bc8dfc0. Test completi della base superati. Introdotta una barra globale per ROB RUN Wiki, BFC e Doke, con anno locale, crediti del gioco e link alle fonti. Superato test:doke con cambio di anno simulato. Controllate tre larghezze in Chromium, da rivedere il ritorno a capo mobile dopo il bilanciamento. In corso il controllo delle 20 guide con la build 27506826 e delle altre voci incerte. Censiti due spazi pubblicitari precedentemente nascosti. Nessun invio remoto.
+
+Prossima operazione — Confrontare le posizioni Cargo con la scena city e le fonti pubbliche, poi aggiornare i test.
+
+# Revisione del 20 dicembre · 2026-12-20 15:13:13 Europe/Rome · 96%
+
+Patch 100% ██████████ · Database 100% ██████████ · Pulizia 100% ██████████ · Sicurezza 100% ██████████ · Lingue e UX 100% ██████████ · Test 100% ██████████ · Git e report 75% ███████░░░
+
+Suite test:all superata. Verificati 638 dettagli, timer e riavvio, 17 schede natalizie in 12 configurazioni, 20 guide Raid in 9 configurazioni, RealmGrid, immagini, collegamenti, console e stime per combinazione. Superati anche lint, typecheck, test:visual, build, build:public, audit:security, audit dei dati e immagini. Zero riferimenti attivi ai 32 file rimossi. Registro di fonti e limiti in SOURCES.md e MISSING_DATA.md. Verificato origin/features/BFC su bc8dfc0. Nessun deploy.
+
+Prossima operazione — Registrare le modifiche su features/BFC escludendo Unsnooze e confrontare git rev-parse HEAD con git ls-remote --heads origin refs/heads/features/BFC. Per la prossima patch seguire TODO.md.
+
+# Revisione del 20 dicembre · 2026-12-20 15:10:20 Europe/Rome · 84%
+
+Patch 98% █████████░ · Database 100% ██████████ · Pulizia 100% ██████████ · Sicurezza 100% ██████████ · Lingue e UX 98% █████████░ · Test 85% ████████░░ · Git e report 10% █░░░░░░░░░
+
+Verificati 94 test unitari, 8 controlli del modello, lint, audit immagini e sicurezza. Build interna di 721 file e distribuzione di 689 più _headers. Chromium ha aperto le 27 voci in IT, EN e RU dalla distribuzione isolata senza errori, violazioni CSP o file mancanti. test:visual superato, controllati campioni desktop e mobile, inclusa la statua. Aggiunti PUBLICATION.md e aggiornamenti a README, fonti, limiti, economia, cronologia e TODO. Restano da verificare i diritti prima della pubblicazione.
+
+Prossima operazione — Concludere test:all e verificare diff, staging selettivo e allineamento remoto.
+
+# Revisione del 20 dicembre · 2026-12-20 15:06:44 Europe/Rome · 71%
+
+Patch 90% █████████░ · Database 96% █████████░ · Pulizia 98% █████████░ · Sicurezza 90% █████████░ · Lingue e UX 85% ████████░░ · Test 40% ████░░░░░░ · Git e report 0% ░░░░░░░░░░
+
+Aggiunto al perimetro il controllo Golden Statue Legendary. Verificati 4 riferimenti Cargo del client. Lo sprite Cargo_Statue_01 sostituisce il JPEG da 6.818 byte. 569 sprite, 3.477 campi confermati, 7.251 secondari, 76 ignoti, 2 sospesi, 1 storico obsoleto. Registro e test audit 2/2. Le prove dei timer hanno trovato un elemento time in più nella navigazione. Data resa con data-release e riaperte le due suite.
+
+Prossima operazione — Controllare la scheda della statua, le tre lingue e i timer, completare documentazione e build.
+
+# Revisione del 20 dicembre · 2026-12-20 15:03:18 Europe/Rome · 67%
+
+Patch 90% █████████░ · Database 90% █████████░ · Pulizia 95% █████████░ · Sicurezza 85% ████████░░ · Lingue e UX 80% ████████░░ · Test 30% ███░░░░░░░ · Git e report 0% ░░░░░░░░░░
+
+Distribuzione limitata a 689 file e intestazioni, senza dipendenze npm. Scansione offline di 821 file locali, 1.078 blob e 11 commit senza corrispondenze dopo la correzione di un falso positivo nello scanner. Il CSV non aggiornato dopo la deduplicazione ha fermato la prima suite. Rigenerato dal client, 10.807 campi ricontrollati. Suite completa e visuale in corso.
+
+Prossima operazione — Ispezionare schermate, verificare gli esiti e documentare provider, licenze e fonti.
+
+# Revisione del 20 dicembre · 2026-12-20 14:57:12 Europe/Rome · 49%
+
+Patch 90% █████████░ · Database 90% █████████░ · Pulizia 95% █████████░ · Sicurezza 0% ░░░░░░░░░░ · Lingue e UX 55% █████░░░░░ · Test 10% █░░░░░░░░░ · Git e report 0% ░░░░░░░░░░
+
+850 file censiti senza .git. Rimossi 21 WebP di vecchie associazioni errate, 8 copie identiche e 2 duplicati Cargo Sheet dopo la condivisione degli asset, 160.566 byte. Conservati due originali di confronto, documenti richiamati e Unsnooze. Aggiunto .gitignore. Riferimenti e copertura da riverificare.
+
+Prossima operazione — Controllare storico e file pubblici, predisporre distribuzione e verifiche difensive.
+
+# Revisione del 20 dicembre · 2026-12-20 14:55:30 Europe/Rome · 35%
+
+Patch 90% █████████░ · Database 90% █████████░ · Pulizia 0% ░░░░░░░░░░ · Sicurezza 0% ░░░░░░░░░░ · Lingue e UX 55% █████░░░░░ · Test 10% █░░░░░░░░░ · Git e report 0% ░░░░░░░░░░
+
+638 schede e 10.807 campi in qa-bfc/statistiche.csv. Client 27506826, 513 chiavi inventario, 85 configurazioni Cargo, 58 finiture, 34 casse. Aggiornati items, raid, christmas e relativi manifesti. 14 pile, 2 listini, 3 cosmetici, 4 parametri raid da fonti secondarie. 76 campi ancora assenti. Verifiche client e raid superate, verifiche grafiche riaperte.
+
+Prossima operazione — Censire file ed equivalenze, separare materiale operativo e distribuzione.
+
+# Revisione del 20 dicembre · 2026-12-20 14:48:53 Europe/Rome · 16%
+
+Patch 90% █████████░ · Database 0% ░░░░░░░░░░ · Pulizia 0% ░░░░░░░░░░ · Sicurezza 0% ░░░░░░░░░░ · Lingue e UX 20% ██░░░░░░░░ · Test 0% ░░░░░░░░░░ · Git e report 0% ░░░░░░░░░░
+
+Branch features/BFC e remoto bc8dfc0. Conservare la modifica preesistente Unsnooze. src/patches.js, menu, tre YAML, CSS e test di navigazione aggiornati. Steam conferma 18 dicembre 2026. Collegamenti natalizi invariati. Verifiche Chromium ancora da eseguire.
+
+Prossima operazione — Confrontare il client locale con i registri e gli annunci degli sviluppatori.
+
+# Icone mappa · 2026-12-19 20:59:38 Europe/Rome · 100%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 100% ██████████ · Collection collegate 100% ██████████
+
+31 PNG del client verificati, 92 punti su sette mappe, 37/37 a Looty Bay. Verificati 21 punti con Collection, 28 schede dei luoghi e schermate desktop/mobile. Superato test:all. Ripetuti test:doke, test:images (612 file) e 94 test unitari dopo gli aggiornamenti. Lint, typecheck 8/8, images:report, build locale 747 file e pubblica 723 superati. Riferimenti e limiti in SOURCES.md e MISSING_DATA.md. Nessuna pubblicazione.
+
+Prossima operazione — Alla prossima build controllare gli ID in data/map-icons.json e ripetere l’esportazione --map e node tests/map-icons.mjs.
+
+# Icone mappa · 2026-12-19 20:56:53 Europe/Rome · 93%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 75% ███████░░░ · Collection collegate 95% █████████░
+
+Controllati in Chromium i 21 punti di Looty Bay con Collection, tre icone per riga, quantità, immagini, link e gradienti CSS. Controllate le 17 Collection di Reef Hotel anche dalla scheda del luogo e ispezionate le schermate a 360 e 1440 px. Correzione del registro precedente — i 14 set con materiale comune sono 7 Basic e 7 Additional.
+
+Prossima operazione — Verificare le 28 schede dei luoghi, aggiornare i documenti e completare i test.
+
+# Icone mappa · 2026-12-19 20:55:57 Europe/Rome · 81%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 60% ██████░░░░ · Collection collegate 65% ██████░░░░
+
+Quarto criterio aggiunto al conteggio. Le viste in src/maps.js e src/records.js condividono relatedCollections e placeCollections. Tutte le 34 Collection hanno tre requisiti non comuni. Le 14 Basic hanno anche un materiale comune ×10 indicato a parte. Restano da controllare gli ingombri e i gradienti.
+
+Prossima operazione — Eseguire node tests/map-icons.mjs e ispezionare le schede.
+
+# Icone mappa · 2026-12-19 20:54:49 Europe/Rome · 88%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 65% ██████░░░░
+
+Confermata la build 27506826 dal manifesto Steam. Verificati 31 sprite e 92 marker su sette mappe. Le chiavi di localizzazione collegano Fence a ShoppingVan e Smuggler’s Van a Collections. Verificati esportatore e test Chromium aggiornati. Nuovo requisito per le tre icone delle Collection collegate.
+
+Prossima operazione — Integrare le tre icone dei requisiti nelle viste dei luoghi e controllare i gradienti.
+
+# Icone mappa · 2026-12-19 20:53:13 Europe/Rome · 85%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 100% ██████████ · Verifiche 55% █████░░░░░
+
+Aggiunto Marker_Mail per i due punti postali, raggiunti 30 sprite e 92 punti. Verificata la decodifica e la corrispondenza dei percorsi nel browser sulle sette mappe con tests/map-icons.mjs. Controllato lo screenshot a 390 px dopo la modifica delle dimensioni. In corso test:all.
+
+Prossima operazione — Aggiornare i registri delle fonti, eseguire immagini, lint, typecheck e build. Verificare test:all.
+
+# Icone mappa · 2026-12-19 20:52:04 Europe/Rome · 68%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 90% █████████░ · Verifiche 15% █░░░░░░░░░
+
+Integrati 90 riferimenti in src/catalog.js e src/maps.js, con PNG nel marker e nel titolo dei dettagli. assets/maps.css conserva evidenza del punto selezionato e colore del livello. Controllo immagini esteso in scripts/check-images.mjs. Sintassi di src/maps.js valida.
+
+Prossima operazione — Provare i sette percorsi da #/mappa in Chromium, i test di regressione e la build.
+
+# Icone mappa · 2026-12-19 20:51:15 Europe/Rome · 37%
+
+Atlante e associazioni 100% ██████████ · Interfaccia 0% ░░░░░░░░░░ · Verifiche 10% █░░░░░░░░░
+
+Censiti e importati localmente 29 sprite dell’atlante Steam 27506826 per 90 punti, inclusi i 37 punti di Looty Bay. Ispezionata la tavola delle icone. data/map-icons.json e scripts/export-icons.mjs verificano tabella, ID e variante. Diritti di pubblicazione da verificare.
+
+Prossima operazione — Integrare i PNG nei marker e verificare la resa in Chromium.
+
+# Riavvio, sicurezza e banner · 2026-12-19 20:20 Europe/Rome · 100%
+
+Riavvio 100% ██████████ · Segnali 100% ██████████ · Anteprima 100% ██████████ · Protezioni 100% ██████████ · Verifiche 100% ██████████
+
+Due spazi verificati a 360, 820 e 1440 px, sei segnali e ripetizione del ciclo. Superati 94 test, controlli visivi e decodifica di 581 immagini. Il test immagini ora usa l’origine della wiki. La CSP consente i file blob locali per esportare i piani. Superati `npm.cmd run test:all`, `npm.cmd run test:visual`, lint, typecheck e le due build. Verificati riavvio di una postazione dopo la riapertura, annullamento della conferma e prova con due Harvest Bag e un Hard Crystals. `npm.cmd run build:public` include 691 file applicativi e _headers. Pubblicità reale disattivata. Verificare le intestazioni sull’hosting al momento della pubblicazione.
+
+# Mappe, timer e interfaccia · 2026-12-19 17:19 Europe/Rome · 100%
+
+Interfaccia e raid 100% ██████████ · Audio 100% ██████████ · Mappe e spedizioni 100% ██████████ · Chiavi e bottino 100% ██████████ · Verifiche finali 100% ██████████
+
+Verificati 17 accessi viola e gialli e 21 strutture con componenti di Collection. Ripristinate tutte le Collection collegate. Censiti 170 punti casuali e 8 fissi in 28 edifici. Verificati al Reef Hotel 30 oggetti, 17 Collection e due Closed Money Bag segnalate tra quattro Cargo. Corretto il salto di fotogrammi sotto carico. Ripetuto con esito positivo il test dei distretti interrotto durante le modifiche. Restano da confermare in gioco i dati segnalati dalla community. Superati lint, build, typecheck, 92 test unitari, test Doke, immagini, revisione ed espansione. Superati `npm.cmd run test:all` e `npm.cmd run test:visual`, incluse 20 guide in 3 lingue su 3 larghezze. Per riprodurre la verifica aprire `#/mappa/city/poi-reef-hotel` e seguire il link accanto alla Room Key.
+
+# Raid Calculator e Room Raid Guide
+
+### Raid · 2026-12-19 15:23:41 Europe/Rome · 100%
+
+Dati e fonti 100% ██████████ · Raid Calculator 100% ██████████ · Guide e trasporto 100% ██████████ · Integrazione e lingue 100% ██████████ · Test e report 100% ██████████
+
+Completati sviluppo e verifiche previste per il goal Raid. test:visual superato su 120 combinazioni di pagina, lingua e dimensione. Report e 6 screenshot disponibili. Verifiche server residue in MISSING_DATA.md e RAID-REPORT.md. Nessuna modifica pubblicata.
+
+Prossima operazione — Alla prossima build ripetere node scripts/verify-raid.mjs con il percorso StandaloneWindows64 e confrontare le quantità segnalate nei punti aperti.
+
+### Raid · 2026-12-19 15:22:48 Europe/Rome · 98%
+
+Dati e fonti 100% ██████████ · Raid Calculator 100% ██████████ · Guide e trasporto 100% ██████████ · Integrazione e lingue 100% ██████████ · Test e report 90% █████████░
+
+Aggiunti RAID-REPORT.md, sei screenshot in qa-raid e aggiornamenti a README, SOURCES, ECONOMY, MISSING_DATA e CHANGELOG. npm.cmd run test:all superato. Test raid ripetuto con verifica dei 20 pulsanti di accesso, svuotamento e limite fusibili in Chromium. Passano 92 test, typecheck 8/8, lint, images:report e build locale di 713 file. Restano ignote le probabilità lato server e le posizioni puntuali contestate, registrate in MISSING_DATA.md.
+
+Prossima operazione — Controllare l’esito di npm.cmd run test:visual e ultimare il report QA, git diff --check e git status.
+
+### Raid · 2026-12-19 15:19:57 Europe/Rome · 94%
+
+Dati e fonti 100% ██████████ · Raid Calculator 100% ██████████ · Guide e trasporto 95% █████████░ · Integrazione e lingue 100% ██████████ · Test e report 75% ███████░░░
+
+src/raid.js e assets/raid.css aggiungono scorciatoie nelle schede. data/raid.json e scripts/verify-raid.mjs distinguono computer e punti. Confermati 17 computer, 6 edifici con punti contanti, 8 posizioni Cargo. Test indipendente sui minimi per soglie 1–50 superato. Ispezionate le schermate desktop e mobile delle tre lingue. Dati di bottino non quantificabili segnalati in pagina.
+
+Prossima operazione — Aggiornare le fonti e il report. Verificare esito di npm.cmd run test:all e build finale.
+
+### Raid · 2026-12-19 15:16:18 Europe/Rome · 90%
+
+Dati e fonti 100% ██████████ · Raid Calculator 95% █████████░ · Guide e trasporto 95% █████████░ · Integrazione e lingue 95% █████████░ · Test e report 65% ██████░░░░
+
+Confermata la persistenza di 27 fusibili Epic nella Small House dopo il riavvio di Chromium (96 punti). Escluse ora anche le simulazioni di Mansion dopo il controllo ROB RUN Database. 14 scelte attive su 16 record. Le tre casseforti della polizia sono indicate per l’edificio a causa di indicazioni discordanti. Il nuovo riferimento Git esterno è b8f2cfd su features/BFC. tests/sessions.mjs supera la prova isolata.
+
+Prossima operazione — Verificare i test completi, le combinazioni contro enumerazione indipendente, il costo delle flotte e i controlli grafici. Documentare esiti e dati non disponibili.
+
+### Raid · 2026-12-19 15:14:19 Europe/Rome · 85%
+
+Dati e fonti 98% █████████░ · Raid Calculator 92% █████████░ · Guide e trasporto 90% █████████░ · Integrazione e lingue 90% █████████░ · Test e report 55% █████░░░░░
+
+Prima verifica Chromium su 180 visualizzazioni e 27 voci di navigazione superata. Corretto il titolo iniziale di PROGRESS.md dopo test:browser. Scena verificata con otto posizioni Cargo e sei edifici con punti contanti. Nuovi riscontri su Growing Bushes, armeria e banca. Aggiunti pulsanti di navigazione e svuotamento, proposta per dimensione del convoglio.
+
+Prossima operazione — Rieseguire test:all dopo la correzione del titolo, verificare le schermate e documentare le fonti.
+
+### Raid · 2026-12-19 15:10:54 Europe/Rome · 76%
+
+Dati e fonti 95% █████████░ · Raid Calculator 85% ████████░░ · Guide e trasporto 80% ████████░░ · Integrazione e lingue 85% ████████░░ · Test e report 35% ███░░░░░░░
+
+Aggiunti src/raid.js, assets/raid.css, integrazione in app.js, index.html e tre YAML. Conteggio navigazione nei test aggiornato a 27. I 90 test unitari passano, compresi slot, strutture, pannelli indipendenti, trasporto e chiavi. In corso test:all.
+
+Prossima operazione — Verificare il percorso utente con tests/raid-browser.mjs su tre lingue e tre larghezze. Controllare console e screenshot.
+
+### Raid · 2026-12-19 15:07:30 Europe/Rome · 44%
+
+Dati e fonti 95% █████████░ · Raid Calculator 50% █████░░░░░ · Guide e trasporto 45% ████░░░░░░ · Integrazione e lingue 10% █░░░░░░░░░ · Test e report 20% ██░░░░░░░░
+
+data/raid.json e src/raid-model.js, 16 strutture censite di cui 15 configurabili e 1 tecnica esclusa. 19 chiavi e accesso Drill. Integrazione catalogo, navigazione, storage e preferiti predisposta. Quattro test modello superati. scripts/verify-raid.mjs verifica i 17 computer e quattro edifici con punto contanti, correggendo il doppio abbinamento dei terminali di Gas Station.
+
+Prossima operazione — Integrare src/raid.js, CSS e YAML. Verificare in Chromium tutte le schede e la persistenza.
+
+### Raid · 2026-12-19 15:03:43 Europe/Rome · 15%
+
+Dati e fonti 75% ███████░░░ · Raid Calculator 0% ░░░░░░░░░░ · Guide e trasporto 0% ░░░░░░░░░░ · Integrazione e lingue 0% ░░░░░░░░░░ · Test e report 0% ░░░░░░░░░░
+
+Nuovo obiettivo Raid sul branch features/BFC con modifiche natalizie già locali. Client Steam 27506826, 513 chiavi e 85 configurazioni Cargo confrontate. Suggerimenti 57–61, sicurezza per struttura. Dati numerici secondari da Wikily e Companion. Identificati 13 accessi Room Key, 4 Keycard, 2 ID Card. Verifica delle guide Pro ROB RUN e ROB RUN Wiki. Valori per PC e presenza di alcuni oggetti incerti.
+
+Prossima operazione — Creare data/raid.json e i modelli condivisi. Poi integrare schermate, salvataggi, tre lingue, prove e report.
+
+# Christmas Update · [Checklist](CHRISTMAS-CHECKLIST.md) · [Storico BFC](PROGRESS_BFC.md)
+
+Ultimo aggiornamento **2026-12-19 01:07:30 +01:00 (Europe/Rome)**
+
+**Completamento complessivo 92%** `█████████░` 92% · 412 verifiche soddisfatte su 448.
+
+| Area | Stato | Avanzamento | Verificate | Aperte o da verificare |
 |---|---|---|---|---|
-| Analisi Cargo | Completata | `██████████` 100% | inventario delle 47 schede · elenco apribili con fonte · bonus e limiti di installazione riscontrati | — |
-| Tempi di apertura | Completata | `██████████` 100% | durate standard e conversioni · formula di accumulo verificata · tabella costi e risparmio | — |
-| Configuratore Workbench | Completata | `██████████` 100% | scelte compatibili per ID e collegamenti · tempo, riduzione e rese continue · prova Chromium su apribili ed esclusi | — |
-| Compatibilità Cargo | Completata | `██████████` 100% | regola unica e vecchi salvataggi · assenza dei tre veicoli in tutti i flussi Cargo · schede generali e confronto preservati | — |
-| Albero Shipments | Completata | `██████████` 100% | riferimento originale per le posizioni · 172 nodi, rami e Larry · confronto visivo e topologico | — |
-| Navigazione Shipments | In sviluppo | `██████░░░░` 67% | albero completo e isolamento degli otto rami · centratura, zoom e filtri | piano, costi e persistenza in Chromium |
-| Pulizia interfaccia | Completata | `██████████` 100% | controlli privi di marchi · stima, calcolo e N/A distinti | — |
-| Attribuzioni | Completata | `██████████` 100% | Fonti e crediti e registro interno · link discreti e condizioni API | — |
-| Grafici individuali | In sviluppo | `██████░░░░` 67% | grafico per ciascuna delle 46 schede · tabella, slider, tooltip e touch | curve e soglie reali documentate |
-| Confronto MK | Completata | `██████████` 100% | varianti della famiglia e legenda · coerenza con entrambi i confronti | — |
-| Statistiche potenziamenti | Completata | `██████████` 100% | censimento dei 17 componenti · effetti e compatibilità documentati · schede e requisiti verificati | — |
-| Livelli potenziamenti | Completata | `██████████` 100% | famiglie e livelli reali · tabella varianti e selezione attiva | — |
-| Configuratore potenziamenti | Completata | `██████████` 100% | ricerca veicolo e slot fisso · confronto stock e livelli a parità di altri slot · delta, costi, barre e trasferimento | — |
-| Configuratore veicoli | Completata | `██████████` 100% | veicolo fisso e scelte compatibili · stock, configurazione e costi · preset, salvataggi e invio | — |
-| Motore veicoli | In sviluppo | `██████░░░░` 67% | modello condiviso e compatibilità · test combinazioni e coerenza tra sezioni | modificatori, accumulo e gestione ignoti |
-| Compare Vehicles | Completata | `██████████` 100% | sidebar e 2–4 configurazioni indipendenti · selezione, duplicazione e ripristino · prova Guard e Tensa Epic | — |
-| Grafici veicoli | Completata | `██████████` 100% | barre e scostamenti per unità · migliori e peggiori, costi e requisiti | — |
-| Salvataggio e condivisione | Completata | `██████████` 100% | salvataggi nominati e automatici · import ed export controllati · URL ripristinabile senza memoria locale | — |
-| Recupero cartografia | Completata | `██████████` 100% | inventario di texture, geometrie e permessi · conversione locale ripetibile e fonti | — |
-| World Map | Completata | `██████████` 100% | base cartografica reale · allineamento e verifica visiva · accesso ai distretti e agli insediamenti | — |
-| Looty Bay | Completata | `██████████` 100% | cartografia reale e orientamento verificato · edifici, bottino, Collection e schede | — |
-| Sales Center | Completata | `██████████` 100% | cartografia reale e orientamento verificato · punti, attività e accessi | — |
-| Lenny’s Motel | Completata | `██████████` 100% | cartografia reale e orientamento verificato · punti, attività e accessi | — |
-| Settlement | Completata | `██████████` 100% | layout reali distinti e orientamento · informazioni per insediamento e variabilità · accesso da World e ritorno | — |
-| Marker e coordinate | Completata | `██████████` 100% | trasformazioni e limiti verificati · conservazione dei POI e delle 510 celle · controlli di allineamento e scala | — |
-| Navigazione mappe | Completata | `██████████` 100% | zoom, touch, spostamento e centratura · schermo intero e cambio mappa · filtri e ricerca anche per oggetti e set · link, persistenza e URL · misura dove la scala è nota | — |
-| Responsive | Completata | `██████████` 100% | Full HD · alta risoluzione · tablet · smartphone | — |
-| Test e regressioni | Completata | `██████████` 100% | baseline Node e server · test unitari dei modelli · integrazioni Chromium · regressioni precedenti | — |
-| Documentazione | Completata | `██████████` 100% | struttura, archivio e checklist · formule, asset e dati mancanti · audit finale del server e dei risultati | — |
-| Notoriety | Completata | `██████████` 100% | censimento viste e varianti · regola condivisa e assenza di doppioni · controllo completo in Chromium | — |
-| Collections | Completata | `██████████` 100% | icone per ID e quantità · collegamenti diretti e dettagli preservati · 34 set su desktop e mobile | — |
-| Accelerazione e statistiche | Completata | `██████████` 100% | motore con regole e unità esplicite · combinazioni per auto e livello · concordanza tra le viste | — |
-| Barter di Lenny’s Motel | Completata | `██████████` 100% | ricette verificate e varianti esatte · relazioni automatiche in entrambe le direzioni · icone quantità e collegamenti · censimento pagine e esclusioni | — |
-| Effetti dei moduli | Completata | `██████████` 100% | inventario e riscontri per famiglia · descrizioni esplicite e fonti condivise · controllo di tutte le schede | — |
-| Verifiche delle integrazioni | Completata | `██████████` 100% | suite Node e Chromium · controlli statici e build applicabili · documentazione e registro dei dati mancanti | — |
-| Collection collegate nelle schede | Completata | `██████████` 100% | anteprime complete e quantità per ogni set · link indipendenti e oggetto corrente evidenziato · verifica economica e responsive in Chromium | — |
-| Dove usare le chiavi | Completata | `██████████` 100% | destinazioni verificate per ID e distinte dai luoghi di ritrovamento · mini-mappe e link ai punti di Looty Bay · verifica delle varianti e dei collegamenti in Chromium desktop e mobile | — |
-| Descrizioni di gioco bilingui | Completata | `██████████` 100% | testi inglesi associati all’ID del client per ogni voce disponibile · traduzioni italiane e distinzione visiva bianco e verde · verifica automatica di copertura, contrasto e varianti in Chromium | — |
-| Riquadri bilingui delle caratteristiche | Completata | `██████████` 100% | censimento delle etichette e dei valori di variante · riquadri EN e IT con dati condivisi · controlli di tutte le varianti e verifica responsive · riquadri quadrati uniformi a destra della descrizione · scorrimento orizzontale e leggibilità senza ritagli | — |
-| Barra di navigazione e Notoriety | Completata | `██████████` 100% | ricerca e scorciatoie senza comandi economici nell’intestazione · livelli e confronti di prezzo nelle viste pertinenti · persistenza e ricalcolo verificati dopo la navigazione | — |
-| Logo ROB RUN Wiki | Completata | `██████████` 100% | marchio originale integro e disegno vettoriale per WIKI, BFC e Doke · firma esatta e accesso alla home da tutte le larghezze · verifica visiva su desktop, tablet e smartphone | — |
-| Restyling della wiki | Completata | `██████████` 100% | palette comune e identità delle categorie · schede, pulsanti, filtri, tabelle e comparatori coordinati · contrasto, navigazione da tastiera e movimento ridotto | — |
-| Verifica dell’aggiornamento grafico | In sviluppo | `███░░░░░░░` 33% | Chromium sulle 24 voci e sulle schede, con screenshot | suite, controllo dei tipi e lint · build locale e documentazione |
-
-## Copertura e criticità
-
-- 32/47 Cargo apribili, 15 esclusi. Due utensili e una morsa in otto combinazioni. Conteggi per la build 4055. 3 mezzi di servizio esclusi dal trasporto, mantenuti nel catalogo.
-- 7/7 fondi in Chromium, 711 punti. Conservati 157, aggiunti 510 insediamenti, 27 edifici e 17 POI del client. Verificata la scelta lato server fra le due mappe e i 16 gruppi di lotti. La vista consente un riscontro locale per cella, senza attribuire uno stato comune a tutti i server. Le schede omonime incerte sono separate. Accesso locale, redistribuzione da autorizzare. Shipments, 172 schede su un piano, 171 attive e una sospesa. Le ordinate dei 171 nodi attivi sono calcolate dai dati originali. Confermati l’ordine dei 172 ID, 8 assi e 29 attacchi. Cattura del proprietario, 172 centri e rarità, 58 raccordi orizzontali, Larry e otto assi riscontrati su cinque risoluzioni. Scarto massimo dopo normalizzazione 0,93 px. Filtro per le 171 ricerche attive del client. Lo stato di Smoke Grenade resta sospeso.
-- 17/17 potenziamenti, 12/12 profili, 7 auto personalizzabili. 710.213 assegnazioni di slot inclusi i 5 profili fissi e gli ordini equivalenti. 473.472 configurazioni acquistabili con tutte le offerte dei componenti documentate. Police Radio Legendary confermata nelle sette schede per modello. Per Brake Rotor mancano offerte di acquisto. 41 marce, 33 indici di serie su 11 auto. 63 combinazioni di Turbo e Intercooler calcolate per somma su richiesta. Da riscontrare in partita l’effetto congiunto e la base di aderenza laterale. Recuperate le basi a ruote bloccate per 11/11 vetture e la precisione completa per 56/56 incrementi di aderenza. 46/46 schede con grafico, soglie iniziali e finali. Campioni non confermati facoltativi. Tre intervalli per ID, soglie intermedie esatte da verificare.
-- Le fonti differiscono sul tagliatore al plasma. La build 4055 non lo rende ottenibile. Lo stato di disponibilità va riesaminato alla prossima patch.
-- 8/8 scambi del Motel collegati a 16 Items, 9 ricette individuate e una esclusa perché non offerta dal venditore. 34/34 Collection con 116 richieste e 16 quantità multiple. Notoriety pertinente a 542 schede. 46 effetti disponibili e quattro schede tecniche con parametri recuperati, disponibilità in partita da verificare. Per i tre moduli del reattore manca la probabilità numerica. Anteprime anche nelle 108 schede dei requisiti e nelle tre casse. Verificate 150 righe e 520 icone per risoluzione.
-- 33 chiavi e carte con destinazione fissa. 28 punti di utilizzo nella scena city e 5 edifici. Altre 3 mappe per gli oggetti da scambiare o completare. Le coordinate della serratura e il POI dell’edificio sono distinti. Superate le 72 navigazioni delle mappe in Chromium a 1920 e 360 px.
-- 463 testi distinti acquisiti e confrontati con Steam su 551 schede di 558. I 7 record tecnici riutilizzano la descrizione Warehouse, esclusa. 463/463 traduzioni inserite. Decoder e chiavi verificati a vista su desktop e smartphone.
-- 221 riquadri quadrati su 118 schede. Lato uniforme tra 156 e 196 px. Confermate 22 etichette del client. Confronti delle dimensioni in Chromium a 360, 390, 820, 1040, 1140, 1280 e 1920 px, senza fuoriuscite interne. Il testo lungo nella descrizione può occupare più altezza.
-- Logo SVG locale di 58.389 byte con PNG originale integro. 24/24 sezioni e 4 schede campione controllate a dieci larghezze fra 320 e 2560 px. Schermate di home, scheda, mappa, confronti e Collection ispezionate in Chromium. Il selettore Notoriety è stato confrontato con la riga attiva dei prezzi su tutte le schede applicabili. Controlli precedenti del client ripetuti in sola lettura sulla build Steam 27322087.
-- Verifiche in corso dopo il riallineamento dei rami. I risultati precedenti sono nel registro delle fasi. [Server locale](http://127.0.0.1:4173/), [guida tecnica](TERZO_GOAL.md), [prove mancanti](MISSING_DATA.md), [fonti](data/revision-sources.json).
-
-## Checklist di accettazione
-
-### 1. Analisi Cargo
-
-- [x] 1.1 inventario delle 47 schede
-- [x] 1.2 elenco apribili con fonte
-- [x] 1.3 bonus e limiti di installazione riscontrati
+| 0. Premessa e fonti primarie | Completata | `██████████` 100% | 0.1 · 0.2 · 0.3 | — |
+| 1. Gestione Git e protezione del progetto | Completata | `██████████` 100% | 1.1 · 1.2 · 1.3 · 1.4 · 1.5 · 1.6 · 1.7 · 1.8 · 1.9 · 1.10 · 1.11 · 1.12 · 1.13 · 1.14 | — |
+| 2. Analisi preliminare e sincronizzazione dei dati | Riscontri parziali | `█████████░` 97% | 2.1 · 2.2 · 2.3 · 2.4 · 2.5 · 2.6 · 2.7 · 2.8 · 2.9 · 2.10 · 2.11 · 2.12 · 2.13 · 2.14 · 2.15 · 2.17 · 2.18 · 2.19 · 2.20 · 2.21 · 2.22 · 2.23 · 2.24 · 2.25 · 2.26 · 2.27 · 2.28 · 2.29 · 2.30 · 2.31 · 2.32 | 2.16 |
+| 3. Aggiornamento natalizio: cargo e decorazioni | Riscontri parziali | `████████░░` 85% | 3.1 · 3.2 · 3.3 · 3.4 · 3.5 · 3.6 · 3.7 · 3.8 · 3.11 · 3.12 · 3.13 · 3.15 · 3.16 · 3.17 · 3.18 · 3.19 · 3.20 | 3.9 · 3.10 · 3.14 |
+| 4. Nuovo Holiday Skin Pack | Riscontri parziali | `███████░░░` 75% | 4.1 · 4.2 · 4.3 · 4.4 · 4.5 · 4.7 · 4.8 · 4.11 · 4.12 | 4.6 · 4.9 · 4.10 |
+| 5. Nuovi Gift Boxes apribili e relativo loot | Riscontri parziali | `█████░░░░░` 57% | 5.1 · 5.2 · 5.3 · 5.4 · 5.5 · 5.6 · 5.7 · 5.8 · 5.9 · 5.11 · 5.20 · 5.21 | 5.10 · 5.12 · 5.13 · 5.14 · 5.15 · 5.16 · 5.17 · 5.18 · 5.19 |
+| 6. Nuovi oggetti loot di rarità superiore | Riscontri parziali | `█████████░` 90% | 6.1 · 6.2 · 6.3 · 6.4 · 6.5 · 6.7 · 6.8 · 6.9 · 6.10 · 6.11 · 6.12 · 6.14 · 6.15 · 6.16 · 6.17 · 6.18 · 6.19 · 6.20 · 6.21 | 6.6 · 6.13 |
+| 7. Valuable Cargo City Event | Riscontri parziali | `███████░░░` 71% | 7.1 · 7.2 · 7.3 · 7.4 · 7.5 · 7.6 · 7.7 · 7.12 · 7.13 · 7.14 | 7.8 · 7.9 · 7.10 · 7.11 |
+| 8. Veicoli decorativi nella città | Riscontri parziali | `████████░░` 80% | 8.1 · 8.3 · 8.4 · 8.5 | 8.2 |
+| 9. Modifica dei posti della vettura standard della polizia | Completata | `██████████` 100% | 9.1 · 9.2 · 9.3 · 9.4 · 9.5 · 9.6 · 9.7 · 9.8 · 9.9 · 9.10 · 9.11 · 9.12 · 9.13 | — |
+| 10. Modifiche alla velocità di movimento | Riscontri parziali | `██████░░░░` 69% | 10.1 · 10.3 · 10.4 · 10.5 · 10.6 · 10.7 · 10.11 · 10.12 · 10.13 | 10.2 · 10.8 · 10.9 · 10.10 |
+| 11. Nuovo sistema di pagamento | Riscontri parziali | `█████████░` 93% | 11.1 · 11.2 · 11.3 · 11.4 · 11.5 · 11.7 · 11.8 · 11.9 · 11.10 · 11.11 · 11.12 · 11.13 · 11.14 | 11.6 |
+| 12. Damage Zones, filo spinato e nuovi moduli | Riscontri parziali | `████████░░` 84% | 12.1 · 12.3 · 12.4 · 12.5 · 12.6 · 12.7 · 12.8 · 12.9 · 12.10 · 12.11 · 12.12 · 12.13 · 12.14 · 12.17 · 12.18 · 12.19 | 12.2 · 12.15 · 12.16 |
+| 13. Eviction Right e Decoders | Riscontri parziali | `█████████░` 94% | 13.1 · 13.2 · 13.4 · 13.5 · 13.6 · 13.7 · 13.8 · 13.9 · 13.10 · 13.11 · 13.12 · 13.13 · 13.14 · 13.15 · 13.16 | 13.3 |
+| 14. Nuove regole di resa alle autorità durante un Raid Block | Riscontri parziali | `████████░░` 89% | 14.1 · 14.2 · 14.3 · 14.4 · 14.5 · 14.7 · 14.8 · 14.9 | 14.6 |
+| 15. Restrizioni alla distruzione degli oggetti durante un Raid Block | Riscontri parziali | `███████░░░` 73% | 15.1 · 15.2 · 15.3 · 15.6 · 15.8 · 15.9 · 15.10 · 15.11 | 15.4 · 15.5 · 15.7 |
+| 16. Modifiche non dettagliate nelle patch notes | Completata | `██████████` 100% | 16.1 · 16.2 · 16.3 · 16.4 · 16.5 · 16.6 · 16.7 · 16.8 · 16.9 · 16.10 · 16.11 · 16.12 · 16.13 · 16.14 · 16.15 · 16.16 · 16.17 · 16.18 · 16.19 · 16.20 · 16.21 · 16.22 · 16.23 · 16.24 · 16.25 · 16.26 · 16.27 · 16.28 · 16.29 | — |
+| 17. Immagini e asset grafici | Completata | `██████████` 100% | 17.1 · 17.2 · 17.3 · 17.4 · 17.5 · 17.6 · 17.7 · 17.8 · 17.9 · 17.10 · 17.11 · 17.12 · 17.13 · 17.14 | — |
+| 18. Traduzioni IT, EN e RU | Completata | `██████████` 100% | 18.1 · 18.2 · 18.3 · 18.4 · 18.5 · 18.6 · 18.7 · 18.8 · 18.9 · 18.10 · 18.11 · 18.12 · 18.13 · 18.14 · 18.15 · 18.16 · 18.17 · 18.18 · 18.19 · 18.20 | — |
+| 19. Aggiornamento delle funzionalità interattive | Completata | `██████████` 100% | 19.1 · 19.2 · 19.3 · 19.4 · 19.5 · 19.6 · 19.7 · 19.8 · 19.9 · 19.10 · 19.11 · 19.12 · 19.13 · 19.14 · 19.15 · 19.16 · 19.17 · 19.18 · 19.19 · 19.20 · 19.21 · 19.22 | — |
+| 20. Sezione dedicata all'aggiornamento | Completata | `██████████` 100% | 20.1 · 20.2 · 20.3 · 20.4 · 20.5 · 20.6 · 20.7 · 20.8 · 20.9 · 20.10 · 20.11 · 20.12 · 20.13 · 20.14 · 20.15 · 20.16 · 20.17 | — |
+| 21. Gestione persistente del goal | Completata | `██████████` 100% | 21.1 · 21.2 · 21.3 · 21.4 · 21.5 · 21.6 · 21.7 · 21.8 · 21.9 · 21.10 · 21.11 · 21.12 · 21.13 · 21.14 · 21.15 · 21.16 · 21.17 · 21.18 · 21.19 · 21.20 | — |
+| 22. Test e controllo qualità | Completata | `██████████` 100% | 22.1 · 22.2 · 22.3 · 22.4 · 22.5 · 22.6 · 22.7 · 22.8 · 22.9 · 22.10 · 22.11 · 22.12 · 22.13 · 22.14 · 22.15 · 22.16 · 22.17 · 22.18 · 22.19 · 22.20 · 22.21 · 22.22 · 22.23 | — |
+| 23. Condizioni di completamento | Completata | `██████████` 100% | 23.1 · 23.2 · 23.3 · 23.4 · 23.5 · 23.6 · 23.7 · 23.8 · 23.9 · 23.10 · 23.11 · 23.12 · 23.13 · 23.14 · 23.15 · 23.16 · 23.17 · 23.18 · 23.19 · 23.20 | — |
+| 24. Report finale | Completata | `██████████` 100% | 24.1 · 24.2 · 24.3 · 24.4 · 24.5 · 24.6 · 24.7 · 24.8 · 24.9 · 24.10 · 24.11 · 24.12 · 24.13 · 24.14 · 24.15 · 24.16 · 24.17 · 24.18 · 24.19 · 24.20 · 24.21 · 24.22 | — |
+| 25. PATCH NOTES UFFICIALI — FONTE ORIGINALE INTEGRALE | Completata | `██████████` 100% | 25.1 · 25.2 · 25.3 · 25.4 · 25.5 · 25.6 · 25.7 · 25.8 · 25.9 · 25.10 · 25.11 · 25.12 · 25.13 · 25.14 · 25.15 · 25.16 · 25.17 · 25.18 | — |
+| 26. Aggiornamento Shipments richiesto dal proprietario | Completata | `██████████` 100% | 26.1 · 26.2 · 26.3 · 26.4 | — |
+| 27. Relazioni richieste dal proprietario | Completata | `██████████` 100% | 27.1 · 27.2 | — |
 
-### 2. Tempi di apertura
-
-- [x] 2.1 durate standard e conversioni
-- [x] 2.2 formula di accumulo verificata
-- [x] 2.3 tabella costi e risparmio
+## Diario natalizio
 
-### 3. Configuratore Workbench
+### 2026-12-19 01:07:30 +01:00 (Europe/Rome) · 412/448
 
-- [x] 3.1 scelte compatibili per ID e collegamenti
-- [x] 3.2 tempo, riduzione e rese continue
-- [x] 3.3 prova Chromium su apribili ed esclusi
+Suite test:all, test:browser ripetuto e test:visual superati. Lint e build locale da 708 file verificati. Dopo l’introduzione dello stato Riscontri parziali, tests/progress.test.mjs ora controlla anche i singoli ID e gli esiti e supera il test mirato. CHRISTMAS-REPORT.md e qa-christmas raccolgono esiti, schermate e confronto. Tutti i criteri hanno una classificazione. I 36 con ? richiedono dati ulteriori, elencati in MISSING_DATA.md. Nessuna pubblicazione.
 
-### 4. Compatibilità Cargo
+Prossima operazione — Per ripetere la verifica locale eseguire npm.cmd run test:all e node scripts/audit-stats.mjs --check. Aggiornare le informazioni parziali solo su nuove prove. Attendere la revisione del proprietario.
 
-- [x] 4.1 regola unica e vecchi salvataggi
-- [x] 4.2 assenza dei tre veicoli in tutti i flussi Cargo
-- [x] 4.3 schede generali e confronto preservati
+### 2026-12-19 01:05:54 +01:00 (Europe/Rome) · 393/448
 
-### 5. Albero Shipments
+Riletti i due obiettivi e confrontato ogni enunciato della specifica natalizia con CHRISTMAS-CHECKLIST.md. Inclusi nel denominatore anche i tre enunciati introduttivi e le due richieste esplicite sulle schede del barter. Rimossa in src/records.js la frase ripetuta dei Gift. La reperibilità resta in Dove trovarlo. Nuovo controllo delle schede in corso.
 
-- [x] 5.1 riferimento originale per le posizioni
-- [x] 5.2 172 nodi, rami e Larry
-- [x] 5.3 confronto visivo e topologico
+Prossima operazione — Completare test:all, test:browser, build, controllo statico e inventario Git dopo l’ultima modifica.
 
-### 6. Navigazione Shipments
+### 2026-12-19 01:04:35 +01:00 (Europe/Rome) · 387/443
 
-- [x] 6.1 albero completo e isolamento degli otto rami
-- [x] 6.2 centratura, zoom e filtri
-- [ ] 6.3 piano, costi e persistenza in Chromium
+In tests/christmas.mjs controllo effettivo delle 51 icone Cargo tra le due pagine da 40 e 11. Il primo controllo si fermava a pagina uno. Risolti due timeout di navigazione consecutivi distanziando le visite come in tests/browser.mjs. Suite natalizia superata su tutte le 12 combinazioni con i testi aggiornati su movimento, parcheggi e configurazione del mondo. In CHRISTMAS-REPORT.md confronto delle 16 note. In MISSING_DATA.md 36 criteri con informazioni non dimostrabili o parziali, contrassegnati con ? nella checklist.
 
-### 7. Pulizia interfaccia
+Prossima operazione — Verificare rr-final-all.txt, le immagini e la build. Completare il report con gli esiti e la verifica Git.
 
-- [x] 7.1 controlli privi di marchi
-- [x] 7.2 stima, calcolo e N/A distinti
+### 2026-12-19 01:01:18 +01:00 (Europe/Rome) · 353/443
 
-### 8. Attribuzioni
+src/christmas.js distingue le fonti per gli slot. tests/christmas.mjs verifica anche filtro Epic, preferiti, ricarica e ripresa del timer di sfratto in tre lingue. test:christmas superato su 12 combinazioni incluse le due mappe Realm. Ispezionati layout, fonti, gradienti, collegamenti e galleria. 86 test Node e controllo browser su 638 schede superati. Lint, typecheck e build da ripetere dopo le ultime modifiche.
 
-- [x] 8.1 Fonti e crediti e registro interno
-- [x] 8.2 link discreti e condizioni API
+Prossima operazione — Consolidare i risultati della suite in CHRISTMAS-REPORT.md e contrassegnare le informazioni prive di fonte in CHRISTMAS-CHECKLIST.md.
 
-### 9. Grafici individuali
+### 2026-12-19 00:59:11 +01:00 (Europe/Rome) · 270/443
 
-- [x] 9.1 grafico per ciascuna delle 46 schede
-- [ ] 9.2 curve e soglie reali documentate
-- [x] 9.3 tabella, slider, tooltip e touch
+scripts/christmas-diff.mjs confronta 30 archivi con 49a710d. Su 2756 riscontri della 27322087, 2753 coincidono, cambiano lo sprite di Parcel e la serratura di Safe Key 13, una voce è sospesa. Rieseguiti i controlli auto con scripts/audit-stats.mjs e 2 test audit. Ora 3418 riscontri sulla 27506826, inclusi gli stati sospesi. Corretto in src/catalog.js il riferimento temporale di Parcel che aveva interrotto test:browser. test:visual superato su 15 combinazioni. Ispezionati scambi, modulo e carico a 360 px.
 
-### 10. Confronto MK
+Prossima operazione — Controllare il log rr-638b.txt e le schermate aggiornate, poi validare build, lint e tipi.
 
-- [x] 10.1 varianti della famiglia e legenda
-- [x] 10.2 coerenza con entrambi i confronti
+### 2026-12-19 00:55:34 +01:00 (Europe/Rome) · 213/443
 
-### 11. Statistiche potenziamenti
+Confronto inverso in scripts/verify-descriptions.mjs completato per tutte le 513 chiavi e 85 configurazioni Cargo. Integrata la variante storica Electronic Fuse Exotic e l’apertura di Parcel. 638 schede, 569 testi assegnati, 3293 riscontri Steam diretti, 581 file immagine decodificati. Corretti i conteggi della nuova caratteristica, 17 test di contenuto ed economia superati. Avviati test:all e test:visual sulla versione a 638 schede.
 
-- [x] 11.1 censimento dei 17 componenti
-- [x] 11.2 effetti e compatibilità documentati
-- [x] 11.3 schede e requisiti verificati
+Prossima operazione — Generare il confronto sistematico tra 49a710d e il catalogo locale e analizzare i risultati di rr-638.txt e rr-xmas-visual.txt nella cartella temporanea.
 
-### 12. Livelli potenziamenti
+### 2026-12-19 00:53:17 +01:00 (Europe/Rome) · 192/443
 
-- [x] 12.1 famiglie e livelli reali
-- [x] 12.2 tabella varianti e selezione attiva
+Riscontrati i 13 ricavi Fence, dimensioni e premi di sequestro mancanti. Corretti data/items.json, cargo.json, module-effects, records, availability, catalog, christmas e audit. Documentazione in SOURCES, ECONOMY, MISSING_DATA e CHANGELOG. Confermati i tre modelli di recinzione e l’uso sulla planimetria. Aggiornata la scheda Grenade Launcher Shell. 85 test unitari prima della rivalutazione, aggiornamento generale ancora da verificare.
 
-### 13. Configuratore potenziamenti
+Prossima operazione — Verificare tutte le chiavi del client in verify-descriptions. Recuperare la scheda storica defense_module_4 e l’azione Open di Parcel, poi ripetere i test.
 
-- [x] 13.1 ricerca veicolo e slot fisso
-- [x] 13.2 confronto stock e livelli a parità di altri slot
-- [x] 13.3 delta, costi, barre e trasferimento
+### 2026-12-19 00:49:09 +01:00 (Europe/Rome) · 185/443
 
-### 14. Configuratore veicoli
+scripts/verify-key-map.mjs e verify-descriptions.mjs confrontano le 64 decorazioni e 4 tipologie di effetto. src/maps.js, map-model.js, storage.js, christmas.js, data/christmas.json, YAML e assets/maps.css aggiornati. 85 test unitari, test:christmas superato nelle 12 combinazioni incluse apertura mappa e disattivazione decorazioni. Verificati 33 indici veicoli, 58 finiture e geometria nel client. Nessun nuovo veicolo guidabile dedotto.
 
-- [x] 14.1 veicolo fisso e scelte compatibili
-- [x] 14.2 stock, configurazione e costi
-- [x] 14.3 preset, salvataggi e invio
+Prossima operazione — Incorporare i valori di vendita e le dimensioni ora riscontrati nelle fonti aggiuntive, ricontrollare le schede.
 
-### 15. Motore veicoli
+### 2026-12-19 00:42:26 +01:00 (Europe/Rome) · 178/443
 
-- [x] 15.1 modello condiviso e compatibilità
-- [ ] 15.2 modificatori, accumulo e gestione ignoti
-- [x] 15.3 test combinazioni e coerenza tra sezioni
+src/christmas.js, timers.js, app.js, exchanges.js, data/christmas.json e YAML aggiornati. Confronti di movimento e limiti per 11 schede. Timer da 45 secondi e controlli Raid Block su sei esempi, confermati in 12 combinazioni lingua e larghezza. test:christmas e lint superati. Riepilogo dei limiti e dei testi verificati in SOURCES.md.
 
-### 16. Compare Vehicles
+Prossima operazione — Controllare le decorazioni, le zone di danno e i veicoli decorativi sulla scena city, poi ripetere audit-stats con il client.
 
-- [x] 16.1 sidebar e 2–4 configurazioni indipendenti
-- [x] 16.2 selezione, duplicazione e ripristino
-- [x] 16.3 prova Guard e Tensa Epic
+### 2026-12-19 00:38:56 +01:00 (Europe/Rome) · 156/443
 
-### 17. Grafici veicoli
+data/christmas.json, src/catalog.js e christmas.js espongono 2 pacchetti, 13 skin e 24 immagini originali. Verificati 15 nomi in Steam e 13 collegamenti di serie, controllo di andata e ritorno sul DP-9. Audit aggiornato a 3285 riscontri Steam. Superati 84 test unitari e 204 controlli scheda su 4 larghezze e 3 lingue con test:christmas. Ispezionate le gallerie mobile e desktop, documentati i limiti in MISSING_DATA.md.
 
-- [x] 17.1 barre e scostamenti per unità
-- [x] 17.2 migliori e peggiori, costi e requisiti
+Prossima operazione — Integrare i valori di movimento, il timer di sfratto e i dettagli Raid Block. Rieseguire test:christmas e test:all.
 
-### 18. Salvataggio e condivisione
+### 2026-12-19 00:36:03 +01:00 (Europe/Rome) · 146/443
 
-- [x] 18.1 salvataggi nominati e automatici
-- [x] 18.2 import ed export controllati
-- [x] 18.3 URL ripristinabile senza memoria locale
+Aggiornati data/items.json, cargo.json, registro CSV, src/christmas.js, records.js, localizzazione e test. Prezzi secondari degli 11 contenitori e 4 carichi. Tempi disponibili su 36 carichi, 8 configurazioni ciascuno. Confronto di Valuable Cargo a 5 livelli verificato in Chromium. Superati 83 test unitari e test:christmas, 102 schede. Mancano distribuzioni, ricavi al Fence e luoghi precisi.
 
-### 19. Recupero cartografia
+Prossima operazione — Integrare le anteprime dei pacchetti e verificare le corrispondenze con la localizzazione Steam.
 
-- [x] 19.1 inventario di texture, geometrie e permessi
-- [x] 19.2 conversione locale ripetibile e fonti
+### 2026-12-19 00:32:49 +01:00 (Europe/Rome) · 127/443
 
-### 20. World Map
+Richiesta Shipments 26.1–26.4 completata. npm.cmd run test:all terminato con codice 0, inclusi browser su 637 schede, integrazioni, immagini, BFC, sessioni e mappe. Ripetuti separatamente test:revision, lint e build locale (706 file) dopo il ritocco al riepilogo. git diff --check pulito. Verificati visivamente i due screenshot Construction e gli esempi di sfondi a 360 px. Nessuna pubblicazione.
 
-- [x] 20.1 base cartografica reale
-- [x] 20.2 allineamento e verifica visiva
-- [x] 20.3 accesso ai distretti e agli insediamenti
+Prossima operazione — Per il resto del goal natalizio ripartire da CHRISTMAS-CHECKLIST.md e dalla fonte del 18 dicembre per i dati dei Cargo e il pacchetto cosmetico.
 
-### 21. Looty Bay
+### 2026-12-19 00:31:27 +01:00 (Europe/Rome) · 126/443
 
-- [x] 21.1 cartografia reale e orientamento verificato
-- [x] 21.2 edifici, bottino, Collection e schede
+Construction verificato a 360, 390, 820, 1920 e 2560 pixel. Filtri e raccordi coerenti, errore massimo storico 0,93 px. My Plan conserva due ricerche e 240.000 al refresh. src/shipments.js indica il requisito di detenzione sconosciuto con un trattino. In data/module-effects.json e src/module-effects.js inseriti i valori secondari per entrambi i moduli con confronto localizzato. 82 test unitari, 7 di contenuto, 102 schede nelle tre lingue e test Realm superati. Aggiornati qa-christmas e qa-bfc/statistiche.csv. Restano da verificare armatura e manutenzione.
 
-### 22. Sales Center
+Prossima operazione — Verificare il termine della suite e della revisione dopo la correzione di Jail Time.
 
-- [x] 22.1 cartografia reale e orientamento verificato
-- [x] 22.2 punti, attività e accessi
+### 2026-12-19 00:28:33 +01:00 (Europe/Rome) · 116/443
 
-### 23. Lenny’s Motel
+data/shipments.json e shipment-layout.json aggiornati in base alla cattura 0.7.4.4084. Verificati nel client 173 nodi attivi e 30 radici. Una ricerca sospesa. Costi e offerte distinti, Jail Time ignoto. src/records.js collega i moduli al piano. data/items.json, cargo.json e image-sources.json coprono 17 rarità su 17. Fonti e limiti in SOURCES.md e MISSING_DATA.md. Verificate 102 schede con gradiente in Chromium. Screenshot Construction in qa-christmas. Estratte e registrate 24 immagini cosmetiche. Superati 82 test unitari, lint e build. Registro Steam 3270 riscontri. Corretto test della cattura storica per la traslazione di Car Lift, 172 centri verificati separatamente. Suite completa riavviata.
 
-- [x] 23.1 cartografia reale e orientamento verificato
-- [x] 23.2 punti, attività e accessi
+Prossima operazione — Controllare il risultato di npm.cmd run test:all in rr-wires-all2.txt nella cartella temporanea.
 
-### 24. Settlement
+### 2026-12-19 00:17:05 +01:00 (Europe/Rome) · 105/439
 
-- [x] 24.1 layout reali distinti e orientamento
-- [x] 24.2 informazioni per insediamento e variabilità
-- [x] 24.3 accesso da World e ritorno
+Richiesta aggiuntiva del proprietario. Usato l’indice condiviso per la nona ricetta del Motel. Da 50 Decoder Epic e 5 Legendary si ottiene un Eviction Right, con fonte community del 18 dicembre. Aggiornati barter, revision-sources, src/exchanges, christmas, YAML, CSS, audit, documenti e test. Controllato il percorso da Epic al titolo e da lì a Legendary in tre lingue su desktop e mobile. Test:integrations superato su 18 schede di scambio e 52 moduli. Confronto di rivendita su 5 livelli, differenze verificate ai livelli 1 e 5. Screenshot in qa-christmas. Durata esatta e conferma server mancanti. Test di condivisione delle 551 celle v1 superato.
 
-### 25. Marker e coordinate
+Prossima operazione — Verificare il selettore RealmGrid v1 nel browser e l’indipendenza dei salvataggi, poi procedere con il pacchetto natalizio e Shipments.
 
-- [x] 25.1 trasformazioni e limiti verificati
-- [x] 25.2 conservazione dei POI e delle 510 celle
-- [x] 25.3 controlli di allineamento e scala
+### 2026-12-19 00:14:12 +01:00 (Europe/Rome) · 94/439
 
-### 26. Navigazione mappe
+Nei dati della build natalizia trovate Runtime_RealmGrid_v0 e v1. scripts/export-settlements e verify-world controllano entrambe le griglie con confronto indipendente delle mesh. 1.088 celle e 26 centri, 28 serrature (una spostata). Aggiornati settlements, cartography, src/maps, map-model, settlements.js, YAML e CSV. 80/80 unitari e audit su Steam passati. Il selettore richiede verifica browser, da controllare la separazione delle osservazioni tra v0 e v1.
 
-- [x] 26.1 zoom, touch, spostamento e centratura
-- [x] 26.2 schermo intero e cambio mappa
-- [x] 26.3 filtri e ricerca anche per oggetti e set
-- [x] 26.4 link, persistenza e URL
-- [x] 26.5 misura dove la scala è nota
+Prossima operazione — Integrare il Barter richiesto del Decoder Epic con Eviction Right, quindi completare le prove dei due layout.
 
-### 27. Responsive
+### 2026-12-19 00:10:12 +01:00 (Europe/Rome) · 94/439
 
-- [x] 27.1 Full HD
-- [x] 27.2 alta risoluzione
-- [x] 27.3 tablet
-- [x] 27.4 smartphone
+Pagina #/christmas e 11 sezioni in src/christmas.js, integrazione in app, catalog, visuals, studio.css e YAML. Aggiunti link da schede correlate, economia, inventario e Shipments. Aggiornati README, SOURCES, MISSING_DATA, ECONOMY e CHANGELOG. Test:christmas superato nelle tre lingue con 102 controlli scheda e 6 panoramiche esaminate. Risolto stallo del test sulle immagini fuori schermo. Test:identity e test:revision passati su 26 sezioni, 80 prove Node, build 681 file e git diff --check superati. Riaperta la voce generale 22.2 fino alla suite conclusiva.
 
-### 28. Test e regressioni
+Prossima operazione — Controllare le variazioni della mappa città e del mondo. Verificare anche la copertina Merry Christmas e il grafo dei due moduli di recinzione.
 
-- [x] 28.1 baseline Node e server
-- [x] 28.2 test unitari dei modelli
-- [x] 28.3 integrazioni Chromium
-- [x] 28.4 regressioni precedenti
+### 2026-12-19 00:06:14 +01:00 (Europe/Rome) · 49/439
 
-### 29. Documentazione
+Aggiornati workbench, catalogo, attività, schede, moduli, YAML, CSS, audit e suite. 80/80 Node, test:expansion e test:browser su 637 schede superati. Archiviata la prova storica 27322087 con impronta verificata. CSV di 10.188 righe, 1.763 riscontri della nuova build. I quattro nuovi Cargo apribili non generano durate né ricavi fittizi. Aggiunto test:christmas per 17 schede × tre lingue × due dimensioni. Corretto overflow di 3 px nel menu, ricontrollate tutte le 102 combinazioni e ispezionate schermate da 360 px. Rieseguire le prove complete dopo le ulteriori modifiche.
 
-- [x] 29.1 struttura, archivio e checklist
-- [x] 29.2 formule, asset e dati mancanti
-- [x] 29.3 audit finale del server e dei risultati
+Prossima operazione — Integrare la pagina Christmas Update, le guide e i collegamenti. Verificare poi i dati territoriali, Shipments e asset del pacchetto.
 
-### 30. Notoriety
+### 2026-12-18 19:35:43 +01:00 (Europe/Rome) · 43/439
 
-- [x] 30.1 censimento viste e varianti
-- [x] 30.2 regola condivisa e assenza di doppioni
-- [x] 30.3 controllo completo in Chromium
+17 schede inserite in items e cargo con gameKey, build e campi ignoti nulli. 11 azioni Open, 2 moduli, 4 cargo. data/descriptions e tre YAML confrontati con Steam, 480 testi per 568 schede, 521 voci per lingua. Estratte e ispezionate 18 immagini PNG con scripts/export-icons.mjs --build 27506826. Aggiornati art, icons, image-sources, qa-bfc/atlas-27506826.json, IMAGE_COVERAGE e verifica sprite. 557 immagini decodificate, 567 sprite riscontrati e 7 segnaposto. Suite Node 75/80, da risolvere audit storico, dati e banco. HEAD osservato 49a710d Lingue, nessuna operazione di scrittura Git eseguita.
 
-### 31. Collections
+Prossima operazione — Controllare tests/content.test.mjs e workbench, separare le prove dei due snapshot in scripts/audit-stats.mjs e completare la verifica browser delle schede.
 
-- [x] 31.1 icone per ID e quantità
-- [x] 31.2 collegamenti diretti e dettagli preservati
-- [x] 31.3 34 set su desktop e mobile
+### 2026-12-18 19:33:01 +01:00 (Europe/Rome) · 25/439
 
-### 32. Accelerazione e statistiche
+Aggiornati data/vehicles.json, YAML IT EN RU, audit-stats, CSV, SOURCES, CHANGELOG, tests/vehicles.test.mjs e tests/expansion.mjs. Longhorn Guard identificata con police_car_name e police_car_1. Posti 4 → 2 dalla nota 7. Le varianti Wild e Outrider restano distinte ed escluse dal Cargo. Filtri e calcolatori non hanno dipendenze autonome dal numero di posti. 21/21 prove mirate e test:expansion superati nelle cinque dimensioni. Il CSV BFC ha 2.805 conferme miste, una della patch natalizia.
 
-- [x] 32.1 motore con regole e unità esplicite
-- [x] 32.2 combinazioni per auto e livello
-- [x] 32.3 concordanza tra le viste
+Prossima operazione — Estrarre i nuovi sprite verificati con readAtlas e controllare il confronto delle serrature e delle celle del mondo. Conservare separate le prove BFC.
 
-### 33. Barter di Lenny’s Motel
+### 2026-12-18 19:31:47 +01:00 (Europe/Rome) · 12/439
 
-- [x] 33.1 ricette verificate e varianti esatte
-- [x] 33.2 relazioni automatiche in entrambe le direzioni
-- [x] 33.3 icone quantità e collegamenti
-- [x] 33.4 censimento pagine e esclusioni
+Build 27506826 confermata con le tabelle natalizie e il pacchetto merry_christmas_pack. Adeguati scripts/atlas.mjs, verify-key-map.mjs, verify-descriptions.mjs e verify-sprites.mjs per Unity senza TypeTree, nomi hash, riferimenti grafici variabili e nuovi record Cargo. Confrontati 551 nomi, 463 testi, 28 caratteristiche e 504 voci per lingua. Censiti 11 apribili, 2 fili, 3 cargo regalo e valuable_cargo_2. La verifica precedente si ferma su Parcel, safe-key-uncommon-13, geometria mondo e due nuovi nodi Shipments. Congelare i riscontri storici prima di sostituirli.
 
-### 34. Effetti dei moduli
+Prossima operazione — Verificare sprite Package_1 e coordinate City, salvare il confronto 27506826 e aggiornare Longhorn Guard. Usare scripts/verify-client.mjs e la directory ROB RUN_Data/StreamingAssets/aa/StandaloneWindows64.
 
-- [x] 34.1 inventario e riscontri per famiglia
-- [x] 34.2 descrizioni esplicite e fonti condivise
-- [x] 34.3 controllo di tutte le schede
+### 2026-12-18 19:28:58 +01:00 (Europe/Rome) · 10/439
 
-### 35. Verifiche delle integrazioni
+Letto l’allegato completo, conservato in christmas-update-objective.md con SHA256 596297392E1944DFE06D20095AF419FE8EBB6B8AD8A363B1896C87F70B594439. Creati CHRISTMAS-CHECKLIST.md e PROGRESS_BFC.md. Branch features/BFC con modifiche BFC e Unsnooze preesistenti. Manifesto Steam 4262460 in D:/SteamLibrary/steamapps con StateFlags 4 e build di destinazione e installata 27506826. Snapshot storico 27322087.
 
-- [x] 35.1 suite Node e Chromium
-- [x] 35.2 controlli statici e build applicabili
-- [x] 35.3 documentazione e registro dei dati mancanti
-
-### 36. Collection collegate nelle schede
-
-- [x] 36.1 anteprime complete e quantità per ogni set
-- [x] 36.2 link indipendenti e oggetto corrente evidenziato
-- [x] 36.3 verifica economica e responsive in Chromium
-
-### 37. Dove usare le chiavi
-
-- [x] 37.1 destinazioni verificate per ID e distinte dai luoghi di ritrovamento
-- [x] 37.2 mini-mappe e link ai punti di Looty Bay
-- [x] 37.3 verifica delle varianti e dei collegamenti in Chromium desktop e mobile
-
-### 38. Descrizioni di gioco bilingui
-
-- [x] 38.1 testi inglesi associati all’ID del client per ogni voce disponibile
-- [x] 38.2 traduzioni italiane e distinzione visiva bianco e verde
-- [x] 38.3 verifica automatica di copertura, contrasto e varianti in Chromium
-
-### 39. Riquadri bilingui delle caratteristiche
-
-- [x] 39.1 censimento delle etichette e dei valori di variante
-- [x] 39.2 riquadri EN e IT con dati condivisi
-- [x] 39.3 controlli di tutte le varianti e verifica responsive
-- [x] 39.4 riquadri quadrati uniformi a destra della descrizione
-- [x] 39.5 scorrimento orizzontale e leggibilità senza ritagli
-
-### 40. Barra di navigazione e Notoriety
-
-- [x] 40.1 ricerca e scorciatoie senza comandi economici nell’intestazione
-- [x] 40.2 livelli e confronti di prezzo nelle viste pertinenti
-- [x] 40.3 persistenza e ricalcolo verificati dopo la navigazione
-
-### 41. Logo ROB RUN Wiki
-
-- [x] 41.1 marchio originale integro e disegno vettoriale per WIKI, BFC e Doke
-- [x] 41.2 firma esatta e accesso alla home da tutte le larghezze
-- [x] 41.3 verifica visiva su desktop, tablet e smartphone
-
-### 42. Restyling della wiki
-
-- [x] 42.1 palette comune e identità delle categorie
-- [x] 42.2 schede, pulsanti, filtri, tabelle e comparatori coordinati
-- [x] 42.3 contrasto, navigazione da tastiera e movimento ridotto
-
-### 43. Verifica dell’aggiornamento grafico
-
-- [x] 43.1 Chromium sulle 24 voci e sulle schede, con screenshot
-- [ ] 43.2 suite, controllo dei tipi e lint
-- [ ] 43.3 build locale e documentazione
-
-## Registro delle fasi
-
-### 2026-12-14 02:03:58 +01:00
-
-Superate le 7 prove Shipments in Node e test:expansion in Chromium. Il confronto con la cattura fornita include i 172 bordi di rarità, gli otto assi, i 58 tratti orizzontali e Larry. Scarto massimo 0,93 px riportato ai 1497 × 805 della schermata. Il ramo isolato conserva gli interassi. Solo ricerche attive mantiene 171 voci e 142 dipendenze, il catalogo 172 voci. I 171 scostamenti verticali sono stati riconfermati nella build Steam 27322087.
-
-### 2026-12-14 02:01:11 +01:00
-
-Acquisita l’immagine fornita di 1497 × 805 px. Rilevati 172 bordi di rarità. Corrette 118 ascisse, compresa la traslazione di Production. L’ordine integrale conserva il posto della ricerca sospesa, con un collegamento che la aggira. Il filtro Solo ricerche attive usa i 171 scostamenti del client. Confronto visivo iniziale in Chromium e verifica del client superati. Due prove geometriche precedenti su sei da aggiornare per il raccordo e l’asse del vecchio tutorial.
-
-### 2026-12-14 01:56:30 +01:00
-
-Production verificato sul tutorial locale anche nel raccordo a y=405 px. Superati i controlli del client, 6/6 test del grafo e test:expansion su cinque risoluzioni per vista completa e ramo isolato. Ricevuta in assets/shipments/shipment_tree.png la cattura completa dei rami.
-
-### 2026-12-14 01:46:37 +01:00
-
-Shipments_3 della build 27322087 mostra il ramo Production. Misurati asse a 223 px, passo orizzontale 46 px e passo verticale 69 px. Corrette le ascisse relative delle due radici e dei banchi. Confrontati 4 riquadri e 4 profili parziali entro 2 px con verifica SHA-256 nel lettore del client. Restano ricostruite le colonne fuori campo. Passano i test del grafo e la vista del ramo in Chromium. Suite generale e build da ripetere sul progetto modificato.
-
-### 2026-12-14 01:36:58 +01:00
-
-Aggiornamento grafico verificato in tutti i 12 criteri delle aree 40–43. Build locale di 636 file confrontati byte per byte. Controllati 19 percorsi nella build e 9 sul server 4173 con logo, selettori, mappe, schede e link. Nessuna richiesta esterna. Ripetuto il controllo delle 620 schede con verifica della corrispondenza tra selettore e riga di vendita. Le fonti riesaminate per Shipments, varianti e pneumatici non consentono di chiudere 5.3, 9.2 e 15.2. Nessun aggiornamento arbitrario ai dati.
-
-### 2026-12-14 01:34:11 +01:00
-
-Superati test:all con 53 test Node e le suite Chromium per immagini, revisione, espansione, integrazioni, identità visiva e 620 schede. Lint su 60 script, 27 moduli e 8 CSS. Sette controlli nel test dei tipi e dei contenuti. Dopo l’aggiornamento delle fonti rieseguiti i test di espansione. Verificati 106 collegamenti nei 14 documenti e i file sul server locale. Copertura delle icone immutata a 551 su 558.
-
-### 2026-12-14 01:29:05 +01:00
-
-Chromium ha verificato le 24 sezioni e 4 schede a 320, 360, 390, 540, 741, 820, 1100, 1440, 1920 e 2560 px. Nessun overflow di pagina. Controllati tastiera, movimento ridotto, scorciatoie e campione di colori con contrasto minimo 5,39 su 1. Prima suite superata su 620 schede. Nel lettore locale LZ4 una lettura incoerente escludeva talvolta Buletti Soltempra. Dopo la correzione, 30 hash identici, 8 passaggi sulle 551 schede e tutti i 5 controlli in sola lettura sulla build installata 27322087.
-
-### 2026-12-14 01:23:11 +01:00
-
-Palette e accenti per categoria applicati a home, menu laterale, schede, tabelle, filtri e comparatori. Riesaminati in Chromium la home a 1380 px, Compare Vehicles a 1100 px, il catalogo a 375 px e Versatile Pouch a 390 px con la scelta del livello nella metrica e i riquadri bilingui affiancati.
-
-### 2026-12-14 01:20:53 +01:00
-
-Controllato il nuovo header su 1920, 820 e 360 px. Il logo al click torna alla panoramica. Screenshot di home, Versatile Pouch e Oggetti su tre formati. Profit di set-1 da $ 48.560 a $ 60.340 passando da livello 1 a 5. Tutti i cinque prezzi nel catalogo e selezione al livello 5 presenti dopo il ricaricamento.
-
-### 2026-12-14 01:17:51 +01:00
-
-Creato assets/rob-run-wiki.svg con il marchio ROB RUN incorporato byte per byte e le tre scritte disegnate a tracciati. Verificati MIME locale, integrità e resa Chromium a 700 e 185 px. Corrette le interferenze delle fiamme e dei fulmini con i nomi. Server della wiki attivo sulla porta 4173.
-
-### 2026-12-14 01:12:22 +01:00
-
-Ripresa del 14 dicembre dal checkpoint di 112 controlli superati. Riletti AGENTS.md, TODO.md e lo stato del progetto. Server su 4173 attivo. Screenshot iniziale della home, esame del marchio locale e delle dipendenze da livello e modalità di confronto. Aggiunti dodici criteri espliciti per il nuovo aggiornamento.
-
-### 2026-12-13 21:02:05 +01:00
-
-Build locale verificata, 634 file. Chromium ha controllato 17 percorsi senza richieste esterne, incluse le nuove anteprime, la mappa della Safe Key, il Decoder e la Versatile Pouch Legendary. Il server del progetto resta su http://127.0.0.1:4173/. Nessuna pubblicazione.
-
-### 2026-12-13 21:01:25 +01:00
-
-Confermate su Chromium tutte le schede e le 221 caratteristiche, 442 righe EN/IT. Verificate posizione a destra, misure dei quadrati, assenza di contenuti tagliati e scorrimento orizzontale fino all’ultimo riquadro a 360 px. Superati i test Node, tutte le suite Chromium, il lint nativo e i controlli dei tipi. Servizio locale verificato con 527 risorse, 96 collegamenti e 78 file.
-
-### 2026-12-13 21:00:00 +01:00
-
-Passaggio a una riga di quadrati di dimensione uniforme a destra della descrizione. Verificate 118 schede a sette larghezze. Controllo visivo di Versatile Pouch Legendary e Injector Epic. Attivi i test di navigazione per le singole schede con verifica dei rettangoli e della possibilità di scorrere fino all’ultimo dato.
-
-### 2026-12-13 20:56:49 +01:00
-
-Superati i 51 test Node e i controlli Chromium di 442 righe su smartphone prima della modifica di disposizione. Aggiunti i criteri sui riquadri quadrati affiancati. La verifica responsive deve essere ripetuta.
-
-### 2026-12-13 20:53:05 +01:00
-
-Implementati i pannelli con valori per variante, visibili subito sotto il testo originale. Verifiche 6/6 sui contenuti, inclusi i quattro livelli di Versatile Pouch. Aspetto verificato a 370 e 1140 px. Nessun campo N/A nei riquadri censiti.
-
-### 2026-12-13 20:50:35 +01:00
-
-Confrontate 22 etichette con la localizzazione del client e recuperati i tre valori di Effrazione per Decoder. Verificata la resistenza nulla dei quattro giubbotti precedenti a Bastion. Gli identificativi di localizzazione sono comparati sugli otto byte originali dopo un’anomalia di lettura intermittente. Confermate cinque letture consecutive identiche.
-
-### 2026-12-13 20:46:59 +01:00
-
-Superata la suite completa, con 50 test Node, 620 schede, testi e colori di tutte le descrizioni, schermate desktop, tablet e mobile. Superati lint e controllo dei tipi. Aggiunta l’area 39 per i riquadri di caratteristiche. Verificata la stringa belt_slot_count in BeltItemTypeViewDescription e le quattro varianti di Versatile Pouch.
-
-### 2026-12-13 20:42:54 +01:00
-
-Inserite tutte le traduzioni. Superato scripts/verify-descriptions.mjs per le 551 schede del catalogo. Confrontati i testi con il client e controllati i nomi delle varianti. Test dei contenuti 5/5, inclusi Decoder, stanze e parametri di Notoriety. Verifiche visive Desktop e mobile su Decoder e Safe Key.
-
-### 2026-12-13 20:39:28 +01:00
-
-Verificate le associazioni e i testi inglesi contro la build 27283535. Riconosciute le chiavi condivise, le grafie anomale del client e i tre suffissi numerici dei distintivi. Dati in data/descriptions.json. Completate le prime 305 traduzioni su 463.
-
-### 2026-12-13 20:35:00 +01:00
-
-Superata la suite di integrazione. Le 36 schede con luogo d’uso aprono il luogo corrispondente e consentono il ritorno alla variante iniziale. Verificati proiezione, dimensioni e collegamenti. Rilevati nove identificativi icona che non corrispondono alla chiave di inventario per il testo. Confermate le associazioni corrette tramite le tabelle di localizzazione.
-
-### 2026-12-13 20:33:21 +01:00
-
-Implementate le mappe di utilizzo. 5/5 test cartografici superati. Riscontro visivo in Chromium su Room Key del Cottage No. 5 e del Convenience Store a nord. La scena city identifica separatamente le tre chiavi dei cottage e le due stanze della stazione di servizio.
-
-### 2026-12-13 20:28:58 +01:00
-
-Superata la suite integrations.mjs. Verifiche delle anteprime su 111 schede per ciascuna larghezza di 1920, 820 e 360 px, incluse quantità, navigazione e valori economici. Cadenzate le visite per rispettare il limite di Chromium. Confermate le descrizioni inglesi delle 33 chiavi e carte con destinazione fissa. Aggiunto il requisito dei testi originali e delle traduzioni per gli oggetti.
-
-### 2026-12-13 20:23:33 +01:00
-
-Collection collegate usa ora le anteprime condivise. Verificata a vista la scheda Alcohol su desktop e telefono. Aggiunto il requisito delle mappe delle chiavi. Individuate 35 schede di tipo Container key o Warehouse key. La classificazione del catalogo distingue chiavi di accesso, veicoli e bottino.
-
-### 2026-12-13 20:19:54 +01:00
-
-Censite le schede che mostrano Collection collegate, 108 oggetti e 3 casse. Registrati tre nuovi criteri per la richiesta. In Shipments corretto lo spostamento del centro durante lo zoom. Dopo otto scatti in Chromium lo scarto passa da 49 e 57 px a 2 e 0 px. Riquadro ridimensionato da desktop a 390 px, albero di 348 px nei 352 disponibili. Provato lo zoom a due dita su touch emulato.
-
-### 2026-12-13 20:13:19 +01:00
-
-Passano lint, convalida dei tipi dei dati, test:all, verifica dei riferimenti originali del client, build e prova di 12 percorsi dalla copia statica. L’avviso sperimentale di Node riguarda VM Modules. In Chromium verificati desktop 1920 × 1080 e 2560 × 1440, tablet 820 × 1180 e telefoni 390 × 844 e 360 × 780. Sono state controllate 620 schede, comprese tutte le 50 con effetti e le 16 degli scambi. Il server su 127.0.0.1:4173 risponde e la mappa HD si carica. Nessuna pubblicazione. Restano aperti 5.3, 9.2 e 15.2. I due aggiornamenti successivi superano i 19 controlli aggiuntivi.
-
-### 2026-12-13 20:10:44 +01:00
-
-Confrontate 172 chiavi della build 4055. Una normalizzazione nota per Chemical Converter, nessuna divergenza nell’ordine. My Plan avverte del blocco dell’albero durante un raid. Le 46 varianti virtuali coincidono per ID e soglia iniziale, ma il campo intervals restituisce soltanto il numero di elementi. Lint, controlli dei tipi, 48/48 test Node, immagini e prima verifica Chromium superati.
-
-### 2026-12-13 08:05:35 +01:00
-
-Veicoli, verificati i 77 abbinamenti per modello nelle tabelle 4055 e le 12 definizioni del client. Aggiornati 17 incrementi, 22 basi a ruote bloccate e 55 parametri di serie. Su 9/9 test dei veicoli passano 63 combinazioni di sterzo e freni e 63 di Turbo e Intercooler. Verificata anche in Chromium la Tensa con Racing Rotor su tre viste. 15.2 rimane aperto per l’aderenza laterale e l’applicazione congiunta in partita.
-
-### 2026-12-13 08:02:34 +01:00
-
-Dalla build 4055 verificati per chiave otto Barter attivi su nove ricette, quattro record tecnici del banco Crypto e percentuali per coltivazione, congelamento, banco Cargo, stampa e contatori. Passano 4/4 test dei contenuti, inclusa la corrispondenza fra chiave e ingredienti, e Chromium sulle 50 schede dei moduli. Mancano disponibilità in partita del banco Crypto e probabilità dei moduli del reattore.
-
-### 2026-12-13 07:53:12 +01:00
-
-Shipments, aggiornati 29 raccordi di categoria e ordine di disegno delle connessioni condivise. Sei misure su Shipments_2 entro 1,5 px, griglia 60 × 90 verificata su tastiera e touch. Passano i cinque test del grafo, la lettura del client e Chromium su cinque risoluzioni. Riesaminato in Chromium anche il centro al 30%. Il tutorial ha un ordine dei rami differente, quindi 5.3 resta aperto.
-
-### 2026-12-13 07:50:32 +01:00
-
-Verificate nuovamente 8/8 offerte del Motel con le tabelle pubblicate e le tre immagini del tutorial. Registrata la differenza su Drill in SOURCES.md. Sugli strumenti completi e sulle due ID Card le varianti sono ora leggibili senza hover. Tre test sui dati e la suite di integrazione Chromium hanno superato le verifiche di icone, 7 indicazioni di variante nella mappa, collegamenti delle 16 schede e impaginazione a 360 e 1920 px.
-
-### 2026-12-13 07:41:09 +01:00
-
-Verificati 98 criteri su 101, di cui 79/82 nel terzo Goal e 19/19 nelle integrazioni. L’ultima suite ha confermato il riordino della Collection Table, le icone e i contatori a 1920, 820 e 360 px, incluso il contenimento delle schede mobili. Nessuna regressione sulle 620 schede. Lint su 55 script, 26 moduli collegati, 28 JSON, 7 CSS e 14 documenti. Tre test dedicati ai tipi dei dati e alle regole. Build statica temporanea verificata su dieci percorsi, incluse le viste Barter e Fan, con 233 richieste locali rilevate dopo il caricamento iniziale e zero esterne. Server locale 4173 mantenuto attivo. Nessuna pubblicazione.
-
-### 2026-12-13 07:39:13 +01:00
-
-Il primo build locale ha copiato e verificato 632 file. Il controllo visivo mobile ha mostrato che la tabella richiedeva uno scorrimento orizzontale per il profitto. Fino a 620 px ogni Collection viene ora impaginata su una scheda con tutti i valori leggibili e l’ordinamento disponibile. Corretta anche la larghezza della colonna pezzi su desktop. Ispezionati i risultati a 360 e 1220 px. Riaperti i controlli dell’ultima modifica.
-
-### 2026-12-13 07:37:41 +01:00
-
-Superata la suite integrale con 46/46 test Node, 538 file immagine decodificati e le prove Chromium su 24 voci, 620 schede, 170 righe delle ricompense e 5 risoluzioni. Controllate anche le assenze di sezioni fuori contesto su ogni scheda. Sul server 4173 sono identici al disco 76 file e 527 risorse, verificati 88 link locali e 14 documenti. Sette percorsi locali generano 241 richieste dopo il caricamento iniziale e zero richieste esterne. Aggiornata la documentazione tecnica e il registro delle tre verifiche residue.
-
-### 2026-12-13 07:35:54 +01:00
-
-Aggiunti controlli ripetibili per tipi dei dati, quantità, varianti, collegamento dei moduli JS e build statica. I tre controlli dati e il lint locale sono superati dopo aver distinto il link esterno dei crediti dagli asset locali. La suite estesa ha superato 46 prove Node e tutte le 24 voci della sidebar. Il progetto non include TypeScript o ESLint e l’accesso al registro npm è negato. Il controllo dei tipi riguarda dati e risultati a esecuzione.
-
-### 2026-12-13 07:33:29 +01:00
-
-[RobRun City](https://robrun.city/base) e il registro delle fonti della build 27322087 confermano che la mappa attiva è assegnata dal server. Ricerca dei gruppi dai lotti osservati verificata sulle 16 configurazioni e sui casi ambigui e incompatibili. Su Chromium mobile verificati il passaggio da Highlands 23 al layout B, la persistenza dopo ricarica, la separazione da Highlands 24, la riservatezza della nota nel link e la cancellazione. Il criterio 24.2 è soddisfatto mediante la distinzione tra layout di base e stato della singola partita. L’app non conosce lo stato in tempo reale dei server.
-
-### 2026-12-13 07:31:29 +01:00
-
-Superata la suite da 42 prove Node e i quattro percorsi Chromium. Verificate 620 schede, 542 con vendite influenzate dalla Notoriety. Confermata l’assenza del riepilogo duplicato. La suite mirata controlla ID, colori, link e contatori per tutte le Collection a 1920, 820 e 360 px, 50 schede di moduli e 16 schede collegate al Barter a 1920 e 360 px. Tensa Epic identica nelle cinque viste, 9,2 m/s².
-
-### 2026-12-13 07:29:58 +01:00
-
-Implementate le sezioni Effetti per ogni modulo e per tutti i componenti auto. Il controllo visivo della Fan mostra −12% e 52,8 minuti. Prima prova integrale, 42 test Node e regressioni dei comparatori superati. Il test crediti attendeva nove gruppi prima delle due nuove fonti. Ora verifica il numero e i titoli effettivi del registro e un minimo di undici gruppi.
-
-### 2026-12-13 07:27:40 +01:00
-
-Il motore ora somma i contributi assoluti alla base con precisione decimale. Otto prove veicoli superate, incluse tutte le 63 configurazioni Turbo e Intercooler e casi di valori mancanti, unità, percentuali e fattori. Per la Tensa Epic il risultato calcolato è 9,2 m/s². Censiti 17 componenti auto e altri 33 record, inclusi quattro ID tecnici senza effetti dimostrati. La guida della produzione specifica lo slot aggiuntivo della bilancia e descrive qualitativamente gli effetti del reattore.
-
-### 2026-12-13 07:25:46 +01:00
-
-Il censimento confronta le cinque fasce con le regole del motore vendite. Variano 487/499 Items, 47/47 Cargo e 8/12 profili veicolo. Eliminato l’uso dei link secondari come indizio di pertinenza. Il pannello opzionale riguarda gli elenchi economici privi di confronto per livello, inclusi i preferiti con valori pertinenti.
-
-### 2026-12-13 07:23:42 +01:00
-
-Inseriti otto Barter verificati su tre fonti, con nove materiali inclusi i contanti e sette premi distinti. Collegamenti automatici e scheda del Motel. La verifica degli ID e delle immagini copre tutti i 116 requisiti di 34 Collection e i 16 Items del Barter. Ispezionati l’elenco a 1210 px e la Action Camera Epic a 390 px.
-
-### 2026-12-13 07:21:42 +01:00
-
-Ampliate le verifiche per le due nuove richieste. Otto scambi attivi del Motel riscontrati in due repertori. Individuate le varianti piene, le due tessere e le due ricette alternative per Decoder Epic. La regola attuale esclude il cumulo di due modificatori motore e il pannello Notoriety raccoglie anche link secondari. I test precedenti per questi comportamenti vanno rivisti.
-
-### 2026-12-13 03:10:18 +01:00
-
-Suite integrale superata. 40/40 test Node, 538 immagini decodificate, 24 voci sidebar, vecchie e nuove interazioni verificate. Il test del Van conferma importo ignoto senza offerta e, soltanto su richiesta, $609.500 stimati o $659.500 con sblocco. Superati i controlli su 19 sezioni, 620 schede e 170 righe Collection. La [documentazione delle fonti](https://robrun.city/sources) per la build 27322087 conferma che il server sceglie il layout per ogni insediamento.
-
-### 2026-12-13 03:08:47 +01:00
-
-Documentati prezzi, noleggio, indicatori Stock, struttura e immagini delle categorie in TERZO_GOAL.md, SOURCES.md, ECONOMY.md e MISSING_DATA.md. La prima regressione Chromium del Van attendeva $609.500 includendo il listino di un pezzo privo di offerta. Ora il totale verificato rimane N/A e il calcolo storico è riproducibile con l’opzione esplicita di stima. Sei test Node sui veicoli superati. Aggiornata la prova del Van per entrambe le condizioni.
-
-### 2026-12-13 03:06:32 +01:00
-
-Schede, confronto rapido e configuratori condividono precisione della velocità e unità dei dati motore. Sei prove Node dei veicoli superate. Verifiche client ripetute su 58 finiture, 33 indici, 8 slot auto, 171 ordinate, 29 raccordi e le 8 immagini di categoria. Riscontro indipendente per 537 celle e 13 centri. Rigenerato IMAGE_COVERAGE.md, hash invariato e 551/558 voci illustrate.
-
-### 2026-12-13 03:05:04 +01:00
-
-Noleggio Spark a zero confermato come opzione per chi non possiede un’auto. Prezzo d’acquisto separato e assente. Corretto un errore di sintassi emerso al primo controllo. Cinque prove Node sui veicoli e sequenza Chromium di espansione superate, compreso il passaggio da un precedente piano della polizia alla Spark con investimento predefinito zero.
-
-### 2026-12-13 03:00:54 +01:00
-
-Confermati sette abbinamenti della Police Radio Legendary, incrociando $300.000, ID della variante, slot e scheda di ciascuna auto. Reintegrata nei preset pertinenti. I cinque test del motore e la suite Chromium di espansione sono passati. Confermati i riferimenti di 11 vetture per velocità, forza motrice, freni e numero di marce, oltre a 33 indici in CarViewDescriptions fra 58 finiture. Per Brake Rotor il preventivo mostra listino separato e totale parziale.
-
-### 2026-12-13 02:56:45 +01:00
-
-Albero aggiornato con il ritratto, i punti di raccordo e gli otto disegni di categoria del client. Lo schermo intero include un selettore dei rami. Cinque test di geometria e pianificazione e la suite di espansione superati alle cinque risoluzioni. Scoperto un riscontro per la Police Radio Legendary su tutti e sette i modelli acquistabili nelle schede di RobRun City dell’8 dicembre. Identificati dati di serie per 11 auto e 41 marce. Il Brake Rotor ha listino ma manca un’offerta.
-
-### 2026-12-13 02:50:26 +01:00
-
-Riletti i file del progetto e verificato il server. Il confronto con KeyboardMouseVendorTree della build 27283535 conferma le dimensioni originali, i passi 60 × 90, il centro di Larry, le 29 associazioni fra radice e categoria tramite ID, gli 8 assi e le 171 ordinate. Identificate per ID ed esportate le otto illustrazioni di categoria da FullSpriteAtlas 4K. In corso il nuovo controllo di integrazione e delle risorse. Le singole colonne X restano prive di una vista indipendente completa.
-
-### 2026-12-13 02:44:47 +01:00
-
-Superata la suite integrale npm.cmd run test:all con uscita 0. 37 prove Node, immagini, revisione, espansione e regressioni su 19 sezioni e 620 schede, comprese 170 righe delle Collection. Chromium su 1920×1080, 2560×1440, 820×1180, 390×844 e 360×780. Sul server in uso verificati navigazione di sette percorsi, World 8192, ripristino da tastiera, quattro riaperture mobile dei gruppi Settlement senza memoria locale e assenza di richieste esterne. Verificati 49 file JavaScript, 26 JSON, 14 documenti e 76 riferimenti interni, inclusi i collegamenti del checkpoint. 70 file della wiki e 519 risorse grafiche corrispondono byte per byte ai file locali via HTTP. Controlli del client Steam confermati. Gli otto gruppi di Fonti e crediti includono i layout A e B. Le cinque voci aperte non sono incluse nel numeratore.
-
-### 2026-12-13 02:43:04 +01:00
-
-La suite precedente è passata anche con il ripristino da tastiera. Ora entrambe le mappe Settlement distinguono i lotti inattivi. Nuovo selettore con scelta locale per insediamento e condivisione via link. Verificati in Node 15 gruppi da dieci lotti per A e il gruppo fisso da dieci per B. Conservate le 31 posizioni originarie per mappa. Le assegnazioni di server restano aperte al criterio 24.2.
-
-### 2026-12-13 02:39:50 +01:00
-
-Riprodotto un ripristino indesiderato della posizione al ricaricamento da un link puntuale. Quando si modifica la vista, la pagina passa alla mappa persistente. Nuovo controllo superato sul server 4173 con World in alta risoluzione, Highlands 23, tastiera e ricaricamento. Verificati sette percorsi e 88 richieste locali, zero esterne.
-
-### 2026-12-13 02:37:31 +01:00
-
-Isolata la Police Radio dai preset di ciascun modello. La simulazione manuale segnala compatibilità da confermare e costo incluso. Le quattro prove Node sui veicoli sono superate. Aggiunti i modificatori ai selettori. Migliorati persistenza da tastiera, origine dell’insediamento e indicatore della misura in mappa. Riaperta la verifica delle regressioni per controllare queste modifiche.
-
-### 2026-12-13 02:35:05 +01:00
-
-Suite integrale npm.cmd run test:all superata con codice di uscita 0. 35/35 test Node, 538 immagini decodificate, 24 voci di navigazione, otto categorie Shipments, salvataggi, grafici, mappe e configuratori a cinque risoluzioni. Regressione storica su 19 sezioni, 620 schede, 170 righe delle Collection, prezzi, venditori, ROI, timer e persistenza superata.
-
-### 2026-12-13 02:33:31 +01:00
-
-Completate e ispezionate guida tecnica, note economiche, fonti, istruzioni d’uso e registro delle lacune. Per ciascun dato aperto sono indicati schermata coinvolta, materiale consultato, limite e prova mancante. I due registri precedenti sono separati.
-
-### 2026-12-13 02:32:08 +01:00
-
-Verificati in Chromium i sette gruppi del registro, le condizioni, le attribuzioni, i 46 riferimenti univoci e il ripristino del pannello Highlands 23 dal link dopo un cambio di numero. Gli script di controllo del client confermano 537 celle, 13 centri, 171 serie di scostamenti, otto categorie e otto slot. Rapporto immagini rigenerato, hash invariato. Superati 35 test Node e le prove revision ed expansion. La suite storica attendeva sei documenti nella pagina Fonti e crediti. Aggiunto alla verifica il settimo documento TERZO_GOAL.md.
-
-### 2026-12-13 02:25:13 +01:00
-
-Risolte quattro corrispondenze con riscontri distinti per farmacie e negozi di elettronica. Corretta MiniMarket_03, aggiunti due Cottage dal client. 711 indicatori in Chromium compresa la ricerca globale. Controllate sette velocità di base e 21 incrementi con i dati interni prima di arrotondarli. Per Tensa Epic il valore calcolato è 89,82 km/h in cinque viste. Scelta della categoria Shipments con inquadratura iniziale di tutto il ramo, verificata a schermo. Nuovamente superate le prove ai cinque formati.
-
-### 2026-12-13 02:21:36 +01:00
-
-Chromium a 1920×1080, 2560×1440, 820×1180, 390×844 e 360×780 senza scorrimento orizzontale indesiderato nelle nuove viste. Ricontrollati i riferimenti per i due layout Settlement. La documentazione distingue il tracciato destinato agli insediamenti numerati dalla variante priva di assegnazione. Le due farmacie sono distinguibili dal bottino e i due negozi di elettronica dal numero di contenitori.
-
-### 2026-12-12 18:13:25 +01:00
-
-Verificate le 46 schede di gioco, varianti, punti estremi, tabelle, tooltip, input mouse e touch, coerenza di shot() con i due confronti. Nessun segmento tracciato su valori mancanti. I campioni di giocatori hanno stato esplicito, opzionale, condiviso. Suite storica browser superata per le 620 schede prima di questo ultimo inserimento. Il client distingue gli slot 4 e 5 per Turbo e Intercooler.
-
-### 2026-12-12 18:09:38 +01:00
-
-Shipments ora apre sul piano completo di Larry. Controllati i riferimenti del prefab KeyboardMouseVendorTree, gli 8 assi, i 171 scostamenti verticali, la mancanza di sovrapposizioni e la conservazione delle coordinate filtrando. Quattro prove Node e suite revision ed expansion superate con planner, trascinamento e percorsi. I 142 archi dei prerequisiti restano separati dalle 29 diramazioni iniziali attive. Il riferimento pubblico è testuale, le singole colonne attendono una cattura del gioco.
-
-### 2026-12-12 18:01:35 +01:00
-
-Passano 3 test del motore e la suite Chromium ampliata. Tutte le 29 pagine caricate, 3 modelli della polizia, Tensa con tre componenti Epic in 5 viste coerenti, confronto a 4, preventivi, salvataggi, JSON e URL indipendente dalla memoria. Componenti $226.500, totale $426.500. Il calcolo del cumulo della forza resta aperto. L’ipotesi additiva di una guida non costituisce conferma del gioco.
-
-### 2026-12-12 14:33:02 +01:00
-
-Esportati e controllati visivamente i 7 fondi del gioco in Chromium. scripts/verify-world.mjs conferma le 537 celle e i 13 centri sulla geometria originale con errore < 0,001. Passano entrambe le prove cartografiche Node e tests/expansion.mjs con selettore, filtri, ruota e gesti, tre punti di misura, ricerca Collection, schermo intero, ritorno da Settlement e link. La misura in linea retta usa unità locali o mondiali distinte. La variante di ogni cella rimane aperta.
-
-### 2026-12-12 14:23:57 +01:00
-
-Letti gli asset locali della build Steam 27283535, senza alterare il gioco. Ripetuta la conversione della regione e di Prison con margine esteso. Il lettore e l’esportatore conservano proiezione e colori dei livelli. Uso locale, diritti di redistribuzione ancora da ottenere. Individuate le istruzioni relative dei rami Shipments nel client.
-
-### 2026-12-12 14:10:17 +01:00
-
-Test Node superati per 256 combinazioni del banco, costi ignoti, moduli non ottenibili, ripetizioni ed esclusioni. Chromium ha controllato le 47 schede, le otto righe dei 32 banchi, le tre scelte, l’esclusione di vecchie configurazioni della polizia, i controlli senza marchi e le attribuzioni. Fonti di riscontro in data/workbench.json. La regola della build 4055 somma riduzioni di durata. Le rese continue includono il secondo slot solo con Bench Vise.
-
-### 2026-12-12 14:02:43 +01:00
-
-Esaminati 16 moduli delle viste e dei calcoli, 21 tabelle dati, stili, 11 strumenti e 8 file di test. Da riutilizzare ui.js, catalog.js, economy.js, compare-model.js, il grafo di shipments-model.js, il sistema di coordinate degli insediamenti e i lettori Unity locali. Archiviato il secondo checkpoint con verifica SHA-256.
+Prossima operazione — Confrontare localizzazione e inventario dei bundle del client con gli archivi BFC.
 

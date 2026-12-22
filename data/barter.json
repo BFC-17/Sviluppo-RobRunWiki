@@ -118,5 +118,25 @@
       "item": "electronic-fuse-legendary",
       "quantity": 1
     }
+  },
+  {
+    "gameKey": "evict_plot_1",
+    "give": [
+      {
+        "item": "decoder-epic",
+        "quantity": 50
+      },
+      {
+        "item": "decoder-legendary",
+        "quantity": 5
+      }
+    ],
+    "receive": {
+      "item": "eviction-right-exotic",
+      "quantity": 1
+    },
+    "reviewed": "2026-12-19",
+    "source": "https://robrun.info/en/updates/patch-2026-12-18/",
+    "status": "Community Reported"
   }
 ]

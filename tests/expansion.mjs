@@ -28,12 +28,16 @@ try{
    window.confirm=()=>true;
  `});
  await client.send('Page.navigate',{url:root});await waitFor('document.querySelector(".hero")');
- const cargoRows=await evaluate(`(async()=>{const {db}=await import('./src/ui.js');return db.cargo.map(r=>[r.id,r.name,db.workbench.cargo.includes(r.id)])})()`);
- assert.equal(cargoRows.length,47);
- for(const [id,title,canOpen] of cargoRows){
+ const cargoRows=await evaluate(`(async()=>{const {db}=await import('./src/ui.js');return db.cargo.map(r=>[r.id,r.name,db.workbench.cargo.includes(r.id),r.openTime])})()`);
+ assert.equal(cargoRows.length,51);
+ for(const [id,title,canOpen,duration] of cargoRows){
    await route('scheda/'+id,title);await waitFor('document.querySelector("[data-fav]")?.dataset.fav==='+JSON.stringify(id));
-   assert.equal(await count('[data-opening]'),Number(canOpen),id);
-   if(canOpen){
+   assert.equal(await count('[data-opening]'),Number(canOpen&&!!duration),id);
+   if(canOpen&&!duration){
+     await check('document.querySelector("main").textContent.includes("Il tempo di apertura non è ancora documentato.")');
+     await check('document.querySelector(\'main a[href="#/scheda/cargo-workbench-uncommon"]\')!==null');
+   }
+   if(canOpen&&duration){
      assert.equal(await count('.bench tbody tr'),8);
      assert.equal(await count('.bench-slot .object-link img'),3);
      await check('document.querySelector(".bench-heading a").hash==="#/scheda/cargo-workbench-uncommon"');
@@ -46,20 +50,20 @@ try{
  }
  await check('document.querySelector("[data-opening-seconds]").textContent.includes("306.000")');
  await evaluate(`(async()=>{const {state,save}=await import('./src/ui.js');state.forms.freight={vehicle:'vehicle-longhorn-guard',capacity:12,investment:1};save()})()`);
- await route('calcolatore','Cargo Calculator');
+ await route('calcolatore','Calcolatore Cargo');
  await check('document.querySelector("[data-field=vehicle]").value==="vehicle-longhorn-van"&&document.querySelector("[data-field=capacity]").value==="6"');
  assert.equal(await count('[data-field=vehicle] option'),9);
  await change('[data-field=vehicle]','vehicle-fukurou-spark');
  await check('document.querySelector("[data-field=investment]").value==="0"');
  await change('[data-field=vehicle]','vehicle-longhorn-van');
- for(const [page,title] of [['confronta-armature','Confronta armature'],['confronta-armi','Confronta armi'],['shipments','Shipments']]){
+ for(const [page,title] of [['confronta-armature','Confronta armature'],['confronta-armi','Confronta armi'],['shipments','Spedizioni']]){
    await route(page,title);
    await check('![...document.querySelectorAll("main :is(button,h1,h2,h3,label,th,option,legend,[title])")].some(el=>/metaforge/i.test(el.title+" "+el.textContent))');
-   await check('document.querySelector("footer a[href*=metaforge]")');
+   await check('!document.querySelector("footer a[href*=metaforge]")');
  }
  await click('[data-all-ships]');
- assert.equal(await count('.tree-stage [data-node]'),172);
- assert.equal(await count('.tree-hub'),8);assert.equal(await count('.tree-stage>svg path'),142);
+ assert.equal(await count('.tree-stage [data-node]'),174);
+ assert.equal(await count('.tree-hub'),8);assert.equal(await count('.tree-stage>svg path'),143);
  await check('document.querySelector(".tree-center img").alt==="Larry"');
  {
    await click('[data-ship=fit]');
@@ -89,18 +93,18 @@ try{
    await size(1920,1080);await click('[data-ship=fit]');
  }
  await input('[data-sf=status]','active');
- assert.equal(await count('.tree-stage [data-node]'),171);
+ assert.equal(await count('.tree-stage [data-node]'),173);
  assert.equal(await count('.tree-stage .suspended'),0);
- assert.equal(await count('.branch-wires path'),29);
- assert.equal(await count('.tree-stage>svg path'),142);
+ assert.equal(await count('.branch-wires path'),30);
+ assert.equal(await count('.tree-stage>svg path'),143);
  assert.equal(await count('.tree-center'),1);
  await input('[data-sf=status]','');
  assert.equal(await count('.tree-stage .suspended [data-ship=goal]:disabled'),1);
  await click('[data-hub=Weapons]');await click('[data-all-ships]');
  await click('.tree-stage [data-node=buletti-soltempra-exotic]');
- assert.equal(await count('.tree-stage .path'),4);assert.equal(await count('.tree-stage [data-node]'),172);
+ assert.equal(await count('.tree-stage .path'),4);assert.equal(await count('.tree-stage [data-node]'),174);
  assert.equal(await count('.plan [data-raid-limit]'),1);
- assert.equal(await count('.branch-wires path'),29);
+ assert.equal(await count('.branch-wires path'),30);
  await check('document.querySelector(".branch-wires path:last-child").classList.contains("entry-hot")');
  await check('document.querySelector(".tree-stage>svg path:last-child").classList.contains("hot")');
  await check(`(()=>{
@@ -111,15 +115,14 @@ try{
    });
  })()`);
  await click('[data-ship=fit]');await click('[data-ship=center]');
- await route('fonti','Fonti e crediti');await check('document.querySelectorAll("main a[href*=metaforge]").length>=2');
- await check(`document.querySelector('main a[href="data/revision-sources.json"]') && document.querySelector('main a[href="TERZO_GOAL.md"]') && document.querySelector('main a[href="https://metaforge.app/api-access"]') && document.querySelector('footer a[href="https://metaforge.app/rob-run"]')`);
+ await route('fonti','Fonti e crediti');
+ await check('!document.querySelector("a[href^=http]") && !/metaforge/i.test(document.body.textContent) && document.querySelector("main").textContent.includes("Kefir")');
  const groups=(await (await fetch(root+'/data/revision-sources.json')).json()).groups;
  assert.ok(groups.length>=11);
- assert.equal(await evaluate('new Set([...document.querySelectorAll("details.credit summary")].map(e=>e.textContent)).size'),groups.length);
- for(const group of groups)await check('Array.from(document.querySelectorAll("details.credit summary")).some(e=>e.textContent.includes('+JSON.stringify(group.title)+'))');
+ for(const group of groups)assert.ok(group.title && group.urls.length);
  const details=await (await fetch(root+'/data/weapon-details.json')).json();
  assert.equal(new Set(Object.values(details).map(d=>new URL(d.url).href)).size,46);
- console.log('47 schede, 32 banchi e 15 esclusioni, configurazione, vincoli trasporto e attribuzioni verificati');
+ console.log('51 schede, 36 banchi con durata e 15 esclusioni, configurazione, vincoli trasporto e attribuzioni verificati');
  await input('#global','Highlands #23');await check('document.querySelector("#suggest a[href*=district-9-23]")');
  await route('mappa/world','Mappa e luoghi');
  for(const [id,n] of Object.entries({world:550,city:37,lair:14,sectorcenter:20,settlement:43,settlement2:43,prison:4})){
@@ -175,7 +178,7 @@ try{
  assert.notEqual(await transform(),before);
  await evaluate("window.shared=''; Object.defineProperty(navigator,'clipboard',{value:{writeText:s=>window.shared=s},configurable:true})");
  await click('[data-geo=share]');await check('shared.includes("#/mappa/v1/")');
- await evaluate('localStorage.removeItem("rob-run-atlante.v1");location.hash=shared.split("#")[1]');await delay(120);
+ await evaluate('localStorage.removeItem("rob-run-atlante.v2");location.hash=shared.split("#")[1]');await delay(120);
  await check('document.querySelector("[data-map-point]").dataset.mapPoint==="poi-looty-bay-bank"');
  await client.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:3});
  const zoomBefore=await evaluate('document.querySelector("[data-zoom-value]").textContent');
@@ -199,15 +202,42 @@ try{
      assert.equal(await count('[data-field=model]'),0);
      assert.equal(await count('[data-build-result]'),2);
      if(id==='vehicle-fukurou-tensa')await check('Array.from(document.querySelectorAll("main .metrics")).some(t=>t.textContent.includes("83,7")&&t.textContent.includes("Accelerazione · forza motrice (m/s²)"))');
+     const measured={'vehicle-longhorn-guard':'100.98','vehicle-longhorn-wild-guard':'115.2','vehicle-longhorn-outrider':'102.6','vehicle-fukurou-spark':'75.6'}[id];
+     if(measured){
+       const profile=await evaluate(`Object.fromEntries(Array.from(document.querySelectorAll('[data-stat]'),e=>[e.dataset.stat,e.dataset.value]))`);
+       assert.equal(profile['Velocità (km/h)'],measured);
+       if(id==='vehicle-longhorn-guard'){
+         assert.equal(profile.Posti,'2');
+         await check('document.querySelector("main").textContent.includes("Due posti e un bagagliaio da 42 celle.")');
+       }
+       if(id==='vehicle-fukurou-spark')assert.equal(profile['Passo (m)'],'2.63639');
+       await check('document.querySelector(".stock-gears tr:last-child small").textContent.includes('+JSON.stringify(measured.replace('.',','))+')');
+     }
+     if(id.includes('romanov')){
+       const profile=await evaluate(`Object.fromEntries(Array.from(document.querySelectorAll('[data-stat]'),e=>[e.dataset.stat,e.dataset.value]))`);
+       assert.equal(profile['Velocità (km/h)'],'');
+       assert.equal(profile['Limite di velocità lineare (m/s)'],'35');
+       assert.equal(profile['Massa (kg)'],'780');
+       await check('document.querySelector(".build-numbers").textContent.includes("Quota massima")');
+     }
      if(!id.includes('romanov')){
        await check('document.querySelector(".stock-gears")&&document.querySelector(\'[data-stat="Massa (kg)"]\').dataset.value');
        await click('.stock-gears summary');await noOverflow();
      }
      if(/guard|outrider|romanov|spark/.test(id))assert.equal(await count('[data-choose]'),0);
      else{
+       assert.equal(await count('[data-wheel-drive]'),2);
        await click('[data-garage=max]');
        assert.equal(await count('.build-box .installed'),await count('.build-box select[data-choose]'));
        await check('document.querySelector("[data-field=Radio0]").value==="police-radio-legendary"');
+       if(id==='vehicle-longhorn-van'||id==='vehicle-royal-j'){
+         const key=id==='vehicle-longhorn-van'?'Slot Cargo':'Celle bagagliaio';
+         const gain=await evaluate(`(()=>{
+           const el=document.querySelector('[data-gain-key="${key}"] .current');
+           return [el.dataset.gain,el.querySelectorAll('.gain-track i').length,el.querySelectorAll('.gain-key a').length,el.querySelector('.gain-key b').textContent];
+         })()`);
+         assert.deepEqual(gain,key==='Slot Cargo'?['6',3,1,'+2 × 3']:['54',3,1,'+18 × 3']);
+       }
        await change('[data-field=Freni0]','brake-rotor-uncommon');
        await check('document.querySelector(".build-result .missing-offer").textContent.includes("parziale")');
        await click('[data-garage=stock]');
@@ -220,11 +250,38 @@ try{
      if(id==='cargo-rack-epic')assert.equal(await count('[data-field=model] option[value=vehicle-buletti-soltempra]'),0);
    }
  }
+ await route('scheda/steering-rack-epic','Steering Rack');
+ await change('[data-field=model]','vehicle-fukurou-tensa');
+ const steeringCell='[data-stat="Aderenza in curva · anteriore"]';
+ const frontValues=()=>evaluate('Array.from(document.querySelectorAll('+JSON.stringify(steeringCell)+'),e=>e.dataset.value)');
+ const rearValues=()=>evaluate('Array.from(document.querySelectorAll(\'[data-stat="Aderenza in curva · posteriore"]\'),e=>e.dataset.value)');
+ assert.deepEqual(await frontValues(),['2.34','2.3925','2.445']);
+ assert.deepEqual(await rearValues(),['2.46','2.61','2.76']);
+ await check('document.querySelectorAll(".gain-card").length===2&&[...document.querySelectorAll(".gain-card")].every(e=>!e.textContent.includes("Solo bonus")&&e.textContent.includes("%"))');
+ await check('document.querySelectorAll("[data-wheel-drive=FWD]").length===3');
+ await check('Array.from(document.querySelectorAll('+JSON.stringify(steeringCell)+')).at(-1).textContent.includes("Δ prec. +0,0525")');
  const epic={ECU0:'improved-ecu-epic',Turbo0:'turbo-kit-epic',Intercooler0:'intercooler-epic'};
  const tensa='vehicle-fukurou-tensa',guard='vehicle-longhorn-guard';
  const statsAt=i=>evaluate('Array.from(document.querySelectorAll(".build-spec tbody tr:has([data-stat])"),r=>[r.cells[1].dataset.stat,r.cells['+(i+1)+'].dataset.value])');
  await route('scheda/'+tensa,'Fukurou Tensa');
+ await change('[data-field=Sterzo0]','steering-rack-epic');
+ assert.deepEqual(await frontValues(),['2.34','2.3925']);
+ assert.deepEqual(await rearValues(),['2.46','2.61']);
+ await change('[data-field=Sterzo0]','');
  for(const [k,v] of Object.entries(epic))await change('[data-field='+k+']',v);
+ const checkDelta=async index=>{
+   const rows=await evaluate(`Array.from(document.querySelectorAll('.gain-card'),card=>{
+     const row=card.querySelectorAll('.gain-row')[${index}];
+     return [card.dataset.gainKey,row.dataset.gain,Array.from(row.querySelectorAll('.gain-track i'),p=>p.style.width),Array.from(row.querySelectorAll('.gain-key a'),a=>a.hash)];
+   })`);
+   assert.equal(rows.find(([k])=>k==='Velocità (km/h)')[1],'6.12');
+   const [,gain,segments,links]=rows.find(([k])=>k==='Accelerazione (indice)');
+   assert.equal(gain,'1');
+   assert.equal(segments.length,2);
+   assert.equal(segments[0],segments[1]);
+   assert.deepEqual(links,['#/scheda/intercooler-epic','#/scheda/turbo-kit-epic']);
+ };
+ await checkDelta(1);
  const expected=await statsAt(1);
  assert.equal(Object.fromEntries(expected).Totale,'426500');
  assert.equal(Object.fromEntries(expected)['Accelerazione (indice)'],'9.2');
@@ -237,23 +294,38 @@ try{
  for(const [k,id] of Object.entries(epic)){
    const [,title]=garageIds.find(row=>row[0]===id);await route('scheda/'+id,title);
    await change('[data-field=model]',tensa);
+   // La scheda precedente ha memorizzato lo sterzo Epic per la Tensa.
+   if(k==='ECU0'){
+     await check('document.querySelector("[data-field=Sterzo0]").value==="steering-rack-epic"');
+     await change('[data-field=Sterzo0]','');
+   }
    for(const [key,value] of Object.entries(epic))if(key!==k)await change('[data-field='+key+']',value);
    assert.equal(await count('[data-field='+k+']'),0);
    const active=await evaluate('Number(document.querySelector(".build-result.focus-build").dataset.buildResult)');
-   assert.deepEqual(await statsAt(active),expected);
+   assert.deepEqual(await statsAt(active),expected);await checkDelta(active);
    await click('[data-transfer="'+active+'"]');await waitFor('document.querySelectorAll("[data-editor]").length===2');
    assert.deepEqual(await statsAt(1),expected);
  }
  const cfg=(i,s)=>'[data-editor="'+i+'"] '+s;
+ await change(cfg(0,'[data-field=Sterzo0]'),'steering-rack-epic');
+ await change(cfg(1,'[data-field=Sterzo0]'),'reinforced-steering-rack-legendary');
+ assert.deepEqual(await frontValues(),['2.3925','2.445']);
+ assert.deepEqual(await rearValues(),['2.61','2.76']);
  await change(cfg(0,'[data-car-category]'),'Polizia');
+ assert.equal((await frontValues())[1],'2.445');
+ assert.equal((await rearValues())[1],'2.76');
+ assert.deepEqual(await evaluate('Array.from(document.querySelectorAll("[data-wheel-drive]"),t=>t.dataset.wheelDrive)'),['','FWD']);
+ await change(cfg(1,'[data-field=Sterzo0]'),'');
  for(const id of [guard,'vehicle-longhorn-wild-guard','vehicle-longhorn-outrider',guard]){
    await change(cfg(0,'[data-field=model]'),id);
    assert.equal(await count(cfg(0,'[data-choose]')),1);
  }
  await check('document.querySelectorAll("[data-stat=Totale]")[0].dataset.value===""');
+ await checkDelta(1);await click('.stock-changes summary');
  assert.deepEqual(await statsAt(1),expected);
  await click(cfg(1,'[data-garage=duplicate]'));await click(cfg(2,'[data-garage=stock]'));
  assert.notDeepEqual(await statsAt(2),expected);assert.deepEqual(await statsAt(1),expected);
+ await check('!document.querySelector(".stock-changes").open');await click('.stock-changes summary');
  await change(cfg(2,'[data-build-load]'),'0');assert.deepEqual(await statsAt(2),expected);
  await click('[data-garage=add]');assert.equal(await count('.build-cards article'),4);
  await change(cfg(3,'[data-field=model]'),'vehicle-longhorn-van');await click(cfg(3,'[data-garage=max]'));
@@ -290,7 +362,8 @@ try{
    await check('document.querySelector("[data-fall-slider]").max>='+end);
    await input('[data-fall-slider]',end);
    const report=await evaluate(`(async()=>{
-     const {db}=await import('./src/ui.js'),{family,shot}=await import('./src/compare-model.js');
+     const {db,state}=await import('./src/ui.js'),{family,shot,chartRules}=await import('./src/compare-model.js');
+     const opts=chartRules(db.comparison,state);
      const clicked=db.byId.get(document.querySelector('[data-falloff]').dataset.falloff);
      const line=document.querySelector('[data-reading]');
      if(+line.dataset.value!==shot(clicked,+document.querySelector('[data-fall-input]').value,db.comparison).minimum)return 'finale';
@@ -298,9 +371,20 @@ try{
      const variants=db.items.filter(t=>t.stats?.Caricatore&&family(t)===family(clicked));
      if(variants.length!==document.querySelectorAll('[data-line]').length)return 'famiglia';
      for(const item of variants){
-       for(const meters of [1,5,10,20,25,50,75,100,item.stats['Portata (m)'],db.comparison.plateaus[item.id][0]]){
+       const n=shot(item,1,opts).count;
+       const points=db.comparison.curves[item.id].map(([m,v])=>[m,v*n]);
+       const layer=document.querySelector('[data-line="'+item.id+'"]');
+       if(layer.querySelectorAll('[data-break]').length!==points.length+2)return 'punti '+item.id;
+       for(const [m,v] of points){
+         const row=document.querySelector('[data-at="'+m+'"][data-variant="'+item.id+'"]');
+         if(!row?.classList.contains('selected')||!layer.querySelector('[data-break="'+m+'"]'))return 'data '+item.id;
+         row.querySelector('button').click();
+         const read=document.querySelector('[data-reading="'+item.id+'"]');
+         if(read.dataset.value!==String(v)||read.querySelector('.sample-warning'))return 'lettura '+item.id;
+       }
+       for(const meters of [1,5,10,20,25,50,75,100,item.stats['Portata (m)'],db.comparison.plateaus[item.id][0],...points.map(([m])=>m)]){
          const row=document.querySelector('[data-at="'+meters+'"][data-variant="'+item.id+'"] td[data-value]');
-         if(row?.dataset.value!==String(shot(item,meters,db.comparison).value??''))return 'riga '+item.id+' '+meters;
+         if(row?.dataset.value!==String(shot(item,meters,opts).value??''))return 'riga '+item.id+' '+meters;
        }
      }
      return '';
@@ -309,6 +393,10 @@ try{
  }
  await route('scheda/kl-545-mk1-uncommon','KL-545 Mk1');
  await click('[data-series="1"]');await click('[data-series="2"]');
+ await input('[data-fall-input]',85);
+ await check('document.querySelector("[data-reading]").dataset.value==="7"');
+ await click('[data-curve-mode][value=ends]');
+ await check('document.querySelector("[data-reading]").dataset.value===""&&!document.querySelector("[data-threshold]")');
  await input('[data-fall-input]',50);await check('document.querySelector("[data-reading]").dataset.value===""');
  await click('[data-fall-samples]');await check('document.querySelector("[data-reading]").dataset.value==="14"');
  const hover=await evaluate('(()=>{const s=document.querySelector("[data-fall-chart]");s.scrollIntoView({block:"center"});const b=s.getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2}})()');
@@ -326,12 +414,67 @@ try{
    await check('document.querySelector("[data-results] .sample-warning")');
    if(path==='confronta-armature')await check('document.querySelector("[data-armor-table] tbody tr").cells[3].textContent==="14"');
    else await check('Array.from(document.querySelectorAll(".comparison-table tbody tr")).find(t=>t.cells[0].textContent==="Danno a 50 m").cells[1].textContent.includes("14")');
+   const armor=path==='confronta-armature';
+   if(armor)await click('[data-estimate]');
+   await check('document.querySelector("[data-chart-sample]")&&document.querySelector("[data-sample]")');
+   await click('[data-threshold="150"]');
+   await check('document.querySelector("[data-full-range]").checked&&document.querySelector("[data-chart]").dataset.max==="160"');
+   await check('!document.querySelector("[data-sample]")&&!document.querySelector("[data-results] .sample-warning")');
+   await click('[data-curve-mode][value=curves]');
+   assert.equal(await count('[data-chart-sample]'),0);
+   await click('[data-threshold="85"]');
+   await check('document.querySelector("[data-meters]").value==="85"');
+   await click('[data-curve-mode][value=ends]');
+   await check('!document.querySelector("[data-chart] circle")');
+   await click('[data-curve-mode][value=curves]');
+   // Quattro distanze per ID, con verifica delle letture nei grafici e nelle tabelle.
+   const tested=await evaluate(`(async()=>{
+     const {db,state,fmt}=await import('./src/ui.js'),{family,shot,distanceScale}=await import('./src/compare-model.js');
+     const el=s=>document.querySelector(s),select=el('[data-family]');
+     const models=db.items.filter(t=>t.stats?.Caricatore);
+     let n=0;
+     for(const name of new Set(models.map(family))){
+       select.value=name;select.dispatchEvent(new Event('change',{bubbles:true}));
+       const current=models.filter(t=>family(t)===name);
+       const {max}=distanceScale(current,db.comparison);
+       if(+el('[data-distance]').max!==max||+el('[data-meters]').value>max)return 'scala '+name;
+       for(const [i,t] of current.entries()){
+         const {base,range,end,minimum,count}=shot(t,1,db.comparison);
+         const card=el('[data-remove-choice="'+t.id+'"]').closest('.model-card');
+         const points=db.comparison.curves[t.id].map(([m,v])=>[m,v*count]);
+         for(const [m,v] of [[range,base],[end,minimum],...points]){
+           card.querySelector('[data-threshold="'+m+'"]').click();
+           if(+el('[data-distance]').value!==m||+el('[data-meters]').value!==m)return t.id+' cursore';
+           if(!el('[data-chart] circle')||el('[data-chart-sample]'))return t.id+' linea';
+           if(el('[data-armor-table]')){
+             const row=el('[data-armor-table] tbody').rows[i*state.duel.vests.length];
+             if(row.cells[3].textContent!==fmt(v)||row.cells[3].hasAttribute('data-sample'))return t.id+' armatura';
+           }else{
+             const label=document.querySelectorAll('.chart-key b')[i];
+             const row=[...document.querySelectorAll('.comparison-table tr')].find(row=>row.cells[0].textContent==='Danno a '+m+' m');
+             const cell=row.cells[i+1].querySelector('b');
+             if(label.textContent!==fmt(v)||!cell.textContent.endsWith(fmt(v))||cell.hasAttribute('data-sample'))return t.id+' variante';
+           }
+           n++;
+         }
+       }
+     }
+     return n;
+   })()`);
+   assert.equal(tested,184);
+   await change('[data-family]','STAR-H');await click('[data-threshold="205"]');
+   await check('JSON.parse(localStorage.getItem("rob-run-atlante.v2")).duel.meters===205');
+   await change('[data-family]','KL-545');
+   await check('document.querySelector("[data-distance]").value==="160"');
+   await click('[data-full-range]');
+   await check('document.querySelector("[data-distance]").max==="100"&&document.querySelector("[data-meters]").value==="100"');
+   await click('[data-show-samples]');
  }
- await click('[data-show-samples]');
- console.log('46 grafici, famiglie MK, soglie, campioni facoltativi, touch, tooltip e confronti coerenti');
+ await click('[data-curve-mode][value=curves]');
+ console.log('46 grafici, 368 verifiche nei confronti, famiglie MK, soglie, campioni facoltativi, touch, tooltip e confronti coerenti');
  for(const [w,h] of [[1920,1080],[2560,1440],[820,1180],[390,844],[360,780]]){
    await size(w,h);
-   for(const [path,title] of [['confronta-veicoli','Compare Vehicles'],['scheda/vehicle-longhorn-van','Longhorn Van'],['scheda/improved-ecu-epic','Improved ECU'],['scheda/kl-545-mk1-uncommon','KL-545 Mk1'],['scheda/cargo-expensive-safe-exotic','Expensive Safe'],['shipments','Shipments'],['mappa/world','Mappa e luoghi']]){
+   for(const [path,title] of [['confronta-veicoli','Confronta veicoli'],['scheda/vehicle-longhorn-van','Longhorn Van'],['scheda/improved-ecu-epic','Improved ECU'],['scheda/kl-545-mk1-uncommon','KL-545 Mk1'],['scheda/cargo-expensive-safe-exotic','Expensive Safe'],['shipments','Spedizioni'],['confronta-armi','Confronta armi'],['confronta-armature','Confronta armature'],['mappa/world','Mappa e luoghi']]){
      await route(path,title);
      if(path==='shipments'){
        await click('[data-all-ships]');
@@ -340,7 +483,7 @@ try{
        await waitFor('Array.from(document.querySelectorAll("[data-hub] img")).every(img=>img.naturalWidth===312&&img.naturalHeight===348)');
        const completeTree=`(()=>{const v=document.querySelector('.tree-viewport').getBoundingClientRect();
          const nodes=[...document.querySelectorAll('.node-cell .pic img, .tree-hub img,.tree-hub span,.tree-center img')];
-         return nodes.length===189&&nodes.every(n=>{const r=n.getBoundingClientRect();return r.width>2&&r.height>1&&r.top>=v.top-1&&r.left>=v.left-1&&r.bottom<=v.bottom+1&&r.right<=v.right+1})})()`;
+         return nodes.length===191&&nodes.every(n=>{const r=n.getBoundingClientRect();return r.width>2&&r.height>1&&r.top>=v.top-1&&r.left>=v.left-1&&r.bottom<=v.bottom+1&&r.right<=v.right+1})})()`;
        await check(completeTree);
        await click('[data-ship=fullscreen]');
        await waitFor('!!document.querySelector(".board:is(:fullscreen,.expanded-tree) .tree-switch")');
@@ -358,6 +501,9 @@ try{
          return d>0&&Math.abs((x-l)/d-2)<.01&&Math.abs(r-x)<.02&&Math.abs(t-r)<.02&&Math.abs(j-h)<.02;
        })()`;
        await check(productionSpacing);
+       await change('.tree-switch','Construction');
+       assert.equal(await count('.tree-stage [data-node]'),19);
+       await check('document.querySelector("[data-node=barbed-wire] .pic.Uncommon") && !!document.querySelector("[data-node=electrified-barbed-wire] .pic.Epic")');
        await change('.tree-switch','Production');
        assert.equal(await count('.tree-stage [data-node]'),19);
        await check(productionSpacing);
@@ -366,8 +512,35 @@ try{
        await click('[data-ship=fullscreen]');
        await waitFor('!document.fullscreenElement&&!document.querySelector(".expanded-tree")');
      }
-     if(path==='confronta-veicoli'){await evaluate('document.querySelectorAll(".build-cards .build-log").forEach(d=>d.open=true)');await check('document.querySelectorAll("[data-editor]").length===4')}
+     if(path==='confronta-veicoli'){await evaluate('document.querySelectorAll(".build-cards .build-log").forEach(d=>d.open=true)');await check('document.querySelectorAll("[data-editor]").length===4');
+       await check('document.querySelector(".stock-changes").open&&Array.from(document.querySelectorAll(".gain-card")).every(e=>e.querySelectorAll(".gain-row").length===4&&e.scrollWidth<=e.clientWidth+1)');
+     }
      if(path.startsWith('mappa')){await click('[data-pin=district-9]');await noOverflow();await change('[data-field=map]','sectorcenter')}
+     if(path==='confronta-armi'||path==='confronta-armature'){
+       await click('[data-threshold="150"]');
+       const point=await evaluate(`(async()=>{
+         await document.fonts.ready;
+         document.querySelector('[data-chart]').scrollIntoView({block:'center'});
+         // Attende il ridimensionamento del grafico dopo l’uscita dallo schermo intero.
+         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+         const svg=document.querySelector('[data-chart]');
+         const ticks=Array.from(svg.querySelectorAll('text[text-anchor=middle]'),t=>t.getBoundingClientRect());
+         if(ticks.some((t,i)=>i&&ticks[i-1].right>=t.left))return null;
+         const start=ticks[0],end=ticks.at(-1),r=svg.getBoundingClientRect();
+         const x=(start.x+start.width/2+end.x+end.width/2)/2,y=r.y+r.height/2;
+         return document.elementFromPoint(x,y)?.closest('[data-chart]')===svg?{x,y}:null;
+       })()`);
+       assert.ok(point,path+' grafico non accessibile a '+w);
+       if(w<600){
+         await client.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+         await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+         await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+         await client.send('Emulation.setTouchEmulationEnabled',{enabled:false});
+       }else{
+         for(const type of ['mousePressed','mouseReleased'])await client.send('Input.dispatchMouseEvent',{type,button:'left',clickCount:1,...point});
+       }
+       await waitFor('Math.abs(Number(document.querySelector("[data-meters]").value)-80.5)<=1');
+     }
      if(path.includes('kl-545')){await click('[data-series="1"]');await click('[data-series="2"]')}
      await noOverflow();
    }

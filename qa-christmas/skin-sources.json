@@ -1,0 +1,164 @@
+{
+  "ShopPack_Christmas_Big": {
+    "spriteId": "-8021679809683066615",
+    "file": "d8949b3d976e170ea7f80f6631404c07",
+    "build": "27506826",
+    "path": "assets/icons/holiday/shoppack-christmas-big.webp"
+  },
+  "ShopPack_Veteran_Big": {
+    "spriteId": "6138808509870166988",
+    "file": "d8949b3d976e170ea7f80f6631404c07",
+    "build": "27506826",
+    "path": "assets/icons/holiday/shoppack-veteran-big.webp"
+  },
+  "body_53_type_1_paint_1": {
+    "spriteId": "-3029634103979709249",
+    "file": "613ac5857efbc07f2e077820a606856a",
+    "build": "27506826",
+    "path": "assets/icons/holiday/body-53-type-1-paint-1.png"
+  },
+  "f_body_53_type_1_paint_1": {
+    "spriteId": "5382999815126915851",
+    "file": "9c9d74dd980f9eb40eab7690a29c0e65",
+    "build": "27506826",
+    "path": "assets/icons/holiday/f-body-53-type-1-paint-1.png"
+  },
+  "keychain_53_paint_1": {
+    "spriteId": "5439466246128587445",
+    "file": "252a7fe20121ab36484e81848f85be3f",
+    "build": "27506826",
+    "path": "assets/icons/holiday/keychain-53-paint-1.png"
+  },
+  "keychain_50_paint_1": {
+    "spriteId": "-7851290262204072283",
+    "file": "252a7fe20121ab36484e81848f85be3f",
+    "build": "27506826",
+    "path": "assets/icons/holiday/keychain-50-paint-1.png"
+  },
+  "kl_545_s_16": {
+    "spriteId": "6471699202819966662",
+    "file": "021b82117d38a747114f7a8c54fcdd0b",
+    "build": "27506826",
+    "path": "assets/icons/holiday/kl-545-s-16.png"
+  },
+  "mc_10_s_12": {
+    "spriteId": "-8375949803761028846",
+    "file": "021b82117d38a747114f7a8c54fcdd0b",
+    "build": "27506826",
+    "path": "assets/icons/holiday/mc-10-s-12.png"
+  },
+  "dp_9_s_14": {
+    "spriteId": "-7356318612799424928",
+    "file": "021b82117d38a747114f7a8c54fcdd0b",
+    "build": "27506826",
+    "path": "assets/icons/holiday/dp-9-s-14.png"
+  },
+  "rc_556_s_9": {
+    "spriteId": "5138614504767603078",
+    "file": "021b82117d38a747114f7a8c54fcdd0b",
+    "build": "27506826",
+    "path": "assets/icons/holiday/rc-556-s-9.png"
+  },
+  "lbr_44_s_4": {
+    "spriteId": "-1168465251844599351",
+    "file": "021b82117d38a747114f7a8c54fcdd0b",
+    "build": "27506826",
+    "path": "assets/icons/holiday/lbr-44-s-4.png"
+  },
+  "dp_9_s_11": {
+    "spriteId": "-6038229189050386118",
+    "file": "021b82117d38a747114f7a8c54fcdd0b",
+    "build": "27506826",
+    "path": "assets/icons/holiday/dp-9-s-11.png"
+  },
+  "vulture_50_s_3": {
+    "spriteId": "5452752944851861879",
+    "file": "021b82117d38a747114f7a8c54fcdd0b",
+    "build": "27506826",
+    "path": "assets/icons/holiday/vulture-50-s-3.png"
+  },
+  "mask_54_type_1_paint_1": {
+    "spriteId": "-7455537790583994797",
+    "file": "c5dba4e4ec752c37e06702e77eb12cd3",
+    "build": "27506826",
+    "path": "assets/icons/holiday/mask-54-type-1-paint-1.png"
+  },
+  "mask_24_type_1_paint_1": {
+    "spriteId": "-7530317659901273972",
+    "file": "c5dba4e4ec752c37e06702e77eb12cd3",
+    "build": "27506826",
+    "path": "assets/icons/holiday/mask-24-type-1-paint-1.png"
+  },
+  "mask_24_type_1_paint_2": {
+    "spriteId": "-350359463266956980",
+    "file": "c5dba4e4ec752c37e06702e77eb12cd3",
+    "build": "27506826",
+    "path": "assets/icons/holiday/mask-24-type-1-paint-2.png"
+  },
+  "f_mask_54_type_1_paint_1": {
+    "spriteId": "-3691777941939868883",
+    "file": "e58f958e49f57f1a16acde6068fc80a6",
+    "build": "27506826",
+    "path": "assets/icons/holiday/f-mask-54-type-1-paint-1.png"
+  },
+  "f_mask_24_type_1_paint_1": {
+    "spriteId": "-5394812534386395142",
+    "file": "e58f958e49f57f1a16acde6068fc80a6",
+    "build": "27506826",
+    "path": "assets/icons/holiday/f-mask-24-type-1-paint-1.png"
+  },
+  "f_mask_24_type_1_paint_2": {
+    "spriteId": "-5955885531247058961",
+    "file": "e58f958e49f57f1a16acde6068fc80a6",
+    "build": "27506826",
+    "path": "assets/icons/holiday/f-mask-24-type-1-paint-2.png"
+  },
+  "bag_34_type_1_paint_1": {
+    "spriteId": "8184660260506848771",
+    "file": "14f9bc3f3a18d232232854304387fd99",
+    "build": "27506826",
+    "path": "assets/icons/holiday/bag-34-type-1-paint-1.png"
+  },
+  "bag_17_type_1_paint_1": {
+    "spriteId": "-2358754748863312071",
+    "file": "14f9bc3f3a18d232232854304387fd99",
+    "build": "27506826",
+    "path": "assets/icons/holiday/bag-17-type-1-paint-1.png"
+  },
+  "bag_17_type_1_paint_2": {
+    "spriteId": "-3397842861151077312",
+    "file": "14f9bc3f3a18d232232854304387fd99",
+    "build": "27506826",
+    "path": "assets/icons/holiday/bag-17-type-1-paint-2.png"
+  },
+  "f_bag_34_type_1_paint_1": {
+    "spriteId": "1009645259754016783",
+    "file": "1d251c74e00f055b6affef692a7eb20f",
+    "build": "27506826",
+    "path": "assets/icons/holiday/f-bag-34-type-1-paint-1.png"
+  },
+  "f_bag_17_type_1_paint_1": {
+    "spriteId": "-2406740242671212992",
+    "file": "1d251c74e00f055b6affef692a7eb20f",
+    "build": "27506826",
+    "path": "assets/icons/holiday/f-bag-17-type-1-paint-1.png"
+  },
+  "f_bag_17_type_1_paint_2": {
+    "spriteId": "4323645226076532054",
+    "file": "1d251c74e00f055b6affef692a7eb20f",
+    "build": "27506826",
+    "path": "assets/icons/holiday/f-bag-17-type-1-paint-2.png"
+  },
+  "ShopPack_Christmas_Small": {
+    "spriteId": "1022918244888348228",
+    "file": "97e36dca12071f199e4e20e77dd02689",
+    "build": "27506826",
+    "path": "assets/icons/holiday/shoppack-christmas-small.png"
+  },
+  "ShopPack_Veteran_Small": {
+    "spriteId": "-5096341136975202513",
+    "file": "97e36dca12071f199e4e20e77dd02689",
+    "build": "27506826",
+    "path": "assets/icons/holiday/shoppack-veteran-small.png"
+  }
+}

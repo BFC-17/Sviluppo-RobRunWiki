@@ -1,6 +1,6 @@
 {
-  "build": "27283535",
-  "reviewed": "2026-12-13",
+  "build": "27506826",
+  "reviewed": "2026-12-18",
   "source": "Client Steam ROB RUN · InventoryItemViewDescriptions, CargoViewDescriptions e tabelle en-US",
   "rights": "Testi originali © Kefir. Uso locale. Verificare i diritti prima della pubblicazione.",
   "notoriety": {
@@ -447,6 +447,7 @@
     "electronic-fuse-uncommon": "defense_module_1_description",
     "electronic-fuse-epic": "defense_module_2_description",
     "electronic-fuse-legendary": "defense_module_1_description",
+    "electronic-fuse-exotic": "defense_module_1_description",
     "alarm-system-uncommon": "location_alarm_1_description",
     "alarm-system-epic": "personal_alarm_1_description",
     "alarm-system-legendary": "clan_alarm_1_description",
@@ -560,7 +561,24 @@
     "vehicle-royal-e": "royal_e_description",
     "vehicle-royal-j": "royal_j_description",
     "vehicle-buletti-soltempra": "buletti_soltempra_description",
-    "vehicle-romanov-r8": "romanov_r8_description"
+    "vehicle-romanov-r8": "romanov_r8_description",
+    "small-gift": "gift_1_description",
+    "medium-gift": "gift_2_description",
+    "large-gift": "gift_3_description",
+    "u-pax-parcel": "package_2_description",
+    "jewelry-box": "trinketbox_1_description",
+    "sheriff-matryoshka": "doll_1_description",
+    "robber-matryoshka": "doll_2_description",
+    "crime-boss-matryoshka": "doll_3_description",
+    "skull-matryoshka": "doll_4_description",
+    "police-case": "police_case_1_description",
+    "poker-case": "poker_case_1_description",
+    "barbed-wire": "barbed_wire_1_description",
+    "electrified-barbed-wire": "barbed_wire_electric_1_description",
+    "cargo-newyear-1": "cargo_new_year_description",
+    "cargo-newyear-common-1": "cargo_new_year_02_description",
+    "cargo-newyear-common-2": "cargo_new_year_03_description",
+    "cargo-valuable-2": "cargo_exotic_01_description"
   },
   "entries": {
     "kl545_m1_description": {
@@ -2414,6 +2432,74 @@
     "car_fukurou_spark_description": {
       "en": "It's faster than walking, though.",
       "it": "È comunque più veloce che andare a piedi."
+    },
+    "gift_1_description": {
+      "en": "A little box with a bow. Wonder what fit inside.",
+      "it": "Una piccola scatola con un fiocco. Chissà cosa ci è entrato."
+    },
+    "gift_2_description": {
+      "en": "A long box in gift wrap. What did they hide inside?",
+      "it": "Una scatola lunga avvolta nella carta regalo. Cosa ci avranno nascosto?"
+    },
+    "gift_3_description": {
+      "en": "A big box tied with a ribbon. Untie it and see what's inside.",
+      "it": "Una grande scatola chiusa con un nastro. Scioglilo per scoprire cosa contiene."
+    },
+    "package_2_description": {
+      "en": "A sealed U-Pax delivery pouch. Worth checking what they were shipping.",
+      "it": "Una busta per spedizioni U-Pax sigillata. Vale la pena controllare cosa stavano spedendo."
+    },
+    "trinketbox_1_description": {
+      "en": "A small case for jewelry. Maybe something's still inside.",
+      "it": "Un piccolo portagioie. Forse contiene ancora qualcosa."
+    },
+    "doll_1_description": {
+      "en": "A wooden nesting doll with a sheriff's badge. Wonder what it's hiding.",
+      "it": "Una matrioska di legno con un distintivo da sceriffo. Chissà cosa nasconde."
+    },
+    "doll_2_description": {
+      "en": "A wooden nesting doll in a mask. Maybe its cut is still inside.",
+      "it": "Una matrioska di legno con la maschera. Forse la sua parte del bottino è ancora dentro."
+    },
+    "doll_3_description": {
+      "en": "A wooden nesting doll that looks like everyone owes it money.",
+      "it": "Una matrioska di legno con l’aria di chi deve riscuotere un debito da tutti."
+    },
+    "doll_4_description": {
+      "en": "A wooden nesting doll painted with a skull. Care to look inside?",
+      "it": "Una matrioska di legno con un teschio dipinto. Vuoi dare un’occhiata dentro?"
+    },
+    "police_case_1_description": {
+      "en": "A duty case with police markings. The latches are closed.",
+      "it": "Una valigetta di servizio con i contrassegni della polizia. I ganci sono chiusi."
+    },
+    "poker_case_1_description": {
+      "en": "A case full of poker chips. Looks like the game wrapped up.",
+      "it": "Una valigetta piena di fiches da poker. La partita sembra finita."
+    },
+    "barbed_wire_1_description": {
+      "en": "Fits in the fence's Security System slot. Deals damage and slows anyone who tries to climb over the fence or gate.",
+      "it": "Si installa nello slot Security System della recinzione. Danneggia e rallenta chi prova a scavalcare la recinzione o il cancello."
+    },
+    "barbed_wire_electric_1_description": {
+      "en": "Fits in the fence's Security System slot. Deals increased damage and slows anyone who tries to climb over the fence or gate.",
+      "it": "Si installa nello slot Security System della recinzione. Infligge danni maggiori e rallenta chi prova a scavalcare la recinzione o il cancello."
+    },
+    "cargo_new_year_description": {
+      "en": "A gift box. Wonder what they saved for the holidays. Can be opened at a Cargo Workbench.",
+      "it": "Un pacco regalo. Chissà cosa hanno tenuto da parte per le feste. Si apre al Cargo Workbench."
+    },
+    "cargo_new_year_02_description": {
+      "en": "A box with a bow. Wonder what's tucked inside. Can be opened at a Cargo Workbench.",
+      "it": "Una scatola con un fiocco. Chissà cosa nasconde. Si apre al Cargo Workbench."
+    },
+    "cargo_new_year_03_description": {
+      "en": "A box decorated with fir trees. It feels like there's something inside. Can be opened at a Cargo Workbench.",
+      "it": "Una scatola decorata con abeti. Sembra che ci sia qualcosa dentro. Si apre al Cargo Workbench."
+    },
+    "cargo_exotic_01_description": {
+      "en": "Can be opened at a Cargo Workbench.",
+      "it": "Si apre al Cargo Workbench."
     }
   },
   "characteristics": {
@@ -2493,6 +2579,30 @@
       "en": "Cargo Slot",
       "it": "Slot Cargo"
     },
+    "tooltip_max_speed": {
+      "en": "Max Speed",
+      "it": "Velocità massima"
+    },
+    "cars_characteristic_handling": {
+      "en": "Handling",
+      "it": "Maneggevolezza"
+    },
+    "cars_characteristic_acceleration": {
+      "en": "Acceleration",
+      "it": "Accelerazione"
+    },
+    "forward_wheel_drive": {
+      "en": "Front-Wheel Drive",
+      "it": "Trazione anteriore"
+    },
+    "rear_wheel_drive": {
+      "en": "Rear-Wheel Drive",
+      "it": "Trazione posteriore"
+    },
+    "all_wheel_drive": {
+      "en": "All-Wheel Drive",
+      "it": "Trazione integrale"
+    },
     "car_upgrade_max_speed": {
       "en": "Max Speed",
       "it": "Velocità massima"
@@ -2507,6 +2617,10 @@
     }
   },
   "supplementary": {
+    "seats": {
+      "en": "Seats",
+      "it": "Posti"
+    },
     "trunk": {
       "en": "Trunk slots",
       "it": "Celle bagagliaio"

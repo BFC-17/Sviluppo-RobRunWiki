@@ -1,7 +1,61 @@
 {
-  "reviewed": "2026-12-14",
+  "reviewed": "2026-12-17",
   "conditions": "Progetto personale locale. Titolarità degli asset di gioco a Kefir. Verificare licenze e permessi prima di una pubblicazione. Le pagine consultate non costituiscono licenza di riuso.",
   "groups": [
+    {
+      "title": "Cumulo dei componenti motore e aderenza per asse",
+      "acquired": "2026-12-17",
+      "version": "4055 · confronto con le schede disponibili il 17 dicembre",
+      "status": "Community Reported",
+      "scope": "Il calcolatore documenta la somma di Turbo e Intercooler e distingue aderenza laterale e a ruote bloccate. Confrontati 22 valori iniziali e 56 incrementi con le schede per modello. I totali sono calcolati. Nessuna misurazione diretta del server.",
+      "urls": [
+        "https://robrun.city/calculators/vehicle-build",
+        "https://robrun.city/vehicles",
+        "https://robrunwikijp.com/en/data/tables/carTireFrictionDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/carUpgradeDescriptions/"
+      ]
+    },
+    {
+      "title": "Curve di gioco delle 46 varianti",
+      "acquired": "2026-12-17",
+      "version": "Estremi 4055 · riscontri per ID del 17 dicembre 2026",
+      "status": "Community Reported",
+      "scope": "Tre intervalli lineari per ciascuna variante. 92 punti interni e 223 riscontri a distanze fisse. Punti, fonti aggiuntive per ID e limiti in data/comparison.json. La portata massima effettiva rimane sconosciuta.",
+      "urls": [
+        "https://robrunwikijp.com/en/data/tables/weaponDescriptions/",
+        "https://rr-wiki.com/guides/oruzhie-modeli-harakteristiki-i-patrony",
+        "https://robrun.ro/en/arme",
+        "https://robrun.city/weapons",
+        "https://robrun.city/sources",
+        "https://robfun.ru/en/items/pdw90_m3/",
+        "https://robrunmap.wiki/weapons/vulture-50-mk2/"
+      ]
+    },
+    {
+      "title": "Velocità di serie, geometria e volo",
+      "acquired": "2026-12-17",
+      "version": "4055 · 27 novembre 2026",
+      "status": "Community Reported",
+      "scope": "Riscontro delle undici auto per ID della finitura, della geometria e della guida. Conversione della velocità di serie da m/s in km/h. Romanov R8 con profili di fisica, guida e motore distinti. Il limite lineare non determina la velocità orizzontale.",
+      "urls": [
+        "https://robrunwikijp.com/en/data/tables/carDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/carHandlingDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/carPhysicsDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/carWheelsBaseDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/helicopterDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/helicopterHandlingDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/helicopterPhysicsDescriptions/",
+        "https://robrunwikijp.com/en/data/tables/vehicleEngineDescriptions/"
+      ]
+    },
+    {
+      "title": "Trazione e indicatori delle chiavi auto",
+      "acquired": "2026-12-17",
+      "version": "Steam 27322087",
+      "status": "Client locale",
+      "scope": "CarViewDescriptions e CharacteristicsTransport. Verificate le sigle delle 50 finiture dei sette modelli di proprietà e le chiavi inglesi dei tre indici in quattro pannelli. Nessuna conversione degli indici in prestazioni. Le capacità provengono dal profilo di serie. La differenza fra modificatori di sterzo vale solo per lo stesso veicolo e asse.",
+      "urls": ["https://store.steampowered.com/app/4262460/"]
+    },
     {
       "title": "Marchio e controlli locali",
       "acquired": "2026-12-14",
@@ -160,7 +214,15 @@
       ]
     },
     {
-      "title": "Barter · Lenny’s Motel",
+      "title": "Eviction Right · Christmas Update",
+      "acquired": "2026-12-19",
+      "version": "Patch 2026-12-18",
+      "status": "Community Reported",
+      "scope": "La nota ufficiale riattiva lo scambio. Il proprietario conferma Decoder Epic. Le quantità e la seconda rarità sono riportate dalla community. Il client descrive la porta del Motel come luogo di Barter.",
+      "urls": ["https://robrun.info/en/updates/patch-2026-12-18/"]
+    },
+    {
+      "title": "Barter · Lenny’s Motel · storico",
       "acquired": "2026-12-13",
       "version": "4055 e verifica incrociata di dicembre",
       "status": "Community Reported",

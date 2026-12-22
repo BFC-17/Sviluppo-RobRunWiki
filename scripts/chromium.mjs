@@ -3,10 +3,12 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
-export async function browser(start='about:blank'){
-  const profile=await mkdtemp(join(tmpdir(),'rob-run-chrome-'));
+export async function browser(start='about:blank',locale='it-IT'){
+  return launch(start,locale,await mkdtemp(join(tmpdir(),'rob-run-chrome-')));
+}
+async function launch(start,locale,profile){
   const child=spawn(process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',
-    ['--headless=new','--remote-debugging-port=0','--disable-background-networking','--disable-extensions','--no-first-run','--disable-sync','--enable-unsafe-swiftshader',...(process.env.RR_TEST_SINGLE_PROCESS==='1'?['--no-sandbox','--single-process','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1']:[]),'--user-data-dir='+profile,start],
+    ['--headless=new','--lang='+locale,'--remote-debugging-port=0','--disable-background-networking','--disable-extensions','--no-first-run','--disable-sync','--enable-unsafe-swiftshader',...(process.env.RR_TEST_SINGLE_PROCESS==='1'?['--no-sandbox','--single-process','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1']:[]),'--user-data-dir='+profile,start],
     {windowsHide:true,stdio:'ignore'});
   let port, socket,seq=0;
   const pending=new Map();
@@ -23,7 +25,17 @@ export async function browser(start='about:blank'){
     socket.onmessage=({data})=>{const m=JSON.parse(data),p=pending.get(m.id);if(p){pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result)}};
     function send(method,params={}){return new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}))})}
     async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
-    return {send,evaluate,close};
+    await send('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'language',{configurable:true,value:"+JSON.stringify(locale)+"})"});
+    async function restart(){
+      // Chiusura normale e riuso del solo profilo temporaneo di questo test.
+      const exited=new Promise(resolve=>child.once('exit',resolve));
+      socket.send(JSON.stringify({id:++seq,method:'Browser.close'}));
+      const code=await Promise.race([exited,delay(8000,undefined,{ref:false})]);
+      if(code!==0)throw Error('Chiusura Chromium · '+code);
+      await rm(join(profile,'DevToolsActivePort'),{force:true});
+      return launch('about:blank',locale,profile);
+    }
+    return {send,evaluate,close,restart};
   }catch(e){await close();throw e}
 }
 

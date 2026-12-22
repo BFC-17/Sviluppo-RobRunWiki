@@ -1,5 +1,89 @@
 # Cronologia
 
+## 21 dicembre 2026 · Integrazione di features/Doke in features/BFC
+
+- Le guide raid distinguono i Cargo fissi dai punti casuali per ciascun accesso. Le planimetrie e i conteggi separano seminterrato e armeria della polizia, caveau principale e sala dei lingotti.
+- Il calcolo del trasporto permette di adattare il carico al bottino raccolto e di includere il caveau principale nel percorso verso i lingotti.
+- Aggiornati i testi in italiano, inglese e russo, le anteprime pubblicitarie locali responsive e il copyright con anno automatico.
+- Estese le verifiche di mappe, guide raid e banner. Allineati i test di integrazione alle indicazioni sui moduli Crypto.
+
+## Revisione del 20 dicembre 2026
+
+Aggiunti copyright con anno automatico, esempi pubblicitari locali responsive e conteggi per accesso nelle guide raid.
+
+## 20 dicembre 2026 · Note sulla patch e controllo del catalogo
+
+- Menu cronologico espandibile, data del 18 dicembre e collegamenti natalizi invariati. Tre cosmetici singoli con immagini locali. Ricerca e testi aggiornati nelle tre lingue.
+- Controllo di 638 schede, 14 limiti di pila e due listini integrati. Tempi di posa delle combinazioni Raid indicati come stime della community. Golden Statue Legendary usa il PNG trasparente del client, con verifica automatica dello sprite.
+- Build statica limitata alle risorse dell'app, controllo dei segreti e delle intestazioni. Procedura e permessi da verificare in [PUBLICATION.md](PUBLICATION.md).
+- Rimosse 21 immagini superate, otto copie e due doppioni di Cargo Sheet, oltre al JPEG sostituito della statua. Totale lordo di 167.384 byte. La cronologia conserva i file precedenti. Restano gli originali di confronto usati dalle prove e gli allegati di progetto.
+
+File rimossi da assets/icons/cargo — cargo-sheet-uncommon-2.webp, cargo-sheet-uncommon.webp, gold-statue-kangaroo-legendary.jpg.
+
+File rimossi da assets/icons/items — assault-body-armor-epic.webp, chemical-laboratory-epic.webp, chemical-reactor-epic.webp, chemical-reactor-legendary.webp, chemical-reactor-uncommon.webp, electronic-fuse-epic.webp, electronic-fuse-legendary.webp, fukurou-tensa-uncommon.webp, grow-table-uncommon.webp, gyroscope-uncommon.webp, heavy-body-armor-legendary.webp, industrial-freezer-uncommon.webp, keycard-legendary-2.webp, keycard-legendary-3.webp, lab-table-uncommon.webp, light-body-armor-common.webp, longhorn-titan-epic.webp, longhorn-van-uncommon.webp, longhorn-wild-legendary.webp, medium-body-armor-uncommon.webp, romanov-r8-exotic.webp, room-key-epic-4.webp, room-key-epic-6.webp, room-key-legendary.webp, royal-e-epic.webp, royal-j-legendary.webp, settlement-title-uncommon.webp, sports-bag-uncommon.webp, tactical-sensor-uncommon.webp.
+
+## 19 dicembre 2026 · Timer, protezioni e spazi pubblicitari
+
+- Riavvio dei timer con durata originale e controllo delle postazioni occupate. Aggiunti Carillon, Richiamo e Melodia.
+- Server locale limitato ai file previsti e intestazioni di sicurezza condivise con la build pubblica.
+- Due spazi responsive per AdSense, visibili solo nell’anteprima locale.
+
+## 19 dicembre 2026 · Mappe, timer e interfaccia
+
+- La mappa collega le chiavi alle guide. Le 28 strutture mostrano «Casse e Cargo nell’edificio», separata da bottino e Collection collegate.
+- I punti della mappa aprono «Consulta info». Mappa e Spedizioni si spostano gradualmente e rispettano la preferenza di movimento ridotto.
+- I timer offrono tre segnali acustici, volume e anteprima. Il suono è disattivato all’avvio e richiede una scheda aperta con audio consentito.
+- Stella dei preferiti in alto a destra, campi numerici più semplici, pannelli Raid adattivi e avviso Grand Heist senza probabilità sconosciuta.
+
+## 18 dicembre 2026 · Feature Improvements & UX Refactoring
+
+- Selettore lingua ITA, ENG, RU e cataloghi YAML. Ogni scheda mostra una sola lingua.
+- Disponibilità e mappa nelle schede con riscontri, slot Cargo, indicatori nascosti e provenienza per variante. I riferimenti tecnici rimangono in SOURCES.md.
+- Dati locali v2 con migrazione, preferiti per ID, sincronizzazione e ripristini selettivi. Il reset del piano delle spedizioni invalida anche le importazioni in attesa.
+- Tavoli e laboratori indipendenti, configurazioni copiabili, simulazione dei cicli in parallelo e timer basati su scadenze assolute.
+- Durate per fase dai tempi unitari del reattore. Corretto Legendary a 44 min 56 s. Livello del freezer selezionabile indipendentemente e timer già avviati preservati.
+- Audit per ID con impronta delle righe verificate sul client, controllo del manifesto Steam e delle cinque classificazioni.
+- Nuove verifiche di cataloghi, salvataggi, riavvio del browser e schermate in cinque formati.
+
+## 18 dicembre 2026 · Settlement Title Uncommon
+
+- Ripristinata l’icona completa del titolo verde in tutte le viste, inclusi albero, lista e piano Shipments. L’esportazione controlla l’ID di inventario per distinguere i due sprite omonimi.
+
+## 18 dicembre 2026 · Curve e confronti di gioco
+
+- Integrati i 92 punti intermedi delle 46 varianti. I tre segmenti per ID usano la stessa formula nelle schede e nei confronti di armi e armature.
+- Le modalità Curve documentate, Solo estremi e Campioni ogni 25 m sostituiscono la vista provvisoria dei punti Mk1. La scelta resta salvata nel browser.
+- Il grafico della protezione mostra valori interi a gradini. Restano distinti i dati per variante e le stime facoltative.
+
+## 17 dicembre 2026 · Aderenza per asse
+
+- Aggiunti i totali e gli scarti percentuali dello sterzo in ogni configuratore. I due assi usano separatamente la base in curva e quella a ruote bloccate.
+- Riscontrata la regola di cumulo di Turbo e Intercooler. I confronti continuano a distinguere i risultati calcolati dai dati di serie.
+
+## 17 dicembre 2026 · Punti delle varianti Mk1
+
+- Aggiunti 30 valori isolati del 1º dicembre su 15 varianti. Le schede, i grafici e le due tabelle di confronto distinguono questi valori e permettono di nasconderli con una preferenza comune.
+- Separata la fine della tabella dalla prima distanza a cui si può raggiungere il minimo. Controllate 244 letture in Chromium.
+
+## 17 dicembre 2026 · Confronto con lo Stock
+
+- Aggiunti i grafici degli incrementi a Compare Vehicles e ai due configuratori. Le quantità ripetute sono raggruppate e gli incrementi calcolati hanno un’indicazione dedicata.
+- Uniformate le velocità di serie delle undici auto. Corretto il passo della Spark di noleggio e verificata la carreggiata per ciascun profilo.
+- Aggiunti cinque parametri del Romanov R8. La scheda di configurazione riassume salita, discesa e quota.
+
+## 17 dicembre 2026 · Grafici dei confronti
+
+- Nei due confronti si possono selezionare le soglie di ciascuna variante. La scala estesa mostra anche quelle oltre i 100 m e conserva la selezione locale.
+- I rombi distinguono i campioni facoltativi dalle linee documentate. I grafici condividono soglie e intervalli con le 46 schede e si ridimensionano senza ricreare le tabelle.
+- Aggiunti test sulle 184 corrispondenze tra schede e confronti, sulla scala e sulla selezione tramite mouse e touch.
+
+## 17 dicembre 2026 · Veicoli e inventario
+
+- Aggiunti 49 riquadri alle sette chiavi auto con profilo di inventario verificato. Trazione, tre indici di gioco e capacità sono condivisi con il garage.
+- Compare Vehicles, schede auto e livelli dei componenti mostrano la trazione e lo scarto fra i bonus laterali della stessa vettura. Un modificatore ignoto resta distinto da uno slot vuoto.
+- Aggiunte verifiche sul client per 50 finiture e sulle differenze per asse di tutte le 126 coppie di configurazioni di sterzo.
+- L’icona della scheda del browser riprende la W del marchio. La build locale verifica i collegamenti della documentazione ed esclude il PNG di controllo di Shipments.
+
 ## 14 dicembre 2026 · Shipments
 
 - Corrette 118 ascisse sulla cattura del proprietario. Verificati 172 centri e rarità, otto categorie, Larry e 58 raccordi orizzontali in Chromium.
@@ -69,3 +153,39 @@
 ## Riferimenti temporali del gioco
 
 Il 10 dicembre il bonus iniziale del giocatore solo in Mixed è passato dal livello 4 al livello 5. La base economica qui usata risale al 27 novembre. Le coordinate cartografiche consultate risalgono al 21 novembre. [Notoriety](https://robrunwiki.com/en/guides/notoriety/) · [Versione dei dati](https://robrunwikijp.com/en/about/).
+
+## Christmas Update · 18 dicembre 2026
+
+Longhorn Guard passa da quattro a due posti. Scheda e confronti condividono il dato. Le auto di servizio restano escluse dal trasporto Cargo.
+
+La pagina Christmas Update documenta regali, cargo, moduli, veicoli, pagamenti, sfratto e Raid Block. Inserite 17 schede e 18 icone, compreso l'aggiornamento di Parcel. Le schede distinguono gli oggetti apribili nell'inventario da quelli del Cargo Workbench. Aggiunto il controllo Chromium nelle tre lingue.
+
+## 19 dicembre 2026
+
+Ripristinato il Barter di Eviction Right sulle schede dei due Decoder e del titolo, nella pagina natalizia e sulla mappa del Motel. La tabella mostra il valore di rivendita ai cinque livelli. Aggiunto anche il selettore delle due griglie dei distretti.
+
+## 19 dicembre 2026 · Construction
+
+Aggiunti i due moduli di filo spinato in Shipments e i collegamenti alle schede. Aggiornati gradienti, filtri e metadati per 13 oggetti e 4 Cargo.
+
+Aggiornati 11 valori base, 4 prezzi Cargo, 4 tempi di apertura e il sequestro di Valuable Cargo Exotic. Aggiunto il confronto delle due varianti per livello.
+
+Aggiunta la galleria dei due pacchetti con anteprime e collegamenti alle cinque serie di armi.
+
+Integrati il confronto del movimento, il timer di sfratto e gli avvisi contestuali di pagamento e Raid Block.
+
+Mappa di Looty Bay con livello opzionale di 64 decorazioni, accessibile dai cinque luoghi collegati alla pagina natalizia.
+
+Confermati ricavi e dimensioni dei 13 oggetti, premi di sequestro dei tre carichi regalo, compatibilità dei tre tipi di recinzione e rivalutazione di Grenade Launcher Shell.
+
+Recuperata la scheda storica di Electronic Fuse Exotic e verificata l’apertura di Parcel. Confronto bidirezionale di 513 chiavi inventario e 85 configurazioni Cargo.
+
+
+## 19 dicembre 2026 · Raid
+
+Aggiunti Raid Calculator, filtri Decoder, preferiti, ripristino e salvataggio del plot. Le schede di 19 chiavi e del Drill includono strumenti, bottino, slot e veicoli per squadre di uno, due o tre giocatori. Aggiunti test di calcolo, controlli scena e prove Chromium in tre lingue. Vedi il [report](RAID-REPORT.md).
+
+
+## 19 dicembre 2026 · Mappa e luoghi
+
+Importati 31 simboli del client, visualizzati su 92 punti e nei relativi dettagli. Le Collection collegate sulla mappa e nelle schede dei luoghi mostrano tre oggetti cliccabili con rarità e quantità. L’eventuale materiale comune aggiuntivo è indicato sotto il nome del set.

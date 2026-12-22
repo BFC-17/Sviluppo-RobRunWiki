@@ -52,10 +52,49 @@ test('cicli, guadagno orario, margini e rientro',()=>{
  assert.equal(e.cycle({base:4000},'fence',1,3,0,0,40000).hourly,null);
 });
 test('integrità dei dati e dei 34 totali indipendenti',()=>{
- assert.equal(all.length,index.size);assert.deepEqual([items.length,cargo.length,sets.length,vehicles.length],[499,47,34,12]);assert.equal(data('locations').length,28);
+ assert.equal(all.length,index.size);assert.deepEqual([items.length,cargo.length,sets.length,vehicles.length],[513,51,34,12]);assert.equal(data('locations').length,28);
  for(const s of sets){assert.ok(index.has(s.crate));assert.ok(s.requirements.every(q=>index.has(q.item)&&q.quantity>0));assert.equal(e.collection(s,index,1).value,s.sourceTotal,s.name)}
  for(const l of data('locations'))assert.ok(l.items.every(id=>index.has(id)));
  for(const t of data('tuning'))assert.ok(index.has(t.vehicle)&&t.parts.every(p=>index.has(p.item)&&p.delta.length>0));
  for(const [id,path] of Object.entries(data('art')))assert.ok(index.has(id)&&existsSync(new URL('../'+path,import.meta.url)),id);
 });
 
+
+test('Christmas · valori inventario distinti dai ricavi e cinque livelli di consegna',()=>{
+ const values={'small-gift':250,'medium-gift':5000,'large-gift':15000,'poker-case':12500,'police-case':5000,'jewelry-box':5000,'crime-boss-matryoshka':5000,'robber-matryoshka':1000,'sheriff-matryoshka':100,'skull-matryoshka':37500,'u-pax-parcel':600};
+ assert.equal(items.filter(r=>r.openInInventory).length,12);
+ for(const [id,value] of Object.entries(values)){
+   const r=index.get(id);
+   assert.ok(r.openInInventory);
+   assert.equal(r.list,value);
+   assert.equal(e.sale(r.base,'fence',1).final,value*.4);
+   assert.equal(e.sale(r.base,'fence',5).final,value*.6);
+ }
+ for(const [id,prices,seizure] of [
+   ['cargo-newyear-1',[40000,42000,44000,46000,50000],10000],
+   ['cargo-newyear-common-1',[25000,26250,27500,28750,31250],6250],
+   ['cargo-newyear-common-2',[25000,26250,27500,28750,31250],6250],
+   ['cargo-valuable-cargo-legendary',[150000,157500,165000,172500,187500],25000],
+   ['cargo-valuable-2',[400000,420000,440000,460000,500000],100000]
+ ]){
+   const r=index.get(id);
+   assert.equal(r.seizure,seizure);
+   assert.deepEqual(rules.levels.map(l=>e.sale(r.base,'smuggler',l).final),prices);
+   const freight=e.freight(r,5,3,2,0,100,10);
+   assert.deepEqual([freight.trips,freight.net],[2,prices[4]*3-200]);
+ }
+});
+
+test('Varianti preesistenti e bilanciamenti · snapshot del 18 dicembre',()=>{
+ assert.equal(index.get('parcel-uncommon').openInInventory,true);
+ assert.equal(index.get('parcel-uncommon').gameKey,'package_1');
+ for(const [id,list,base] of [['electronic-fuse-exotic',1000000,400000],['grenade-launcher-shell-legendary',500000,200000]]){
+   const item=index.get(id);
+   assert.deepEqual([item.list,item.base],[list,base]);
+   assert.equal(e.sale(item.base,'fence',5).final,base*1.5);
+ }
+ const modules=data('module-effects');
+ assert.deepEqual(modules.wireFences,['mesh-fence-uncommon','metal-fence-epic','concrete-fence-legendary']);
+ assert.equal(modules.defense['electronic-fuse-exotic'],20);
+ for(const id of modules.wireFences)assert.equal(index.get(id).type,'Compound wall');
+});

@@ -5,7 +5,7 @@ import {economy,performance,vehicleCosts} from '../src/economy.js';
 import {productionScenario,repackingScenario} from '../src/production-model.js';
 import {districtCells} from '../src/settlements.js';
 const get=k=>JSON.parse(read(new URL('../data/'+k+'.json',import.meta.url)));
-const db={items:get('items'),cargo:get('cargo'),rules:get('rules')},engine=economy(db.rules);
+const db={recipes:get('recipes'),items:get('items'),cargo:get('cargo'),rules:get('rules')},engine=economy(db.rules);
 const model=(type,grade,opts={},level=1)=>productionScenario(db,engine,type,grade,opts,level);
 test('12 profili, 8 prezzi con sblocco cumulativo e limiti di carico',()=>{
  const vehicles=get('vehicles');

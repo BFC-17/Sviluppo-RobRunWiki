@@ -1,4 +1,9 @@
 {
+  "wireFences": ["mesh-fence-uncommon","metal-fence-epic","concrete-fence-legendary"],
+  "wire": {
+    "barbed-wire": {"damage":10,"intervalSeconds":0.2,"movementPercent":10},
+    "electrified-barbed-wire": {"damage":15,"intervalSeconds":0.2,"movementPercent":10}
+  },
   "breaching": {
     "decoder-uncommon": 1,
     "decoder-epic": 3,
@@ -15,7 +20,8 @@
   "defense": {
     "electronic-fuse-uncommon": 1,
     "electronic-fuse-epic": 3,
-    "electronic-fuse-legendary": 5
+    "electronic-fuse-legendary": 5,
+    "electronic-fuse-exotic": 20
   },
   "alerts": {
     "alarm-system-uncommon": "tutti i giocatori nella zona",

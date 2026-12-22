@@ -34,13 +34,13 @@ for(let at=0;at+12<=inventory.length;at+=4){
    const key=word(inventory,j);
    if(!/^[a-zA-Z0-9_]+$/.test(key))continue;
    const guid=inventory.indexOf('GUID:',at+12);
-   refs.set(key,{sprite,name:words.get(inventory.readBigUInt64LE(guid+40))});
+   refs.set(key,{sprite,name:words.get(inventory.readBigUInt64LE(guid+40)),spriteId:String(inventory.readBigInt64LE(at+4))});
  }
 }
-function spriteLinks(d){
+function spriteLinks(d,ids=false){
  const result=[];
  for(let p=0;p+12<=d.length;p+=4){
-   if(d.readUInt32LE(p)===6&&sprites.has(d.readBigInt64LE(p+4)))result.push(sprites.get(d.readBigInt64LE(p+4)));
+   if(d.readUInt32LE(p)===6&&sprites.has(d.readBigInt64LE(p+4)))result.push(ids?String(d.readBigInt64LE(p+4)):sprites.get(d.readBigInt64LE(p+4)));
  }
  return result;
 }
@@ -48,7 +48,10 @@ const cargo=config('CargoViewDescriptions');
 for(let p=60,j=0;j<cargo.readUInt32LE(56);j++){
  const key=word(cargo,p);p+=4+Math.ceil(cargo.readUInt32LE(p)/4)*4;
  const record=configs.find(v=>v.id===cargo.readBigInt64LE(p+4));
- refs.set(key,{sprite:spriteLinks(record.data)[0]});p+=12;
+ assert.ok(record,key);
+ refs.set(key,{sprite:spriteLinks(record.data)[0],spriteId:spriteLinks(record.data,true)[0]});
+ // La build natalizia aggiunge 20 byte dopo il riferimento alla configurazione.
+ p+=cargo.readUInt32LE(88)===0?32:12;
 }
 const cars=config('CarSkinViewDescriptions');
 const police=spriteLinks(cars);
@@ -62,12 +65,14 @@ let valid=0,placeholders=0;
 for(const [id,r] of Object.entries(catalog)){
  if(r.source==='unverified'){
    const p=r.placeholder;
-   assert.deepEqual(refs.get(p.key),{sprite:p.sprite,name:p.name},'Riesaminare lo sprite di '+id);
+   const ref=refs.get(p.key);
+   assert.deepEqual([ref?.sprite,ref?.name],[p.sprite,p.name],'Riesaminare lo sprite di '+id);
    placeholders++;continue;
  }
- if(r.source==='metaforge'||r.key==='cargo_statue')continue;
+ if(r.source==='metaforge')continue;
  const record=refs.get(r.key);
  assert.equal(record?.sprite,r.sprite,id);
+ if(r.spriteId)assert.equal(record.spriteId,r.spriteId,id);
  if(record.name)assert.equal(record.name,r.name,id);
  valid++;
 }
@@ -75,4 +80,4 @@ for(const set of get('collections')){
  const match=Object.values(extras).find(r=>r.sets.includes(set.id))||catalog[set.crate];
  assert.equal(match.sprite,refs.get('collection_reward_cargo_'+(Number(set.id.slice(4))-1))?.sprite,set.id);
 }
-console.log('34 casse delle Collection,',valid,'sprite corrispondenti e',placeholders,'segnaposto tecnici confermati. La statua è scelta manualmente.');
+console.log('34 casse delle Collection,',valid,'sprite corrispondenti e',placeholders,'segnaposto tecnici confermati.');

@@ -8,7 +8,7 @@ const meta=get('image-sources'),art=get('art'),records=['items','cargo','vehicle
 const groups=new Map();
 for(const r of records){
   const row=meta.items[r.id];
-  assert.ok(row&&r.name===row.name&&r.rarity===(row.rarity??undefined)&&r.type===row.type,r.id);
+  assert.ok(row&&r.name===row.name&&(r.rarity??null)===(row.rarity??null)&&r.type===row.type,r.id);
   if(!art[r.id]){assert.equal(r.status,'Unverified',r.id);continue}
   assert.equal(art[r.id],row.path,r.id);
   assert.match(row.path,/^assets\/icons\/(items|cargo|vehicles)\/[a-z0-9-]+\.(webp|png|jpg)$/);
@@ -21,19 +21,26 @@ for(const r of records){
   groups.get(hash).add(row.sprite);
 }
 for(const names of groups.values())assert.equal(names.size,1,[...names].join(' · '));
-const live=new Set([...Object.values(art),...Object.values(meta.extras).map(r=>r.path)]);
+const live=new Set([...Object.values(art),...Object.values(meta.holiday).map(r=>r.path),...Object.values(meta.extras).map(r=>r.path)]);
 const icons=readdirSync(new URL('assets/icons/',root),{recursive:true}).filter(p=>/\.(webp|png|jpe?g)$/i.test(p)).map(p=>'assets/icons/'+p.replaceAll('\\','/'));
 for(const path of live)assert.ok(icons.includes(path),path);
 const archived=icons.filter(p=>!live.has(p));
 for(const path of archived){
  const row=meta.items[path.split('/').pop().split('.')[0]];
- assert.ok(row&&(row.before==='wrong'||(['Car keys','Helicopter keys'].includes(row.type)&&row.path.startsWith('assets/icons/vehicles/'))),path);
+ assert.ok(row&&(row.previousPath===path||row.before==='wrong'||(['Car keys','Helicopter keys'].includes(row.type)&&row.path.startsWith('assets/icons/vehicles/'))),path);
 }
-const paths=[...icons,'assets/rob-run.png','assets/looty-bay.jpg'];
+const markers=Object.values(get('map-icons').icons).map(r=>r.path);
+const paths=[...icons,...markers,'assets/rob-run.png','assets/looty-bay.jpg'];
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
-const client=await browser();
+const base='http://127.0.0.1:'+server.address().port+'/';
+const client=await browser(base);
 try{
- const base='http://127.0.0.1:'+server.address().port+'/';
+ // Il server permette l'uso delle immagini solo dalla stessa origine della wiki.
+ for(let i=0;i<80;i++){
+   if(await client.evaluate('location.href==='+JSON.stringify(base)+'&&document.readyState==="complete"').catch(()=>false))break;
+   await new Promise(resolve=>setTimeout(resolve,75));
+ }
+ assert.equal(await client.evaluate('location.href'),base);
  const results=await client.evaluate(`(async()=>{
    const paths=${JSON.stringify(paths)},errors=[],sizes={};
    for(let i=0;i<paths.length;i+=12)await Promise.all(paths.slice(i,i+12).map(async p=>{

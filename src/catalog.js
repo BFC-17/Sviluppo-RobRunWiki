@@ -1,5 +1,7 @@
+import {patchEntries} from './patches.js';
+import {t} from './i18n.js';
 import {barterIndex} from './barter-model.js';
-const tableNames=['items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
+export const tableNames=['map-icons','raid','christmas','items','cargo','vehicles','collections','locations','maps','rules','art','tuning','weapon-details','recipes','vendors','districts','settlements','collection-loot','shipments','comparison','item-variants','workbench','cartography','shipment-layout','vehicle-reference','revision-sources','barter','module-effects','descriptions'];
 function recordSources(r){
   if(r.kind==='set')return ['sets','cargo','payout','levels'];
   if(r.kind==='place')return ['places','city'];
@@ -20,6 +22,7 @@ export async function database(){
     const res=await fetch('data/'+key+'.json');if(!res.ok)throw Error(key);
     return [key,await res.json()];
   })));
+  for(const cargo of data.cargo)cargo.cargoSlots??=data.rules.cargoSlots;
   const reports=data['collection-loot'];
   const placesByName=new Map();
   for(const place of data.locations){
@@ -62,6 +65,11 @@ export async function database(){
   data.versions=new Map([[versionId,{id:versionId,version,build,snapshot}]]);
   data.sources=new Map(Object.entries(data.rules.sources).map(([id,url])=>[id,{id,url}]));
   const copy=data.descriptions;
+  const variants={cargo_newyear_1:'gold',cargo_newyear_common_1:'green',cargo_newyear_common_2:'blue',valuable_cargo_2:'black'};
+  const steamId='steam-'+copy.build;
+  data.versions.set(steamId,{id:steamId,version:'Steam',build:copy.build,snapshot:copy.reviewed});
+  data.sources.set('christmas-report',{id:'christmas-report',url:null});
+  data.sources.set(steamId,{id:steamId,url:null});
   for(const r of data.all){
     const text=copy.entries[copy.records[r.id]];
     if(text){
@@ -70,14 +78,21 @@ export async function database(){
       r.gameDescription={en:render(text.en),it:render(text.it)};
     }
     for(const o of r.offers||[])o.vendorId=vendorsByName.get(o.vendor).id;
+    if(r.steamBuild||r.reviewBuild||r.id===data.christmas.revaluation.id){
+      const variant=variants[r.gameKey];
+      if(variant)Object.defineProperty(r,'variant',{get:()=>t('christmas.'+variant)});
+      r.status='Community Reported';
+      r.provenance={versionId:steamId,reviewed:r.reviewed||copy.reviewed,status:r.status,sources:[steamId,'christmas-report']};
+      continue;
+    }
     r.provenance={versionId,reviewed:r.reviewed||reviewed,status:r.status||'Community Reported',sources:recordSources(r)};
   }
   return data;
 }
 export const sections=[
-  ['Esplora',[['home','⌂','Panoramica'],['economia','↗','Economy Dashboard'],['mappa','⌖','Mappa e luoghi']]],
+  ['Esplora',[['home','⌂','Panoramica'],...patchEntries,['economia','↗','Economy Dashboard'],['mappa','⌖','Mappa e luoghi']]],
   ['Database',[['items','▦','Oggetti'],['collections','▤','Collection'],['cargo','▣','Cargo'],['shipments','','Shipments'],['tables','⊞','Tavoli e postazioni'],['vehicles','◇','Veicoli'],['upgrades','⇧','Potenziamenti'],['weapons','⊕','Armi'],['armor','⬡','Armature'],['equipment','▥','Dotazioni'],['plants','♧','Coltivazione'],['production','◈','Laboratorio']]],
-  ['Strumenti',[['notoriety','◒','Notoriety'],['calcolatore','∑','Cargo Calculator'],['confronta','⇄','Comparatori'],['confronta-armi','','Confronta armi'],['confronta-armature','','Confronta armature'],['confronta-veicoli','','Compare Vehicles'],['timers','◷','Timer'],['preferiti','☆','Preferiti'],['fonti','≡','Fonti e crediti']]]
+  ['Strumenti',[['notoriety','◒','Notoriety'],['calcolatore','∑','Cargo Calculator'],['raid','','Raid Calculator'],['confronta','⇄','Comparatori'],['confronta-armi','','Confronta armi'],['confronta-armature','','Confronta armature'],['confronta-veicoli','','Compare Vehicles'],['timers','◷','Timer'],['favorites','☆','Preferiti'],['settings','⚙','Impostazioni'],['fonti','≡','Fonti e crediti']]]
 ];
 export const titles=Object.fromEntries(sections.flatMap(s=>s[1].map(([id,,name])=>[id,name])));
 export function group(r){
@@ -104,6 +119,20 @@ export const categoryDescriptions={
   equipment:'Zaini, cinture, consumabili e strumenti da portare in città.'
 };
 export const hints={
+  'Somma calcolata':'Forza motrice di serie più i contributi di Turbo e Intercooler in m/s². Il totale è calcolato dai valori di gioco.',
+  'Aderenza in curva · anteriore':'Coefficiente laterale anteriore di serie più il contributo dello sterzo. Il terreno può influire sulla tenuta effettiva.',
+  'Aderenza in curva · posteriore':'Coefficiente laterale posteriore di serie più il contributo dello sterzo. Il disco freno agisce separatamente a ruote bloccate.',
+  'Variazioni dallo Stock':'Ogni barra parte da zero. La scala di ogni statistica comprende soltanto le variazioni note delle configurazioni mostrate.',
+  'Limite di velocità lineare (m/s)':'Limite del modello fisico del Romanov R8. La velocità orizzontale effettiva non è documentata.',
+  'Danno pieno':'Seleziona la distanza fino alla quale si mantiene il valore iniziale.',
+  'Danno minimo':'Primo punto della curva in cui si raggiunge il minimo documentato.',
+  'Curve documentate':'Segmenti lineari calcolati sui punti della singola variante. I valori sono di gioco e possono cambiare con la versione.',
+  'Solo estremi':'Mostra la fascia a danno pieno e il minimo a fine tabella. Le distanze intermedie restano N/A.',
+  'Campioni ogni 25 m · stima':'Mostra le misurazioni facoltative dei giocatori, di versione ignota, come rombi isolati.',
+  'Soglia 1':'Termine del primo intervallo di riduzione.',
+  'Soglia 2':'Termine del secondo intervallo di riduzione.',
+  'Fine tabella':'Ultimo punto dei dati di gioco. La portata massima effettiva non è documentata.',
+  'Scala estesa':'Include tutte le soglie documentate dei modelli selezionati. Disattiva per tornare alla scala da 1 a 100 m.',
   'Sblocco cumulativo':'Spedizioni necessarie al veicolo, comprese quelle dei modelli precedenti.',
   'Acquisto e sblocco':'Prezzo di listino più sblocco cumulativo. Sono esclusi gli edifici e i componenti.',
   'Investimento veicolo':'Usa il costo del mezzo configurato o inserisci la tua spesa, comprese eventuali strutture.',

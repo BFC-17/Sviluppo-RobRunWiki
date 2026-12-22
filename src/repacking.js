@@ -16,5 +16,5 @@ export function repackingPanel(){
    field(key,'toolbox','Tool Box',f.toolbox||'',{options:[['','Assente'],...Object.keys(rule.toolboxes).map(id=>[id,db.byId.get(id).rarity])]})+'</div>'+
    metrics([['Prodotto',link(r.out)],['Cargo per lotto pieno',fmt(r.capacity)],['Durata (min)',fmt(r.minutes)],['Investimento',money(r.investment)]])+
    batchPrices('repack-levels',r.out,repack)+
-   '<p class="source">Stima a lotti pieni e cicli consecutivi. I tempi di rifornimento, trasporto e attesa dipendono dalla sessione. L’effetto di Black Market sulle celle adiacenti è da confermare. <a href="'+db.rules.sources.settlementBenefits+'">Bonus di zona</a></p>';
+   '<p class="source">Stima a lotti pieni e cicli consecutivi. I tempi di rifornimento, trasporto e attesa dipendono dalla sessione. L’effetto di Black Market sulle celle adiacenti è da confermare.</p>';
 }

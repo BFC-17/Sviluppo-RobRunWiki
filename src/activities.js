@@ -1,10 +1,12 @@
+import {productionPanel} from './production.js';
+import {stationsPanel,freezerOptions} from './stations.js';
 import {freightVehicle} from './vehicle-model.js';
 import {productionScenario} from './production-model.js';
 import {vehiclePlan} from './garage.js';
-import {db,byId,engine,state,form,fmt,field,metrics,money,pct,batchPrices,table,cell,cash,profit,link,section,source,heading,esc} from './ui.js';
+import {label,db,byId,engine,state,form,fmt,field,metrics,money,pct,batchPrices,table,cell,cash,profit,link,section,source,heading,esc} from './ui.js';
 
 import {known} from './economy.js';
-const options=rows=>rows.map(r=>[r.id,r.name+(r.rarity?' · '+r.rarity:'')]);
+const options=rows=>rows.map(r=>[r.id,r.variant?label(r):r.name+(r.rarity?' · '+r.rarity:'')]);
 export function freightPlan(cargo,f=form('freight'),level=state.level){
  const requested=byId.get(f.vehicle);
  if(f.vehicle&&!freightVehicle(requested))f={...f,capacity:null,investment:null,missingPrice:null};
@@ -51,14 +53,15 @@ export function activity(type){
  const upgrades=farm?p.growUpgrades:f.stage==='concentrate'?[]:p.freezeUpgrades;
  const modules=upgrades.map(u=>field(type,u.name,u.name+' (−'+fmt(u.reduction*100)+'%)',f[u.name]||'off',{options:[['off','Assente'],['on','Installato']]})).join('');
  const labFields=farm?'':field(type,'stage','Prodotto da vendere',f.stage||'crystals',{options:[['concentrate','Crystalline Concentrate'],['crystals','Hard Crystals'],['powder','Crystalline Powder']]})+
+ (f.stage==='concentrate'?'':field(type,'freezer','Industrial Freezer',f.freezer||'auto',{options:freezerOptions(s.reactor.rarity)}))+
  field(type,'district','Insediamento adiacente a Laboratory',f.district||'off',{options:[['off','No'],['on','Sì']]})+(f.stage==='powder'?field(type,'powderYield','Sacchetti per cristallo (stima)',f.powderYield,{min:1,step:1}):'');
  const quality=rarity.toLowerCase(),reactorGrade=s.reactor.rarity.toLowerCase();
  const chain=farm?['cargo-growing-bush-'+quality,'grow-table-uncommon','cargo-mature-bush-'+quality,'harvest-bag-'+quality]:
-  ['cargo-reagent-canisters-uncommon','chemical-reactor-'+reactorGrade,'cargo-crystalline-concentrate-'+quality,'industrial-freezer-'+reactorGrade,'cargo-hard-crystals-'+quality,'lab-table-uncommon','crystalline-powder-'+quality];
+  ['cargo-reagent-canisters-uncommon','chemical-reactor-'+reactorGrade,'cargo-crystalline-concentrate-'+quality,'industrial-freezer-'+s.freezer.rarity.toLowerCase(),'cargo-hard-crystals-'+quality,'lab-table-uncommon','crystalline-powder-'+quality];
  const stage=chain.map(id=>link(byId.get(id))).join(' → ');
  const mods=upgrades.length?'<p>Moduli disponibili · '+upgrades.map(u=>link(byId.get(u.item))).join(' · ')+'</p>':'';
  return heading(farm?'Plants & Farming':'Meth Production',farm?'Segui la crescita nel Grow Room e stima il valore dei sacchi per raccolto.':'Pianifica i cicli virtuali del Chemical Laboratory e il valore del Cargo prodotto.')+
- '<div class="panel copy"><h3>Fasi in gioco</h3><p>'+stage+'</p>'+mods+'<p>'+(farm?'Il Grow Table ospita fino a sei cespugli. Dopo la raccolta ogni cespuglio ricresce. La resa documentata è di 2–4 sacchi per cespuglio. Il calcolo iniziale usa la media ipotizzata di tre. Il prezzo dei semi è N/A.':'Ogni canister produce 4, 6 o 8 concentrati secondo il reattore. Il congelamento base dura 60 minuti. La qualità finale è una scelta di scenario. Il Lab Table può convertire i cristalli in Crystalline Powder in 10 secondi. La quantità di polvere per cristallo è N/A.')+'</p></div>'+
+ (farm?stationsPanel(type):productionPanel())+'<details class="panel copy"><summary>Fasi in gioco</summary><p>'+stage+'</p>'+mods+'<p>'+(farm?'Il Grow Table ospita fino a sei cespugli. Dopo la raccolta ogni cespuglio ricresce. La resa documentata è di 2–4 sacchi per cespuglio. Il calcolo iniziale usa la media ipotizzata di tre. Il prezzo dei semi è N/A.':'Ogni canister produce 4, 6 o 8 concentrati secondo il reattore. Il congelamento base dura 60 minuti. La qualità finale è una scelta di scenario. Il Lab Table può convertire i cristalli in Crystalline Powder in 10 secondi. La quantità di polvere per cristallo è N/A.')+'</p></details>'+
  section('Calcolatore del ciclo')+'<div class="fields">'+field(type,'grade',farm?'Qualità del cespuglio':'Qualità finale ipotizzata',rarity,{options:grades})+
  (farm?farmInputs:field(type,'reactor','Chemical Reactor',s.reactor.rarity,{options:grades}))+modules+
  labFields+field(type,'cost','Costi totali per ciclo',f.cost)+field(type,'investment','Investimento impianto',s.investment)+'</div>'+
@@ -69,17 +72,3 @@ export function activity(type){
  section('Confronto per qualità')+table(type+'-scenarios',['Qualità','Prodotto','Ricavo stimato','Net Profit','Profit per ora','Minuti','Unità','Costo per ciclo'],p.reactors.map(r=>{const b=scenario(type,r.rarity);return [cell(r.rarity,'<span class="'+r.rarity+'">'+r.rarity+'</span>'),cell(b.out.name,link(b.out)),cash(b.gross),profit(b.net),profit(b.hourly),cell(b.minutes,fmt(b.minutes)),cell(b.units,fmt(b.units)),cash(b.costs)]}))+
  source(['production','cargo','items','settlementBenefits'],'Stime di cicli consecutivi con la capacità di un impianto. Tempi di trasporto e attese fra le fasi esclusi.');
 }
-export function timerList(){
- const f=form('timers');
- return heading('Timer di produzione','Le scadenze sono salvate su questo dispositivo e proseguono anche a pagina chiusa.')+
- '<div class="fields">'+field('timers','type','Attività',f.type||'Coltivazione',{options:[['Coltivazione','Coltivazione'],['Laboratorio','Laboratorio'],['Cargo Workbench','Cargo Workbench'],['Collection Table','Collection Table']]})+field('timers','minutes','Durata in minuti',f.minutes,{min:0.01})+'</div><button data-start="manual">Avvia timer personale</button>'+
- section('Scadenze')+(state.timers.length?state.timers.map(t=>'<div class="panel timer"><strong>'+esc(t.name)+'</strong><time data-until="'+t.end+'"></time><button data-remove-timer="'+esc(t.id)+'">Rimuovi</button></div>').join(''):'<p class="muted">Nessun timer attivo.</p>');
-}
-export function tick(){for(const t of document.querySelectorAll('[data-until]')){const secs=Math.max(0,Math.ceil((Number(t.dataset.until)-Date.now())/1000));t.textContent=secs?Math.floor(secs/3600)+'h '+Math.floor(secs%3600/60)+'m '+secs%60+'s':'Completato'}}
-export function startTimer(type){
- const f=form(type==='manual'?'timers':type),s=type==='manual'?null:scenario(type,f.grade||'Uncommon');
- const minutes=s?s.minutes:f.minutes;
- if(!known(minutes)||minutes<=0)return false;
- state.timers.push({id:crypto.randomUUID(),name:s?(type==='plants'?'Raccolto':'Laboratorio')+' · '+s.out.rarity:(f.type||'Coltivazione'),end:Date.now()+minutes*60000});return true;
-}
-

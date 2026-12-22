@@ -1,5 +1,5 @@
 #garage{--muted:var(--faint);container-type:inline-size}
-.build-cards,.build-results,.build-grid{display:grid;gap:12px;align-items:start;margin:14px 0}
+.build-cards,.build-results,.build-grid{display:grid;gap:12px;align-items:stretch;margin:14px 0}
 .build-cards{grid-template-columns:repeat(var(--cars),minmax(0,1fr))}
 .build-results{grid-template-columns:repeat(auto-fit,minmax(min(223px,100%),1fr))}
 .build-grid{grid-template-columns:repeat(auto-fit,minmax(min(226px,100%),1fr))}
@@ -60,3 +60,28 @@
 #garage .missing-offer{display:block;color:#ffcf79;line-height:1.55;margin:.6rem 0}
 .stock-gears small{display:block;color:var(--soft);margin-top:5px}
 .stock-gears .build-spec th:first-child{width:7rem;min-width:6rem}
+.stock-changes>summary{font-weight:650;font-size:15px}
+.stock-changes>p{font-size:13px;margin:6px 0 12px}
+.gain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:12px;margin:10px 0}
+.gain-card{min-width:0;border:1px solid var(--line);border-radius:11px;background:linear-gradient(125deg,var(--panel),var(--surface));padding:14px}
+.gain-card h3{margin:0 0 12px;font:600 14px system-ui;color:var(--soft)}
+.gain-row{padding:9px 7px;border-radius:6px}
+.gain-row.current{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.gain-caption,.gain-key{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.gain-caption{justify-content:space-between;font-size:13px}
+.gain-caption strong{font:600 13px var(--mono)}
+.gain-track{display:flex;height:7px;position:relative;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:7px}
+.gain-track:before{content:"";position:absolute;left:clamp(0px,var(--origin),calc(100% - 1px));top:0;bottom:0;background:var(--soft);width:1px;z-index:1}
+.gain-track i{flex:none;background:var(--accent)}
+.gain-track i:first-child{margin-left:var(--left)}
+.gain-track i+i{box-shadow:inset 2px 0 var(--bg)}
+.gain-key{margin:10px 0 7px}
+.gain-key>div{display:flex;align-items:center;gap:4px;max-width:100%;font-size:12px}
+.gain-key .pic{width:26px;height:26px}
+.gain-key b{font:600 12px var(--mono)}
+.gain-key i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px}
+.gain-card .piece-0{background:#75dcff}
+.gain-card .piece-1{background:#ffbc74}
+.gain-card .piece-2{background:#c9a0ff}
+.gain-card .piece-3{background:#95e583}
+#garage .combined-stat{color:#ffcf79;flex-basis:100%}

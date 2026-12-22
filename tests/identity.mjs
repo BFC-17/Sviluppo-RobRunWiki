@@ -65,7 +65,7 @@ try{
   await client.send('Page.navigate',{url:root});
   await waitFor('!!document.querySelector(".hero")&&document.querySelector(".brand img").complete');
   const nav=await evaluate('[...document.querySelectorAll("#nav a")].map(a=>a.hash.slice(2))');
-  assert.equal(nav.length,24);
+  assert.equal(nav.length,27);
   const minimum=await evaluate('('+contrast+')()');
   assert.ok(minimum>=4.5,'Contrasto minimo '+minimum);
   assert.ok(await evaluate('new Set([...document.querySelectorAll(".card[data-category] strong")].map(el=>getComputedStyle(el).color)).size')>=5);
@@ -81,8 +81,8 @@ try{
   assert.notEqual(await evaluate(profit),initial);
   await check('document.activeElement.id==="level"');
   await click('[data-fav]');
-  await check('document.querySelector(".quick-links [href*=preferiti] b").textContent==="1"');
-  await click('.quick-links [href*=preferiti]');
+  await check('document.querySelector(".quick-links [href*=favorites] b").textContent==="1"');
+  await click('.quick-links [href*=favorites]');
   await waitFor('!!document.querySelector("main [data-item=set-1]")');
   await click('.quick-links [href*=timers]');
   await waitFor('!!document.querySelector("main [data-start=manual]")');
@@ -91,13 +91,13 @@ try{
   await check('document.querySelector(".quick-links [href*=timers] b").textContent==="1"');
   await route('items','[data-sale-catalog]');
   await click('#mode');
-  const all='document.querySelectorAll("main [data-sale-catalog] #mode[aria-pressed=true]").length===1&&document.querySelector("thead").textContent.includes("Sell Price · 5")';
+  const all='document.querySelectorAll("main [data-sale-catalog] #mode[aria-pressed=true]").length===1&&document.querySelector("thead").textContent.includes("Prezzo di vendita · 5")';
   await check(all);
   await client.send('Page.reload',{ignoreCache:true});
   await waitFor(all);
   await check('document.querySelector("#level").value==="5"');
   await click('#mode');
-  await check('!document.querySelector("thead").textContent.includes("Sell Price · 5")');
+  await check('!document.querySelector("thead").textContent.includes("Prezzo di vendita · 5")');
   console.log('Logo, contrasto minimo',minimum.toFixed(2),'su 1, tastiera, movimento ridotto, preferiti, timer, ricalcolo e persistenza superati');
 
   const details=['set-1','versatile-pouch-legendary','vehicle-fukurou-tensa','black-pirate-bottle-uncommon'];

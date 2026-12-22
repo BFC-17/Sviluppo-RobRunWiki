@@ -1,0 +1,19 @@
+# Distribuzione statica · 20 dicembre 2026
+
+## Prima della pubblicazione
+
+La wiki resta locale. Il ramo di sviluppo e la build di prova non autorizzano la distribuzione degli asset. Verificare con i titolari i diritti per immagini, loghi, mappe, testi, dati e file forniti manualmente. Consultare [registro immagini](data/image-sources.json), [licenza Steam](https://store.steampowered.com/eula/4262460_eula_0) e [condizioni di Kefir](https://kefirgames.com/terms-of-service). Le condizioni di uso personale non documentano un permesso generale di estrazione, riproduzione o monetizzazione. Ottenere autorizzazione scritta o sostituire i contenuti privi di permesso. Conservare attribuzioni e licenze applicabili. MetaForge è una fonte di confronto, con zero immagini importate nel registro attuale.
+
+## Controlli locali
+
+1. Usare Node aggiornato compatibile con package.json e Git. Nessuna dipendenza npm di runtime o sviluppo. Chromium e Node sono strumenti locali. Non distribuire gli eseguibili. Se si introducono pacchetti, verificare licenze, lockfile e avvisi di sicurezza.
+2. Eseguire i [controlli del progetto](README.md) e npm.cmd run audit:security. Lo scanner cerca firme note e assegnazioni sospette nei file Git presenti, nei nuovi file non ignorati e negli oggetti raggiungibili dai riferimenti locali. Esaminare separatamente dati personali e metadati dei commit prima di cambiare visibilità. La scansione è euristica, non copre segreti arbitrari, oggetti irraggiungibili o riferimenti remoti assenti. Se si rileva un segreto interrompere la distribuzione, revocarlo e concordare la bonifica dello storico.
+3. Preparare npm.cmd run build:public. Ispezionare solo la nuova directory temporanea indicata dal comando. La selezione segue import, tabelle del catalogo, lingue e asset in uso. Il controllo esclude collegamenti indiretti, analizza i file prima della copia e confronta i byte. Non distribuire la radice del progetto, la build interna, .git, QA, file Steam, servizi locali o documentazione.
+4. Nessun segreto è necessario al browser. PORT riguarda solo il server locale su loopback che espone anche documenti e immagini di test selezionati. L'applicazione non usa API private, autenticazione, pubblicità attiva o richieste a CDN. Il salvataggio rimane nel browser. Configurazioni e segreti dell'hosting devono restare esterni alla directory statica.
+
+## Sul futuro provider
+
+- Configurare il dominio, il certificato e il redirect HTTP verso HTTPS. Pubblicare esclusivamente il contenuto della build pubblica autorizzata. Disabilitare directory listing, upload, esecuzione lato server e metodi diversi da GET e HEAD. Servire index.html alla radice, 404 sui file assenti. Le rotte usano il frammento URL. Fornire MIME corretti per moduli JS, CSS, SVG, JSON e YAML.
+- Applicare le regole del file _headers anche alle risposte di errore o tradurle nel formato del provider. Verificare tramite HTTP la [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy), frame-ancestors, DENY, nosniff, no-referrer, Permissions-Policy, CORP e COOP. Il meta tag da solo non protegge dal framing. La pagina usa stili inline per coordinate, grafici e mappe, immagini data locali e blob per file generati. Script e moduli restano della stessa origine.
+- Verificare [HSTS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security) su HTTPS con durata iniziale di un giorno. Aumentarla dopo la verifica dei rinnovi. Non includere sottodomini o preload senza averli verificati.
+- Ripetere le prove di navigazione, console, rete, intestazioni, accessi negati e traduzioni sul dominio autorizzato. Esaminare log del provider, privacy e consenso prima di attivare eventuali servizi esterni.
