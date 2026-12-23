@@ -14,7 +14,7 @@ Aprire **http://127.0.0.1:4173/**. Su altri sistemi è disponibile `npm start`. 
 
 ## Privacy e pagine statiche
 
-Consultare [audit privacy](PRIVACY-AUDIT.md) e [Cloudflare Pages](PUBLICATION.md). Con il server locale aprire /it/privacy/, /en/cookies/ o /ru/terms/. Il comando npm.cmd run test:privacy prova pagine, storage, rete e scelte con un profilo temporaneo. Le pagine sono in revisione. Il dominio pubblico è disattivato. Per conservare il testo dei filtri tra visite, aprire Impostazioni privacy e abilitare la preferenza funzionale. Nessun servizio Google è abilitato.
+Consultare [audit privacy](PRIVACY-AUDIT.md) e [Cloudflare Pages](PUBLICATION.md). Con il server locale aprire /it/privacy/, /en/cookies/ o /ru/terms/. Il comando npm.cmd run test:privacy prova pagine, storage, rete e scelte con un profilo temporaneo. Le informative 1.0 sono state approvate dai gestori il 22 dicembre 2026. Per ripetere il test sui file statici usare npm.cmd run test:privacy -- seguito dal percorso della directory stampata da npm.cmd run build:public. Il test replica gli header su loopback, controlla il contenuto della distribuzione e verifica anche la navigazione privata. Il dominio pubblico è disattivato. Per conservare il testo dei filtri tra visite, aprire Impostazioni privacy e abilitare la preferenza funzionale. Nessun servizio Google è abilitato.
 
 ### Lettore di schermo virtuale facoltativo
 

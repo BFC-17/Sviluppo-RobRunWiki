@@ -3,13 +3,15 @@ import {writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
-import {server} from '../scripts/server.mjs';
+import {server as local} from '../scripts/server.mjs';
+import {preview} from './pages-preview.mjs';
+const server=process.argv[2]?preview(process.argv[2]):local;
 import {browser} from '../scripts/chromium.mjs';
 import {generatedFiles} from '../scripts/public-files.mjs';
 
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
 const root='http://127.0.0.1:'+server.address().port;
-const {send,evaluate:e,close,onEvent}=await browser();
+const {send,evaluate:e,close,onEvent}=await browser('about:blank','it-IT');
 const dir=join(tmpdir(),'rr-privacy');
 mkdirSync(dir,{recursive:true});
 const errors=[],requests=new Set();
@@ -47,7 +49,16 @@ try{
  assert.equal(await e(privacy),null);
  assert.deepEqual(await e('Object.keys(sessionStorage)'),[]);
  assert.deepEqual(await e('indexedDB.databases().then(d=>d.map(r=>r.name))'),[]);
- assert.equal(await e('document.querySelectorAll("[data-privacy=accept]").length'),0);
+ assert.equal(await e('document.querySelectorAll("#privacy-note [data-privacy=accept]").length'),1);
+ await click('#privacy-note '+button('accept'));
+ assert.deepEqual(await e('JSON.parse('+privacy+').allowed'),{functional:true});
+ await send('Page.reload',{ignoreCache:true});await delay(400);await wait('!!document.querySelector(".hero")');
+ assert.ok(await e('document.querySelector("#privacy-note").hidden'));
+ await click('#legal-links button');await action('reject');
+ assert.deepEqual(await e('JSON.parse('+privacy+').allowed'),{functional:false});
+ await e('location.hash="/raid"');await wait('!!document.querySelector("[data-requirement]")');
+ await click('#legal-links button');await action('forget');
+ assert.equal(await e(privacy),null);
  await click('#privacy-note '+button('close'));
  assert.deepEqual(await e('JSON.parse('+privacy+').allowed'),{functional:false});
  await e('location.hash="/settings"');await wait('!!document.querySelector("#privacy-data")');
@@ -81,15 +92,33 @@ try{
  const choice=await e(privacy);
  await e('window.confirm=()=>true');await click('[data-reset=all]');
  assert.equal(await e(game),null);assert.equal(await e(privacy),choice);
- for(const width of [360,1366]){
+ for(const width of [360,820,1366]){
    await send('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false});
    for(const lang of ['it','en','ru']){
      await go('/#/settings','#privacy-data');
      await click('#language summary');await click('[data-lang='+lang+']');
      await wait('document.documentElement.lang==="'+lang+'"');
+     await click('#privacy-data button');await action('forget');
+     await e('window.scrollTo(0,0)');
+     const same=await e(`(()=>{
+       const note=document.querySelector('#privacy-note');
+       const pair=Array.from(note.querySelectorAll('.consent-pair button'),el=>{
+         const s=getComputedStyle(el),b=el.getBoundingClientRect();
+         return [Math.round(b.width),b.height,b.top,s.backgroundColor,s.color,s.fontWeight,s.fontSize,s.border];
+       });
+       const rect=note.getBoundingClientRect();
+       return pair.length===2&&JSON.stringify(pair[0])===JSON.stringify(pair[1])&&pair[0][1]>=44&&rect.top>=0&&rect.bottom<=innerHeight;
+     })()`);
+     assert.ok(same,lang+width+' banner');
+     await snap(lang+width+'banner');
+     await click('#privacy-note '+button('manage'));
+     assert.equal(await e('document.querySelectorAll("dialog input:checked").length'),0);
+     await action('reject');
      const paths=await e('Array.from(document.querySelectorAll("#legal-links a"),a=>a.pathname)');
      assert.equal(paths.length,6);
+     assert.deepEqual(await e('Array.from(document.querySelectorAll("#privacy-data a"),a=>a.pathname)'),paths);
      await click('#privacy-data button');
+     assert.deepEqual(await e('Array.from(document.querySelectorAll("dialog a"),a=>a.pathname)'),paths);
      const ax=(await send('Accessibility.getFullAXTree')).nodes;
      assert.ok(ax.some(n=>n.role.value==='dialog'&&n.name.value));
      assert.ok(ax.some(n=>n.role.value==='checkbox'&&n.name.value&&n.description?.value.length>30));
@@ -140,5 +169,54 @@ try{
  assert.ok(await e('document.querySelector("#privacy-status").textContent.length>0'));
  assert.deepEqual((await send('Storage.getCookies')).cookies,[]);
  assert.deepEqual(errors,[]);
- console.log('18 documents × 2 widths, dialog, keyboard, storage, network',requests.size,'paths',dir);
+ await returningVisitor();
+ await privateSessions();
+ console.log('18 documents × 3 widths, dialog, keyboard, storage, network',requests.size,'paths',dir);
 }finally{await close();server.close()}
+
+async function returningVisitor(){
+ let session=await browser();
+ try{
+   let previous=null;
+   for(const action of ['reject','accept',null]){
+     if(previous)session=await session.restart();
+     const {send,evaluate:e}=session;
+     await send('Page.navigate',{url:root+'/'});
+     for(let i=0;i<100&&!await e('!!document.querySelector(".hero")');i++)await delay(60);
+     assert.equal(await e(privacy),previous);
+     assert.equal(await e('document.querySelector("#privacy-note").hidden'),!!previous);
+     if(!action)break;
+     if(previous)await e('document.querySelector("#legal-links button").click()');
+     const selector=(previous?'dialog ':'#privacy-note ')+button(action);
+     await e('document.querySelector('+JSON.stringify(selector)+').click()');
+     previous=await e(privacy);
+     assert.equal(JSON.parse(previous).allowed.functional,action==='accept');
+   }
+ }finally{await session.close()}
+}
+
+async function privateSessions(){
+ let session=await browser('about:blank','en-GB',true);
+ try{
+   for(let visit=0;visit<2;visit++){
+     if(visit)session=await session.restart();
+     const {send,evaluate:e}=session;
+     await send('Page.navigate',{url:root+'/'});
+     for(let i=0;i<100&&!await e('!!document.querySelector(".hero")');i++)await delay(60);
+     assert.equal(await e(privacy),null,'incognito '+visit);
+     assert.ok(await e('!document.querySelector("#privacy-note").hidden'));
+     await e('document.querySelector("#privacy-note [data-privacy=reject]").click()');
+     assert.equal(await e('JSON.parse('+privacy+').allowed.functional'),false);
+     await send('Page.reload',{ignoreCache:true});await delay(400);
+     for(let i=0;i<100&&!await e('!!document.querySelector(".hero")');i++)await delay(60);
+     assert.ok(await e('document.querySelector("#privacy-note").hidden'));
+     if(visit){
+       await send('Storage.clearDataForOrigin',{origin:root,storageTypes:'all'});
+       await send('Page.reload',{ignoreCache:true});await delay(400);
+       for(let i=0;i<100&&!await e('!!document.querySelector(".hero")');i++)await delay(60);
+       assert.equal(await e(privacy),null);
+       assert.ok(await e('!document.querySelector("#privacy-note").hidden'));
+     }
+   }
+ }finally{await session.close()}
+}

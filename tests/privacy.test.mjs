@@ -10,6 +10,9 @@ test('18 documenti leggibili senza script, percorsi pubblici e inventario',()=>{
    assert.ok(publicFile(path));
    assert.ok(html.includes('<html lang="'+path.slice(0,2)+'">'));
    assert.doesNotMatch(html,/<script|<iframe|<form|legal\.|undefined|src="https:/i);
+   assert.doesNotMatch(html,/noindex|bozz[ae]|draft|convalid|проект для проверки|до утверждения|pending approval|no specific permission|нет специального разрешения|non abbiamo un.autorizzazione/i);
+   assert.ok(html.includes('BFC &amp; Doke'));
+   assert.deepEqual([...new Set(html.match(/[\w.+-]+@[\w.-]+\.[a-z]+/gi))],['robrunwiki@gmail.com']);
    assert.match(html,/mailto:robrunwiki@gmail\.com/);
    assert.ok(html.includes('/#/settings/privacy'));
    for(const [,url] of html.matchAll(/href="\/(\w\w\/[^"]+\/)"/g))assert.ok(generatedFiles.has(url+'index.html'));
@@ -63,4 +66,18 @@ test('La revoca cancella solo le ricerche, anche in v1, e non reintroduce i camp
  s.save();assert.equal(data.get(storageKey),original);
  const future=JSON.stringify({version:3,filters:{production:{query:'untouched'}}});
  data.set(storageKey,future);s.eraseSearches();assert.equal(data.get(storageKey),future);
+});
+
+test('La versione definitiva conserva le scelte locali valide senza autorizzare servizi aggiuntivi',()=>{
+ for(const functional of [false,true]){
+   let row={version:'1.0-draft',scope:'functional',date:123,allowed:{functional}};
+   const access=()=>({getItem:()=>JSON.stringify(row),setItem:(_,s)=>{row=JSON.parse(s)}});
+   const calls=[];
+   const services=['functional','analytics'].map(purpose=>({purpose,start:()=>calls.push(purpose),stop(){}}));
+   const manager=consentManager({access,services:services.slice(0,1)});
+   assert.deepEqual(manager.current,{...row,version:'1.0',date:123,allowed:{functional}});
+   assert.equal(row.version,'1.0');
+   assert.equal(consentManager({access,services}).current,null);
+   assert.deepEqual(calls,functional?['functional']:[]);
+ }
 });

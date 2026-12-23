@@ -1,5 +1,11 @@
 # Cronologia
 
+## 22 dicembre 2026 · Informative 1.0 e scelte di memorizzazione
+
+- Pubblicazione predisposta per i testi approvati nelle tre lingue. Attribuzioni neutrali, firma BFC & Doke e contatto unico robrunwiki@gmail.com.
+- Banner iniziale per l’unica funzione facoltativa, il salvataggio dei termini nei filtri. Accettazione e rifiuto equivalenti, chiusura senza attivazione, revoca dalle impostazioni. Conservate le scelte valide della versione precedente.
+- Prove in Chromium su desktop, tablet e smartphone, sessioni private, eliminazione dati e verifica dell’output statico con gli header Pages. Nessun servizio Google attivato.
+
 ## 22 dicembre 2026 · Privacy e gestione dei dati
 
 - Sei pagine HTML in tre lingue con collegamenti nel footer e nelle impostazioni. Inventario dello storage, contatti e attribuzioni in bozza.

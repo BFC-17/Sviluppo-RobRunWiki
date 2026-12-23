@@ -6,7 +6,7 @@ import {pages} from '../src/privacy.js';
 const sections={
  privacy:['who','device','hosting','mail','basis','recipients','rights','safety','future'],
  cookies:['storage','progress','future'],
- terms:['usage','accuracy','limits','rightsGame','support'],
+ terms:['independent','usage','accuracy','limits','rightsGame','support'],
  disclaimer:['independent','accuracy','limits','removal'],
  credits:['independent','rightsGame','origins','removal'],
  contact:['support','requests','removal','mail']
@@ -51,13 +51,13 @@ export function generateLegal(read){
        return '<section><h2>'+t(k)+'</h2><p>'+t(k+'Text')+'</p>'+refs.join(' · ')+(k==='progress'?inventory(t):'')+'</section>';
      }).join('');
      const html='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
-       '<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>'+t(id)+' · ROB RUN Wiki</title>'+
+       '<meta name="referrer" content="no-referrer"><title>'+t(id)+' · ROB RUN Wiki</title>'+
        '<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/privacy.css"></head><body class="legal-page"><main>'+
        '<a class="brand" href="/"><img src="/assets/rob-run-wiki.svg" alt="ROB RUN Wiki by BFC &amp; Doke">← '+t('back')+'</a>'+
        '<nav aria-label="'+t('lang')+'">'+languages.map(code=>link(code,id,{it:'Italiano',en:'English',ru:'Русский'}[code],lang===code)).join('')+'</nav>'+
-       '<h1>'+t(id)+'</h1><p class="draft">'+t('draft')+' '+policyVersion+'</p>'+
+       '<h1>'+t(id)+'</h1><p class="edition">'+t('edition')+' '+policyVersion+'</p>'+
        '<p>'+t('owner')+' · RobRunWiki · '+mail+'</p><nav aria-label="'+t('data')+'"><a href="/#/settings/privacy">'+t('manage')+'</a><a href="/#/settings">'+t('reset')+'</a></nav>'+
-       body+'<footer><nav aria-label="ROB RUN Wiki">'+pages.map(p=>link(lang,p,t(p),id===p)).join('')+'<a href="/#/fonti">'+t('source')+'</a><a href="/#/settings/privacy">'+t('manage')+'</a></nav></footer></main></body></html>';
+       body+'<footer><strong>ROB RUN Wiki · BFC &amp; Doke</strong><nav aria-label="ROB RUN Wiki">'+pages.map(p=>link(lang,p,t(p),id===p)).join('')+'<a href="/#/fonti">'+t('source')+'</a><a href="/#/settings/privacy">'+t('manage')+'</a></nav></footer></main></body></html>';
      files.set(lang+'/'+id+'/index.html',html);
    }
  }

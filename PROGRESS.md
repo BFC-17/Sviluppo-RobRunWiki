@@ -1,3 +1,35 @@
+# Privacy · 2026-12-23 02:35:15 Europe/Rome · 100%
+
+Audit 100% ██████████ · Scelte 100% ██████████ · Pagine 100% ██████████ · Integrazione 100% ██████████ · Test 100% ██████████ · Documenti 100% ██████████
+
+Conclusa la revisione locale delle informative 1.0 e del banner su features/BFC. Controllati 18 documenti, nove combinazioni lingua e larghezza in ciascun ambiente, riavvio normale, sessioni private, reset, rete, tastiera e lettore virtuale. test:all terminato con codice 0 inclusi 99 test e regressioni browser. test:visual completato con 180 catture. Superati lint, 8 controlli modello, audit sicurezza, statistiche e build. Due build pubbliche identiche con 710 file e _headers. Dettagli in PRIVACY-AUDIT.md. Nessun errore bloccante nel perimetro locale. Restano esterni la verifica del dominio disattivato, i diritti sugli asset e sette immagini pregresse da identificare.
+
+Prossima operazione — Per riprodurre usare npm.cmd run build:public e npm.cmd run test:privacy -- con la directory generata. Nessun deploy. Ripetere i controlli sul dominio solo dopo riattivazione autorizzata.
+
+# Privacy · 2026-12-23 02:29:28 Europe/Rome · 96%
+
+Audit 100% ██████████ · Scelte 100% ██████████ · Pagine 100% ██████████ · Integrazione 100% ██████████ · Test 90% █████████░ · Documenti 90% █████████░
+
+Verificati 18 HTML in tre lingue su tre larghezze in locale e sulla build pubblica da 710 file con _headers. Confermate due sessioni private per ambiente, cancellazione e successivo primo accesso, parità comandi, revoca e salvataggi separati. Nessun errore CSP o cookie osservato. Superati 99 test, 8 controlli modello, lint, lettore virtuale, audit e build. Restano sette immagini pregresse da identificare. Dominio disattivato.
+
+Prossima operazione — Controllare esito finale di test:all e test:visual e aggiornare PRIVACY-AUDIT.md.
+
+# Privacy · 2026-12-22 22:35:37 Europe/Rome · 90%
+
+Audit 95% █████████░ · Scelte 100% ██████████ · Pagine 100% ██████████ · Integrazione 95% █████████░ · Test 60% ██████░░░░ · Documenti 90% █████████░
+
+Superata prova locale di 18 pagine × 3 larghezze e nove combinazioni del banner, inclusi controllo dello stile e due sessioni private. Cinque prove unitarie mirate superate. Aggiunto tests/pages-preview.mjs. Aggiornata documentazione sull’approvazione dei testi e sui limiti legali separati.
+
+Prossima operazione — Eseguire build e prove su artefatto, verificare regressioni e aggiornare registro finale.
+
+# Privacy · 2026-12-22 22:33:18 Europe/Rome · 60%
+
+Audit 85% ████████░░ · Scelte 80% ████████░░ · Pagine 95% █████████░ · Integrazione 85% ████████░░ · Test 10% █░░░░░░░░░ · Documenti 5% ░░░░░░░░░░
+
+Versione 1.0, aggiornamento del 22 dicembre. Contenuti approvati dai gestori. Banner prima del contenuto con scelta locale esplicita, nessun servizio esterno. Le 18 pagine generate superano il test su contatti e assenza di bozze. Verifica visiva e incognito riaperte.
+
+Prossima operazione — Provare banner e sessioni nei tre formati e nelle tre lingue sul server e nell’output Pages.
+
 # Privacy · 2026-12-22 22:19:09 Europe/Rome · 100%
 
 Audit 100% ██████████ · Scelte 100% ██████████ · Pagine 100% ██████████ · Integrazione 100% ██████████ · Test 100% ██████████ · Documenti 100% ██████████

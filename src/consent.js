@@ -1,5 +1,5 @@
 // Cambiare versione solo per modifiche sostanziali a finalità e servizi.
-export const policyVersion='1.0-draft';
+export const policyVersion='1.0';
 export const privacyKey='rob-run-privacy.v1';
 export const purposes=['functional','analytics','advertising'];
 export function consentManager({access=()=>localStorage,services=[],cmp=null,clock=()=>Date.now()}={}){
@@ -21,7 +21,16 @@ export function consentManager({access=()=>localStorage,services=[],cmp=null,clo
  }
  function restore(){
    if(cmp)return;
-   try{apply(JSON.parse(access().getItem(privacyKey)??'null'));volatile=false}
+   try{
+     const storage=access();
+     let row=JSON.parse(storage.getItem(privacyKey)??'null');
+     // Stesse finalità locali della prima edizione. Non estendere a nuovi servizi.
+     if(row?.version==='1.0-draft'&&scope==='functional'&&row.scope===scope){
+       row={...row,version:policyVersion};
+       if(valid(row))storage.setItem(privacyKey,JSON.stringify(row));
+     }
+     apply(row);volatile=false;
+   }
    catch{apply(null);volatile=true}
  }
  function choose(values={}){

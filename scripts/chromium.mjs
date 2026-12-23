@@ -3,12 +3,12 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
-export async function browser(start='about:blank',locale='it-IT'){
-  return launch(start,locale,await mkdtemp(join(tmpdir(),'rob-run-chrome-')));
+export async function browser(start='about:blank',locale='it-IT',incognito=false){
+  return launch(start,locale,await mkdtemp(join(tmpdir(),'rob-run-chrome-')),incognito);
 }
-async function launch(start,locale,profile){
+async function launch(start,locale,profile,incognito){
   const child=spawn(process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',
-    ['--headless=new','--lang='+locale,'--remote-debugging-port=0','--disable-background-networking','--disable-extensions','--no-first-run','--disable-sync','--enable-unsafe-swiftshader',...(process.env.RR_TEST_SINGLE_PROCESS==='1'?['--no-sandbox','--single-process','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1']:[]),'--user-data-dir='+profile,start],
+    ['--headless=new',...(incognito?['--incognito']:[]),'--lang='+locale,'--remote-debugging-port=0','--disable-background-networking','--disable-extensions','--no-first-run','--disable-sync','--enable-unsafe-swiftshader',...(process.env.RR_TEST_SINGLE_PROCESS==='1'?['--no-sandbox','--single-process','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1']:[]),'--user-data-dir='+profile,start],
     {windowsHide:true,stdio:'ignore'});
   let port, socket,seq=0;
   const pending=new Map(),events=new Set();
@@ -33,7 +33,7 @@ async function launch(start,locale,profile){
       const code=await Promise.race([exited,delay(8000,undefined,{ref:false})]);
       if(code!==0)throw Error('Chiusura Chromium · '+code);
       await rm(join(profile,'DevToolsActivePort'),{force:true});
-      return launch('about:blank',locale,profile);
+      return launch('about:blank',locale,profile,incognito);
     }
     return {send,evaluate,close,restart,onEvent:fn=>events.add(fn)};
   }catch(e){await close();throw e}

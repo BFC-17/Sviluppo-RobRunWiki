@@ -20,15 +20,18 @@ export function mountPrivacy(manager=consentManager()){
  document.body.append(modal);
  const optional=manager.enabled.some(p=>p!=='functional');
  const configurable=manager.enabled.length>0;
- const buttons=()=>optional?action('accept')+action('reject'):'';
+ const buttons=()=>configurable?'<div class="consent-pair">'+action('accept')+action('reject')+'</div>':'';
  const policies=()=>links(['privacy','cookies']);
  function draw(){
    document.querySelector('#privacy-status').textContent='';
    host.setAttribute('aria-label',tr('data'));
    host.innerHTML=links()+action('manage');
    notice.hidden=!!(manager.cmp||manager.current);
-   notice.classList.toggle('consent-request',optional);
-   notice.innerHTML=notice.hidden?'':'<p>'+tr(optional?'optional':'note')+'</p><div class="legal-links">'+policies()+buttons()+action('manage')+action('close')+'</div>';
+   notice.setAttribute('aria-labelledby','privacy-note-heading');
+   notice.innerHTML=notice.hidden?'':'<div class="consent-copy"><h2 id="privacy-note-heading">'+tr('banner')+'</h2>'+
+     '<p>'+tr(optional?'optional':'local')+'</p><div class="legal-links">'+policies()+'</div></div>'+
+     '<div class="consent-controls">'+buttons()+action('manage','customize')+'</div>'+
+     '<button type="button" class="consent-close" data-privacy="close" aria-label="'+tr('close')+'">×</button>';
  }
  function open(){
    if(manager.cmp){manager.cmp.open();return}
@@ -39,7 +42,7 @@ export function mountPrivacy(manager=consentManager()){
        '<small id="privacy-info-'+p+'">'+tr(p==='necessary'?'required':enabled?p+'Info':p==='functional'?'requested':'off')+'</small></div>';
    }).join('');
    modal.innerHTML='<h2 tabindex="-1" autofocus id="privacy-heading">'+tr('manage')+'</h2><p>'+tr(optional?'optional':'note')+'</p>'+fields+
-     '<p class="legal-links">'+policies()+'</p><p>'+tr('separate')+'</p>'+
+     '<p class="legal-links">'+links()+'</p><p>'+tr('separate')+'</p>'+
      (row?'<p>'+tr('last')+' · '+new Date(row.date).toLocaleString(locale)+' · '+row.version+'</p>':'')+
      '<div class="legal-links">'+buttons()+(configurable?action('save'):'')+(row?action('forget'):'')+action('close')+'</div>';
    if(!modal.open)modal.showModal();
@@ -57,7 +60,8 @@ export function mountPrivacy(manager=consentManager()){
    if(modal.open)modal.close();
    draw();
    document.querySelector('#privacy-status').textContent=tr(manager.volatile?'memory':id==='forget'?'forgot':id==='close'?'ack':'saved');
-   const target=trigger?.isConnected?trigger:host.querySelector('button');
+   const target=trigger?.isConnected?trigger:button?.closest('dialog')||location.hash==='#/settings/privacy'
+     ?document.querySelector('#privacy-data button')||host.querySelector('button'):document.querySelector('main')||host.querySelector('button');
    target.focus({preventScroll:true});trigger=null;
  }
  modal.addEventListener('cancel',e=>{e.preventDefault();handle('close')});

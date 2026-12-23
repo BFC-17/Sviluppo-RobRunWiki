@@ -1,13 +1,26 @@
 .wiki-footer{flex-wrap:wrap}
 .legal-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-#legal-links,#privacy-note{width:100%;border-top:1px solid #354357;padding:12px 0}
+#legal-links{width:100%;border-top:1px solid #354357;padding:12px 0}
 #legal-links a,#privacy-note a,.privacy-panel a,.privacy-dialog a,.legal-page a{color:#8cecc8;margin:0;font-weight:600;text-underline-offset:4px}
 .legal-links a{display:inline-flex;align-items:center;min-height:40px}
 .legal-links button,.privacy-dialog button{background:#24364b;border:1px solid #6f879c;color:#f5f9ff;padding:10px 14px;min-height:44px;border-radius:9px;font:inherit;font-weight:650;cursor:pointer}
 .legal-links button:hover,.privacy-dialog button:hover{background:#344f6d}
 .legal-links :focus-visible,.privacy-dialog :focus-visible,.legal-page :focus-visible{outline:3px solid #ffdb66;outline-offset:3px}
 #privacy-note p,.privacy-panel p,.privacy-dialog p{color:#c3d2e3;line-height:1.55;margin:6px 0 12px}
-#privacy-note.consent-request{position:fixed;inset:auto 2vw 12px auto;width:min(96vw,600px);max-height:55dvh;overflow:auto;z-index:90;background:#121e2e;border:1px solid #53677d;border-radius:14px;padding:18px}
+#privacy-note:not([hidden]){display:flex;align-items:center;justify-content:space-between;position:relative;max-width:1348px;margin:16px clamp(14px,3vw,48px) 0;gap:12px 30px;padding:18px 56px 16px 21px;border-radius:14px;background:#142234;border:1px solid #405876;border-left:4px solid #8cecc8}
+#privacy-note h2{color:#f3f8ff;font-size:1.15rem;line-height:1.3;margin:0}
+#privacy-note p{font-size:.92rem;margin:5px 0}
+#privacy-note .legal-links a{min-height:32px;font-size:.88rem;text-decoration:underline}
+.consent-controls{display:grid;gap:8px;min-width:min(340px,100%)}
+.consent-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.consent-pair button,#privacy-note button{display:flex;align-items:center;justify-content:center;min-height:44px;background:#24364b;border:1px solid #6f879c;color:#f5f9ff;padding:9px 10px;border-radius:9px;font:inherit;font-size:.9rem;font-weight:650;cursor:pointer;white-space:normal;line-height:1.3}
+#privacy-note .consent-pair button,.privacy-dialog .consent-pair button{margin:0;width:100%;background:#a3edda;color:#0c2431;border:1px solid #a3edda}
+#privacy-note .consent-pair button:hover,.privacy-dialog .consent-pair button:hover{background:#d2fff3}
+#privacy-note .consent-close{position:absolute;top:3px;right:4px;width:44px;font-size:1.6rem;border:none;background:transparent}
+#privacy-note button:hover{background:#354a62}
+#privacy-note :focus-visible{outline:3px solid #ffdb66;outline-offset:3px}
+@media(max-width:1140px){#privacy-note:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);padding:16px}.consent-copy h2{padding-right:36px}.consent-controls{grid-template-columns:2fr 1fr}.consent-controls .consent-pair{min-width:0}}
+@media(max-width:650px){.consent-controls{grid-template-columns:1fr}#privacy-note .legal-links{gap:0 12px}#privacy-note .legal-links a{font-size:.84rem}#privacy-note:not([hidden]){margin-top:10px;padding:14px}}
 .privacy-dialog{box-sizing:border-box;width:min(580px,94vw);max-height:90dvh;overflow:auto;margin:auto;padding:clamp(16px,4vw,30px);border:1px solid #54718c;border-radius:16px;background:#111d2b;color:#f1f7ff;box-shadow:0 12px 50px #0008}
 .privacy-dialog::backdrop{background:#050a14bb}
 .privacy-dialog h2,.privacy-panel h2{margin:0 0 10px;font-size:1.35rem}
@@ -22,9 +35,9 @@
 .legal-page [aria-current]{color:#ffe28c}
 .legal-page h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12;margin:.6em 0}
 .legal-page h2{font-size:1.25rem;color:#a6d9ff;margin:0}
-.legal-page section,.legal-page .draft{padding:18px;background:#152132;border:1px solid #314258;border-radius:14px;margin:14px 0}
+.legal-page section{padding:18px;background:#152132;border:1px solid #314258;border-radius:14px;margin:14px 0}
 .legal-page p{margin:8px 0;color:#d1dfed}
-.legal-page .draft{border-left:4px solid #ffdc72;color:#ffeba5}
+.legal-page .edition{color:#b6d2e7;font-size:.92rem}
 .legal-page .brand{display:flex;align-items:center;gap:16px;text-decoration:none}
 .legal-page .brand img{width:110px}
 .legal-page table{border-collapse:collapse;width:100%;margin:16px 0}
