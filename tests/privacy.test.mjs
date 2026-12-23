@@ -11,6 +11,7 @@ test('18 documenti leggibili senza script, percorsi pubblici e inventario',()=>{
    assert.ok(html.includes('<html lang="'+path.slice(0,2)+'">'));
    assert.doesNotMatch(html,/<script|<iframe|<form|legal\.|undefined|src="https:/i);
    assert.doesNotMatch(html,/noindex|bozz[ae]|draft|convalid|проект для проверки|до утверждения|pending approval|no specific permission|нет специального разрешения|non abbiamo un.autorizzazione/i);
+   assert.doesNotMatch(html,/\bGA4\b|AdSense|Google Analytics|privacy\/partners|offline|non è online|не в сети/i);
    assert.ok(html.includes('BFC &amp; Doke'));
    assert.deepEqual([...new Set(html.match(/[\w.+-]+@[\w.-]+\.[a-z]+/gi))],['robrunwiki@gmail.com']);
    assert.match(html,/mailto:robrunwiki@gmail\.com/);

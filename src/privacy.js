@@ -1,5 +1,5 @@
 import {locale,t} from './i18n.js';
-import {consentManager,privacyKey,purposes} from './consent.js';
+import {consentManager,privacyKey} from './consent.js';
 
 const tr=k=>t('legal.'+k);
 export const pages=['privacy','cookies','terms','disclaimer','credits','contact'];
@@ -36,10 +36,10 @@ export function mountPrivacy(manager=consentManager()){
  function open(){
    if(manager.cmp){manager.cmp.open();return}
    const row=manager.current;
-   const fields=['necessary',...purposes].map(p=>{
-     const enabled=manager.enabled.includes(p);
+   const fields=['necessary',...manager.enabled].map(p=>{
+     const enabled=p!=='necessary';
      return '<div class="privacy-field"><label>'+(enabled?'<input type="checkbox" aria-describedby="privacy-info-'+p+'" name="'+p+'" '+(row?.allowed[p]?'checked':'')+'> ':'')+tr(p)+'</label>'+
-       '<small id="privacy-info-'+p+'">'+tr(p==='necessary'?'required':enabled?p+'Info':p==='functional'?'requested':'off')+'</small></div>';
+       '<small id="privacy-info-'+p+'">'+tr(enabled?p+'Info':'required')+'</small></div>';
    }).join('');
    modal.innerHTML='<h2 tabindex="-1" autofocus id="privacy-heading">'+tr('manage')+'</h2><p>'+tr(optional?'optional':'note')+'</p>'+fields+
      '<p class="legal-links">'+links()+'</p><p>'+tr('separate')+'</p>'+

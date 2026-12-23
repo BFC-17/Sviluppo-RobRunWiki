@@ -1,3 +1,15 @@
+# Testi pubblici · 2026-12-23 23:01:01 Europe/Rome · 100%
+
+Testi e dialogo 100% ██████████ · Verifiche 100% ██████████
+
+18 pagine in tre lingue, collegamenti esterni, categorie disponibili e banner. Nessuna modifica ai dati. Superati test:all con 99 test unitari, lint, 8 controlli modello, audit, lettore virtuale, build locale e due build pubbliche identiche. Verificati 18 HTML in Chromium anche sulla porta 4174. La vecchia istanza 4173 conserva i testi in memoria e il riavvio è stato bloccato. Prossima operazione — Usare la porta 4174 o riavviare il server 4173. Nessun deploy.
+
+# Testi pubblici · 2026-12-23 22:51:49 Europe/Rome · 75%
+
+Testi e dialogo 100% ██████████ · Verifiche 50% █████░░░░░
+
+18 pagine in tre lingue, collegamenti esterni, categorie disponibili e banner. Nessuna modifica ai dati. Cinque prove mirate superate prima della rifinitura linguistica. Prossima operazione — Verificare build:public, test:privacy e test:all.
+
 # Privacy · 2026-12-23 02:35:15 Europe/Rome · 100%
 
 Audit 100% ██████████ · Scelte 100% ██████████ · Pagine 100% ██████████ · Integrazione 100% ██████████ · Test 100% ██████████ · Documenti 100% ██████████

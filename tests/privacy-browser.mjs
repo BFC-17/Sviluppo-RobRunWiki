@@ -119,6 +119,7 @@ try{
      assert.deepEqual(await e('Array.from(document.querySelectorAll("#privacy-data a"),a=>a.pathname)'),paths);
      await click('#privacy-data button');
      assert.deepEqual(await e('Array.from(document.querySelectorAll("dialog a"),a=>a.pathname)'),paths);
+     assert.deepEqual(await e('Array.from(document.querySelectorAll("dialog .privacy-field small"),el=>el.id)'),['privacy-info-necessary','privacy-info-functional']);
      const ax=(await send('Accessibility.getFullAXTree')).nodes;
      assert.ok(ax.some(n=>n.role.value==='dialog'&&n.name.value));
      assert.ok(ax.some(n=>n.role.value==='checkbox'&&n.name.value&&n.description?.value.length>30));

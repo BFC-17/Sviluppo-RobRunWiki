@@ -4,8 +4,8 @@ import {privacyKey,policyVersion} from '../src/consent.js';
 import {pages} from '../src/privacy.js';
 
 const sections={
- privacy:['who','device','hosting','mail','basis','recipients','rights','safety','future'],
- cookies:['storage','progress','future'],
+ privacy:['who','device','hosting','mail','basis','recipients','rights','safety','external'],
+ cookies:['storage','progress','external'],
  terms:['independent','usage','accuracy','limits','rightsGame','support'],
  disclaimer:['independent','accuracy','limits','removal'],
  credits:['independent','rightsGame','origins','removal'],
@@ -15,7 +15,6 @@ const external={
  hosting:[['Cloudflare','https://www.cloudflare.com/privacypolicy/']],
  rights:[['Garante','https://www.garanteprivacy.it/']],
  mail:[['Gmail','https://policies.google.com/privacy']],
- future:[['partners','https://www.google.com/policies/privacy/partners/']],
  rightsGame:[['gameTerms','https://store.steampowered.com/eula/4262460_eula_0']],
  origins:[['Steam','https://store.steampowered.com/app/4262460/ROB_RUN/'],['Kefir','https://kefirgames.com/games/rob-run'],['ROB RUN City','https://robrun.city/'],['MetaForge','https://metaforge.app/rob-run/']]
 };

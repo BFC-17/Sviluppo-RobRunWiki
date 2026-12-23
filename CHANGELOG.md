@@ -1,5 +1,9 @@
 # Cronologia
 
+## 23 dicembre 2026 · Testi per la pubblicazione
+
+- Privacy e cookie spiegano come funzionano i link esterni. Banner e impostazioni presentano solo le scelte disponibili nelle tre lingue. Nessuna modifica alle finalità o ai consensi salvati.
+
 ## 22 dicembre 2026 · Informative 1.0 e scelte di memorizzazione
 
 - Pubblicazione predisposta per i testi approvati nelle tre lingue. Attribuzioni neutrali, firma BFC & Doke e contatto unico robrunwiki@gmail.com.
