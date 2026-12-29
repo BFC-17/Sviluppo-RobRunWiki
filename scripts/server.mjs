@@ -1,10 +1,10 @@
-import {headers,publicFile,generatedFiles} from './public-files.mjs';
+import {headers,publicFile,generatedFiles,seoFiles} from './public-files.mjs';
 import http from 'node:http';
 import {readFile,realpath} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve, sep, extname} from 'node:path';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const types={'.txt':'text/plain','.yaml':'application/yaml','.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.md':'text/plain'};
+const types={'.txt':'text/plain','.xml':'application/xml','.yaml':'application/yaml','.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.md':'text/plain'};
 const rootPath=await realpath(root);
 const localDocs=new Set(['CHANGELOG.md','ECONOMY.md','IMAGE_COVERAGE.md','MISSING_DATA.md','PROGRESS.md','SOURCES.md','TERZO_GOAL.md']);
 const fixtures=new Set(['assets/rob-run.png','assets/icons/items/parcel-uncommon.webp','assets/icons/items/buletti-soltempra-exotic.webp']);
@@ -17,11 +17,18 @@ export const server=http.createServer(async(req,res)=>{
     const pathname=req.url.split('?',1)[0];
     if(!/^\/(?:[\w.-]+\/)*[\w.-]*$/.test(pathname)||pathname.includes('..')){res.writeHead(404).end();return}
     const name=pathname.slice(1)+(pathname.endsWith('/')?'index.html':'');
-    if(generatedFiles.has(name)){
-      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});
-      res.end(req.method==='HEAD'?undefined:generatedFiles.get(name));return;
+    const generated=generatedFiles.get(name)??seoFiles.get(name);
+    if(generated!==undefined){
+      res.writeHead(200,{'Content-Type':types[extname(name)]+'; charset=utf-8'});
+      res.end(req.method==='HEAD'?undefined:generated);return;
     }
-    if(!allowed(name)){res.writeHead(404).end();return}
+    if(!pathname.endsWith('/')&&[generatedFiles,seoFiles].some(files=>files.has(name+'/index.html'))){
+      res.writeHead(301,{Location:pathname+'/'+req.url.slice(pathname.length)}).end();return;
+    }
+    if(!allowed(name)){
+      res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});
+      res.end(req.method==='HEAD'?undefined:seoFiles.get('404.html'));return;
+    }
     const path=await realpath(resolve(rootPath,name));
     if(!path.startsWith(rootPath+sep)||path!==resolve(rootPath,name)){res.writeHead(404).end();return}
     const body=await readFile(path);

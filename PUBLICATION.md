@@ -33,3 +33,23 @@ Le schede della wiki navigabili tramite il frammento URL condividono il percorso
 Dopo il deploy, controllare sul dominio HTTPS che compaia una sola richiesta per il beacon, che il browser la accetti sotto entrambe le CSP e che il POST reale a `https://cloudflareinsights.com/cdn-cgi/rum` riceva HTTP 204. Controllare anche la console per eventuali errori CSP o CORS. Il rifiuto della persistenza dei filtri non spegne il beacon iniettato dall’hosting. Verificare i dati ricevuti nella dashboard del sito Analytics.
 
 [Procedura Cloudflare Pages](https://developers.cloudflare.com/web-analytics/get-started/web-analytics-on-cloudflare-pages/) · [FAQ su CSP e SPA](https://developers.cloudflare.com/web-analytics/faq/)
+
+## Indicizzazione e Google Search Console
+
+La verifica HTML è nel sorgente di `index.html`. La build pubblica mantiene il tag nella risposta della home senza JavaScript. L’unico dominio canonico è `https://robrunwiki.pages.dev`.
+
+La build genera pagine HTML con contenuto iniziale, link, metadati e dati strutturati. Le schede hanno percorsi come `/it/scheda/vehicle-longhorn-guard/`. La home inglese usa `/`, quelle italiana e russa usano `/it/` e `/ru/`. Ogni variante pubblica ha canonical proprio e riferimenti reciproci `hreflang`, inclusa la destinazione predefinita. Il catalogo è quello della wiki e genera automaticamente anche la sitemap quando cambiano le tabelle o il registro delle patch.
+
+Cloudflare Pages serve le directory con `index.html` e risponde con HTTP 404 per le risorse mancanti grazie alla pagina radice `404.html`. Questi percorsi non richiedono una regola di riscrittura generale. La radice continua a interpretare i link con `#/`, inclusi i collegamenti condivisi. Impostazioni, preferiti, timer e schede tecniche non verificate restano raggiungibili, ma hanno `noindex` e sono esclusi dalla sitemap. Le preview di Pages ricevono l’intestazione `X-Robots-Tag: noindex` dal provider. Controllare l’intestazione sulla propria preview prima di diffonderne il link.
+
+### Dopo il deployment
+
+1. Aprire Search Console e aggiungere la proprietà con prefisso URL `https://robrunwiki.pages.dev/`. Scegliere la verifica tramite tag HTML e premere **Verifica**. Lasciare il tag nei deployment successivi.
+2. In **Sitemap**, inviare `https://robrunwiki.pages.dev/sitemap.xml`. Controllare che la proprietà e la sitemap usino esattamente lo stesso dominio.
+3. In **Controllo URL**, eseguire il test dal vivo su home, una scheda e una patch. Confrontare canonical dichiarato, HTML restituito e lingua. Verificare anche la risposta 404 di un percorso inesistente.
+4. Controllare **Indicizzazione delle pagine** e **Segnali web essenziali** quando Search Console dispone di dati. I tempi misurati in Chromium locale sono diagnostici e non rappresentano LCP, INP e CLS degli utenti reali.
+5. Sul dominio pubblico confermare anche il singolo beacon già previsto da Pages, l'esecuzione di una richiesta reale per la misura e l’assenza di violazioni CSP. Conservare la predisposizione di `ads.txt` per l’eventuale attivazione autorizzata di AdSense.
+
+[Google Search Central su JavaScript e frammenti](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) · [Versioni localizzate](https://developers.google.com/search/docs/specialty/international/localized-versions) · [Sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [Routing e 404 Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/) · [Preview Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
+
+[Verifica della proprietà Search Console](https://support.google.com/webmasters/answer/9008080) · [Favicon nella Ricerca Google](https://developers.google.com/search/docs/appearance/favicon-in-search)

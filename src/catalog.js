@@ -1,3 +1,4 @@
+import {assetURL} from './urls.js';
 import {patchEntries} from './patches.js';
 import {t} from './i18n.js';
 import {barterIndex} from './barter-model.js';
@@ -19,7 +20,7 @@ function recordSources(r){
 }
 export async function database(){
   const data=Object.fromEntries(await Promise.all(tableNames.map(async key=>{
-    const res=await fetch('data/'+key+'.json');if(!res.ok)throw Error(key);
+    const res=await fetch(assetURL('data/'+key+'.json'));if(!res.ok)throw Error(key);
     return [key,await res.json()];
   })));
   for(const cargo of data.cargo)cargo.cargoSlots??=data.rules.cargoSlots;

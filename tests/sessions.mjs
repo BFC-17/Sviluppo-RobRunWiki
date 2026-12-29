@@ -14,7 +14,7 @@ async function wait(s){
 async function open(page){
  await chrome.send('Page.enable');
  await chrome.send('Page.navigate',{url:root+'/#/'+page});
- await wait('!!document.querySelector("main h1")');
+ await wait('!!document.querySelector("main[data-category] h1")');
 }
 async function key(key,code=key){
  for(const type of ['keyDown','keyUp'])await chrome.send('Input.dispatchKeyEvent',{type,key,code,text:key==='Enter'&&type==='keyDown'?'\r':'',windowsVirtualKeyCode:({Enter:13,ArrowDown:40,Escape:27})[key]});
@@ -30,7 +30,7 @@ try{
  assert.equal(await e('document.activeElement.dataset.lang'),'ru');
  await key('Enter');await wait('document.documentElement.lang==="ru"');
  await e('window.other=window.open("/#/plants","other"); void 0');
- await wait('!!other?.document.querySelector("main h1")');
+ await wait('!!other?.document.querySelector("main[data-category] h1")');
  await e('document.querySelector("[data-station-action=add]").click()');
  await wait('!!other.document.querySelector("[data-station]")');
  await e('other.document.querySelector("[data-lang=it]").click()');

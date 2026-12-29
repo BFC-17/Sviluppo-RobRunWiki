@@ -1,3 +1,4 @@
+import {assetURL} from './urls.js';
 import {cargoAmount,cargoTypes} from './raid.js';
 import {cameraMotion,interpolateCamera,scrollBehavior} from './motion.js';
 import {locale,t} from './i18n.js';
@@ -17,7 +18,7 @@ export function keyMap(item){
  const {area,point:p}=destination;
  const detail=p.use.lock?'Punto di utilizzo':area.id==='city'?'Edificio':'Zona di scambio';
  const href=mapLink(area.id,p.id)+'/uso/'+encodeURIComponent(item.id);
- const mapImage='<img src="assets/maps/'+area.id+'.png" alt="" loading="lazy" decoding="async" draggable="false">';
+ const mapImage='<img src="'+assetURL('assets/maps/'+area.id+'.png')+'" alt="" loading="lazy" decoding="async" draggable="false">';
  return `<section class="key-location" data-key-map="${item.id}">
   <a class="key-preview" href="${href}" style="--u:${p.u*100}%;--v:${p.v*100}%;--scale:${area.id==='city'?6.5:4}" aria-label="${esc(t('Apri la mappa di {area} su {point}',{area:area.name,point:p.name}))}">
    ${mapImage}<span class="key-spot"></span><span class="key-overview">${mapImage}</span>
@@ -149,7 +150,7 @@ export function placeCargo(place){
 function placeIcon(p){
  const {icons,points}=db['map-icons'];
  const sprite=icons[points[p.id]];
- return sprite?'<img class="place-icon" src="'+esc(sprite.path)+'" alt="" draggable="false">':'';
+ return sprite?'<img class="place-icon" src="'+esc(assetURL(sprite.path))+'" alt="" draggable="false">':'';
 }
 function pinDetail(map,p){
  const buildings=p.buildings;
@@ -226,6 +227,30 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
  let scene,area,stage,layer,cam,selected,points,frame,measure=false,line=[],dragged=false,resize;
  const pointers=new Map(),$=s=>el.querySelector(s);
  const active=()=>area.id==='world';
+ // Evita la decodifica delle mappe più grandi sulle visuali compatte e touch.
+ const compact=matchMedia('(max-width: 740px), (pointer: coarse)');
+ function mapAssetError(event){
+   const image=event.target;
+   if(!(image instanceof HTMLImageElement))return;
+   if(image.matches('.place-icon')){
+     const layer=image.closest('[data-kind]')?.dataset.kind;
+     image.insertAdjacentHTML('afterend',icon(icons[layer]||'build'));
+     image.remove();
+   }else if(image.matches('.geo-hd,.geo-inset')){
+     image.hidden=true;
+   }else if(image.matches('.geo-base')){
+     if(image.dataset.fallback){
+       const fallback=image.dataset.fallback;
+       delete image.dataset.fallback;
+       image.src=fallback;
+     }else{
+       image.hidden=true;
+       $('.geo-image-status').hidden=false;
+     }
+   }
+ }
+ el.addEventListener('error',mapAssetError,true);
+
  let initial;
  function persist(){
    if(initial!==undefined&&initial!==JSON.stringify(f)){
@@ -260,13 +285,14 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
      displayed=[u,v,zoom];
      const factor=Math.min(stage.clientWidth/area.bounds[2],stage.clientHeight/area.bounds[3])*zoom;
      const w=area.bounds[2]*factor,h=area.bounds[3]*factor;
-     Object.assign(layer.style,{width:w+'px',height:h+'px',transform:`translate3d(${stage.clientWidth/2-u*w}px,${stage.clientHeight/2-v*h}px,0)`});
+     const position=(stage.clientWidth/2-u*w)+'px,'+(stage.clientHeight/2-v*h)+'px';
+     Object.assign(layer.style,{width:w+'px',height:h+'px',transform:compact.matches?'translate('+position+')':'translate3d('+position+',0)'});
      layer.classList.toggle('detailed',w>3600||!!f.q||['Buildings','Settlement'].includes(f.layer));
      layer.classList.toggle('sparse',w<780);
      layer.classList.toggle('overview',active()&&w<1850&&!f.q&&!f.layer&&!f.hidden?.length);
      $('[data-zoom-value]').textContent=fmt(zoom)+'×';
      if(measure&&line.length)trace();
-     if(active()&&w>1920&&!$('.geo-hd').getAttribute('src'))$('.geo-hd').src='assets/maps/world.webp';
+     if(active()&&!compact.matches&&w>1920&&!$('.geo-hd').hasAttribute('src'))$('.geo-hd').src=assetURL('assets/maps/world.webp');
  }
  function focus(p,animate=true){
    if(!p)return;
@@ -359,14 +385,15 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
     ${area.id==='city'?'<div class="geo-actions"><button data-geo="decor">'+icon('christmas')+esc(t('holiday.decor'))+'</button><small data-decor-note>'+esc(t('holiday.decorLegend'))+'</small></div>':''}
     <div class="geo-stage" tabindex="0" aria-label="${area.name} · usa frecce e tasti più o meno">
      <div class="geo-layer">
-      <img class="geo-base" draggable="false" alt="${area.name}" src="assets/maps/${active()?'world-preview.webp':area.id+'.png'}">
-      ${active()?`<img draggable="false" class="geo-base geo-hd" alt=""><img draggable="false" class="geo-inset" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" src="assets/maps/city-region.webp" alt="">`:''}
+      <img class="geo-base" draggable="false" alt="${esc(area.name)}" src="${assetURL('assets/maps/'+(active()?'world-preview.webp':area.id==='city'&&compact.matches?'city-mobile.webp':area.id+'.png'))}"${area.id==='city'&&compact.matches?' data-fallback="'+assetURL('assets/maps/city.png')+'"':''}>
+      ${active()?`<img draggable="false" class="geo-base geo-hd" alt=""><img draggable="false" class="geo-inset" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" src="${assetURL('assets/maps/city-region.webp')}" alt="">`:''}
       ${territory(area)}<div class="geo-pins"></div>${seasonalOverlay(area)}
       <svg class="geo-trace" viewBox="0 0 ${area.bounds[2]} ${area.bounds[3]}"></svg>
      </div>
      <div class="geo-tools"><button data-geo="in" aria-label="Ingrandisci">+</button><output data-zoom-value></output><button data-geo="out" aria-label="Riduci">−</button><button data-geo="home" title="Ripristina mappa">↺</button><button data-geo="full" title="Schermo intero">⛶</button></div>
      <div class="geo-caption">${esc(area.name)}<span></span></div>
     </div>
+    <p class="geo-image-status muted" role="status" hidden>${esc(t('map.backgroundUnavailable'))}</p>
     <div class="geo-actions">${active()?'':goMap('world',target)}
       <button data-geo="center">Centra punto</button><button data-geo="measure" aria-pressed="false">Misura</button>
       <button data-geo="undo" hidden>Annulla punto</button><button data-geo="share">Copia link</button>
@@ -536,5 +563,5 @@ export function mountMap(onEdit=()=>{},onArea=()=>{}){
  };
  setup();
  initial=JSON.stringify(f);
- dispose=()=>{motion.cancel();resize?.disconnect();cancelAnimationFrame(frame)};
+ dispose=()=>{el.removeEventListener('error',mapAssetError,true);motion.cancel();resize?.disconnect();cancelAnimationFrame(frame)};
 }

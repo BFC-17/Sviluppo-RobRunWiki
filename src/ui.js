@@ -1,3 +1,4 @@
+import {assetURL} from './urls.js';
 import {number,locale,t,count} from './i18n.js';
 import {icon,rarityClass} from './visuals.js';
 import {database,group,hints,titles,typesIT} from './catalog.js';
@@ -61,7 +62,7 @@ export function image(r,size=''){
   const src=alternate?'assets/icons/cargo/collection-slot-2.png':db.art[target.id];
   const cls='pic '+gradeClass(r)+' '+size;
   if(!src)return '<span class="'+cls+' missing" title="Immagine autentica mancante">Foto<br>N/A</span>';
-  return '<span class="'+cls+'"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(r.name)+'" title="'+esc(label(r))+'"></span>';
+  return '<span class="'+cls+'"><img loading="lazy" decoding="async" src="'+esc(assetURL(src))+'" alt="'+esc(r.name)+'" title="'+esc(label(r))+'"></span>';
 }
 export const heading=(title,s='')=>'<h1>'+esc(t(title))+'</h1>'+(s?'<p class="intro">'+esc(t(s))+'</p>':'');
 export const section=(t,url='',action='Apri →')=>'<div class="section-title"><h2>'+esc(t)+'</h2>'+(url?'<a href="'+esc(url)+'">'+esc(action)+'</a>':'')+'</div>';

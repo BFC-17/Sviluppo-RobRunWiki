@@ -1,3 +1,4 @@
+import {wikiPath} from './urls.js';
 import {mountPrivacy,creditsLink} from './privacy.js';
 import {raidPage,roomGuide,mountRaid} from './raid.js';
 import {patches} from './patches.js';
@@ -26,7 +27,9 @@ import {activity,cargoTool} from './activities.js';
 import {dashboard,notoriety,comparator} from './explore.js';
 import {detail,catalog} from './records.js';
 const $=s=>document.querySelector(s),main=$('#content');
-await initialize(state.language,db);
+const canonicalEntry=document.documentElement.dataset.wikiRoute;
+const canonicalLanguage=canonicalEntry!==undefined?document.documentElement.lang:null;
+await initialize(canonicalLanguage||state.language,db);
 watchViews();
 if($('#notice').textContent)$('#notice').textContent=t($('#notice').textContent);
 let drawPrivacy;
@@ -39,13 +42,33 @@ function translateShell(){
  sizeSearch();
 }
 bindLanguage(lang=>{
- state.language=lang;selectLocale(lang);translateShell();update();suggestions();
+ state.language=lang;
+ if(canonicalEntry!==undefined){
+   save();
+   location.assign(wikiPath(lang,canonicalEntry)+location.hash);
+   return;
+ }
+ selectLocale(lang);translateShell();update();suggestions();
 });
 const showAdExamples=['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('adPreview')!=='0';
 let page,key,record,previous='';
 function route(){
- try{return decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean)}
+ try{return decodeURIComponent(location.hash==='#content'||!location.hash?(canonicalEntry||''):location.hash.slice(1)).split('/').filter(Boolean)}
  catch{return ['invalid']}
+}
+function canonicalLinks(host,fromHome=false){
+ if(canonicalEntry===undefined&&!fromHome)return;
+ for(const link of host.querySelectorAll('a[href^="#/"]')){
+   const route=link.getAttribute('href').slice(2);
+   if(!route||Object.hasOwn(titles,route)&&route!=='home'||/^scheda\/[a-z0-9-]+$/.test(route)&&byId.has(route.slice(7))){
+     // Una pagina pubblica conserva anche nei link l'URL condivisibile.
+     link.href=wikiPath(canonicalLanguage||locale,route);
+   }
+ }
+}
+function openRoute(route){
+ if(canonicalEntry===undefined)location.hash='/'+route;
+ else location.assign(wikiPath(canonicalLanguage,route));
 }
 const pick=id=>byId.get(id);
 // Un solo selettore conserva il livello salvato anche cambiando vista.
@@ -184,7 +207,10 @@ function render(){
  }
  activeIds=runningTimers();
  syncAlerts();
- document.title=(record?.name||t(titles[page]||'Scheda'))+' · ROB RUN Wiki';tick();
+ canonicalLinks(document);
+ if(page==='home'&&canonicalEntry===undefined)canonicalLinks(main,true);
+ if(location.hash.startsWith('#/'))document.title=(record?.name||t(titles[page]||'Scheda'))+' · ROB RUN Wiki';
+ tick();
 }
 function update(){save();render()}
 window.addEventListener('hashchange',render);
@@ -192,9 +218,10 @@ window.addEventListener('storage',e=>{
  const hadPlan=!!state.shipmentPlan;
  if(store.sync(e)){
    if(hadPlan&&!state.shipmentPlan)resetShipmentPlan(true);
-   selectLocale(state.language);translateShell();view.expanded=null;view.page={};render();
+   selectLocale(canonicalLanguage||state.language);translateShell();view.expanded=null;view.page={};render();
  }
 });
+if(canonicalEntry===undefined)$('.brand').setAttribute('href','#/');
 $('.brand').onclick=()=>scrollTo(0,0);
 $('#menu').innerHTML=icon('menu');
 $('.search>span').innerHTML=icon('search');
@@ -221,6 +248,7 @@ function suggestions(){const term=search.value.slice(0,200).trim().toLowerCase()
  const a=db.all.filter(r=>label(r).toLowerCase().includes(term)).sort((a,b)=>Number(b.name.toLowerCase().startsWith(term))-Number(a.name.toLowerCase().startsWith(term))).slice(0,8);
  const views=Object.entries(titles).filter(([,n])=>t(n).toLowerCase().includes(term)).slice(0,3);
  suggest.innerHTML=a.map(r=>objectLink(r,'sm','<small>'+esc([r.rarity,titles[group(r)]&&t(titles[group(r)])].filter(Boolean).join(' · '))+'</small>')+(r.kind==='place'?'<a href="'+placeLink(db,r)+'">⌖ '+esc(r.name)+' '+esc(t('sulla mappa'))+'</a>':'')).join('')+views.map(([k,n])=>'<a href="#/'+k+'">'+esc(t(n))+'</a>').join('')+mapSuggestions(term)||'<p class="panel">'+esc(t('Nessun risultato.'))+'</p>';
+ canonicalLinks(suggest);
 }
 search.addEventListener('input',suggestions);search.addEventListener('focus',suggestions);
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))suggest.replaceChildren()});
@@ -268,7 +296,7 @@ main.addEventListener('click',e=>{
  if(t.hasAttribute('data-preview-alert')){previewAlert();return}
  if(d.reset){
    if(resetDomain(d.reset)){
-     view.page={};view.expanded=null;view.openPrices=false;selectLocale(state.language);translateShell();render();
+     view.page={};view.expanded=null;view.openPrices=false;selectLocale(canonicalLanguage||state.language);translateShell();render();
      main.querySelector('[data-reset="'+d.reset+'"]')?.focus({preventScroll:true});
    }
    return;
@@ -290,12 +318,12 @@ main.addEventListener('click',e=>{
    else district.near=district.near===d.near?'':d.near;
  }
  else if(d.cheapest){const selected=engine.cheapest(byId.get(d.cheapest),byId,state.level);if(selected)state.choices[d.cheapest]=selected}
- else if(d.freight){(state.forms.freight??={}).cargo=d.freight;save();location.hash='/calcolatore';return}
+ else if(d.freight){(state.forms.freight??={}).cargo=d.freight;save();openRoute('calcolatore');return}
  else if(d.advanced){compareFromRecord(d.advanced);return}
- else if(d.compare){state.forms.compare={type:group(byId.get(d.compare)),a:d.compare};save();location.hash='/confronta';return}
+ else if(d.compare){state.forms.compare={type:group(byId.get(d.compare)),a:d.compare};save();openRoute('confronta');return}
  else if(d.start||d.pause||d.restartTimer||d.removeTimer||t.hasAttribute('data-pick-all')){
    if(timerAction(t)){
-     if(d.start==='eviction'){location.hash='/timers';return}
+     if(d.start==='eviction'){openRoute('timers');return}
      render();
      if(d.pause||d.restartTimer)main.querySelector('[data-pause="'+(d.pause||d.restartTimer)+'"]')?.focus({preventScroll:true})}
    return;
