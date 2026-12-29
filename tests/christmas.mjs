@@ -1,3 +1,4 @@
+import {patches} from '../src/patches.js';
 import assert from 'node:assert/strict';
 import {setTimeout as delay} from 'node:timers/promises';
 import {mkdirSync,writeFileSync} from 'node:fs';
@@ -48,13 +49,21 @@ try{
      await e('document.querySelector("[data-lang='+code+']").click()');
      await wait('document.documentElement.lang==='+JSON.stringify(code));
      assert.equal(await e('document.querySelector(".patch-toggle").textContent'),{it:'Note sulla patch',en:'Patch Notes',ru:'Описание обновлений'}[code]);
-     assert.equal(await e('document.querySelector("#nav-patches a [data-release]").dataset.release'),'2026-12-18');
+     assert.equal(await e('document.querySelector("#nav-patches a[data-category=christmas] [data-release]").dataset.release'),'2026-12-18');
      for(const open of [false,true]){
        await e('document.querySelector(".patch-toggle").click()');
        assert.equal(await e('document.querySelector(".patch-toggle").ariaExpanded'),String(open));
        assert.equal(await e('document.querySelector("#nav-patches").hidden'),!open);
      }
-     await e('document.querySelector("#nav-patches a").click()');
+     for(const patch of patches){
+       await e(`document.querySelector('#nav-patches a[data-category=${patch.id}]').click()`);
+       await wait(`document.querySelector('#nav-patches [aria-current=page]')?.dataset.category===${JSON.stringify(patch.id)}`);
+       assert.equal(await e('document.querySelector("main details time").dateTime'),patch.date);
+       assert.equal(await e('document.querySelector("main details time").closest("details").querySelectorAll("li").length'),patch.notes[code].length);
+       assert.equal(await e('document.querySelector("main details time").closest("details").querySelector("a").href'),'https://store.steampowered.com/news/app/4262460/view/'+patch.event);
+       assert.ok(await e('document.documentElement.scrollWidth<=innerWidth'),patch.id+' · '+code);
+     }
+     await e('document.querySelector("#nav-patches a[data-category=christmas]").click()');
      await wait('document.querySelectorAll("[data-holiday]").length===13');
      const preview=await e(`(async()=>{
        const main=document.querySelector('main');

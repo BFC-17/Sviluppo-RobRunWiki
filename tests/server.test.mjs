@@ -9,9 +9,15 @@ test('Risorse pubbliche e protezioni del server locale',async t=>{
  const root='http://127.0.0.1:'+server.address().port;
  const page=await fetch(root);
  const policy=page.headers.get('content-security-policy');
- assert.match(policy,/script-src 'self';/);
+ assert.ok(policy.split('; ').includes("script-src 'self' https://static.cloudflareinsights.com/beacon.min.js"));
+ assert.ok(policy.split('; ').includes("connect-src 'self' blob:"));
  assert.match(policy,/frame-ancestors 'none'/);
- assert.ok((await page.text()).includes(policy.split('; frame-ancestors')[0]));
+ const html=await page.text();
+ assert.ok(html.includes(policy.split('; frame-ancestors')[0]));
+ assert.doesNotMatch(html,/<script\b[^>]*cloudflareinsights|data-cf-beacon/i);
+ const privacy=await fetch(root+'/it/privacy/');
+ assert.equal(privacy.headers.get('content-security-policy'),policy);
+ assert.match(await privacy.text(),/Cloudflare Web Analytics/);
  assert.equal(page.headers.get('referrer-policy'),'no-referrer');
  assert.equal(page.headers.get('x-content-type-options'),'nosniff');
  for(const name of ['src/debug.js','assets/backup.png','data/image-sources.json','data/private.json','PROGRESS.md','assets/rob-run.png'])assert.equal(publicFile(name),false,name);

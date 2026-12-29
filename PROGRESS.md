@@ -1,3 +1,27 @@
+# Beacon Pages e icone · 2026-12-29 19:00:12 CET · 100%
+
+CSP e informative 100% ██████████ · Icone 100% ██████████ · Verifiche locali 100% ██████████
+
+Aggiornati il meta CSP e le intestazioni di Pages per il solo beacon automatico di Cloudflare. Confermato robrunwiki.pages.dev nelle informazioni di pubblicazione. Aggiornate le informative nelle tre lingue. Sostituiti 199 WebP per 204 schede con risoluzione nativa superiore e provenienza registrata. Rimangono 7 file a bassa risoluzione e 7 segnaposto. Superati 99 test unitari, lint, audit sicurezza e statistiche, build pubblica, decodifica di 584 file, revisione, integrazioni e navigazione desktop e mobile su 638 schede. Chromium accetta il beacon e l’invio simulato alla stessa origine sulla home e sulla pagina Privacy, mantenendo bloccati gli altri script esterni. La suite completa si ferma alla nota limitazione dell’incognito. Prossima operazione — Verificare la ricezione del traffico Analytics dopo il deploy su Pages.
+
+# Patch Steam, Analytics e immagini · 2026-12-29 18:53:47 CET · 90%
+
+Patch 100% ██████████ · Analytics 80% ████████░░ · Immagini 90% █████████░ · Verifiche 90% █████████░
+
+Concluse le verifiche disponibili nel cloud su features/BFC. Il menu presenta nove comunicati e 88 voci in ciascuna delle tre lingue. Tutti i riferimenti Steam rispondono con 200. Le schede pertinenti espongono note ufficiali datate. Cloudflare Pages inietta un solo beacon sul dominio robrunwiki.pages.dev e la CSP lo blocca. Le rotte con frammento non producono percorso distinto nel beacon. Restano esterni la dashboard, l'approvazione delle informative per un'eventuale attivazione e le relative prove in preview.
+
+Esaminati 549 file in uso, 212 candidati MetaForge e 12 coppie a confronto visivo. Ricompresse 40 immagini PNG con pixel RGBA e metadati preservati, 797.589 byte risparmiati. Zero sostituzioni di asset. Restano 206 file a bassa risoluzione e 7 segnaposto elencati in IMAGE_COVERAGE.md.
+
+Superati 99 test unitari, typecheck, lint, audit, statistiche, build locale e pubblica, suite Doke, immagini, revisione, integrazioni, identità, browser, Christmas e Raid, oltre a 180 catture visuali e prova con lettore virtuale. L'audit browser su 638 schede non ha rilevato errori JavaScript. Le verifiche privacy in incognito, zoom della mappa a due dita e sessioni tra finestre riproducono gli esiti dell'onboarding sulla stessa versione dei file. Il test BFC funzionale passa prima della prova tra finestre.
+
+Prossima operazione — Verificare le impostazioni Analytics in dashboard come descritto in PUBLICATION.md. Verificare i permessi per le immagini MetaForge o acquisire gli originali autorizzati. Per riprodurre le verifiche di navigazione e patch eseguire npm run test:revision e npm run test:christmas con CHROME_PATH configurato, poi npm run build:public. Nessun deploy.
+
+# Patch Steam, Analytics e immagini · 2026-12-29 18:47:36 CET · 50%
+
+Patch 85% ████████░░ · Analytics 60% ██████░░░░ · Immagini 35% ███░░░░░░░ · Verifiche 20% ██░░░░░░░░
+
+Nove comunicati con modifiche pubblicate, incluso il Christmas Update già presente, confrontati con Steam e disponibili nel menu. Collegamenti alle schede e agli strumenti interessati. Lint e build Pages passati. Il dominio documentato pubblica già un beacon automatico che la CSP blocca. Il dominio indicato nel goal restituisce 403 dal proxy. In corso il confronto degli asset con MetaForge e il collaudo desktop e mobile.
+
 # Testi pubblici · 2026-12-23 23:01:01 Europe/Rome · 100%
 
 Testi e dialogo 100% ██████████ · Verifiche 100% ██████████

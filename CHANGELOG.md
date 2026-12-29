@@ -205,3 +205,15 @@ Aggiunti Raid Calculator, filtri Decoder, preferiti, ripristino e salvataggio de
 ## 19 dicembre 2026 · Mappa e luoghi
 
 Importati 31 simboli del client, visualizzati su 92 punti e nei relativi dettagli. Le Collection collegate sulla mappa e nelle schede dei luoghi mostrano tre oggetti cliccabili con rarità e quantità. L’eventuale materiale comune aggiuntivo è indicato sotto il nome del set.
+
+## 29 dicembre 2026 · Archivio Steam, distribuzione e immagini
+
+- Aggiunti sette aggiornamenti e hotfix Steam e il resoconto di fine playtest. Integrato l’elenco ufficiale completo del Christmas Update a fianco delle schede esistenti.
+- Collegate le precisazioni su titoli, Electronic Fuse, Mesh Fence, Buletti, Glass Cutter, Eviction Right, Shipments, Notoriety e Raid Block. Le statistiche prive di nuovi valori ufficiali restano associate alla rispettiva build.
+- Verificati iniezione automatica, CSP e limiti delle rotte con frammento per Cloudflare Web Analytics. Registrati i controlli in PUBLICATION.md.
+- Ricompresse senza perdita 40 immagini PNG già in uso.
+
+## 29 dicembre 2026 · Beacon Pages e risoluzione delle icone
+
+- Autorizzato il beacon automatico di Cloudflare in entrambe le CSP per robrunwiki.pages.dev. Aggiornate le informative sulla privacy e sui cookie nelle tre lingue.
+- Sostituiti 199 file WebP a bassa risoluzione, usati da 204 schede. Conservati proporzioni, trasparenza, percorsi locali e riferimenti alla fonte già presente.

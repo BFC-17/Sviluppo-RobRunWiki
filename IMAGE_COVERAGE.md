@@ -1,6 +1,6 @@
 # Copertura delle immagini · ROB RUN Wiki
 
-Revisione del 2026-12-20. Il catalogo ha 638 schede. Le 576 entità autonome comprendono inventario, Cargo e veicoli. Le Collection visualizzano le casse di ricompensa dello slot. I luoghi hanno schede geografiche, senza icona inventario. Gli Shipments riutilizzano gli ID degli oggetti.
+Revisione del 2026-12-29. Il catalogo ha 638 schede. Le 576 entità autonome comprendono inventario, Cargo e veicoli. Le Collection visualizzano le casse di ricompensa dello slot. I luoghi hanno schede geografiche, senza icona inventario. Gli Shipments riutilizzano gli ID degli oggetti.
 
 | Indicatore | Totale |
 |---|---:|
@@ -10,7 +10,7 @@ Revisione del 2026-12-20. Il catalogo ha 638 schede. Le 576 entità autonome com
 | Nuove associazioni prima assenti | 137 |
 | File manuali scollegati integrati | 3 |
 | PNG dagli atlanti locali, inclusa la cassa Additional | 120 |
-| File acquisiti da MetaForge | 0 |
+| File acquisiti da MetaForge | 199 |
 | Immagini locali dopo la revisione | 569 / 576 · 98,78% |
 
 ## Categorie
@@ -130,10 +130,44 @@ Il [registro per ID](data/image-sources.json) documenta nome, rarità, tipo, chi
 
 Esaminate le 482 voci di [MetaForge](https://metaforge.app/rob-run/database/all/page/1) in 13 pagine. 481 corrispondenze univoche usate per confronto. Per 16 chiavi con prezzi identici il riscontro usa i nomi dei luoghi e i distretti nelle descrizioni localizzate del client. La variante Exotic di Electronic Fuse è assente dallo snapshot economico. Harvest Package e Poker Chips corrispondono alle famiglie locali Harvest Bag e Chips per rarità, tipo e prezzo.
 
-Il lettore web mostra la documentazione generale delle [API](https://metaforge.app/api-access). La shell non può scaricare file dal servizio. Le immagini provengono dal client Steam 27283535 del proprietario, tramite riferimenti diretti alle texture e alle varianti, o dai quattro file forniti. Le icone slot 1, 2, 3 e 4 usano Cargo_CollectionBox_01, 02, 03 e 04. Il secondo slot usa assets/icons/cargo/collection-slot-2.png, estratto il 12 dicembre 2026 con gli stessi diritti del client. Lo sblocco non cambia il valore della cassa.
+Le immagini provengono dal client Steam, dai file forniti e dalle copie locali delle icone a risoluzione superiore registrate in acquisition. Le icone slot 1, 2, 3 e 4 usano Cargo_CollectionBox_01, 02, 03 e 04. Il secondo slot usa assets/icons/cargo/collection-slot-2.png, estratto il 12 dicembre 2026 con gli stessi diritti del client. Lo sblocco non cambia il valore della cassa.
 
 Il modello Buletti Soltempra e la sua scheda inventario condividono il WebP fornito a risoluzione superiore. Golden Statue Legendary usa il PNG del canguro Cargo_Statue_01 dalla build 27506826. Le varianti 02, 03 e 04 riportano DRAFT. Cargo Sheet condivide le immagini tra rarità, distinguendo il foglio pieno da quello cumulativo. Il client conferma il riuso. Le immagini non sono ritagliate dal CSS.
 
 Il registro holiday include 27 anteprime e icone cosmetiche della build 27506826. Sono conteggiate separatamente dalle schede degli oggetti.
 
 Uso locale. © Kefir e rispettivi titolari. Verificare le licenze di ogni risorsa prima della pubblicazione. [Condizioni MetaForge](https://metaforge.app/terms).
+
+## Verifica qualità · 29 dicembre 2026
+
+Esaminati 549 file in uso fra inventario, veicoli, Cargo, ricompense e galleria delle skin. Il catalogo autonomo ne usa 521 per 569 riferimenti. La revisione ha decodificato i file, verificato le associazioni e ispezionato tavole di contatto. Il CSS usa proporzioni intrinseche tramite `object-fit: contain` e applica il gradiente di rarità al contenitore.
+
+La prima verifica ha individuato 206 icone con lato visibile inferiore a 96 pixel. La seconda ha aggiornato 199 file mantenendo percorsi, varianti e gradienti di rarità. I candidati sono stati confrontati per chiave di gioco, contorno, colori e dimensioni effettive del contenuto. I nuovi file sono associati a URL, dimensioni e impronta SHA-256 nel registro delle immagini. Il peso complessivo degli asset aggiornati aumenta di circa 637 KiB.
+
+Compressi senza perdita 40 PNG già in uso per 797.589 byte risparmiati. Il confronto dopo decodifica ha confermato l’identità di tutti i pixel RGBA, inclusi i valori alpha.
+
+### Immagini assenti
+
+- `crypto-wallet-uncommon`
+- `crypto-farm-1-epic`
+- `crypto-workbench-1-uncommon`
+- `crypto-workbench-cooling-upgrade-uncommon`
+- `crypto-workbench-speedup-upgrade-uncommon`
+- `broken-video-card-uncommon`
+- `video-card-1-uncommon`
+
+Le sette schede usano un segnaposto. Serve una risorsa autentica che identifichi esattamente il relativo oggetto.
+
+### Immagini a bassa risoluzione ancora in uso
+
+7 file. I candidati scartati differiscono per grafica o non offrono un aumento sufficiente delle dimensioni visibili.
+
+| File | Area visibile |
+|---|---:|
+| `items/car-stereo-epic.webp` | 95 × 61 |
+| `items/dashcam-epic.webp` | 62 × 62 |
+| `items/dw-04-uncommon.webp` | 24 × 60 |
+| `items/gyroscope-uncommon.png` | 95 × 95 |
+| `items/lottery-ticket-uncommon.webp` | 62 × 57 |
+| `items/modern-compass-uncommon.webp` | 60 × 64 |
+| `items/premium-dashcam-legendary.webp` | 62 × 61 |

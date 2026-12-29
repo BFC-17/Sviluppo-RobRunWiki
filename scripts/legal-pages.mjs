@@ -4,14 +4,15 @@ import {privacyKey,policyVersion} from '../src/consent.js';
 import {pages} from '../src/privacy.js';
 
 const sections={
- privacy:['who','device','hosting','mail','basis','recipients','rights','safety','external'],
- cookies:['storage','progress','external'],
+ privacy:['who','device','hosting','webAnalytics','mail','basis','recipients','rights','safety','external'],
+ cookies:['storage','webAnalytics','progress','external'],
  terms:['independent','usage','accuracy','limits','rightsGame','support'],
  disclaimer:['independent','accuracy','limits','removal'],
  credits:['independent','rightsGame','origins','removal'],
  contact:['support','requests','removal','mail']
 };
 const external={
+ webAnalytics:[['Cloudflare Web Analytics','https://developers.cloudflare.com/web-analytics/']],
  hosting:[['Cloudflare','https://www.cloudflare.com/privacypolicy/']],
  rights:[['Garante','https://www.garanteprivacy.it/']],
  mail:[['Gmail','https://policies.google.com/privacy']],

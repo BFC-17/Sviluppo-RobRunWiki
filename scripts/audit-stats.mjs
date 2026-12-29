@@ -122,7 +122,7 @@ for(const table of tables){
    const image=db['image-sources'].items[r.id];
    if(image){
      if(image.source==='unverified')add(r.id,'sprite',null,'image-sources / verify-sprites',absent,client);
-     else if(image.source==='metaforge')add(r.id,'sprite',image.sprite,'image-sources / '+image.source,unknown,reviewed(db['image-sources'].reviewed));
+     else if(image.source==='metaforge'&&!image.acquisition?.previousSource)add(r.id,'sprite',image.sprite,'image-sources / '+image.source,unknown,reviewed(db['image-sources'].reviewed));
      else steam(r.id,'sprite',[image.key,image.sprite],'image-sources / verify-sprites');
    }
  }

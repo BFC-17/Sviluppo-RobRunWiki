@@ -1,6 +1,7 @@
 import {mountPrivacy,creditsLink} from './privacy.js';
 import {raidPage,roomGuide,mountRaid} from './raid.js';
 import {patches} from './patches.js';
+import {officialPatchNotes,patchPage,patchReferences} from './patch-view.js';
 import {holidayPage,holidayNote,holidayRecord} from './christmas.js';
 import {count,t as translate} from './i18n.js';
 import {settings,resetDomain} from './settings.js';
@@ -90,7 +91,7 @@ function home(){
 }
 function sourcesPage(){
  return heading('Fonti e crediti','Wiki indipendente di ROB RUN · Materiale di gioco © Kefir')+
- '<section class="panel copy"><h2>Immagini e diritti</h2><p>Le immagini di gioco provengono dal client Steam di ROB RUN e dai file forniti dal proprietario. Marchi, immagini e contenuti di gioco appartengono ai rispettivi titolari.</p>'+
+ '<section class="panel copy"><h2>Immagini e diritti</h2><p>I crediti riportano le fonti delle immagini utilizzate dalla wiki. Marchi, immagini e contenuti di gioco appartengono ai rispettivi titolari.</p>'+
  '<h2>Dati e metodo</h2><p>Catalogo economico · Build 4055 · 27/11/2026</p>'+
  '<p>Prezzi e statistiche possono variare con gli aggiornamenti e il server. Le schede distinguono dati della community, stime e valori non verificati.</p>'+
  '<p>Le durate e le rese personalizzate sono stime di pianificazione. I dati della sessione restano su questo dispositivo.</p></section>'+creditsLink();
@@ -117,9 +118,11 @@ function render(){
    view.navPage=active;
  }
  $('#nav').innerHTML=navigation(sections,active,closed);
+ const patch=patches.find(entry=>entry.id===page);
  let body;
  if(page==='home')body=home();
- else if(page==='christmas')body=holidayPage();
+ else if(page==='christmas')body=holidayPage()+officialPatchNotes(patch);
+ else if(patch)body=patchPage(patch);
  else if(page==='scheda')body=record?detail(record):heading('Scheda non trovata');
  else if(page==='collections')body=heading('Collection Table','Confronta le ricompense e registra i pezzi che hai già trovato. La classifica usa il valore di vendita al tuo livello di Notoriety.')+rankSets()+source(['sets','payout']);
  else if(page==='economia')body=dashboard();
@@ -139,6 +142,7 @@ function render(){
  else if(Object.hasOwn(titles,page))body=catalog(page,page==='items'?db.items:db.all.filter(r=>group(r)===page));
  else body=heading('Pagina non trovata')+'<a href="#/">Torna alla panoramica</a>';
  if(record)body+=holidayRecord(record)+roomGuide(record);
+ body+=patchReferences(record?.id||page);
  if(['economia','shipments'].includes(page))body+=holidayNote('payment');
  if(page==='items')body+=holidayNote('raid');
  if(page==='vehicles')body+=holidayNote('cars');

@@ -1,3 +1,4 @@
+import {patches} from '../src/patches.js';
 import assert from 'node:assert/strict';
 import {setTimeout as delay} from 'node:timers/promises';
 import {server} from '../scripts/server.mjs';
@@ -28,7 +29,8 @@ try{
  `});
  await client.send('Page.navigate',{url:root});await waitFor('document.querySelector(".hero")');
  const nav=await evaluate(`Array.from(document.querySelectorAll('#nav a'),a=>a.hash)`);
- assert.equal(nav.length,27);assert.equal(await count('#nav a svg'),27);
+ assert.equal(nav.length,26+patches.length);assert.equal(await count('#nav a svg'),nav.length);
+ assert.deepEqual(nav.filter(hash=>patches.some(({id})=>hash==='#/'+id)),patches.map(({id})=>'#/'+id));
  for(const id of [0,1,2]){
    await click('[data-nav="'+id+'"]');await check('document.querySelector("#nav-'+id+'").hidden');
    await click('[data-nav="'+id+'"]');
@@ -41,7 +43,7 @@ try{
    assert.equal(await count('main [data-prices]'),hash==='#/economia'?1:0,hash);
    await noOverflow();
  }
- console.log('Sidebar, persistenza e 27 voci di navigazione verificate');
+ console.log('Sidebar, persistenza e',nav.length,'voci di navigazione verificate');
  await input('#global','Harvest Bag');
  assert.equal(await count('#suggest a[data-item]'),3);
  await click('#suggest [data-item="harvest-bag-epic"]');await waitFor('document.querySelector("h1.Epic")');
