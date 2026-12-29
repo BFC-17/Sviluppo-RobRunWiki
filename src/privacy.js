@@ -20,7 +20,8 @@ export function mountPrivacy(manager=consentManager()){
  document.body.append(modal);
  const optional=manager.enabled.some(p=>p!=='functional');
  const configurable=manager.enabled.length>0;
- const buttons=()=>configurable?'<div class="consent-pair">'+action('accept')+action('reject')+'</div>':'';
+ const buttons=()=>configurable?'<div class="consent-pair">'+action('accept',optional?'accept':'rememberFilters')+
+   action('reject',optional?'reject':'discardFilters')+'</div>':'';
  const policies=()=>links(['privacy','cookies']);
  function draw(){
    document.querySelector('#privacy-status').textContent='';

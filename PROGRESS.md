@@ -1,3 +1,9 @@
+# Cloudflare Web Analytics · 2026-12-29 19:28:48 CET · 85%
+
+CSP 100% ██████████ · Privacy 90% █████████░ · Verifica SPA 100% ██████████ · Produzione 50% █████░░░░░
+
+Meta tag e _headers consentono https://cloudflareinsights.com in connect-src. Lo script rimane iniettato da Pages. Tutte le 18 pagine legali ereditano l'intestazione. Il beacon effettivo, eseguito in Chromium con risposte simulate, invia richieste anche quando cambia l'hash. Il percorso nel payload rimane /. I controlli privacy riguardano il salvataggio dei filtri. La produzione ha risposto con 200 per lo script e per la preflight CORS, e serve ancora la CSP precedente. Passati 99 test unitari, lint, build pubblica da 711 file e prova con lettore virtuale nelle tre lingue. La prova privacy in Chromium si ferma all’incognito disabilitato dalla policy gestita. Il test locale con il beacon ufficiale ha prodotto un POST iniziale e sei POST durante tre cambi di hash, con risposta 204 simulata e nessun errore CSP o CORS. Il rifiuto della persistenza dei filtri ha lasciato attivi gli invii automatici. Prossima operazione — Verificare il POST reale sul dominio pubblico dopo la promozione della correzione in produzione. Modifiche locali su features/BFC. Il controllo successivo del dominio pubblico ha confermato una sola iniezione e la vecchia direttiva in entrambe le CSP. Nel controllo negativo in Chromium, ripristinare la direttiva di produzione nel test ha bloccato tutti i POST con una violazione connect-src.
+
 # Beacon Pages e icone · 2026-12-29 19:00:12 CET · 100%
 
 CSP e informative 100% ██████████ · Icone 100% ██████████ · Verifiche locali 100% ██████████

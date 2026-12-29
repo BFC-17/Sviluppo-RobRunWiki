@@ -217,3 +217,8 @@ Importati 31 simboli del client, visualizzati su 92 punti e nei relativi dettagl
 
 - Autorizzato il beacon automatico di Cloudflare in entrambe le CSP per robrunwiki.pages.dev. Aggiornate le informative sulla privacy e sui cookie nelle tre lingue.
 - Sostituiti 199 file WebP a bassa risoluzione, usati da 204 schede. Conservati proporzioni, trasparenza, percorsi locali e riferimenti alla fonte già presente.
+
+## 29 dicembre 2026 · Endpoint di Cloudflare Web Analytics
+
+- Consentiti i POST a `https://cloudflareinsights.com` nella CSP della home e di Cloudflare Pages, incluse le pagine legali. Il beacon resta iniettato automaticamente.
+- Reso esplicito nelle tre lingue che i pulsanti delle preferenze locali riguardano il salvataggio dei filtri.
