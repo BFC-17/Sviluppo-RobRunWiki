@@ -222,3 +222,14 @@ Importati 31 simboli del client, visualizzati su 92 punti e nei relativi dettagl
 
 - Consentiti i POST a `https://cloudflareinsights.com` nella CSP della home e di Cloudflare Pages, incluse le pagine legali. Il beacon resta iniettato automaticamente.
 - Reso esplicito nelle tre lingue che i pulsanti delle preferenze locali riguardano il salvataggio dei filtri.
+
+## SEO e Google Search Console
+
+- Aggiunta la verifica HTML della home e generati percorsi pubblici per i contenuti in italiano, inglese e russo.
+- Aggiunti canonical, hreflang, metadata social, JSON-LD, breadcrumbs, sitemap e un 404 statico.
+- Conservati link con frammento, dati locali, preferenze, calcolatori e integrazione Analytics.
+
+## Mappe mobile
+
+- Variante compatta dello sfondo cittadino per schermi stretti e touch. La vista mondiale conserva il raster da 2.048 pixel su questi dispositivi.
+- Ripieghi per i caricamenti falliti dello sfondo e dei marker. Verificata la navigazione sui collegamenti storici e canonici.

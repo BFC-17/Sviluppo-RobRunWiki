@@ -1,3 +1,4 @@
+import {assetURL} from './urls.js';
 import {cameraMotion,interpolateCamera,scrollBehavior} from './motion.js';
 import {t} from './i18n.js';
 import {db,byId,state,save,esc,fmt,money,pct,option,link,heading,source,notify} from './ui.js';
@@ -100,9 +101,9 @@ function board(p){
    const edges=wires(tree.edges);
    const bus=tree.full?'<line x1="'+(tree.anchors[0].x+122-2*spec.sourceGrid[0]*tree.scale)+'" y1="'+(tree.origin.y+94)+'" x2="'+(tree.anchors.at(-1).x+122+2*spec.sourceGrid[0]*tree.scale)+'" y2="'+(tree.origin.y+94)+'"/>':'';
    const branches=tree.anchors.map(a=>`<button class="tree-hub" data-hub="${a.name}" title="Isola ${a.name}" style="left:${a.x+122}px;top:${a.y+94+a.dy}px;--title-offset:${a.caption}px">
-     <img src="${esc(a.art)}" alt="" draggable="false"><span>${a.name}</span></button>`).join('');
+     <img src="${esc(assetURL(a.art))}" alt="" draggable="false"><span>${a.name}</span></button>`).join('');
    const lines=tree.full?tree.anchors.map(a=>`<line x1="${a.x+122}" x2="${a.x+122}" y1="${a.y+94}" y2="${tree.origin.y+94}"/>`).join(''):'';
-   const center=tree.full?`<div class="tree-center" style="left:${portrait.x+122}px;top:${portrait.y+94}px;width:${portrait.width}px;height:${portrait.height}px"><img src="assets/larry.png" alt="Larry"><b>Larry</b></div>`:'';
+   const center=tree.full?`<div class="tree-center" style="left:${portrait.x+122}px;top:${portrait.y+94}px;width:${portrait.width}px;height:${portrait.height}px"><img src="${assetURL('assets/larry.png')}" alt="Larry"><b>Larry</b></div>`:'';
    result='<div class="tree-viewport" tabindex="0" aria-label="Albero delle ricerche, trascina per spostarti">'+
      '<div class="tree-space" style="width:'+tree.width*view.zoom+'px;height:'+tree.height*view.zoom+'px"><div class="tree-stage" style="--art-width:'+spec.artSize[0]*tree.scale+'px;--art-height:'+spec.artSize[1]*tree.scale+'px;--item-size:'+spec.itemSize*tree.scale+'px;width:'+tree.width+'px;height:'+tree.height+'px;transform:scale('+view.zoom+')">'+
      '<svg aria-hidden="true" width="'+tree.width+'" height="'+tree.height+'">'+edges+'</svg>'+

@@ -1,3 +1,18 @@
+# Mappe mobile · 2026-12-29 20:35:58 CET · 100%
+
+Carico immagini 100% ██████████ · Ripieghi 100% ██████████ · Verifiche locali 100% ██████████
+
+La versione compatta della città usa 2.048 × 2.048 pixel e 134.438 byte. Il profilo touch o stretto mantiene la mappa mondiale da 2.048 pixel anche con lo zoom elevato e usa una traslazione bidimensionale. Lo sfondo cittadino riprova con il PNG originale se il WebP fallisce. Un marker guasto viene sostituito dal simbolo di categoria e il punto resta selezionabile.
+
+Verificati 101 test unitari, sfondi e marker su URL storici e canonici in Chromium a 390 px con scala 3. Simulati errori di rete su sfondo e icona. Verificata anche la build Pages. La produzione ha servito correttamente sfondo e marker in Chromium emulato prima della modifica. Il problema segnalato non è stato riprodotto su un dispositivo fisico. WebKit locale non è disponibile per mancanza di librerie di sistema. Prossima operazione — Dopo il deploy, ripetere sul dispositivo interessato l’apertura della città e lo zoom sulla mappa mondiale.
+
+# SEO e Google Search Console · 2026-12-29 19:58:56 CET · 100%
+
+Metadati 100% ██████████ · Percorsi 100% ██████████ · Compatibilità 100% ██████████ · Collaudo locale 100% ██████████
+
+Build statica con 2.007 URL canonici indicizzabili e tre lingue. Google Search Console può leggere il tag nell'HTML della home. Le pagine richieste direttamente hanno contenuto già presente, canonical, hreflang e metadati social. Pagine utilitarie e schede tecniche non verificate escluse dalla sitemap. Il dominio ufficiale rimane robrunwiki.pages.dev. Superati 101 test unitari, typecheck, lint, audit, build Pages da 2.733 file, controllo dei link, 404, verifica senza JavaScript, prove responsive e 180 catture. Confermati i flussi delle 638 schede, i preferiti, il cambio lingua, il refresh e i calcolatori. Restano le tre limitazioni già riprodotte in Chromium cloud: incognito disattivato, zoom a due dita e comunicazione tra finestre. Sul catalogo veicoli a 390 px, misura locale LCP 76 ms, CLS 0 e primo ritardo di input 1,3 ms. Gli indicatori sul traffico reale e la verifica della proprietà restano disponibili dopo il deployment. Prossima operazione — Pubblicare la build dal branch autorizzato, quindi verificare proprietà e sitemap come descritto in PUBLICATION.md. main invariato.
+
+
 # Cloudflare Web Analytics · 2026-12-29 19:28:48 CET · 85%
 
 CSP 100% ██████████ · Privacy 90% █████████░ · Verifica SPA 100% ██████████ · Produzione 50% █████░░░░░

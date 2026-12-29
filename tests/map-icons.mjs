@@ -116,4 +116,26 @@ try{
  await wait('!location.hash.includes("place-reef")&&!!document.querySelector(".item-title")');
  assert.deepEqual([...visited].sort(),Object.keys(manifest.points).sort());
  assert.deepEqual(new Set(Object.values(manifest.points)),new Set(Object.keys(manifest.icons)));
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
+ for(const route of ['/#/mappa/city','/it/mappa/#/mappa/city']){
+   await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+route});
+   await wait('!!document.querySelector("[data-pin=poi-looty-bay-bank] img")');
+   assert.equal(await evaluate('document.querySelector(".geo-base").decode().then(()=>document.querySelector(".geo-base").naturalWidth)'),2048,route);
+   assert.ok(await evaluate('document.querySelector("[data-pin=poi-looty-bay-bank] img").decode().then(()=>true)'),route);
+ }
+ await evaluate('document.querySelector(".geo-base").src="/missing-map.webp";void 0');
+ await wait('document.querySelector(".geo-base").naturalWidth===4320');
+ assert.equal(await evaluate('document.querySelector(".geo-image-status").hidden'),true);
+ await evaluate('document.querySelector("[data-pin=poi-looty-bay-bank] img").src="/missing-icon.webp";void 0');
+ await wait('!!document.querySelector("[data-pin=poi-looty-bay-bank] svg")');
+ await click('[data-pin=poi-looty-bay-bank]');
+ await wait('!!document.querySelector("[data-map-point=poi-looty-bay-bank]")');
+ await evaluate('document.querySelector(".geo-base").src="/missing-map-again.webp";void 0');
+ await wait('!document.querySelector(".geo-image-status").hidden');
+ await evaluate(`(async()=>{const {shareView}=await import('/src/map-model.js');location.hash=shareView({map:'world',camera:[.49,.516,16]});})()`);
+ await wait('!!document.querySelector(".geo-hd") && document.querySelector(".geo-layer").clientWidth>1920');
+ assert.equal(await evaluate('document.querySelector(".geo-hd").hasAttribute("src")'),false);
+ assert.equal(await evaluate('document.querySelector(".geo-base").decode().then(()=>document.querySelector(".geo-base").naturalWidth)'),2048);
+ console.log('Mappe mobile · sfondo compatto, marker e ripieghi verificati su entrambi i formati di URL.');
+
 }finally{await close();server.close()}

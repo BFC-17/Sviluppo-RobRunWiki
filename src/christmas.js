@@ -1,3 +1,4 @@
+import {assetURL} from './urls.js';
 import {tradeCards,evictionTimer} from './exchanges.js';
 import {shareView} from './map-model.js';
 import {t} from './i18n.js';
@@ -32,7 +33,7 @@ const relatedModels=skin=>skin.family?db.items.filter(r=>r.name.split(' Mk')[0]=
 function skinTile(skin){
      const photos=skin.images.map((src,i)=>{
        const label=skin.images.length>1?t(i?'holiday.female':'holiday.male'):'';
-       return '<img src="'+esc(src)+'" alt="'+esc([skin.name,label].filter(Boolean).join(' · '))+'" loading="lazy">';
+       return '<img src="'+esc(assetURL(src))+'" alt="'+esc([skin.name,label].filter(Boolean).join(' · '))+'" loading="lazy">';
      }).join('');
      const models=relatedModels(skin);
      return '<li data-skin="'+esc(skin.id)+'"><div class="skin-photos">'+photos+'</div>'+
@@ -44,7 +45,7 @@ function skinGallery(){
  return db.christmas.packs.map(pack=>{
    const skins=pack.skins.map(skinTile).join('');
    return '<article class="skin-pack" data-pack="'+pack.id+'"><div class="skin-cover">'+
-     '<img src="'+pack.cover+'" alt="'+esc(pack.name)+'" loading="lazy"><div><img src="'+pack.icon+'" alt="" loading="lazy">'+
+     '<img src="'+assetURL(pack.cover)+'" alt="'+esc(pack.name)+'" loading="lazy"><div><img src="'+assetURL(pack.icon)+'" alt="" loading="lazy">'+
      '<h3>'+esc(pack.name)+'</h3></div><b>'+esc(t('holiday.coins',{price:fmt(pack.price)}))+'</b>'+
      '<p>'+esc(t('holiday.shop'))+'</p><small>'+esc(t(pack.id==='christmas'?'holiday.patch':'holiday.unannounced'))+'</small></div>'+
      '<ul class="skin-list">'+skins+'</ul></article>';
@@ -128,7 +129,7 @@ function relatedUpdate(r){
  if(r.kind==='item'){
    const links=[...db.christmas.packs,{name:t('holiday.singles'),skins:db.christmas.singles}].flatMap(pack=>
      pack.skins.filter(s=>relatedModels(s).includes(r)).map(skin=>
-       '<a class="skin-related panel" href="#/christmas/pack"><img src="'+skin.images[0]+'" alt=""><span>'+
+       '<a class="skin-related panel" href="#/christmas/pack"><img src="'+assetURL(skin.images[0])+'" alt=""><span>'+
      esc(pack.name)+' · '+esc(skin.name)+'<br>'+esc(t('holiday.models'))+' · '+esc(skin.family)+' ↗</span></a>'));
    if(links.length)return links.join('');
  }

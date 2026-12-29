@@ -25,7 +25,7 @@ async function route(page){
 }
 async function reload(){
  await e('window.oldPage=true');await send('Page.reload',{ignoreCache:true});
- await wait('!window.oldPage && !!document.querySelector("main h1")');
+ await wait('!window.oldPage && !!document.querySelector("main[data-category] h1")');
 }
 async function lang(code){
  await click('#language summary');await click('[data-lang='+code+']');

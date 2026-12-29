@@ -1,3 +1,4 @@
+import {metadata} from './seo-head.mjs';
 import {languages,parseLocale} from '../src/i18n.js';
 import {storageKey,legacyKey} from '../src/storage.js';
 import {privacyKey,policyVersion} from '../src/consent.js';
@@ -50,9 +51,11 @@ export function generateLegal(read){
        if(['support','requests','removal'].includes(k))refs.push(mail);
        return '<section><h2>'+t(k)+'</h2><p>'+t(k+'Text')+'</p>'+refs.join(' · ')+(k==='progress'?inventory(t):'')+'</section>';
      }).join('');
+     const description=t(sections[id][0]+'Text').replace(/&(?:amp|lt|gt|quot);/g,value=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"'}[value]));
+     const head=metadata({lang,route:id,title:yaml['legal.'+id]+' · ROB RUN Wiki',description,structured:false});
      const html='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
-       '<meta name="referrer" content="no-referrer"><title>'+t(id)+' · ROB RUN Wiki</title>'+
-       '<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/privacy.css"></head><body class="legal-page"><main>'+
+       '<meta name="referrer" content="no-referrer">'+head+
+       '<link rel="icon" href="/assets/favicon.svg" sizes="any"><link rel="stylesheet" href="/assets/privacy.css"></head><body class="legal-page"><main>'+
        '<a class="brand" href="/"><img src="/assets/rob-run-wiki.svg" alt="ROB RUN Wiki by BFC &amp; Doke">← '+t('back')+'</a>'+
        '<nav aria-label="'+t('lang')+'">'+languages.map(code=>link(code,id,{it:'Italiano',en:'English',ru:'Русский'}[code],lang===code)).join('')+'</nav>'+
        '<h1>'+t(id)+'</h1><p class="edition">'+t('edition')+' '+policyVersion+'</p>'+

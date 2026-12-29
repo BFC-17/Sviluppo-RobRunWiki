@@ -1,3 +1,4 @@
+import {generateSEO} from './seo-pages.mjs';
 import {generateLegal} from './legal-pages.mjs';
 import {existsSync,readFileSync,realpathSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -18,7 +19,7 @@ export const headers={
 export const publicFiles=new Set(['index.html','assets/larry.png','assets/looty-bay.jpg',
  'assets/rob-run-wiki.svg','assets/icons/cargo/collection-slot-2.png',
  ...['it','en','ru'].map(lang=>'src/locales/'+lang+'.yaml'),
- ...['city-region.webp','world-preview.webp','world.webp','city.png','lair.png','prison.png',
+ ...['city-region.webp','world-preview.webp','world.webp','city.png','city-mobile.webp','lair.png','prison.png',
     'sectorcenter.png','settlement.png','settlement2.png'].map(file=>'assets/maps/'+file)]);
 export const publicFile=name=>publicFiles.has(name);
 const root=new URL('../',import.meta.url);
@@ -43,7 +44,8 @@ for(const key of tableNames){
 }
 
 export const generatedFiles=generateLegal(read);
-for(const file of generatedFiles.keys())publicFiles.add(file);
+export const seoFiles=generateSEO(read,generatedFiles);
+for(const file of [...generatedFiles.keys(),...seoFiles.keys()])publicFiles.add(file);
 // Il file viene predisposto dal titolare soltanto dopo autorizzazione.
 if(existsSync(new URL('ads.txt',root))){
  const ads=read('ads.txt');
