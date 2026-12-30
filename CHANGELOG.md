@@ -233,3 +233,7 @@ Importati 31 simboli del client, visualizzati su 92 punti e nei relativi dettagl
 
 - Variante compatta dello sfondo cittadino per schermi stretti e touch. La vista mondiale conserva il raster da 2.048 pixel su questi dispositivi.
 - Ripieghi per i caricamenti falliti dello sfondo e dei marker. Verificata la navigazione sui collegamenti storici e canonici.
+
+## Collegamenti social della wiki
+
+- Aggiunti i link a TikTok, Instagram e YouTube nell’intestazione, nel footer e nei Contatti.

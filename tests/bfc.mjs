@@ -154,7 +154,7 @@ try{
            }
            for(const name of main.querySelectorAll('.favorite .object-name'))if(name.getBoundingClientRect().height>60)fail.push('wrapped '+name.textContent);
            if(/(?:description|stat|more)\\.[a-z_]+|\\{[0-9na-z]+\\}/.test(main.innerText))fail.push('key');
-           if(document.querySelector('a[href^=http]'))fail.push('external');
+           if(document.querySelector('a[href^=http]:not(.social-link)'))fail.push('external');
            for(const b of document.querySelectorAll('header summary,.station button,.studio-tools button,.reset-row button,.timer-controls button')){
              if(b.clientWidth&&b.scrollWidth>b.clientWidth+2)fail.push('clipped '+b.innerText);
            }

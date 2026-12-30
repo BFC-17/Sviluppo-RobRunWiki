@@ -1,3 +1,11 @@
+# Collegamenti social · 2026-12-30 22:17:53 CET · 100%
+
+Interfaccia 100% ██████████ · Pagine pubbliche 100% ██████████ · Verifiche 100% ██████████
+
+Aggiunti tre collegamenti statici nell’ordine TikTok, Instagram e YouTube. I pulsanti circolari precedono timer e lingua. Il footer e la sezione Contatti usano pulsanti ovali con nome e icona. Le pagine legali delle tre lingue hanno la stessa lista di link. I pulsanti non caricano risorse esterne prima del clic.
+
+Superati 104 test unitari, lint e build Pages. Verificati in Chromium ordine, dimensioni, assenza di sovrapposizioni e Contatti a 1.440, 390 e 320 px. Superati anche i controlli dell’intestazione a cinque risoluzioni. Prossima operazione — Pubblicare il ramo quando richiesto e verificare i link sul dominio pubblico.
+
 # Audit sitemap e Search Console · 2026-12-30 03:15:11 CET · 100%
 
 Audit di produzione 100% ██████████ · Build e regressioni 100% ██████████ · Diagnostica Search Console documentata

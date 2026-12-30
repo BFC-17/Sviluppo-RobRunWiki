@@ -26,17 +26,18 @@ function inspectPage(){
   const q=s=>document.querySelector(s),errors=[];
   const image=q('header .brand img'), logo=image.getBoundingClientRect();
   const header=q('header').getBoundingClientRect();
-  const controls=[image,q('header .search'),...document.querySelectorAll('.quick-links a,#menu')].filter(el=>el.offsetWidth);
+  const controls=[image,q('header .search'),...document.querySelectorAll('header .social-link,.quick-links a,#language summary,#menu')].filter(el=>el.offsetWidth);
   const mobile=matchMedia('(max-width:740px)').matches;
   if(!image.complete||image.naturalWidth!==700||image.alt!=='ROB RUN WIKI by BFC & Doke'||
      Math.abs(logo.width/700-logo.height/340)>.001||logo.width<120||logo.top<0||logo.left>24||
      !document.elementFromPoint(logo.x+logo.width/2,logo.y+logo.height/2)?.closest('a[href="#/"]'))errors.push('logo');
   if(mobile&&logo.bottom>header.bottom||!mobile&&logo.bottom>q('#side').getBoundingClientRect().top)errors.push('limite logo');
-  let right=0;
-  for(const el of controls){
-    const r=el.getBoundingClientRect();
-    if(r.left<right||r.right>document.documentElement.clientWidth||r.top<0)errors.push('sovrapposizione '+el.outerHTML.slice(0,40));
-    right=r.right;
+  const rects=controls.map(el=>el.getBoundingClientRect());
+  for(const [i,r] of rects.entries()){
+    if(r.left<0||r.right>document.documentElement.clientWidth||r.top<0)errors.push('fuori dalla barra '+controls[i].outerHTML.slice(0,40));
+    if(rects.slice(0,i).some(other=>r.left<other.right&&r.right>other.left&&r.top<other.bottom&&r.bottom>other.top)){
+      errors.push('sovrapposizione '+controls[i].outerHTML.slice(0,40));
+    }
   }
   if(document.documentElement.scrollWidth>document.documentElement.clientWidth+1)errors.push('larghezza '+document.documentElement.scrollWidth);
   if(q('header select, header #mode, header #level')||/Notoriety|Tutti i livelli/.test(q('header').textContent))errors.push('barra');

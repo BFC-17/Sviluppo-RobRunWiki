@@ -84,4 +84,28 @@ try{
  const metrics=await e('({...seoMetrics,domContentLoaded:performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd})');
  console.log('SEO Chromium · 1440 e 390 px, refresh, preferiti, cambio lingua, mappa, calcolatore e link legacy superati.');
  console.log('Misura locale mobile · '+JSON.stringify(metrics));
+ for(const width of [1440,390,320]){
+   await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<600});
+   await go('/it/weapons/','!!document.querySelector("#language summary")');
+   const toolbar=await e(`(()=>{
+     const header=document.querySelector('header'), links=[...header.querySelectorAll('.social-link')];
+     const timer=header.querySelector('[data-category="timers"]'), language=header.querySelector('#language summary');
+     const buttonRects=[...links,timer,language,header.querySelector('#menu')].filter(el=>el.offsetWidth).map(el=>el.getBoundingClientRect());
+     return {
+       names:links.map(link=>link.getAttribute('aria-label')),
+       before:links.every(link=>link.compareDocumentPosition(timer)&Node.DOCUMENT_POSITION_FOLLOWING),
+       visible:links.every(link=>link.offsetWidth>=36&&link.offsetHeight>=36),
+       contained:buttonRects.every(r=>r.left>=0&&r.right<=innerWidth),
+       overlap:buttonRects.some((r,i)=>buttonRects.slice(0,i).some(o=>r.left<o.right&&r.right>o.left&&r.top<o.bottom&&r.bottom>o.top))
+     };
+   })()`);
+   assert.deepEqual(toolbar,{names:['TikTok','Instagram','YouTube'],before:true,visible:true,contained:true,overlap:false},String(width));
+   await go('/it/contact/','document.querySelectorAll(".social-links").length===3');
+   assert.deepEqual(await e(`[...document.querySelectorAll('main section .social-link, footer .social-link')].map(link=>link.textContent)`),
+     ['TikTok','Instagram','YouTube','TikTok','Instagram','YouTube']);
+   assert.ok(await e('document.documentElement.scrollWidth<=innerWidth'));
+   assert.deepEqual(await e('wikiErrors'),[]);
+ }
+ console.log('Social · ordine, pulsanti e Contatti verificati a 1440, 390 e 320 px.');
+
 }finally{await client.close();server.close()}
