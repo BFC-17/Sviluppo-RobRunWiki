@@ -1,3 +1,9 @@
+# Audit sitemap e Search Console · 2026-12-30 03:15:11 CET · 100%
+
+Audit di produzione 100% ██████████ · Build e regressioni 100% ██████████ · Diagnostica Search Console documentata
+
+Verificati 2.007 URL canonici tutti HTTP 200, 8.028 riferimenti hreflang, schema Sitemap per il nucleo XML e corrispondenza tra build e produzione. Sitemap XML e robots.txt rispondono con 200 diretto a entrambi gli user-agent. Introdotta soltanto una copia diagnostica sitemap.txt generata dalla stessa lista. Passati 103 test unitari, build Pages da 2.735 file, lint, audit, SEO browser, suite principali e cinque POST RUM reali con 204. Riprodotti i limiti già noti di incognito, gesto a due dita e sessioni tra finestre in Chromium Cloud. Prossima operazione — Confrontare l’ultimo recupero in Search Console con gli eventi Cloudflare se il rapporto continua a mostrare l’errore. Nessun deploy o merge.
+
 # Mappe mobile · 2026-12-29 20:35:58 CET · 100%
 
 Carico immagini 100% ██████████ · Ripieghi 100% ██████████ · Verifiche locali 100% ██████████

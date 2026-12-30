@@ -154,6 +154,8 @@ export function generateSEO(read,legal){
      return '<xhtml:link rel="alternate" hreflang="'+lang+'" href="'+siteOrigin+alt+'"/>';
    }).join('')+'</url>').join('\n')+'</urlset>';
  files.set('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n'+map+'\n');
+ // Formato alternativo per diagnosticare l'acquisizione, con gli stessi URL canonici.
+ files.set('sitemap.txt',[...indexable].map(path=>siteOrigin+path).join('\n')+'\n');
  files.set('robots.txt','User-agent: *\nAllow: /\nSitemap: '+siteOrigin+'/sitemap.xml\n');
  files.set('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 · ROB RUN Wiki</title><link rel="stylesheet" href="/assets/privacy.css"></head><body class="legal-page"><main><h1>404 · Page not found</h1><ul>'+languages.map(lang=>'<li><a href="'+wikiPath(lang)+'">'+esc(local(names.home,lang))+'</a></li>').join('')+'</ul></main></body></html>');
  return files;

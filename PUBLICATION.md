@@ -42,6 +42,8 @@ La build genera pagine HTML con contenuto iniziale, link, metadati e dati strutt
 
 Cloudflare Pages serve le directory con `index.html` e risponde con HTTP 404 per le risorse mancanti grazie alla pagina radice `404.html`. Questi percorsi non richiedono una regola di riscrittura generale. La radice continua a interpretare i link con `#/`, inclusi i collegamenti condivisi. Impostazioni, preferiti, timer e schede tecniche non verificate restano raggiungibili, ma hanno `noindex` e sono esclusi dalla sitemap. Le preview di Pages ricevono l’intestazione `X-Robots-Tag: noindex` dal provider. Controllare l’intestazione sulla propria preview prima di diffonderne il link.
 
+Per diagnosticare un errore di lettura, consultare [audit della sitemap](SITEMAP-AUDIT.md). La sitemap primaria resta XML. Il file `/sitemap.txt` viene generato dalla stessa lista canonica ed è disponibile come prova separata dopo la pubblicazione.
+
 ### Dopo il deployment
 
 1. Aprire Search Console e aggiungere la proprietà con prefisso URL `https://robrunwiki.pages.dev/`. Scegliere la verifica tramite tag HTML e premere **Verifica**. Lasciare il tag nei deployment successivi.
