@@ -21,7 +21,7 @@ try{
  const names={items:'Oggetti',cargo:'Cargo',collections:'Collection Table',tables:'Tavoli e postazioni',vehicles:'Veicoli',upgrades:'Potenziamenti',weapons:'Armi',armor:'Armature',equipment:'Dotazioni',preferiti:'Preferiti',mappa:'Mappa e luoghi',plants:'Coltivazione',production:'Produzione in laboratorio',economia:'Panoramica economica',notoriety:'Notoriety',confronta:'Comparatori',timers:'Timer di produzione',fonti:'Fonti e crediti',calcolatore:'Calcolatore Cargo'};
  for(const [key,title] of Object.entries(names))await route(key,title);
  await route('fonti','Fonti e crediti');
- assert.ok(await evaluate('!document.querySelector("main a[href^=http],footer a[href^=http]")'));
+ assert.ok(await evaluate('!document.querySelector("main a[href^=http]:not(.social-link),footer a[href^=http]:not(.social-link)")'));
  for(const path of ['CHANGELOG.md','ECONOMY.md','IMAGE_COVERAGE.md','MISSING_DATA.md','PROGRESS.md','SOURCES.md','TERZO_GOAL.md']){
    assert.ok((await (await fetch(root+'/'+path)).text()).startsWith('# '));
  }

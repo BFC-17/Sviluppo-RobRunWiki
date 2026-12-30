@@ -1,3 +1,4 @@
+import {socialLinks} from './social-links.mjs';
 import {languages,parseLocale} from '../src/i18n.js';
 import {categoryDescriptions,group,sections,titles,typesIT} from '../src/catalog.js';
 import {patches} from '../src/patches.js';
@@ -70,6 +71,8 @@ function shell(template,{lang,route,head,body,nav,footer,fixed=false}){
    .replace('href="#/"','href="'+wikiPath(lang)+'"')
    .replace('<main id="content" tabindex="-1"><p>…</p></main>',()=>'<main id="content" tabindex="-1">'+body+'</main>')
    .replace('</nav>',()=>nav+'</nav>')
+   .replace('<!-- wiki-social-header -->',()=>socialLinks(lang,{compact:true}))
+   .replace('<!-- wiki-social-footer -->',()=>socialLinks(lang))
    .replace('<nav id="legal-links" class="legal-links" translate="no"></nav>',()=>'<nav id="legal-links" class="legal-links" translate="no">'+footer+'</nav>');
 }
 
@@ -157,6 +160,6 @@ export function generateSEO(read,legal){
  // Formato alternativo per diagnosticare l'acquisizione, con gli stessi URL canonici.
  files.set('sitemap.txt',[...indexable].map(path=>siteOrigin+path).join('\n')+'\n');
  files.set('robots.txt','User-agent: *\nAllow: /\nSitemap: '+siteOrigin+'/sitemap.xml\n');
- files.set('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 · ROB RUN Wiki</title><link rel="stylesheet" href="/assets/privacy.css"></head><body class="legal-page"><main><h1>404 · Page not found</h1><ul>'+languages.map(lang=>'<li><a href="'+wikiPath(lang)+'">'+esc(local(names.home,lang))+'</a></li>').join('')+'</ul></main></body></html>');
+ files.set('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 · ROB RUN Wiki</title><link rel="stylesheet" href="/assets/privacy.css"><link rel="stylesheet" href="/assets/social.css"></head><body class="legal-page"><main><h1>404 · Page not found</h1><ul>'+languages.map(lang=>'<li><a href="'+wikiPath(lang)+'">'+esc(local(names.home,lang))+'</a></li>').join('')+'</ul><footer>'+socialLinks('en')+'</footer></main></body></html>');
  return files;
 }

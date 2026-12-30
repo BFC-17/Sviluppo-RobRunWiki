@@ -1,3 +1,4 @@
+import {socialLinks} from './social-links.mjs';
 import {metadata} from './seo-head.mjs';
 import {languages,parseLocale} from '../src/i18n.js';
 import {storageKey,legacyKey} from '../src/storage.js';
@@ -55,12 +56,13 @@ export function generateLegal(read){
      const head=metadata({lang,route:id,title:yaml['legal.'+id]+' · ROB RUN Wiki',description,structured:false});
      const html='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
        '<meta name="referrer" content="no-referrer">'+head+
-       '<link rel="icon" href="/assets/favicon.svg" sizes="any"><link rel="stylesheet" href="/assets/privacy.css"></head><body class="legal-page"><main>'+
-       '<a class="brand" href="/"><img src="/assets/rob-run-wiki.svg" alt="ROB RUN Wiki by BFC &amp; Doke">← '+t('back')+'</a>'+
+       '<link rel="icon" href="/assets/favicon.svg" sizes="any"><link rel="stylesheet" href="/assets/privacy.css"><link rel="stylesheet" href="/assets/social.css"></head><body class="legal-page"><main>'+
+       '<div class="legal-social-top"><a class="brand" href="/"><img src="/assets/rob-run-wiki.svg" alt="ROB RUN Wiki by BFC &amp; Doke">← '+t('back')+'</a>'+socialLinks(lang,{compact:true})+'</div>'+
        '<nav aria-label="'+t('lang')+'">'+languages.map(code=>link(code,id,{it:'Italiano',en:'English',ru:'Русский'}[code],lang===code)).join('')+'</nav>'+
        '<h1>'+t(id)+'</h1><p class="edition">'+t('edition')+' '+policyVersion+'</p>'+
        '<p>'+t('owner')+' · RobRunWiki · '+mail+'</p><nav aria-label="'+t('data')+'"><a href="/#/settings/privacy">'+t('manage')+'</a><a href="/#/settings">'+t('reset')+'</a></nav>'+
-       body+'<footer><strong>ROB RUN Wiki · BFC &amp; Doke</strong><nav aria-label="ROB RUN Wiki">'+pages.map(p=>link(lang,p,t(p),id===p)).join('')+'<a href="/#/fonti">'+t('source')+'</a><a href="/#/settings/privacy">'+t('manage')+'</a></nav></footer></main></body></html>';
+       (id==='contact'?'<section><h2>'+t('contactSocial')+'</h2>'+socialLinks(lang)+'</section>':'')+
+       body+'<footer><strong>ROB RUN Wiki · BFC &amp; Doke</strong>'+socialLinks(lang)+'<nav aria-label="ROB RUN Wiki">'+pages.map(p=>link(lang,p,t(p),id===p)).join('')+'<a href="/#/fonti">'+t('source')+'</a><a href="/#/settings/privacy">'+t('manage')+'</a></nav></footer></main></body></html>';
      files.set(lang+'/'+id+'/index.html',html);
    }
  }

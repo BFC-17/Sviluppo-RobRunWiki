@@ -116,7 +116,7 @@ try{
  })()`);
  await click('[data-ship=fit]');await click('[data-ship=center]');
  await route('fonti','Fonti e crediti');
- await check('!document.querySelector("a[href^=http]") && !/metaforge/i.test(document.body.textContent) && document.querySelector("main").textContent.includes("Kefir")');
+ await check('!document.querySelector("a[href^=http]:not(.social-link)") && !/metaforge/i.test(document.body.textContent) && document.querySelector("main").textContent.includes("Kefir")');
  const groups=(await (await fetch(root+'/data/revision-sources.json')).json()).groups;
  assert.ok(groups.length>=11);
  for(const group of groups)assert.ok(group.title && group.urls.length);
